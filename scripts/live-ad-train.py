@@ -31,6 +31,7 @@ ap.add_argument('--body', default='black', help='black, white, or a brand colour
 ap.add_argument('--scale', type=int, default=2)
 ap.add_argument('--root', default=os.path.join(os.path.dirname(__file__), '..', 'station-test', 'trains'))
 ap.add_argument('--ink', default=None, help='logo colour on a white body as #rrggbb (default near-black)')
+ap.add_argument('--logo-h', type=float, default=0.056, help='big logo height (raise it for a compact logo, e.g. a tall mark beside short letters)')
 ap.add_argument('--qr-edge', choices=['none', 'frame', 'shadow'], default='none', help='set the QR sticker off a light body')
 A = ap.parse_args()
 SRC = os.path.join(A.root, 'standard'); OUT = os.path.join(A.root, A.name); os.makedirs(OUT, exist_ok=True)
@@ -81,7 +82,7 @@ def paste(L, im, cxG, cyv, anchor='c'):
     L.paste(255, (x, gy(cyv)-im.height//2), im)
 
 # big logo: between the destination sign and the QR, as large as the band allows, kept clear of the sign
-lk = fit(lock, 0.056, 0.36)
+lk = fit(lock, A.logo_h, 0.36)
 paste(art, lk, 3.5*LW + 0.007, BC)
 # QR sticker on the section nearest the camera
 q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0, box_size=1)
