@@ -242,4 +242,5 @@ window.DCA_LOGO_IMG = {
   META:  '/logo/meta.png',
   MU:    '/logo/mu.png',
   TSLA:  '/logo/tsla.png',
+  SPCX:  '/logo/spcx.png',
 };
