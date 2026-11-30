@@ -25,12 +25,24 @@
    用法:頁面 <head> 內 <script src="/assets.js"></script>(在主程式之前)。
    ══════════════════════════════════════════════════════════════ */
 window.DCA_ASSETS = [
-  /* 本週新資產。對比卡素材(徽章、wordmark、VS 圖)下一次推送再補上 duel:true。 */
-  { ticker:'INTU', domain:'intuit.com', name:{ zh:'Intuit', en:'Intuit' }, cat:'growth' },
+  /* 本週新資產。 */
+  { ticker:'INTU', duel:true, domain:'intuit.com',
+    /* ── 對比卡主角素材:INTU vs SPY ─────────────────────
+       徽章:logo/intu.png(建置時從 Brandfetch 自動下載的滿版方形圖,藍底白字 intuit)。
+       wordmark:從徽章取出白字當透明度,上 Intuit 藍 #236CFF,貼滿畫布(Simple Icons 只有舊版大寫字樣)。
+       VS 圖由母圖換色(Intuit 藍 #236CFF),scripts/duel-vs-recolor.py --color。
+       ──────────────────────────────────────────────── */
+    duelVs:'img/duel-vs-intu-spy.png',
+    duelLogo:'/logo/intu.png',
+    duelWordmark:'img/duel-wordmark-intu.png',
+    /* 字樣與右側 S&P 500(標準,不動)等高的微調:先不位移,等 Henry iPhone 實機截圖量測後再調(measure-duel.py --shot)。
+       這個欄位一定要填:沒填的話首頁程式會把左側字樣整塊隱藏。 */
+    duelWmFit:{ m:'translateY(0px)' },
+    name:{ zh:'Intuit', en:'Intuit' }, cat:'growth' },
 
   /* 舊資產重新置頂:資產頁內容更新後搬回最上面(首頁熱搜卡最左、相關卡最前)。
      置頂只看排序;對比卡主角另看 duel 標記,所以不會跟著換。 */
-  { ticker:'SNDK', duel:true, domain:'sandisk.com',
+  { ticker:'SNDK', domain:'sandisk.com',
     /* ── 對比卡主角素材:SNDK vs SPY ─────────────────────
        徽章:logo/sndk.png(建置時從 Brandfetch 自動下載的滿版方形圖,紅底白 S)。
        wordmark:SanDisk 品牌字樣(Simple Icons 向量檔),SanDisk 紅 #E2231A,貼滿畫布。
@@ -39,8 +51,7 @@ window.DCA_ASSETS = [
     duelVs:'img/duel-vs-sndk-spy.png',
     duelLogo:'/logo/sndk.png',
     duelWordmark:'img/duel-wordmark-sndk.png',
-    /* 字樣與右側 S&P 500(標準,不動)等高的微調:先不位移,等 Henry iPhone 實機截圖量測後再調(measure-duel.py --shot)。
-       這個欄位一定要填:沒填的話首頁程式會把左側字樣整塊隱藏。 */
+    /* 字樣微調:之後換回主角時,用 Henry iPhone 實機截圖量測(measure-duel.py --shot)。必填,沒填會隱藏字樣。 */
     duelWmFit:{ m:'translateY(0px)' },
     name:{ zh:'SanDisk', en:'SanDisk' }, cat:'growth' },
 
@@ -227,6 +238,7 @@ window.DCA_ASSETS = [
 window.DCA_LOGO_IMG = {
   BTC: '/logo/btc.png',
   SPY: '/logo/spy.png',
+  INTU: '/logo/intu.png',
   QQQ: '/logo/qqq.png',
   /* 每週主角:熱搜卡、相關卡、資產頁頂部的 Logo 一律用對決卡確認過的同一張徽章,
      不交給 Brandfetch 自動查(GOOG 查到的是 Alphabet 字樣,跟確認過的 G 不一致)。
