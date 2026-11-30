@@ -845,7 +845,8 @@ const COPY = {
       pfcf:{ code:'P\u00b7FCF', name:{zh:'相對自己近 5 年的位置', en:'vs. its own 5-year range'},
         green:{ lab:{zh:'罕見低位', en:'Rare Low'},  note:{zh:'相對它自己近 5 年少見，拉高 DCA Score', en:'Rare against its own 5 years \u2014 lifts the DCA Score'} },
         amber:{ lab:{zh:'中間位置', en:'Mid-range'}, note:{zh:'落在近 5 年區間中段，小幅加分', en:'Mid of its 5-year range \u2014 a small lift'} },
-        red:  { lab:{zh:'偏高位置', en:'Elevated'},  note:{zh:'靠近近 5 年高檔，幾乎沒加分', en:'Near its 5-year high \u2014 barely any lift'} } }
+        red:  { lab:{zh:'偏高位置', en:'Elevated'},  note:{zh:'靠近近 5 年高檔，幾乎沒加分', en:'Near its 5-year high \u2014 barely any lift'} },
+        off:  { lab:{zh:'不計入 DCA Score', en:'Left out of DCA Score'}, note:{zh:'倍數看不出貴或便宜，其餘指標照常計算', en:'The multiple can\u2019t tell cheap from expensive; the other factors still count'} } }
     },
 
     /* 圖 A 門面(格位3，成長版，固定段) — mockup 新版 zh + 對應 en */
@@ -918,7 +919,7 @@ const COPY = {
       rsi: { color:'amber', num:'52',    aux:{zh:'買氣接近歷來中位', en:'near the middle of its history'} },
       dd:  { color:'red',   num:'\u221226%', aux:{zh:'比歷來多數回落淺一些', en:'shallower than most of its pullbacks'} },
       vix: { color:'amber', num:'18.4',  aux:{zh:'略低於近 15 年的平均', en:'a little below its 15-year average'} },
-      pfcf:{ color:'amber', num:{zh:'約 40 倍', en:'around 40\u00d7'}, aux:{zh:'近 5 年裡偏中間的位置', en:'mid-range within its 5 years'} }
+      pfcf:{ color:'green', num:{zh:'約 13 倍', en:'around 13\u00d7'}, aux:{zh:'近 5 年裡最便宜的位置', en:'the cheapest point in its 5 years'} }
     },
     /* 圖表當下落點色(磁鐵/掃描用的是 pctFav 即時算，這裡僅備援語意) */
 

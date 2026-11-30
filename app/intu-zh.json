@@ -1,0 +1,23 @@
+{
+  "id": "/zh/asset/intu.html",
+  "name": "INTU",
+  "short_name": "INTU",
+  "lang": "zh-Hant",
+  "start_url": "/zh/asset/intu.html",
+  "scope": "/zh/asset/intu.html",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#c8813a",
+  "icons": [
+    {
+      "src": "/app/intu.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/intu-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
