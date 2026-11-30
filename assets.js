@@ -35,9 +35,10 @@ window.DCA_ASSETS = [
     duelVs:'img/duel-vs-intu-spy.png',
     duelLogo:'/logo/intu.png',
     duelWordmark:'img/duel-wordmark-intu.png',
-    /* 字樣與右側 S&P 500(標準,不動)等高的微調:先不位移,等 Henry iPhone 實機截圖量測後再調(measure-duel.py --shot)。
+    /* 字樣跟右側 S&P 500(標準,不動)等高:依 Henry iPhone 實機截圖量測(measure-duel.py --shot)。
+       量到左高 85、右高 95,左下緣高 8 截圖像素 → 放大 1.118 倍並往下 0.7px,上下緣都對齊(Henry 指定以下緣對齊)。
        這個欄位一定要填:沒填的話首頁程式會把左側字樣整塊隱藏。 */
-    duelWmFit:{ m:'translateY(0px)' },
+    duelWmFit:{ m:'translateY(0.7px) scale(1.118)' },
     name:{ zh:'Intuit', en:'Intuit' }, cat:'growth' },
 
   /* 舊資產重新置頂:資產頁內容更新後搬回最上面(首頁熱搜卡最左、相關卡最前)。
