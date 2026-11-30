@@ -203,19 +203,39 @@ Finnhub 免費方案的限制是「每分鐘幾次」而不是「哪些代號」
 
 那一輪從發現到修好花了將近兩小時。
 
-### 已知缺口：`hasPfcf`
+### 估值因子（P/FCF）：FMP 失敗時走 Finnhub，後端自己算倍數
 
-估值因子（P/FCF）走的是**另一條 FMP 路徑，沒有加備援**。
-FMP 不涵蓋的代號，五因子會少估值那一項（`hasPfcf: false`）。
+估值以前沒有備援，FMP 不涵蓋的代號（MU、GOOG、NBIS、INTU、SNDK）整項缺席。
+後來在後端（`smartdca/Proxy` 的 `api/fmp-fundamentals.js`）補上 Finnhub 備援，規則如下，**所有資產同一套**：
 
-刻意不補：P/FCF 是加分項，缺了不影響分數計算，而補那條路徑要另外處理
-百分位的歷史區間，複雜度遠高於 basic。資料源的涵蓋範圍不是我們能控制的。
+- **當下倍數自己算**：股價 ÷ Finnhub `series.quarterly.fcfPerShareTTM` 最新一季。
+  **不要用 `metric.pfcfShareTTM`**：自由現金流轉負後，它會停在最後一次有效的數字、不會變空值
+  （NBIS 實測停在 Yandex 時代的 42.6 倍；GOOG 停在 52 倍，實際已經衝到約 179 倍）。
+- 最新一季距今超過約 3 季 → 視為過期，不用。
+- 同一季 Finnhub 自己的 `pfcfTTM` 跟自算值差 3 倍以上 → 幣別對不上（海外 ADR），不用。
+- 歷年比較只取 6 年內的年度，避免拿前身公司的舊資料比（NBIS 的 2016–2022 都是 Yandex）。
+- **自由現金流為負** → 後端回 `factors.pfcf = { hasPfcf:false, excluded:true, reason:'negative_fcf', value:<負的倍數> }`，
+  不計入 DCA Score。FMP 那條路遇到負值也一樣處理。
+- 估值快取表（Google Sheet `PfcfCache`）多了 G 欄 `ver`。計算方式改了就把 `ticker-score.js` 的
+  `PFCF_CACHE_VER` 加一，舊快取自動作廢。
+
+**前端顯示（Henry 定案：數字照實呈現，異常就寫明原因，不寫「取不到」）**
+
+| 狀態 | 估值卡 |
+|---|---|
+| 有分數 | 照燈號；下方小字跟著百分位自動變（最便宜／偏便宜／偏中間／偏高／最貴），資料檔寫的只是後備 |
+| 自由現金流為負 | 倍數照實顯示（例：−2.3 倍）、灰色長條、標「不計入 DCA Score」 |
+| 歷史資料不足（上市年數短等） | 「—」、灰色、寫明「歷史資料不足以比較」 |
+
+資料檔的後備寫法：`pfcf:{ color:'off', offReason:'negative_fcf' 或 'insufficient', num, aux }`。
+**專屬提醒要寫成條件式**（「自由現金流為負時，這一項不計入」），因為文章是固定的、資料會變，
+任何時間點讀都要成立。
 
 ### 已驗證過的代號
 
 | 可以 | 要走備援 |
 |---|---|
-| TSLA / NFLX / NVDA / AAPL / META / AMD / UBER / ADBE / NKE / GOOGL | MU、GOOG、NBIS（Finnhub 備援才有資料，沒有估值因子；NBIS 歷史不到 200 週，也沒有 200 週均線因子）；XLE、GLD（ETF，`_debugType: ETF`，`basic.partial`，只有股價與 52 週高低，沒有估值因子） |
+| TSLA / NFLX / NVDA / AAPL / META / AMD / UBER / ADBE / NKE / GOOGL | MU、GOOG、INTU（Finnhub 備援，估值也有）；NBIS（Finnhub 備援，自由現金流為負 → 估值不計入；歷史不到 200 週，也沒有 200 週均線因子）；SNDK（上市年數短，估值歷史不足）；XLE、GLD（ETF，`_debugType: ETF`，`basic.partial`，只有股價與 52 週高低，沒有估值因子） |
 
 > **WebFetch 可以直接開這個網址**（bash 的 curl 對外會被擋），AI 自己就能驗，不用請 Henry 開。
 > 同一支 API 帶 `full=1`（不帶 `debug`）就拿得到 `earn` / `risk` / `factors` 要填的數字。
@@ -486,7 +506,7 @@ python3 scripts/preview-duel.py <輸出資料夾>
 - [ ] 人氣熱搜、泡泡頁有新資產
 - [ ] `asset/<代號>.html` 打得開，不是 404
 - [ ] **五張數據卡有數字，不是「更新中」**（若是，代表步驟 1 沒驗）
-- [ ] 五因子若少估值那一項，是已知缺口，不是壞掉
+- [ ] 估值卡若是灰色「不計入 DCA Score」，確認原因寫的是自由現金流為負或歷史不足，不是「取不到」
 - [ ] 資料檔搜尋 `{`，確認只有 `{T}`，沒有 `{M}` 之類的手誤
 - [ ] **AI 爬蟲看到的內容正確**（見下）
 
