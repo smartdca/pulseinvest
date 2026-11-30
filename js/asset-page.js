@@ -430,7 +430,8 @@ const fmtYM=t=>{const d=new Date(t);return d.getFullYear()+'/'+String(d.getMonth
 /* ══════════════ 五因子(單一當下狀態)══════════════ */
 (function(){
   const RED="#c06a5c",GRN="#5c9b6b",AMB="#c08a3a";
-  const goodCol=g=>g==="green"?"#5c9b6b":g==="amber"?"#c08a3a":"#c06a5c";
+  // off = 估值不計入 DCA Score(自由現金流為負,或歷史資料不足),一律灰色,不給貴/便宜的暗示
+  const goodCol=g=>g==="green"?"#5c9b6b":g==="amber"?"#c08a3a":g==="off"?"#9c998f":"#c06a5c";
   const polar=(cx,cy,r,deg)=>{const a=deg*Math.PI/180;return [cx+r*Math.cos(a),cy-r*Math.sin(a)];};
   function arcP(cx,cy,r,a1,a2){const [x1,y1]=polar(cx,cy,r,a1),[x2,y2]=polar(cx,cy,r,a2);
     const large=Math.abs(a1-a2)>180?1:0;return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${large} 0 ${x2.toFixed(1)} ${y2.toFixed(1)}`;}
@@ -493,12 +494,20 @@ const fmtYM=t=>{const d=new Date(t);return d.getFullYear()+'/'+String(d.getMonth
       <text x="${x0}" y="${y+h+20}" fill="#bdbab0" font-size="12" font-family="-apple-system">${LANG==='zh'?'高倍數':'High multiple'}</text>
       <text x="${x1}" y="${y+h+20}" text-anchor="end" fill="#bdbab0" font-size="12" font-family="-apple-system">${LANG==='zh'?'低倍數':'Low multiple'}</text></svg>`;}
 
+  // 不計入時:灰色長條、不標位置,中間寫原因(負值=自由現金流為負;其餘=資料不足)
+  function barsOff(st){const zh=LANG==='zh',neg=st.offReason==='negative_fcf';
+    const t=neg?(zh?'自由現金流為負，不比較高低':'Negative free cash flow — no comparison'):(zh?'歷史資料不足，不比較高低':'Not enough history — no comparison');
+    return `<svg viewBox="0 0 320 94"><rect x="8" y="30" width="304" height="30" rx="7" fill="#d9d6cd" opacity=".55"/>
+      <text x="160" y="50" text-anchor="middle" fill="#8f8c82" font-size="12.5" font-weight="600" font-family="-apple-system">${t}</text>
+      <text x="8" y="80" fill="#cfccc3" font-size="12" font-family="-apple-system">${zh?'高倍數':'High multiple'}</text>
+      <text x="312" y="80" text-anchor="end" fill="#cfccc3" font-size="12" font-family="-apple-system">${zh?'低倍數':'Low multiple'}</text></svg>`;}
+
   const VIZ={
     ma:  (p,st)=>histChart("ma",st),
     rsi: (p)=>gauge(Math.max(0,Math.min(1,p==null?0.5:p)),'left'),
     dd:  (p,st)=>histChart("dd",st),
     vix: (p)=>gauge(Math.max(0,Math.min(1,p==null?0.5:p)),'left'),
-    pfcf:(p)=>bars(Math.max(0,Math.min(1,p==null?0.5:p)))
+    pfcf:(p,st)=>st.color==='off'?barsOff(st):bars(Math.max(0,Math.min(1,p==null?0.5:p)))
   };
   const F_ORDER=['ma','rsi','dd','vix','pfcf'];
   function renderFactors(){
@@ -509,10 +518,11 @@ const fmtYM=t=>{const d=new Date(t);return d.getFullYear()+'/'+String(d.getMonth
     document.getElementById("factorGrid").innerHTML=ORDER.map(id=>{
       const meta=F[id], st=A[id], cell=meta[st.color];
       const k=meta.code+' \u00b7 '+px(meta.name);
+      const off=st.color==='off', nc=off?' style="color:#8d8a80"':'';
       return `<div class="card"><div class="k">${k}</div>
-        <div class="viz">${VIZ[id](st.percentile,st)}</div><div class="bignum">${px(st.num)}</div><div class="auxi">${px(st.aux)}</div>
+        <div class="viz">${VIZ[id](st.percentile,st)}</div><div class="bignum"${nc}>${px(st.num)}</div><div class="auxi">${px(st.aux)}</div>
         <div class="hr"></div><div class="analysis" style="color:${goodCol(st.color)}">${px(cell.lab)}</div>
-        <div class="fnote">${px(cell.note)}</div></div>`;
+        <div class="fnote">${px(off&&st.offReason!=='negative_fcf'?{zh:'歷史資料不足以比較，其餘指標照常計算',en:'Too little history to compare; the other factors still count'}:cell.note)}</div></div>`;
     }).join("");
   }
   renderFactors(); RERENDER.push(renderFactors);
@@ -891,7 +901,23 @@ renderRelated(); RERENDER.push(renderRelated);
     if (f.dd && A.factors.dd) A.factors.dd.val = f.dd.value;
     if (f.dd)                  setF('dd',  lightToColor(f.dd.light),  (f.dd.value<0?'\u2212':'')+Math.abs(f.dd.value).toFixed(0)+'%', f.dd.percentile);
     if (f.vix)                 setF('vix', lightToColor(f.vix.light), (f.vix.value).toFixed(1), f.vix.percentile);
-    if (f.pfcf && f.pfcf.hasPfcf) setF('pfcf', lightToColor(f.pfcf.light), {zh:f.pfcf.value.toFixed(0)+' 倍', en:f.pfcf.value.toFixed(0)+'\u00d7'}, f.pfcf.percentile);
+    // 估值:有分數 → 照燈號,說明文字跟著百分位走(不再用寫死的文字);
+    //       自由現金流為負 → 倍數照實顯示,但灰色、標明不計入 DCA Score
+    const pfx = v => { const a=Math.abs(v), n=(v<0&&a<10)?a.toFixed(1):a.toFixed(0); return (v<0?'\u2212':'')+n; };
+    if (f.pfcf && f.pfcf.hasPfcf) {
+      setF('pfcf', lightToColor(f.pfcf.light), {zh:pfx(f.pfcf.value)+' 倍', en:pfx(f.pfcf.value)+'\u00d7'}, f.pfcf.percentile);
+      const p = f.pfcf.percentile;
+      if (A.factors.pfcf && typeof p === 'number') A.factors.pfcf.aux =
+        p>=0.95 ? {zh:'近 5 年裡最便宜的位置', en:'the cheapest point in its 5 years'} :
+        p>=0.6  ? {zh:'近 5 年裡偏便宜的位置', en:'on the cheap side of its 5 years'} :
+        p>=0.35 ? {zh:'近 5 年裡偏中間的位置', en:'mid-range within its 5 years'} :
+        p>0.05  ? {zh:'近 5 年裡偏高的位置', en:'a high spot within its 5 years'} :
+                  {zh:'近 5 年裡最貴的位置', en:'the most expensive point in its 5 years'};
+    } else if (f.pfcf && f.pfcf.excluded && typeof f.pfcf.value === 'number' && A.factors.pfcf) {
+      setF('pfcf', 'off', {zh:pfx(f.pfcf.value)+' 倍', en:pfx(f.pfcf.value)+'\u00d7'}, null);
+      A.factors.pfcf.offReason = f.pfcf.reason || 'negative_fcf';
+      A.factors.pfcf.aux = {zh:'自由現金流為負', en:'negative free cash flow'};
+    }
 
     // 基本數據:固定欄位,某格缺就顯示「更新中」(不留白、不放假值)
     const UPD = {zh:'更新中', en:'Updating\u2026'};

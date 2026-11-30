@@ -25,6 +25,9 @@
    用法:頁面 <head> 內 <script src="/assets.js"></script>(在主程式之前)。
    ══════════════════════════════════════════════════════════════ */
 window.DCA_ASSETS = [
+  /* 本週新資產。對比卡素材(徽章、wordmark、VS 圖)下一次推送再補上 duel:true。 */
+  { ticker:'INTU', domain:'intuit.com', name:{ zh:'Intuit', en:'Intuit' }, cat:'growth' },
+
   /* 舊資產重新置頂:資產頁內容更新後搬回最上面(首頁熱搜卡最左、相關卡最前)。
      置頂只看排序;對比卡主角另看 duel 標記,所以不會跟著換。 */
   { ticker:'SNDK', duel:true, domain:'sandisk.com',

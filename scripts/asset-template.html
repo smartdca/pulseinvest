@@ -44,7 +44,7 @@
      chrome.js 讀到 DCA_LANG_LOCKED 後，會把語言鈕改成真的連結（<a href>）。
      這兩行必須在 assets.js / chrome.js 之前。 ▼▼ -->
 <script>window.DCA_LANG='en';window.DCA_LANG_LOCKED=true;</script>
-<script src="/assets.js?v=65"></script>
+<script src="/assets.js?v=66"></script>
 <style>
   :root{
     --ink:#1d1d1f; --ink2:#6e6a62; --ink3:#a5a29a;
@@ -393,9 +393,9 @@
   .ws-stack i{display:block;}
 </style>
 <!-- 桌機版共用樣式(三支資產頁共用一份;改版面只改這一支)。必須放在上面 </style> 之後 -->
-<link rel="stylesheet" href="/css/asset-web.css?v=65">
-<script src="/js/score-count.js?v=65"></script>
-<script src="/js/install-modal.js?v=65"></script>
+<link rel="stylesheet" href="/css/asset-web.css?v=66">
+<script src="/js/score-count.js?v=66"></script>
+<script src="/js/install-modal.js?v=66"></script>
 </head>
 <body>
 <!-- ══════════════════════════════════════════════════════════════════
@@ -791,7 +791,8 @@ const COPY = {
       pfcf:{ code:'P\u00b7FCF', name:{zh:'相對自己近 5 年的位置', en:'vs. its own 5-year range'},
         green:{ lab:{zh:'罕見低位', en:'Rare Low'},  note:{zh:'相對它自己近 5 年少見，拉高 DCA Score', en:'Rare against its own 5 years \u2014 lifts the DCA Score'} },
         amber:{ lab:{zh:'中間位置', en:'Mid-range'}, note:{zh:'落在近 5 年區間中段，小幅加分', en:'Mid of its 5-year range \u2014 a small lift'} },
-        red:  { lab:{zh:'偏高位置', en:'Elevated'},  note:{zh:'靠近近 5 年高檔，幾乎沒加分', en:'Near its 5-year high \u2014 barely any lift'} } }
+        red:  { lab:{zh:'偏高位置', en:'Elevated'},  note:{zh:'靠近近 5 年高檔，幾乎沒加分', en:'Near its 5-year high \u2014 barely any lift'} },
+        off:  { lab:{zh:'不計入 DCA Score', en:'Left out of DCA Score'}, note:{zh:'倍數看不出貴或便宜，其餘指標照常計算', en:'The multiple can\u2019t tell cheap from expensive; the other factors still count'} } }
     },
 
     /* 圖 A 門面(格位3，成長版，固定段) — mockup 新版 zh + 對應 en */
@@ -856,10 +857,10 @@ const COPY = {
      ▲ -->
 <!-- logo.js 必須在 asset-page.js 之前:asset-page.js 一載入就會跑 applyStatic(),
      那裡面已經在呼叫 createLogoImg()。順序反了會掉到文字後備。 -->
-<script src="/js/logo.js?v=65"></script>
-<script src="/js/asset-page.js?v=65"></script>
-<script src="/js/asset-share.js?v=65"></script>
-<script src="/chrome.js?v=65"></script>
+<script src="/js/logo.js?v=66"></script>
+<script src="/js/asset-page.js?v=66"></script>
+<script src="/js/asset-share.js?v=66"></script>
+<script src="/chrome.js?v=66"></script>
 <script>
 /* 頁面內寫死的站內連結(帶 data-href)跟著本頁語言走:中文頁連到 /zh/ 版本。dcaHref 由 chrome.js 提供 */
 (function(){
