@@ -1,0 +1,23 @@
+{
+  "id": "/asset/be.html",
+  "name": "BE",
+  "short_name": "BE",
+  "lang": "en",
+  "start_url": "/asset/be.html",
+  "scope": "/asset/be.html",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#c8813a",
+  "icons": [
+    {
+      "src": "/app/be.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/be-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
