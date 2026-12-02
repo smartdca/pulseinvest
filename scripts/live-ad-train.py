@@ -2,7 +2,7 @@
 """Build a sponsor-wrapped train for Live (station-test) from the standard train pictures.
 
 The wrap is a template: a new sponsor only needs its own logo (SVG), link and body colour.
-The body is black, white or a brand colour (#rrggbb, logo drawn white); on a white body --ink colours the logo.
+The body is black, white or a brand colour (#rrggbb, logo drawn white unless --ink is given); on a white body --ink colours the logo.
 
     python3 scripts/live-ad-train.py --name tv \
         --logo media/live/ads/tradingview/full-logo-white.svg \
@@ -165,7 +165,7 @@ def paint(name, out, x0, keep, G0=None, extra=None, blur=41):
     if G0 is not None:
         G = G0 + np.log((cx - V2x)/(345 - V2x)); v = t*AB
         a, pn, qq, ad, ed = (sample(Lr, G, v) for Lr in LAY)
-        fg = (255*np.clip(0.8+0.2*L/165, 0.75, 1.0))[..., None].repeat(3, -1) if DARK else np.broadcast_to(np.array([int(A.ink[i:i+2], 16) for i in (1, 3, 5)], float) if A.ink else np.full(3, 18.0), L.shape+(3,))
+        fg = (255*np.clip(0.8+0.2*L/165, 0.75, 1.0))[..., None].repeat(3, -1) if DARK and not A.ink else np.broadcast_to(np.array([int(A.ink[i:i+2], 16) for i in (1, 3, 5)], float) if A.ink else np.full(3, 18.0), L.shape+(3,))
         body_c = body_c*(1-a[..., None]) + fg*a[..., None]
         if A.qr_edge == 'shadow': body_c = body_c*(1-0.30*ed[..., None])
         sticker = 250*np.clip(L/170, 0.85, 1.05)*(1-qq) + 12*qq
@@ -217,7 +217,7 @@ def cab_extra(body_c, px, py, L):
     G = np.log((290+px - V2x)/(345 - V2x)) - g_lo + 0.1; v = (py - VPy)/(290+px - VPx)*AB
     a = map_coordinates(CAB, [(v-VMIN)*R, G*R], order=1, mode='constant', cval=0)
     a[px > 870] = 0
-    fg = (255*np.clip(0.8+0.2*L/165, 0.75, 1.0))[..., None].repeat(3, -1) if DARK else np.broadcast_to(np.array([int(A.ink[i:i+2], 16) for i in (1, 3, 5)], float) if A.ink else np.full(3, 18.0), L.shape+(3,))
+    fg = (255*np.clip(0.8+0.2*L/165, 0.75, 1.0))[..., None].repeat(3, -1) if DARK and not A.ink else np.broadcast_to(np.array([int(A.ink[i:i+2], 16) for i in (1, 3, 5)], float) if A.ink else np.full(3, 18.0), L.shape+(3,))
     body_c = body_c*(1-a[..., None]) + fg*a[..., None]
     # front face: the mark on the panel between the windscreen and the bumper
     m = Image.new('L', (W, H), 0)
