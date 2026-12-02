@@ -327,7 +327,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
 <body>
 <div id="view">
   <div id="stage">
-    <img id="bg" src="platform_w.webp?p=3" width="2600" height="3840" alt="Empty subway platform with a large wall billboard">
+    <img id="bg" src="platform_w.webp?p=4" width="2600" height="3840" alt="Empty subway platform with a large wall billboard">
     <img id="hi" alt="">
     <canvas id="floorAd"></canvas>
     <div id="flick"></div>
@@ -445,12 +445,12 @@ const ADS={
       info:{zh:['TradingView 是全球投資人使用的看盤與圖表平台，提供即時報價、技術分析工具與市場資訊。','透過本頁連結註冊 TradingView，可享 $15 off 優惠。','前往 TradingView →'],
             en:['TradingView is the charting and market platform used by investors worldwide: live quotes, technical analysis tools and market news.','Sign up for TradingView through this link and get $15 off.','Go to TradingView →']}},
   // no offer: a two-line slogan in the offer's place (board, settings banner), one per language, lines broken by hand
-  kraken:{name:'Kraken',url:'https://mavely.app.link/UyWCNBpXq8b',dir:'/media/live/ads/kraken/',
+  kraken:{name:'Kraken',url:'https://dcacafe.com/go/kraken',dir:'/media/live/ads/kraken/',
       logoW:'full-logo-white.svg',logoK:'full-logo-black.svg',markW:'square-logo-white.svg',qr:'qr.png',
       slogan:{zh:['掌控你的','財富主導權'],en:['Own the Power','of Your Money']},floor:{base:'_fp',logo:'logoW',pad:[0.19,0.04]},   // purple tiles, white logo; pad = room above / below the logo, as the TradingView file has
       info:{zh:['Kraken 是全球最大的比特幣交易所之一，新手老手都適用，客戶遍及 190 多國。','從第一次買比特幣到進階交易，一個地方就能完成。','前往 Kraken →'],
             en:['Kraken is one of the largest bitcoin exchanges, built for newcomers and experts alike, with clients in 190+ countries.','From your first bitcoin to advanced trading, all in one place.','Go to Kraken →']}},
-  gemini:{name:'Gemini',url:'https://mavely.app.link/rOpluHvcs8b',dir:'/media/live/ads/gemini/',
+  gemini:{name:'Gemini',url:'https://dcacafe.com/go/gemini',dir:'/media/live/ads/gemini/',
       logoW:'full-logo-white.svg',logoK:'full-logo-black.svg',markW:'square-logo-white.svg',qr:'qr.png',
       slogan:{zh:['交易每一個市場','從地球到外太空'],en:['Trade every market','on Earth and beyond']},floor:{base:'_fw',logo:'logoK',pad:[0.19,0.04]},   // white tiles, black logo
       info:{zh:['Gemini 讓你買賣、存放比特幣、以太幣等 70 多種加密貨幣，還能賺取收益。','簡單、安全、可靠，為下一個財務自由的時代打造。','前往 Gemini →'],
@@ -464,7 +464,7 @@ const FLOOR={ad:null,base:'_fw'};       // the floor strip: sponsor (null = the 
 function wPick(w,ok){const e=Object.entries(w||{}).filter(([k,n])=>ok[k]&&n>0),T=e.reduce((t,[,n])=>t+n,0);let r=Math.random()*T;for(const [k,n] of e){if((r-=n)<0)return k}return null}
 const SITE_AD=FORCE_AD||wPick(Object.fromEntries(BOARD_ADS.map(k=>[k,1])),ADS);   // sponsor of this visit: loading screen, settings banner and the info page, picked once per open
 /* bump when any platform, train or sponsor picture is remade, so phones fetch the new one instead of a cached copy */
-const PIC_V='?p=3';
+const PIC_V='?p=4';
 const adImg=(k,f)=>{const a=ADS[k];a.img=a.img||{};if(!a.img[f]){const i=new Image();i.src=a.dir+a[f]+PIC_V;a.img[f]=i}return a.img[f]};
 const gaEv=(n,o)=>{try{window.gtag&&gtag('event',n,o)}catch(e){}};
 let vMode='inline';const domOn=()=>!document.hidden&&vMode==='inline';   // full screen or picture-in-picture: the page itself rests
@@ -669,9 +669,9 @@ const GEO={seg0:{x0:290},win:{x0:345,x1:600},door:{x0:600,x1:900},rear:{x0:80,x1
 const TRAINS={
   standard:{dir:'trains/standard/',sc:1,glass:5,geo:{seg0:'seg0',win:'win',winf:'win',wins:'win',door:'door',rear:'rear'}},
   // sponsor trains: w0..w5 are a car's six window sections, left to right as seen when stopped; hit = the QR sticker on w5
-  gemini:{dir:'trains/gemini/',sc:2,glass:5,ad:{sponsor:'gemini',url:'https://mavely.app.link/rOpluHvcs8b',hit:{p:'w5',x:44,y:453,w:158,h:144}},
+  gemini:{dir:'trains/gemini/',sc:2,glass:5,ad:{sponsor:'gemini',url:'https://dcacafe.com/go/gemini',hit:{p:'w5',x:44,y:453,w:158,h:144}},
       geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}},
-  kraken:{dir:'trains/kraken/',sc:2,glass:5,ad:{sponsor:'kraken',url:'https://mavely.app.link/UyWCNBpXq8b',hit:{p:'w5',x:44,y:453,w:158,h:144}},
+  kraken:{dir:'trains/kraken/',sc:2,glass:5,ad:{sponsor:'kraken',url:'https://dcacafe.com/go/kraken',hit:{p:'w5',x:44,y:453,w:158,h:144}},
       geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}},
   tv:{dir:'trains/tv/',sc:2,glass:5,ad:{sponsor:'tv',url:'https://www.tradingview.com/?aff_id=1173907',hit:{p:'w5',x:44,y:453,w:158,h:144}},
       geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}}};

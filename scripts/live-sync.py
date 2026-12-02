@@ -42,7 +42,7 @@ if 'noindex' in out:
 # every relative picture or sound left would break on /live
 # (sponsor file names in ADS are joined to its absolute dir, and '_b.webp' style endings are joined to a full path)
 left = [m.group(0) for m in re.finditer(r"""(\w+:)?['"](?!/|https?:|data:|_)[\w./-]+\.(?:webp|mp3|png|jpg|svg)""", out)
-        if not (m.group(1) or '').rstrip(':') in ('logoW', 'logoK', 'markW', 'tagW', 'qr')]
+        if not (m.group(1) or '').rstrip(':') in ('logoW', 'logoT', 'logoK', 'markW', 'tagW', 'qr')]
 if left:
     sys.exit('live-sync: relative paths left: ' + ', '.join(sorted(set(left))))
 

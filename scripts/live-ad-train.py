@@ -10,7 +10,7 @@ The body is black, white or a brand colour (#rrggbb, logo drawn white); on a whi
 
     python3 scripts/live-ad-train.py --name kraken \
         --logo media/live/ads/kraken/full-logo-black.svg \
-        --url "https://mavely.app.link/UyWCNBpXq8b" --body white --ink "#2824B6" --qr-edge shadow
+        --url "https://dcacafe.com/go/kraken" --body white --ink "#2824B6" --qr-edge shadow
 
 Output: station-test/trains/<name>/  seg0 w0..w5 door rear (each with a _b motion-blur twin), at --scale times the
 standard size. w0..w5 are the six window sections of a car, left to right as seen when the train has stopped:
