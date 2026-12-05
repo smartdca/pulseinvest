@@ -500,8 +500,8 @@ const ADS={
   gemini:{name:'Gemini',url:'https://dcacafe.com/go/gemini',dir:'/media/live/ads/gemini/',
       logoW:'full-logo-white.svg',logoK:'full-logo-black.svg',markW:'square-logo-white.svg',qr:'qr.png',
       slogan:{zh:['交易每一個市場','從地球到外太空'],en:['Trade every market','on Earth and beyond']},floor:{base:'_fw',logo:'logoK',pad:[0.19,0.04]},   // white tiles, black logo
-      info:{zh:['Gemini 讓你買賣、存放比特幣、以太幣等 70 多種加密貨幣，還能賺取收益。','簡單、安全、可靠，為下一個財務自由的時代打造。','前往 Gemini →'],
-            en:['Gemini lets you buy, sell, store and earn bitcoin, ether and 70+ cryptocurrencies.','Simple, secure and reliable, built for the next era of financial freedom.','Go to Gemini →']}}};
+      info:{zh:['Gemini 是安全的加密貨幣平台，可買賣、存放、質押與賺取加密貨幣，也能對現實世界的結果進行預測。','深受全球數百萬用戶信賴，是一款超級 App。','前往 Gemini →'],
+            en:['Gemini is a secure platform for buying, selling, storing, staking, and earning crypto, and for making predictions on real-world outcomes.','Trusted by millions worldwide, Gemini is a super-app for users.','Go to Gemini →']}}};
 /* the words in the offer's place: [big, small] for an offer, or the slogan's two lines */
 const adWords=a=>a.slogan?(a.slogan[LANG]||a.slogan.en):a.offer;
 const FORCE_AD=(k=>ADS[k]?k:null)(new URLSearchParams(location.search).get('ad'));   // ?ad=kraken: that sponsor on the board, loading screen, banner and info page (testing)
