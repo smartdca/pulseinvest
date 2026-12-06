@@ -143,6 +143,36 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
 @keyframes sweepBtn{0%{left:-60%}55%{left:120%}100%{left:120%}}
 .launch.gone{opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .4s ease,transform .4s ease;}
 
+/* ── Logo 跑馬燈:按鈕下方的空白處,三行不同速度、中間一行反向 ──
+   方塊尺寸固定 px。Logo 本身就是方形圖,直接切圓角,不加白底。
+   --sp 是舞台左右的 padding,用負 margin 抵銷,讓跑馬燈貼齊畫面兩側。 */
+.marq{
+  --sp:20px;
+  position:relative;z-index:3;flex:1 1 auto;align-self:stretch;min-height:0;
+  margin:0 calc(var(--sp) * -1);padding:12px 0;
+  display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  transition:opacity .5s ease;
+}
+.marq.gone{opacity:0;pointer-events:none;}
+.mrow{display:flex;gap:14px;width:max-content;will-change:transform;
+  animation:mqMove var(--d,60s) linear infinite;animation-delay:var(--o,0s);}
+.mrow.rev{animation-direction:reverse;}
+@keyframes mqMove{to{transform:translateX(-50%);}}
+.mt{
+  flex:none;width:88px;height:88px;border-radius:22px;overflow:hidden;background:#fff;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  font-size:15px;font-weight:700;color:var(--ink2);
+  box-shadow:0 3px 12px rgba(20,20,15,.12);
+  transition:transform .25s ease;
+}
+.mt img{width:100%;height:100%;display:block;object-fit:cover;}
+.mt.fb img{width:68%;height:68%;object-fit:contain;}   /* 外部抓來的圖不一定是方形滿版,留邊 */
+.mt[data-t="BTC"]{background:#f7931a;}                 /* 比特幣的圖四角是透明的 */
+@media(hover:hover){.mt:hover{transform:scale(1.06);}}
+@media(prefers-reduced-motion:reduce){.mrow{animation:none;}}
+
 /* ── 泡泡 ── */
 .field{position:absolute;inset:0;z-index:2;pointer-events:none;}
 .field.live{pointer-events:auto;}
@@ -241,6 +271,7 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
   .hero p{font-size:19px;line-height:1.7;max-width:900px;margin-top:26px;}
   .hero .ln{display:block;}
   .launch{font-size:16px;padding:17px 34px;}
+  .marq{--sp:40px;}
   .helpb{width:58px;height:58px;font-size:22px;}
   .helpb.open{width:380px;padding:26px;}
   .helpb .body h3{font-size:17px;}
@@ -386,7 +417,15 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
     <h1 id="t-h1"><span class="a">Trending Is Just</span> <em>the Beginning.</em></h1>
     <p id="t-sub"><span class="ln">It Was Trending. What About Now? A running collection of assets once in the spotlight.</span> <span class="ln">See their DCA Scores, and the answer is right in front of you.</span></p>
   </div>
-  <button class="launch" id="launch">See Them Now</button>
+  <button class="launch" id="launch">Bubble Ranking</button>
+
+  <!-- Logo 跑馬燈:啟動前填在按鈕下方的空白處,按下按鈕後淡出,讓泡泡接手。
+       內容由 JS 讀 assets.js 的 DCA_ASSETS 產生,新增資產會自動加入。 -->
+  <div class="marq" id="marq" aria-label="Assets">
+    <div class="mrow"></div>
+    <div class="mrow rev"></div>
+    <div class="mrow"></div>
+  </div>
 
   <!-- 泡泡在啟動前就已經在 HTML 裡(搜尋引擎讀得到),只是沉在畫面下緣 -->
   <div class="field" id="field"></div>
@@ -427,7 +466,7 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
       h1:['熱門，','只是開始。'],
       /* 兩句各自一行:桌機照這個斷點,手機自然接續(見 .ln 的樣式) */
       sub:['曾經熱門，現在呢？每週熱搜資產，持續追蹤。','看看它們的 DCA Score，答案就在眼前。'],
-      launch:'看看現在',
+      launch:'泡泡排名',
       help:['泡泡怎麼看',
             '每一顆泡泡是一支資產，點下去看它的完整分析。',
             '泡泡越大，代表它的 DCA Score 離中間越遠——不管是偏高還是偏低，都是值得看一眼的位置。中間的分數最平常，泡泡也最小。',
@@ -440,7 +479,7 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
       h1:['Trending Is Just','the Beginning.'],
       sub:['It Was Trending. What About Now? A running collection of assets once in the spotlight.',
            'See their DCA Scores, and the answer is right in front of you.'],
-      launch:'See Them Now',
+      launch:'Bubble Ranking',
       help:['How to read the bubbles',
             'Each bubble is one asset. Tap it for the full read.',
             'The bigger the bubble, the further that asset sits from the middle of the DCA Score — high or low, both are worth a look. Scores near the middle are the most ordinary, so their bubbles are the smallest.',
@@ -486,6 +525,7 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
   var stage = document.getElementById('stage');
   var hero  = document.getElementById('hero');
   var launch= document.getElementById('launch');
+  var marq  = document.getElementById('marq');
   var helpb = document.getElementById('helpb');
   var items = [];      /* {el, d} */
   var started = false;
@@ -866,6 +906,8 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
     field.classList.add('live');
     hero.classList.add('gone');
     launch.classList.add('gone');
+    marq.classList.add('gone');
+    setTimeout(function(){ marq.style.display = 'none'; }, 600);   /* 淡出後整個拿掉,動畫也跟著停 */
     runPhysics();
     /* 說明鈕等第一批泡泡進畫面之後再出現,不要一開始就擋在那裡 */
     setTimeout(function(){ helpb.classList.add('show'); }, 2600);
@@ -1010,7 +1052,86 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
     }
   });
 
+  /* ═════════ Logo 跑馬燈 ═════════
+     資產清單跟泡泡同一份(DCA_ASSETS),所以每週新增資產會自動出現在這裡。
+     速度用「每秒幾 px」算,不管資產多少,跑起來的快慢都一樣。
+     每行內容先重複到比畫面寬,再整組複製一份,動畫位移 -50% 就是無縫接回。 */
+  var MQ_SPEED = [24, 16, 32];          /* px/秒:三行各自的速度 */
+  var MQ_GAP = 14;
+  function assetHref(t){
+    var h = '/asset/' + String(t).toLowerCase() + '.html';
+    try { if(typeof window.dcaHref === 'function') h = window.dcaHref(h); } catch(e){}
+    return h;
+  }
+  function esc2(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function tileHtml(a){
+    var tk = String(a.ticker || '');
+    /* 圖的順序:① assets.js 登記的本地圖 → ② /logo/代號.png(有放進資料夾就用,不必另外登記)
+       → ③ logo.js 的外部來源(白底留邊)→ ④ 代號文字。後兩步見下方 error 處理。 */
+    var src = (window.DCA_LOGO_IMG || {})[tk.toUpperCase()] || ('/logo/' + tk.toLowerCase() + '.png');
+    return '<a class="mt" data-t="' + esc2(tk) + '" data-q="' + esc2(a.query || tk) + '" href="' + assetHref(tk) + '" aria-label="' + esc2(tk) + '">'
+      + '<img src="' + esc2(src) + '" alt="' + esc2(tk) + '" loading="lazy" draggable="false">'
+      + '</a>';
+  }
+  marq.addEventListener('error', function(e){
+    var img = e.target; if(!img || img.tagName !== 'IMG') return;
+    var a = img.parentNode, step = +(img.getAttribute('data-step') || 0);
+    var ext = '';
+    if(step === 0 && typeof getLogoUrl === 'function'){ try { ext = getLogoUrl(a.getAttribute('data-q'), 120) || ''; } catch(x){} }
+    if(ext){ img.setAttribute('data-step', '1'); a.classList.add('fb'); img.src = ext; }
+    else { a.classList.add('fb'); a.textContent = a.getAttribute('data-t'); }
+  }, true);
+  var mqW = 0;
+  function buildMarq(){
+    var arr = (window.DCA_ASSETS || []).slice();
+    var rows = marq.querySelectorAll('.mrow');
+    if(!arr.length){ marq.style.display = 'none'; return; }
+    var buckets = [[], [], []];
+    arr.forEach(function(a, i){ buckets[i % 3].push(a); });
+    mqW = marq.clientWidth || window.innerWidth;
+    Array.prototype.forEach.call(rows, function(row, ri){
+      var list = buckets[ri];
+      if(!list.length){ row.style.display = 'none'; return; }
+      var set = list.map(tileHtml).join('');
+      row.innerHTML = set;
+      var unit = row.firstElementChild.offsetWidth + MQ_GAP;
+      var reps = Math.max(1, Math.ceil((mqW + unit) / (list.length * unit)));
+      var half = list.length * reps * unit;
+      var html = '';
+      for(var k = 0; k < reps * 2; k++) html += set;
+      row.innerHTML = html;
+      row.style.setProperty('--d', (half / MQ_SPEED[ri]).toFixed(1) + 's');
+      row.style.setProperty('--o', '-' + (ri * 9) + 's');      /* 三行起點錯開 */
+    });
+    fitMarq();
+  }
+  /* 放得下幾行就顯示幾行(由上往下)。畫面矮的手機寧可少一行,也不要把方塊切掉一半。 */
+  function fitMarq(){
+    var rows = Array.prototype.filter.call(marq.querySelectorAll('.mrow'), function(r){ return r.childElementCount; });
+    var h = marq.clientHeight, tile = 88, n = rows.length;
+    rows.forEach(function(r){ r.style.display = ''; });
+    tile = rows.length ? rows[0].firstElementChild.offsetHeight : 88;
+    while(n > 0 && n * tile + (n - 1) * MQ_GAP + 24 > h) n--;
+    rows.forEach(function(r, i){ r.style.display = i < n ? '' : 'none'; });
+  }
+  /* 點下去前再算一次網址:chrome.js 晚一步載入也不會連錯語言 */
+  marq.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a.mt') : null;
+    if(a) a.setAttribute('href', assetHref(a.getAttribute('data-t')));
+  });
+  var mqT;
+  window.addEventListener('resize', function(){
+    clearTimeout(mqT);
+    mqT = setTimeout(function(){
+      if(started) return;
+      if(marq.clientWidth && Math.abs(marq.clientWidth - mqW) > 40) buildMarq(); else fitMarq();
+    }, 250);
+  });
+
   applyLang();
+  buildMarq();
+  /* 舞台高度由 syncNav() 量完才定案,晚一點再核對一次能放幾行 */
+  window.addEventListener('load', function(){ if(!started) fitMarq(); setTimeout(function(){ if(!started) fitMarq(); }, 400); });
   launch.disabled = true;     /* 分數還沒回來之前不讓按,避免按了沒反應 */
   load();
 })();
