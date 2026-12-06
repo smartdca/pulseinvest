@@ -224,9 +224,9 @@ ZH-HEAD-->
 <!-- System font stack: no external font loading needed -->
 <!-- 樣式已搬至 css/main.css(2026-07-24 瘦身①)。此 <link> 必須留在原位:
      head 內、</head> 之前。改用 defer/往下移都會造成遮罩閃動。 -->
-<link rel="stylesheet" href="/css/main.css?v=69">
+<link rel="stylesheet" href="/css/main.css?v=70">
 <!-- 桌機響應式排版(≥960px 生效;手機切「電腦版網站」也能觸發),手機不受影響。必須排在 main.css 之後以覆蓋。 -->
-<link rel="stylesheet" href="/css/web.css?v=69">
+<link rel="stylesheet" href="/css/web.css?v=70">
 <!-- 回測圖表 hover/觸控準星(2026-08-25新增):手機(觸控拖曳)、桌機(滑鼠移過)都要用,
      不屬於 main.css(手機基準)也不屬於 web.css(嚴格桌機限定,見該檔案開頭宣告的契約),
      獨立寫一段全域樣式,兩邊裝置共用同一套視覺/定位機制,只有JS觸發條件不同。 -->
@@ -258,8 +258,9 @@ ZH-HEAD-->
 #btBoot.off{opacity:0;transition:opacity .28s ease;pointer-events:none;}
 #btBoot .btboot-msg{font-size:14px;color:#a5a29a;font-weight:600;letter-spacing:.3px;}
 </style>
-<script src="/js/score-count.js?v=69"></script>
-<script src="/js/install-modal.js?v=69"></script>
+<script src="/js/score-count.js?v=70"></script>
+<script src="/js/tutorial-bean.js?v=70" defer></script>
+<script src="/js/install-modal.js?v=70"></script>
 </head>
 <body>
 <!-- ══ 載入罩:網址形如 /?ticker=AAPL#backtest 時鋪上 ══
@@ -586,7 +587,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     <div class="calc-zone" id="calcZone">
     <div class="calc-section-header" id="calcSectionHeader">
       <div class="calc-eyebrow">✨<span id="t-calceyebrow">AI-Powered</span></div>
-      <div class="calc-title" id="t-calctitle">DCA Strategy Calculator</div>
+      <div class="tbean-row"><div class="calc-title" id="t-calctitle">DCA Strategy Calculator</div><button class="tbean" data-topic="score" type="button"></button></div>
       <p class="calc-sub" id="t-calcsub">Enter your asset and budget to calculate your DCA Score</p>
       <p class="calc-guide" id="calcGuide"><span id="t-calcguide">Enter any ticker to see your <b>DCA Score</b> instantly — or try an example below</span></p>
     </div>
@@ -1344,16 +1345,16 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
      樣式仍沿用 css/main.css 既有的 .qs-* 規則。移除這一行就等於這一頁沒有這個功能。 -->
 <!-- 首頁金句池(本日精選 / Today's Brew)。必須排在下方所有內嵌 script 之前載入;
      載入失敗時首頁會自動退回內建備用句,不會壞掉。 -->
-<script src="/js/brew-quotes.js?v=69"></script>
+<script src="/js/brew-quotes.js?v=70"></script>
 <!-- 說明文字句庫(計算機結果 + 本週精選共用)。載入失敗時兩邊都有備援文字,不會壞掉。 -->
-<script src="/js/explanations.js?v=69"></script>
+<script src="/js/explanations.js?v=70"></script>
 
-<script src="/js/quick-score.js?v=69"></script>
+<script src="/js/quick-score.js?v=70"></script>
 
 <!-- 網域對照表已移除。logo 網址改由 js/logo.js 依代號直接產生,
      不再需要「代號 → 公司網域」這張手寫表(ETF 與加密貨幣實測都查得到)。 -->
-<script src="/js/logo.js?v=69"></script>
-<script src="/assets.js?v=69"></script>
+<script src="/js/logo.js?v=70"></script>
+<script src="/assets.js?v=70"></script>
 <script>
 const PROXY = 'https://proxy-three-mu-47.vercel.app/api/proxy';
 
@@ -1523,7 +1524,7 @@ const T = {
     disc:'Not investment advice · Past ≠ Future',
     tab1:'DCA Calc', tab2:'Backtest', tab3:'Watchlist',
     calceyebrow:'AI-Powered',
-    calctitle:'DCA Strategy Calculator', calcsub:'Track your assets anytime, anywhere — check your DCA Score at a glance&nbsp;<span class="tooltip-wrap" onclick="toggleTooltip(this);event.stopPropagation();" style="position:relative;display:inline-block;"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:10px;font-weight:700;color:var(--accent);cursor:pointer;vertical-align:middle;">?</span><span class="tooltip-bubble" id="calcScoreTooltip" style="max-width:calc(100vw - 48px);">DCA Score is our proprietary AI algorithm — a 0–100 composite metric combining technical market signals (long-term trend, overbought/oversold, drawdown, market fear) with valuation data for eligible assets, continuously refined through ongoing research.</span></span>',
+    calctitle:'DCA Strategy Calculator', calcsub:'Track your assets anytime, anywhere — check your DCA Score at a glance&nbsp;<span class="tooltip-wrap" onclick="toggleTooltip(this);event.stopPropagation();" style="position:relative;display:inline-block;"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:10px;font-weight:700;color:var(--accent);cursor:pointer;vertical-align:middle;position:relative;top:-.12em;">?</span><span class="tooltip-bubble" id="calcScoreTooltip" style="max-width:calc(100vw - 48px);">DCA Score is our proprietary AI algorithm — a 0–100 composite metric combining technical market signals (long-term trend, overbought/oversold, drawdown, market fear) with valuation data for eligible assets, continuously refined through ongoing research.</span></span>',
     calcguide:'Enter any ticker to see your <b>DCA Score</b> instantly — or try an example below', chiplabel:"This week's picks — try instantly",
     rceyebrow:'10-Year Price &amp; DCA Score', rchilbl:'10-yr high score', rclolbl:'10-yr low score', rarityeyebrow:'10-Year Score Distribution', factorlbl:'Why This Score?', rclegprice:'Price', rclegscore:'DCA Score',
     s1:'DCA Asset', tklabel:'Ticker', tkhint:'Stocks, ETFs, Crypto, TW · e.g. AAPL · 2330.TW · BTC-USD', tickerhint:'⌨️ Switch to EN keyboard for ticker input',
@@ -1651,7 +1652,7 @@ const T = {
     disc:'非投資建議 · 過去不代表未來',
     tab1:'策略 DCA', tab2:'歷史回測', tab3:'自選清單',
     calceyebrow:'AI 支援',
-    calctitle:'策略 DCA 試算', calcsub:'隨時隨地輕鬆掌握，查看你資產的 DCA Score&nbsp;<span class="tooltip-wrap" onclick="toggleTooltip(this);event.stopPropagation();" style="position:relative;display:inline-block;"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:10px;font-weight:700;color:var(--accent);cursor:pointer;vertical-align:middle;">?</span><span class="tooltip-bubble" id="calcScoreTooltip" style="max-width:calc(100vw - 48px);">DCA Score 是我們的獨家 AI 演算法，綜合市場技術面訊號（長期趨勢、超買超賣、回撤幅度、市場恐慌情緒）與部分資產的估值面數據，計算出的 0–100 分綜合指標，並持續透過研究反覆優化精進。</span></span>',
+    calctitle:'策略 DCA 試算', calcsub:'隨時隨地輕鬆掌握，查看你資產的 DCA Score&nbsp;<span class="tooltip-wrap" onclick="toggleTooltip(this);event.stopPropagation();" style="position:relative;display:inline-block;"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:10px;font-weight:700;color:var(--accent);cursor:pointer;vertical-align:middle;position:relative;top:-.12em;">?</span><span class="tooltip-bubble" id="calcScoreTooltip" style="max-width:calc(100vw - 48px);">DCA Score 是我們的獨家 AI 演算法，綜合市場技術面訊號（長期趨勢、超買超賣、回撤幅度、市場恐慌情緒）與部分資產的估值面數據，計算出的 0–100 分綜合指標，並持續透過研究反覆優化精進。</span></span>',
     calcguide:'輸入任一股票代號，馬上看到 <b>DCA Score</b>——或直接點下方範例試算', chiplabel:'本週精選，直接試算',
     rceyebrow:'10 年股價與 DCA 分數', rchilbl:'近10年最高分', rclolbl:'近10年最低分', rarityeyebrow:'近10年分數分布', factorlbl:'為什麼是這個分數？', rclegprice:'股價', rclegscore:'DCA 分數',
     s1:'定投資產', tklabel:'代碼', tkhint:'股票、ETF、台股、加密貨幣 · AAPL · 2330.TW · BTC-USD', tickerhint:'⌨️ 請切換英文鍵盤輸入代號',
@@ -1907,7 +1908,7 @@ document.addEventListener('click', e => {
 });
 
 </script>
-<script src="/js/ui-widgets.js?v=69"></script>
+<script src="/js/ui-widgets.js?v=70"></script>
 <script>
 
 async function loadPicks() {
@@ -2937,7 +2938,7 @@ function calcBaselineWeights(assets, ageBand) {
 }
 
 </script>
-<script src="/js/paper-allocation.js?v=69"></script>
+<script src="/js/paper-allocation.js?v=70"></script>
 <script>
 function checkDisclaimer() {
   // 2026-07-23:語意反轉——遮罩預設是「蓋著」的(見 .dm-overlay 的 CSS 註解),
@@ -3835,8 +3836,8 @@ function buildExplanation(state, prsi, drawdown, vix, rsi, mult, zh) {
 }
 
 </script>
-<script src="/js/watchlist.js?v=69"></script>
-<script src="/js/expand-report.js?v=69"></script>
+<script src="/js/watchlist.js?v=70"></script>
+<script src="/js/expand-report.js?v=70"></script>
 <script>
 function renderSparkline(closes, embedded, dates) {
   const wrap = $('priceSparkWrap');
@@ -4973,7 +4974,7 @@ function downsampleHistory(closes, n) {
 }
 
 </script>
-<script src="/js/jury-nav.js?v=69"></script>
+<script src="/js/jury-nav.js?v=70"></script>
 <script>
 // (watchlist.js 已涵蓋: saveToWatchlist ~ renderWatchlist)// High-contrast color palette for donut
 const PA_COLORS = ['#E63946','#2196F3','#4CAF50','#FF9800','#9C27B0','#00BCD4','#FF5722','#8BC34A','#E91E63','#607D8B'];
@@ -5014,12 +5015,12 @@ function miniArcGauge(frac, bandColors, size, onDark){
 
 // (paper-allocation.js 已涵蓋: paBaselineSumState ~ paRenderAllocation)
 </script>
-<script src="/js/portfolio-carousel.js?v=69"></script>
+<script src="/js/portfolio-carousel.js?v=70"></script>
 <!-- 虛擬帳戶 + 推播通知已搬至外部檔(2026-07-24 瘦身②)。
      兩行必須維持此位置與此順序:paper-account 在前,push-notify 在後。 -->
-<script src="/js/paper-account.js?v=69"></script>
-<script src="/js/push-notify.js?v=69"></script>
-<script src="/js/baseline-plan.js?v=69"></script>
+<script src="/js/paper-account.js?v=70"></script>
+<script src="/js/push-notify.js?v=70"></script>
+<script src="/js/baseline-plan.js?v=70"></script>
 <script>
 </script>
 <!-- 2026-09-04:回測分頁已抽出成 /backtest.html,首頁不再有 #btPanel。
@@ -5029,7 +5030,7 @@ function miniArcGauge(frac, bandColors, size, onDark){
        · calcBaseMultiplier / toggleBTDetails 等函式也定義在裡面,萬一還有哪個
          角落在用,函式還在。
      多一行 script 標籤沒有成本,漏刪造成的損失遠大於它。 -->
-<script src="/js/backtest.js?v=69"></script>
+<script src="/js/backtest.js?v=70"></script>
 <script>
 
 function copyResult() {
@@ -5737,8 +5738,8 @@ function dismissToast(){
   </div>
 </div>
 
-<script src="/js/waitlist-upgrade.js?v=69"></script>
-<script src="/js/member.js?v=69"></script>
+<script src="/js/waitlist-upgrade.js?v=70"></script>
+<script src="/js/member.js?v=70"></script>
 <!-- 桌機:金句 →(捲動 or 點擊)→ 變 DCA Score 搜尋框,latch。手機(<960)完全不觸發。 -->
 <script>
 (function(){
@@ -5941,7 +5942,7 @@ function syncLstackTop(){
    這裡量四張卡各段的最大高度,寫成 CSS 變數統一撐開。
    只有桌機橫排時需要(手機是直向堆疊,本來就不會有對齊問題)。 */
 </script>
-<script src="/chrome.js?v=69"></script>
+<script src="/chrome.js?v=70"></script>
 <!-- chrome.js 載入後才有 window.dcaHref。開機時的 setLang 跑得比它早,
      那時選單連結還沒帶語言前綴,所以這裡補刷一次。 -->
 <script>if (typeof syncNavHrefs === 'function') syncNavHrefs();</script>
