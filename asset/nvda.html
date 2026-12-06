@@ -78,7 +78,7 @@ ZH-HEAD-->
      chrome.js 讀到 DCA_LANG_LOCKED 後，會把語言鈕改成真的連結（<a href>）。
      這兩行必須在 assets.js / chrome.js 之前。 ▼▼ -->
 <script>window.DCA_LANG='en';window.DCA_LANG_LOCKED=true;</script>
-<script src="/assets.js?v=71"></script>
+<script src="/assets.js?v=72"></script>
 <style>
   :root{
     --ink:#1d1d1f; --ink2:#6e6a62; --ink3:#a5a29a;
@@ -207,6 +207,9 @@ ZH-HEAD-->
   #secA .plot svg{display:block;width:100%;height:100%;}
   #secA .ylab{position:absolute;font-size:10.5px;color:var(--ink3);transform:translateY(-50%);font-variant-numeric:tabular-nums;pointer-events:none;}
   #secA .ylab.l{left:0;} #secA .ylab.r{right:0;color:var(--score);}
+  #secA .endmk{position:absolute;pointer-events:none;}
+  #secA .endmk.dot{width:9px;height:9px;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);}
+  #secA .endmk.pill{color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;}
   #secA .scan{position:absolute;top:0;width:1px;background:rgba(200,129,58,.85);opacity:0;pointer-events:none;}
   #secA .pdot,#secA .sdot{position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);}
   #secA .tip{position:absolute;top:4px;opacity:0;pointer-events:none;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:11px;padding:8px 11px;font-size:11.5px;line-height:1.5;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.28);}
@@ -242,6 +245,9 @@ ZH-HEAD-->
   #secB .plot svg{display:block;width:100%;height:100%;}
   #secB .ylab{position:absolute;font-size:10px;color:var(--ink3);transform:translateY(-50%);font-variant-numeric:tabular-nums;pointer-events:none;}
   #secB .ylab.l{left:0;} #secB .ylab.r{right:0;color:var(--score);}
+  #secB .endmk{position:absolute;pointer-events:none;}
+  #secB .endmk.dot{width:9px;height:9px;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);}
+  #secB .endmk.pill{color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;}
   #secB .scan{position:absolute;top:0;width:1px;background:rgba(120,120,120,.6);opacity:0;pointer-events:none;}
   #secB .d1,#secB .d2{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);}
   #secB .d1{background:var(--red);} #secB .d2{background:var(--score);}
@@ -427,9 +433,9 @@ ZH-HEAD-->
   .ws-stack i{display:block;}
 </style>
 <!-- 桌機版共用樣式(三支資產頁共用一份;改版面只改這一支)。必須放在上面 </style> 之後 -->
-<link rel="stylesheet" href="/css/asset-web.css?v=71">
-<script src="/js/score-count.js?v=71"></script>
-<script src="/js/install-modal.js?v=71"></script>
+<link rel="stylesheet" href="/css/asset-web.css?v=72">
+<script src="/js/score-count.js?v=72"></script>
+<script src="/js/install-modal.js?v=72"></script>
 </head>
 <body>
 <!-- ══════════════════════════════════════════════════════════════════
@@ -1017,10 +1023,10 @@ const COPY = {
      ▲ -->
 <!-- logo.js 必須在 asset-page.js 之前:asset-page.js 一載入就會跑 applyStatic(),
      那裡面已經在呼叫 createLogoImg()。順序反了會掉到文字後備。 -->
-<script src="/js/logo.js?v=71"></script>
-<script src="/js/asset-page.js?v=71"></script>
-<script src="/js/asset-share.js?v=71"></script>
-<script src="/chrome.js?v=71"></script>
+<script src="/js/logo.js?v=72"></script>
+<script src="/js/asset-page.js?v=72"></script>
+<script src="/js/asset-share.js?v=72"></script>
+<script src="/chrome.js?v=72"></script>
 <script>
 /* 頁面內寫死的站內連結(帶 data-href)跟著本頁語言走:中文頁連到 /zh/ 版本。dcaHref 由 chrome.js 提供 */
 (function(){
@@ -1130,6 +1136,6 @@ const COPY = {
   window.__webSync = runAll;
 })();
 </script>
-<script src="/js/app-badge.js?v=71" data-name="NVDA" data-query="NVDA"></script>
+<script src="/js/app-badge.js?v=72" data-name="NVDA" data-query="NVDA"></script>
 </body>
 </html>
