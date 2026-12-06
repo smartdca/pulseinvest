@@ -885,10 +885,20 @@ renderRelated(); RERENDER.push(renderRelated);
       TS.push(Number.isFinite(t)? t : NOW-(WEEKS-1-i)*MS_W);
       SCORE.push(Math.round(s.score));
     }
+    recomputeDerived();
+  }
+  function recomputeDerived(){
     DD.length=0; DEV.length=0;
     const h0=WEEKS-HIST;   // 歷史不到 10 年時,前面補的週不算進回撤高點與 200 週均線(滿 10 年時 h0=0,與原本相同)
     for(let i=0;i<WEEKS;i++){let hi=PX[i];for(let j=Math.max(h0,i-51);j<=i;j++)hi=Math.max(hi,PX[j]);DD.push((PX[i]/hi-1)*100);}
     for(let i=0;i<WEEKS;i++){let s=0,n=0;for(let j=Math.max(h0,i-199);j<=i;j++){s+=PX[j];n++;}DEV.push((PX[i]/(s/n)-1)*100);}
+  }
+  // 歷史序列的最後一點是上一個結算週;把圖的最後一點換成即時價格與即時分數,圖尾才跟 hero 同一個數字
+  function patchLiveTail(price, score){
+    if (!(typeof price==='number' && price>0)) return;
+    PX[WEEKS-1] = price; TS[WEEKS-1] = Date.now();
+    if (typeof score==='number') SCORE[WEEKS-1] = Math.round(score);
+    recomputeDerived();
   }
 
   // ── 把 ticker-score full 灌進 COPY.asset ──
@@ -1132,6 +1142,7 @@ renderRelated(); RERENDER.push(renderRelated);
       }
       if (fR.status==='fulfilled' && fR.value && typeof fR.value.score==='number'){
         applyFull(fR.value); ok=true;
+        if (series && fR.value.basic) patchLiveTail(fR.value.basic.price, fR.value.score);
       }
       if (series) BT = computeBacktest(series);
     }catch(e){ console.error('hydrate error:', e); }
