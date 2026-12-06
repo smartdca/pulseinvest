@@ -2,7 +2,7 @@
 """
 DCAcafé — 本週精選資產產生器 v3
 
-每週二、五(台北 09:00):從 tickers.json 的候選池評分,寫出 picks.json。
+每天(台北 10:00,美股收盤後的資料):從 tickers.json 的候選池評分,寫出 picks.json。
 每季(1/4/7/10 月第一個週二):重建 tickers.json 的候選池。
 
 ────────────────────────────────────────────────────────────────
@@ -14,6 +14,8 @@ DCAcafé — 本週精選資產產生器 v3
                           (iShares),但 iShares 會擋 GitHub Actions,改用這個來源。
                           非美國公司(ASML、ARM 等)不在指數內,這個缺口是刻意接受的,
                           不另外手動補。
+                          另外加入那斯達克 100(QQQ)成分股中、不在藍籌與上述成長股名單內的公司
+                          (含 ASML、ARM 這類非美國公司,這是後來刻意的改動)。
   real         實物資產   固定名單:實物持有(金、銀、鉑、鈀、REIT)+ 礦業股;不收期貨型
   crypto       加密貨幣   市值前 20 名(CoinGecko),排除穩定幣、黃金代幣、包裝/質押幣,
                           且必須能在 Yahoo 查到同一個幣(價格比對驗證)
@@ -68,8 +70,8 @@ FINALISTS_PER_POOL = 5
 
 # 台股卡輪替(見檔頭說明)。改這兩個數字就能調整出現頻率:
 # 連 2 期 + 冷卻 3 期 → 同一檔最多佔 2/5 的期數。
-TW_MAX_STREAK = 2
-TW_COOLDOWN   = 3
+TW_MAX_STREAK = 4   # 每天更新後,期數以天計:連 4 期 + 冷卻 6 期 → 同一檔最多佔 4/10 的天數
+TW_COOLDOWN   = 6
 TW_RECENT_KEEP = TW_MAX_STREAK + TW_COOLDOWN + 1   # tw_recent 要留幾期才夠判斷
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -554,6 +556,16 @@ def fetch_growth_source():
         raise ValueError(f"S&P 500 Growth only {len(out)} holdings — download looks incomplete")
     return [(t, n) for t, n, _ in out]
 
+def fetch_qqq():
+    """那斯達克 100 成分股(Nasdaq 官方 API)。回傳 [(ticker, name)]。少於 80 檔視為失敗。"""
+    raw = http_get("https://api.nasdaq.com/api/quote/list-type/nasdaq100", timeout=40,
+                   headers={"User-Agent": UA, "Accept": "application/json"})
+    rows = json.loads(raw)["data"]["data"]["rows"]
+    out = [(r["symbol"], r.get("companyName", "")) for r in rows if r.get("symbol")]
+    if len(out) < 80:
+        raise ValueError(f"QQQ holdings only {len(out)} rows")
+    return out
+
 def fetch_crypto_top20():
     """CoinGecko 市值排名 → 排除穩定幣/黃金代幣/包裝質押幣 → Yahoo 價格比對驗證 → 前 20。"""
     url = ("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd"
@@ -705,8 +717,22 @@ def refresh_tickers(old):
         # 但少於 30 檔就代表資料或去重出了問題,視為失敗、沿用舊名單,不讓成長股池變得過小。
         if len(growth) < 30:
             raise ValueError(f"growth pool only {len(growth)} tickers after removing blue chips")
+        # 加入那斯達克 100 裡「不在藍籌也不在成長股名單內」的公司
+        try:
+            have_t = set(new["bluechip"]) | set(growth)
+            have_t |= {SAME_COMPANY.get(t, t) for t in have_t}
+            have_n = set(blue_names) | {norm_name(n) for t, n in rg if t in set(growth)}
+            extra = dedupe_companies(fetch_qqq(), exclude_tickers=have_t, exclude_names=have_n)
+            growth = growth + [t for t, _ in extra]
+            print(f"  growth: +{len(extra)} from Nasdaq-100")
+        except Exception as e:
+            failures.append(f"qqq ({e!r})")
+            kept = [t for t in (norm_ticker(x) for x in old.get("growth", []))
+                    if t not in set(growth) and t not in set(new["bluechip"])]
+            growth = growth + kept
+            print(f"  ❌ Nasdaq-100 fetch failed, keep previous extras ({len(kept)}): {e!r}")
         new["growth"] = growth
-        print(f"  growth: {len(new['growth'])} (after removing blue chips)")
+        print(f"  growth: {len(new['growth'])} (after removing blue chips, incl. Nasdaq-100 extras)")
     except Exception as e:
         failures.append(f"growth ({e!r})")
         new["growth"] = [t for t in (norm_ticker(x) for x in old.get("growth", [])) if t not in set(new["bluechip"])]
