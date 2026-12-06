@@ -262,6 +262,16 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
 /* 卡片底是半透明玻璃,文字要比一般內文更深才讀得清楚 */
 .helpb .body p{font-size:13.5px;line-height:1.65;color:#3a3733;margin-bottom:8px;}
 .helpb .body p:last-child{margin-bottom:0;}
+/* 說明卡裡的兩顆鈕:「繼續」只關掉說明卡;「結束」才會結束泡泡、回到啟動前的畫面。
+   兩顆同樣大小(固定寬度,中英文一樣);結束用淺灰色,避免順手按到。 */
+.helpb .body .hb-btns{display:flex;gap:10px;align-items:center;margin-top:14px;}
+.helpb .body .hb-btn{
+  display:inline-block;box-sizing:border-box;width:104px;padding:9px 0;text-align:center;
+  border-radius:999px;cursor:pointer;
+  font-size:13px;font-weight:700;-webkit-tap-highlight-color:transparent;
+}
+.helpb .body .hb-go{color:#fff;background:#1d1d1f;}
+.helpb .body .hb-back{color:#7d7970;background:rgba(20,20,15,.06);}
 
 /* 沒有資料時的說明 */
 .empty{position:absolute;z-index:3;left:50%;top:56%;transform:translate(-50%,-50%);
@@ -474,6 +484,8 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
       /* 兩句各自一行:桌機照這個斷點,手機自然接續(見 .ln 的樣式) */
       sub:['曾經熱門，現在呢？每週熱搜資產，持續追蹤。','看看它們的 DCA Score，答案就在眼前。'],
       launch:'泡泡排名',
+      go:'繼續',
+      back:'結束',
       help:['泡泡怎麼看',
             '每一顆泡泡是一支資產，點下去看它的完整分析。',
             '泡泡越大，代表它的 DCA Score 離中間越遠——不管是偏高還是偏低，都是值得看一眼的位置。中間的分數最平常，泡泡也最小。',
@@ -487,6 +499,8 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
       sub:['It Was Trending. What About Now? A running collection of assets once in the spotlight.',
            'See their DCA Scores, and the answer is right in front of you.'],
       launch:'Bubble Ranking',
+      go:'Continue',
+      back:'End',
       help:['How to read the bubbles',
             'Each bubble is one asset. Tap it for the full read.',
             'The bigger the bubble, the further that asset sits from the middle of the DCA Score — high or low, both are worth a look. Scores near the middle are the most ordinary, so their bubbles are the smallest.',
@@ -507,7 +521,9 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
     var b = document.getElementById('launch'); if(b) b.textContent = t.launch;
     var hb = document.getElementById('helpBody');
     if(hb) hb.innerHTML = '<h3>' + t.help[0] + '</h3>'
-      + t.help.slice(1).map(function(p){ return '<p>' + p + '</p>'; }).join('');
+      + t.help.slice(1).map(function(p){ return '<p>' + p + '</p>'; }).join('')
+      + '<div class="hb-btns"><span class="hb-btn hb-go" role="button" tabindex="0">' + t.go + '</span>'
+      + '<span class="hb-btn hb-back" role="button" tabindex="0">' + t.back + '</span></div>';
     setText('empty', t.empty);
     document.documentElement.lang = (lang() === 'zh') ? 'zh-Hant' : 'en';
   }
@@ -986,6 +1002,12 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
   launch.addEventListener('click', start);
   helpb.addEventListener('click', function(e){
     e.stopPropagation();
+    /* 「返回」:泡泡的物理狀態很多,重新載入最乾淨,會回到 Hero + 跑馬燈那個畫面 */
+    if(e.target.closest && e.target.closest('.hb-back')){   /* 結束 */
+      try { window.scrollTo(0, 0); } catch(x){}
+      location.reload();
+      return;
+    }
     helpb.classList.toggle('open');
   });
   document.addEventListener('click', function(e){
