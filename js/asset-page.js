@@ -552,6 +552,7 @@ function smooth13(arr){ const H=6, out=new Array(arr.length);
     const yT=[pMin,Math.sqrt(pMin*pMax),pMax];let gridY='';yT.forEach(p=>{gridY+=`<line x1="0" y1="${gyP(p).toFixed(1)}" x2="${VW}" y2="${gyP(p).toFixed(1)}" stroke="#efeeea" stroke-width="1"/>`;});
     let priceLine='';if(st.price){let d='';s.forEach((r,i)=>d+=`${i?'L':'M'}${gx(i).toFixed(1)},${gyP(r.price).toFixed(1)} `);priceLine=`<path d="${d}" fill="none" stroke="#3a3a3c" stroke-width="2" opacity="0.9"/>`;}
     const smA=smooth13(s.map(r=>r.score));
+    smA[N-1]=s[N-1].score;   // 線尾對齊最新一週的真實分數
     let scoreLine='';if(st.score){let d='';s.forEach((r,i)=>d+=`${i?'L':'M'}${gx(i).toFixed(1)},${gyS(smA[i]).toFixed(1)} `);scoreLine=`<path d="${d}" fill="none" stroke="${st.scoreColor}" stroke-width="2.6"/>`;}
     $('caSvg').innerHTML=`${bands}${gridY}${priceLine}${scoreLine}`;
     GEO={N,s,xf:s.map((_,i)=>gx(i)/VW),pyf:s.map(r=>gyP(r.price)/VH),syf:smA.map(v=>gyS(v)/VH)};
@@ -559,6 +560,13 @@ function smooth13(arr){ const H=6, out=new Array(arr.length);
     const Hpx=plot.clientHeight,Wpx=plot.clientWidth;
     yT.forEach(p=>{const el=document.createElement('div');el.className='ylab l';el.style.top=(gyP(p)/VH*Hpx)+'px';el.textContent='$'+Math.round(p);plot.appendChild(el);});
     if(st.score){[{v:100},{v:0}].forEach(o=>{const el=document.createElement('div');el.className='ylab r';el.style.top=(gyS(o.v)/VH*Hpx)+'px';el.textContent=o.v;plot.appendChild(el);});}
+    [...plot.querySelectorAll('.endmk')].forEach(e=>e.remove());
+    {const L=s[N-1],ex=gx(N-1)/VW*Wpx,mkEnd=(y,c,txt,below)=>{
+        const d=document.createElement('div');d.className='endmk dot';d.style.left=ex+'px';d.style.top=y+'px';d.style.background=c;d.style.boxShadow='0 0 0 3px '+c+'33';plot.appendChild(d);
+        const t=document.createElement('div');t.className='endmk pill';t.textContent=txt;t.style.background=c;t.style.right=(Wpx-ex-6)+'px';
+        t.style.top=(below?(y+10<Hpx-24?y+10:y-30):(y-30>0?y-30:y+10))+'px';plot.appendChild(t);};
+      if(st.price)mkEnd(gyP(L.price)/VH*Hpx,'#3a3a3c','$'+Math.round(L.price).toLocaleString('en-US'),true);
+      if(st.score)mkEnd(gyS(smA[N-1])/VH*Hpx,st.scoreColor,String(L.score),false);}
     const xrow=$('caXrow');xrow.innerHTML='';const oneYr=st.years===1;
     const marks=[];let mk=null;
     s.forEach((r,i)=>{const d=new Date(r.t);const key=oneYr?d.getFullYear()+'-'+d.getMonth():d.getFullYear();if(key!==mk){mk=key;marks.push({i,d});}});
@@ -608,6 +616,7 @@ function smooth13(arr){ const H=6, out=new Array(arr.length);
     const n=Math.min(HIST,st.years*52),start=WEEKS-n;
     const tsl=TS.slice(start),prl=PX.slice(start),scl=smooth13(SCORE.slice(start)),N=n,isDD=st.mode==='dd';
     const raw=(isDD?DD:DEV).slice(start),main=smooth13(isDD?raw.map(v=>-v):raw),ch=VH-PADT-PADB,PADL=76,PADR=54,gx=i=>PADL+(i/(N-1))*(VW-PADL-PADR);
+    if(N>1){main[N-1]=isDD?-raw[N-1]:raw[N-1];scl[N-1]=SCORE[WEEKS-1];}   // 線尾對齊最新一週的真實值,不被平滑拉淺
     let mMin,mMax;if(isDD){mMin=0;mMax=Math.max(...main,1);}else{const a=Math.max(...main,0),b=Math.min(...main,0),pad=(a-b)*0.1||1;mMax=a+pad;mMin=b-pad;}
     const gyM=v=>PADT+(1-(v-mMin)/(mMax-mMin))*ch,gyS=v=>PADT+(1-v/100)*ch;
     let mainSvg='',mline='';
@@ -628,6 +637,13 @@ function smooth13(arr){ const H=6, out=new Array(arr.length);
     if(isDD){[{v:0,t:'0%'},{v:mMax,t:'-'+mMax.toFixed(0)+'%'}].forEach(o=>addYL('l',gyM(o.v),o.t));}
     else{[mMax,0,mMin].forEach(v=>addYL('l',gyM(v),(v>0?'+':'')+v.toFixed(0)+'%'));}
     [{v:100},{v:0}].forEach(o=>addYL('r',gyS(o.v),o.v));
+    [...plot.querySelectorAll('.endmk')].forEach(e=>e.remove());
+    {const Wp=plot.clientWidth,Hp=plot.clientHeight,ex=gx(N-1)/VW*Wp,curV=raw[N-1],
+       mk=(y,c,txt,below)=>{const d=document.createElement('div');d.className='endmk dot';d.style.left=ex+'px';d.style.top=y+'px';d.style.background=c;d.style.boxShadow='0 0 0 3px '+c+'33';plot.appendChild(d);
+         const t=document.createElement('div');t.className='endmk pill';t.textContent=txt;t.style.background=c;t.style.right=(Wp-ex-6)+'px';
+         t.style.top=(below?(y+10<Hp-24?y+10:y-30):(y-30>0?y-30:y+10))+'px';plot.appendChild(t);};
+      mk(gyM(main[N-1])/VH*Hp,'#3a3a3c',(curV>0?'+':'')+curV.toFixed(0)+'%',true);
+      mk(gyS(scl[N-1])/VH*Hp,'#f08a24',String(Math.round(scl[N-1])),false);}
     const Wpx=plot.clientWidth,xrow=$('cbXrow');xrow.innerHTML='';const oneYr=st.years===1;
     const marks=[];let mk=null;
     tsl.forEach((t,i)=>{const d=new Date(t);const key=oneYr?d.getFullYear()+'-'+d.getMonth():d.getFullYear();if(key!==mk){mk=key;marks.push({i,d});}});
