@@ -88,6 +88,7 @@
     '/real-money.html',
   /* ZH_READY-ASSETS-END */
   /* ZH_READY-BLOG-START */
+    '/blog/amd-comeback.html',
     '/blog/gta6-sell-the-news.html',
     '/blog/invest-less-live-more.html',
     '/blog/cpi-money-depreciation.html',
