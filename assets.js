@@ -41,6 +41,12 @@ window.DCA_ASSETS = [
     duelWmFit:{ m:'translateY(0.7px) scale(1.118)' },
     name:{ zh:'Intuit', en:'Intuit' }, cat:'growth' },
 
+  /* 資產頁內容更新後,一律搬到第二順位(本週新資產之後);原本在第二的順延到第三。 */
+  { ticker:'BTC',  query:'BTC-USD',
+    duelVs:'img/duel-vs-btc-spy.png',
+    duelWordmark:'img/duel-wordmark-btc.png',
+    name:{ zh:'比特幣', en:'Bitcoin' }, cat:'crypto' },
+
   /* 舊資產重新置頂:資產頁內容更新後搬回最上面(首頁熱搜卡最左、相關卡最前)。
      置頂只看排序;對比卡主角另看 duel 標記,所以不會跟著換。 */
   { ticker:'SNDK', domain:'sandisk.com',
@@ -211,11 +217,6 @@ window.DCA_ASSETS = [
     duelLogo:'/logo/tsla.png',
     duelWordmark:'img/duel-wordmark-tsla.png',
     name:{ zh:'特斯拉', en:'Tesla' }, cat:'growth' },
-
-  { ticker:'BTC',  query:'BTC-USD',
-    duelVs:'img/duel-vs-btc-spy.png',
-    duelWordmark:'img/duel-wordmark-btc.png',
-    name:{ zh:'比特幣', en:'Bitcoin' }, cat:'crypto' },
 
   { ticker:'NFLX', domain:'netflix.com',
     duelVs:'img/duel-vs-nflx-spy.png',
