@@ -15,6 +15,10 @@
   var standalone = window.navigator.standalone === true ||
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
   if (!standalone) return;
+  // 只有「從這個資產自己的桌面圖示直接打開」才動作(冷啟動時沒有上一頁)。
+  // 在 DCAcafé 主 App 裡逛到這個資產頁不算:否則主 App 會被登記成資產圖示、多收到資產推播。
+  var direct = (window.history.length <= 1) && !document.referrer;
+  if (!direct) return;
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return;
 
   var LANG = window.DCA_LANG === 'zh' ? 'zh' : 'en';
