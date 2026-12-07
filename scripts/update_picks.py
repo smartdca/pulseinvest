@@ -3,6 +3,8 @@
 DCAcafé — 本週精選資產產生器 v3
 
 每天(台北 10:00,美股收盤後的資料):從 tickers.json 的候選池評分,寫出 picks.json。
+主打:各池前 3 名中分數最高、且 7 天內沒當過主打的那檔(紀錄在 picks.json 的 featured_history)。
+各池前 3 名寫在 pool_top,前端依時段輪播;picks 仍是每池第一名。
 每季(1/4/7/10 月第一個週二):重建 tickers.json 的候選池。
 
 ────────────────────────────────────────────────────────────────
@@ -678,6 +680,23 @@ def tw_blocked(ticker, recent):
         return False
     return idx < TW_COOLDOWN
 
+POOL_TOP_N = 3               # 每個池子輪播前幾名
+FEATURED_COOLDOWN_DAYS = 7   # 同一檔當過主打後,這麼多天內不能再當主打
+FEATURED_HISTORY_KEEP = 14
+
+def featured_blocked(history, today):
+    """近 FEATURED_COOLDOWN_DAYS 天(不含今天)當過主打的代號。history 是 [{t, d(YYYY-MM-DD)}]。"""
+    t0 = datetime.datetime.strptime(today, "%Y-%m-%d")
+    out = set()
+    for h in history:
+        try:
+            gap = (t0 - datetime.datetime.strptime(h["d"], "%Y-%m-%d")).days
+        except ValueError:
+            continue
+        if 1 <= gap < FEATURED_COOLDOWN_DAYS:
+            out.add(h["t"])
+    return out
+
 def choose_tw(finalists, recent):
     """依分數高低挑第一個通過輪替規則的台股。全部都在冷卻中就退回最高分那檔。"""
     for r in finalists:
@@ -783,24 +802,43 @@ def run_weekly_picks(pools):
         tickers = pools.get(key) or []
         ranked[key] = rank_pool(key, tickers, vix_closes) if tickers else []
 
-    # 主打:五個池子的冠軍中分數最高者(台股不參與)
-    champions = [(k, ranked[k][0]) for k in POOL_ORDER if ranked[k]]
-    if not champions:
+    # 主打:五個池子各自前 POOL_TOP_N 名裡分數最高、且 FEATURED_COOLDOWN_DAYS 天內沒當過主打的那檔(台股不參與)。
+    # 全部都在冷卻期內就退回最高分那檔。同一天重跑不算「剛當過」,結果維持一致。
+    today = datetime.datetime.utcnow().strftime("%Y-%m-%d")
+    history = [h for h in (prev_picks.get("featured_history") or [])
+               if isinstance(h, dict) and h.get("t") and h.get("d")]
+    blocked = featured_blocked(history, today)
+    pool = [(k, r) for k in POOL_ORDER for r in ranked[k][:POOL_TOP_N]]
+    if not pool:
         print("❌ No picks generated for ANY pool — all fetches failed (Yahoo blocking?).")
         sys.exit(1)
-    feat_key, feat_r = max(champions, key=lambda x: x[1]["score"])
+    eligible = [x for x in pool if x[1]["ticker"] not in blocked]
+    if not eligible:
+        print("  ⚠️ 主打候選全部在冷卻期內,這期取最高分那檔")
+    feat_key, feat_r = max(eligible or pool, key=lambda x: x[1]["score"])
+    top_overall = max(pool, key=lambda x: x[1]["score"])[1]
+    if feat_r is not top_overall:
+        print(f"\n⟳ 主打輪替:{top_overall['ticker']} ({top_overall['score']}) 近 {FEATURED_COOLDOWN_DAYS} 天當過主打,"
+              f"改選 {feat_r['ticker']} ({feat_r['score']})")
     print(f"\n★ featured: {feat_r['ticker']} ({feat_key}) {feat_r['score']}")
 
-    featured = enrich_pick(feat_r, feat_key)
-    picks = []
+    enriched = {}
+    def get_pick(r, k):
+        if r["ticker"] not in enriched:
+            enriched[r["ticker"]] = enrich_pick(r, k)
+        return enriched[r["ticker"]]
+
+    featured = get_pick(feat_r, feat_key)
+    # 各池輪播名單:每池前 POOL_TOP_N 名(扣掉主打,主打不會重複出現在分類卡)
+    pool_top = {}
     for k in POOL_ORDER:
-        lst = ranked[k]
-        if not lst:
-            continue
-        # 主打所在的池子改用第二名,主打不會重複出現在分類卡
-        r = lst[1] if (k == feat_key and len(lst) > 1) else (None if k == feat_key else lst[0])
-        if r is not None:
-            picks.append(enrich_pick(r, k))
+        lst = [r for r in ranked[k] if r["ticker"] != feat_r["ticker"]][:POOL_TOP_N]
+        if lst:
+            pool_top[k] = [get_pick(r, k) for r in lst]
+    # picks 維持舊格式(每池第一名),給沒有輪播邏輯的舊讀取端用
+    picks = [pool_top[k][0] for k in POOL_ORDER if k in pool_top]
+    history = [h for h in history if h["d"] != today]
+    history = ([{"t": featured["ticker"], "d": today}] + history)[:FEATURED_HISTORY_KEEP]
 
     # 台股卡:輪替規則決定是誰(見檔頭說明),不是單純取第一名
     tw_recent = tw_recent_from(prev_picks)
@@ -826,6 +864,8 @@ def run_weekly_picks(pools):
         "vix": round(vix_now, 2),
         "featured": featured,
         "picks": picks,
+        "pool_top": pool_top,           # 各池前幾名(前端依時段輪播)
+        "featured_history": history,    # 主打不重複用的紀錄(新到舊),前端不讀
         "tw": tw_pick,
         "tw_recent": tw_recent,   # 台股卡輪替用的紀錄(新到舊),前端不讀
     }

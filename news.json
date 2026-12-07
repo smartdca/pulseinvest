@@ -1,27 +1,57 @@
 {
- "updated": "2026-12-07T02:31:20Z",
+ "updated": "2026-12-07T04:22:41Z",
  "items": {
   "INTU": {
-   "en": "Intuit lowered its revenue outlook and is accelerating efforts to increase Credit Karma's visibility in AI-generated search results, citing changes in consumer behavior and the rate environment.",
-   "zh": "Intuit 下調營收展望，並加速提升 Credit Karma 在 AI 生成搜尋結果中的能見度，原因是消費者行為改變與利率環境變化。",
+   "en": "Intuit cut its revenue outlook as Credit Karma faces headwinds from AI search changes and a shifting rate environment, prompting the company to accelerate efforts to boost Credit Karma's visibility in AI-generated results, CFO Sandeep Aujla said.",
+   "zh": "Intuit 因 AI 搜尋變化和利率環境轉變而下調營收展望，Credit Karma 受到衝擊，該公司加速工作以提升 Credit Karma 在 AI 生成結果中的能見度，財務長 Sandeep Aujla 表示。",
    "date": "2026-12-04",
    "kind": "company"
   },
   "ORCL": {
-   "en": "Oracle's heavy borrowing to build data centers for OpenAI faces uncertainty after the AI company's growth slowed, with OpenAI's annualized revenue stalling near $50 billion versus its internal targets.",
-   "zh": "Oracle 為 OpenAI 興建資料中心而大舉借款，但在 OpenAI 成長放緩後面臨風險，該公司 11 月底年化營收停滯在 500 億美元，低於內部目標。",
-   "date": "2026-12-04",
+   "en": "Oracle shares closed below $100 for the first time in three years on December 7, driven by debt concerns and investor worries over OpenAI's growth slowdown ahead of the company's Q2 earnings report.",
+   "zh": "Oracle 股價於 12 月 7 日跌破 100 美元，創下三年新低，投資人擔憂公司債務與 OpenAI 成長放緩，Q2 財報即將公布。",
+   "date": "2026-12-06",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow and UKG announced a collaboration to integrate agentic AI into their platforms to enhance employee productivity and workflow efficiency.",
-   "zh": "ServiceNow 與 UKG 宣佈合作，將 AI 代理整合到他們的平台中，以提升員工生產力與工作流程效率。",
-   "date": "2026-12-05",
+   "en": "ServiceNow shares declined following reports of a legal investigation and an analyst price-target cut, according to multiple reports on December 4.",
+   "zh": "ServiceNow 股價下跌，原因是有報導指出公司面臨法律調查，同時分析師也調降了該股目標價，12 月 4 日報導。",
+   "date": "2026-12-04",
    "kind": "company"
   },
+  "XRP-USD": {
+   "en": "Ripple made quantum-resistant security upgrades a priority for the XRP Ledger in 2027 following U.S. government warnings about AI threats to cryptography.",
+   "zh": "Ripple 在美國政府發出 AI 威脅密碼學警告後，將 XRP Ledger 的量子抗性安全升級列為 2027 年優先事項。",
+   "date": "2026-12-03",
+   "kind": "market"
+  },
+  "CRM": {
+   "en": "Salesforce unveiled two new AI agent capabilities, Agent Identity and Agent Memory, designed to enhance security and knowledge sharing in enterprise environments.",
+   "zh": "Salesforce 推出兩項新的 AI 代理功能—Agent Identity 和 Agent Memory，旨在加強企業環境中的安全性和知識共享。",
+   "date": "2026-12-06",
+   "kind": "company"
+  },
+  "NVDA": {
+   "en": "Nvidia said it is reevaluating some product shipments from Taiwan for compliance with U.S. law, sending the Taiex Index down 5% on Monday.",
+   "zh": "Nvidia 表示正在重新評估台灣部分產品出貨以符合美國法律要求，台股加權指數周一下跌 5%。",
+   "date": "2026-12-06",
+   "kind": "company"
+  },
+  "FICO": {
+   "en": "The Mortgage Collaborative requested Fair Isaac delay its 2027 mortgage score pricing transition from January 1 to April 1, 2027.",
+   "zh": "抵押貸款協會正式要求 Fair Isaac 將 2027 年抵押貸款評分定價轉換的生效日期從 1 月 1 日推遲到 4 月 1 日。",
+   "date": "2026-12-01",
+   "kind": "company"
+  },
+  "BNB-USD": {
+   "en": "Binance announced a post-quantum security upgrade including cold-wallet migration and at least $10 million allocated for blockchain security work.",
+   "zh": "Binance 宣佈發佈抗量子升級方案，包括冷錢包遷移及至少 1,000 萬美元的區塊鏈安全投入。",
+   "date": "2026-12-05",
+   "kind": "market"
+  },
   "BTC-USD": {
-   "en": "Binance announced a post-quantum security upgrade for its blockchain, including a cold-wallet migration and at least $10 million allocated for blockchain security work.",
-   "zh": "Binance 宣布推出區塊鏈後量子安全升級計畫，包括冷錢包遷移和至少 1,000 萬美元的區塊鏈安全資金投入。",
+   "en": "Bitcoin rebounded to $44,600 after OpenAI and Anthropic downplayed risks that artificial intelligence poses to cryptographic encryption securing digital wallets.",
+   "zh": "OpenAI 和 Anthropic 淡化人工智慧對加密錢包安全的威脅後，Bitcoin 反彈至 44,600 美元。",
    "date": "2026-12-05",
    "kind": "market"
   }
