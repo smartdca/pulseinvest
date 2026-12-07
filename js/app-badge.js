@@ -2,7 +2,8 @@
    只在「從桌面圖示打開」(standalone)時動作;在 Safari 一般瀏覽完全不做事。
    - 用自己的 service worker 範圍(只涵蓋這一頁),推播訂閱跟 DCAcafé 主圖示分開,互不覆蓋
    - 第一次打開:跳提示 → 使用者同意 → 訂閱推播(後端每個交易日推一次,順便更新紅點)
-   - 剛開啟時先放一次目前分數當紅點;之後只靠每天台北 09:05 的推播更新(收盤分數)
+   - 紅點由每個交易日美股開盤前 10 分鐘的推播更新;紅點偶爾會被系統清掉(原因還在查),
+     所以每次從桌面圖示打開,都會把紅點補成最新分數,並把「這台裝置剛打開過」記回伺服器(訂閱表的更新時間)
    由 scripts/build-assets.py 只插在有開放的資產頁;代號從 script 標籤的 data-* 讀。 */
 (function () {
   var me = document.currentScript;
@@ -127,10 +128,13 @@
 
   function start() {
     if (Notification.permission === 'granted') {
-      // 已允許:確認這個圖示自己的訂閱還在(沒有就補訂),再更新紅點
-      // 紅點平常只靠每天早上的推播更新(收盤分數),打開時不另外更新,免得晚上開盤後變成盤中分數
+      // 已允許:確認這個圖示自己的訂閱還在(沒有就補訂);訂閱還在就補紅點,並回報「剛打開過」
+      // (saveSub 會更新訂閱表的更新時間,之後可以對照紅點是哪個時段消失的)
       regP.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+        if (typeof gtag === 'function') gtag('event', 'app_badge_open', { ticker: NAME, has_sub: sub ? 1 : 0 });
         if (!sub) return subscribe();
+        refreshBadge();
+        return saveSub(sub);
       }).catch(function () {});
       return;
     }
