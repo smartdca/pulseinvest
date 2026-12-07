@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T00:10:21Z",
+  "updated": "2026-12-07T02:16:16Z",
   "updated_display": "Dec 07, 2026",
   "vix": 21.67,
   "featured": {
@@ -157,15 +157,15 @@
       "pool": "crypto",
       "label_en": "Crypto",
       "label_zh": "加密貨幣",
-      "ticker": "XRP-USD",
-      "companyName": "XRP USD",
-      "price": "0.7698",
+      "ticker": "BTC-USD",
+      "companyName": "Bitcoin USD",
+      "price": "46892.23",
       "currency": "USD",
-      "rsi": 25.0,
-      "prsi": 0.073,
-      "prsi_pct": 7,
-      "drawdown": -67.2,
-      "score": 86.7,
+      "rsi": 21.5,
+      "prsi": 0.042,
+      "prsi_pct": 4,
+      "drawdown": -51.6,
+      "score": 86.1,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
@@ -174,13 +174,13 @@
         "vix": "green",
         "pfcf": null
       },
-      "multiplier": 1.53,
+      "multiplier": 1.52,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "XRP-USD is 67.2% below its 52-week high, with RSI at the 7th percentile. DCA Score: 86.7.",
-        "zh": "XRP-USD 距 52 週高點 67.2%，RSI 百分位 7%。DCA Score：86.7。"
+        "en": "BTC-USD is 51.6% below its 52-week high, with RSI at the 4th percentile. DCA Score: 86.1.",
+        "zh": "BTC-USD 距 52 週高點 51.6%，RSI 百分位 4%。DCA Score：86.1。"
       }
     }
   ],
@@ -190,13 +190,13 @@
     "label_zh": "台股",
     "ticker": "00939.TW",
     "companyName": "統一台灣高息動能",
-    "price": "21.40",
+    "price": "20.80",
     "currency": "TWD",
-    "rsi": 35.9,
-    "prsi": 0.127,
-    "prsi_pct": 13,
-    "drawdown": -15.5,
-    "score": 78.9,
+    "rsi": 33.6,
+    "prsi": 0.086,
+    "prsi_pct": 9,
+    "drawdown": -17.9,
+    "score": 84.7,
     "score_source": "official",
     "lights": {
       "ma200w": null,
@@ -205,16 +205,17 @@
       "vix": "green",
       "pfcf": null
     },
-    "multiplier": 1.38,
+    "multiplier": 1.49,
     "blackSwan": false,
     "has_ma": false,
     "has_pfcf": false,
     "blurb": {
-      "en": "00939.TW is 15.5% below its 52-week high, with RSI at the 13th percentile. DCA Score: 78.9.",
-      "zh": "00939.TW 距 52 週高點 15.5%，RSI 百分位 13%。DCA Score：78.9。"
+      "en": "00939.TW is 17.9% below its 52-week high, with RSI at the 9th percentile. DCA Score: 84.7.",
+      "zh": "00939.TW 距 52 週高點 17.9%，RSI 百分位 9%。DCA Score：84.7。"
     }
   },
   "tw_recent": [
+    "00939.TW",
     "00939.TW",
     "00919.TW",
     "7769.TW",
