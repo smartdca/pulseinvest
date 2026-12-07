@@ -1,70 +1,70 @@
 {
- "updated": "2026-12-07T05:02:15Z",
+ "updated": "2026-12-07T11:02:17Z",
  "items": {
   "INTU": {
-   "en": "Intuit cut its revenue outlook after changes in consumer behavior and rate-environment shifts hurt Credit Karma, with the company accelerating efforts to boost its visibility in AI-generated search results, CFO Sandeep Aujla said at the UBS AI and Tech Conference.",
-   "zh": "Intuit 因消費者行為改變與利率環境轉變而下調營收展望，Credit Karma 受到衝擊，該公司加速提升其在 AI 生成搜尋結果中的能見度，CFO Sandeep Aujla 在瑞銀 AI 與科技會議上表示。",
+   "en": "Intuit cut its revenue outlook after Credit Karma faced headwinds from AI-search changes and shifts in consumer behavior and the rate environment, prompting acceleration of work to boost Credit Karma's visibility in AI-generated results.",
+   "zh": "Intuit 因 Credit Karma 在 AI 搜尋變化、消費者行為轉變及利率環境調整下面臨逆風而下調營收展望，加快推進提升 Credit Karma 在 AI 生成結果中可見度的工作。",
    "date": "2026-12-04",
    "kind": "company"
   },
+  "VUG": {
+   "en": "U.S. stocks eased as investors awaited Nvidia earnings and the Federal Reserve's final rate decision of the year, with caution prevailing ahead of both events.",
+   "zh": "美股小幅回落，投資人等待 Nvidia 財報和聯準會年終利率決策，兩項事件前市場謹慎情緒占上風。",
+   "date": "2026-12-07",
+   "kind": "market"
+  },
   "ORCL": {
-   "en": "Oracle shares closed below $100 for the first time in three years, driven by debt concerns and OpenAI growth worries that spooked investors ahead of the company's Q2 results.",
-   "zh": "Oracle 股價跌破 100 美元，創三年新低，債務隱憂與 OpenAI 成長疑慮在公司第二季財報前夕引發投資者恐慌。",
+   "en": "Oracle shares closed below $100 for the first time in three years, as concerns about its largest customer OpenAI's growth slowdown weigh on the stock ahead of the company's December 14 earnings report.",
+   "zh": "Oracle 股價跌破 100 美元，創 3 年新低，因投資人擔憂其最大客戶 OpenAI 的成長放緩，該公司將於 12 月 14 日公布財報。",
    "date": "2026-12-06",
    "kind": "company"
   },
   "NOW": {
    "en": "ServiceNow shares declined following reports of a legal investigation and an analyst price-target reduction.",
-   "zh": "ServiceNow 股價因法律調查報告和分析師下調目標價而下跌。",
+   "zh": "ServiceNow 股價因法律調查報告和分析師下調股價目標而下跌。",
    "date": "2026-12-04",
    "kind": "company"
   },
-  "XRP-USD": {
-   "en": "Ripple made quantum-resistant security a 2027 priority for the XRP Ledger following warnings from U.S. security agencies about artificial intelligence threats to cryptography.",
-   "zh": "Ripple 在美國安全機構發布人工智慧威脅密碼學的警告後，將 XRP Ledger 的量子抗性防禦列為 2027 年優先事項。",
-   "date": "2026-12-03",
+  "BNB-USD": {
+   "en": "Binance transferred 248,600 bitcoin worth $11 billion to new wallets following AI-related security warnings, as the crypto exchange responds to cryptography concerns affecting the broader market.",
+   "zh": "Binance 在 AI 相關資安警告後，將 24.86 萬枚比特幣（約 110 億美元）轉移至新錢包，此舉反映這間加密交易所對影響整體市場的密碼學威脅的回應。",
+   "date": "2026-12-06",
    "kind": "market"
   },
   "QQQ": {
-   "en": "Nvidia fell as much as 9.3% to $136.51 on Friday, marking its biggest intraday drop since mid-November, as OpenAI concerns and a slow 10-Q filing weighed on the chip maker's stock.",
-   "zh": "Nvidia 在週五大跌至 $136.51，跌幅最多達 9.3%，創下 11 月中旬以來最大單日跌幅，受 OpenAI 疑慮與 10-Q 報告進展緩慢的影響。",
-   "date": "2026-12-05",
+   "en": "Stocks declined as investors paused ahead of Nvidia's earnings report and the Federal Reserve's rate decision scheduled for Wednesday.",
+   "zh": "股票下跌，投資人在輝達財報和聯準會週三利率決策前保持謹慎態度。",
+   "date": "2026-12-07",
    "kind": "market"
   },
   "CRM": {
    "en": "Salesforce unveiled two new AI agent capabilities, Agent Identity and Agent Memory, designed to enhance security and knowledge sharing in enterprise environments.",
-   "zh": "Salesforce 推出兩項新的 AI 代理功能—Agent Identity 和 Agent Memory，旨在加強企業環境中的安全性和知識共享。",
+   "zh": "Salesforce 推出兩項新的 AI 代理功能，Agent Identity 和 Agent Memory，旨在加強企業環境中的安全性和知識共享。",
    "date": "2026-12-06",
    "kind": "company"
   },
   "NVDA": {
-   "en": "Nvidia said it is reevaluating some product shipments in Taiwan for compliance with US law, causing Taiwan's Taiex Index to tumble 5% on Monday.",
-   "zh": "Nvidia 表示正在重新評估台灣部分產品出貨以符合美國法律，導致台灣加權股價指數週一下跌 5%。",
-   "date": "2026-12-06",
+   "en": "Nvidia confirmed a delayed 10-Q filing and material weaknesses in internal controls, sending its stock and AI-related shares sharply lower amid concerns that AI compute demand is cooling.",
+   "zh": "Nvidia 確認延遲提交 10-Q 季報並存在內部控制重大缺陷，導致其股票和 AI 相關股票大幅下跌，因投資人擔憂 AI 運算需求冷卻。",
+   "date": "2026-12-07",
    "kind": "company"
   },
   "PODD": {
-   "en": "Insulet faces new competition in insulin patch pumps as rivals MiniMed and Tandem Diabetes Care prepare to launch competing devices in 2027, ending the company's market dominance.",
-   "zh": "胰島素貼片幫浦市場即將迎來競爭，MiniMed 和 Tandem Diabetes Care 預計在 2027 年推出競爭產品，打破 Insulet 長期以來的市場壟斷地位。",
+   "en": "Insulet faces new competition in the insulin patch pump market as rivals MiniMed and Tandem Diabetes Care plan to launch competing devices in 2027, ending Insulet's decades-long market dominance.",
+   "zh": "Insulet 主導數十年的胰島素貼片幫浦市場將面臨新競爭，MiniMed 和 Tandem Diabetes Care 計劃於 2027 年推出競爭產品。",
    "date": "2026-11-30",
    "kind": "company"
   },
-  "FICO": {
-   "en": "The Mortgage Collaborative requested Fair Isaac delay its 2027 mortgage score pricing transition from January 1 to April 1, 2027.",
-   "zh": "抵押貸款協會正式要求 Fair Isaac 將 2027 年抵押貸款評分定價轉變的生效日期從 1 月 1 日推遲至 4 月 1 日。",
-   "date": "2026-12-01",
-   "kind": "company"
-  },
-  "BNB-USD": {
-   "en": "Binance transferred 248,600 bitcoin worth $11 billion to new wallets following AI-related security warnings, in a move reflecting heightened concerns about cryptographic vulnerabilities in the crypto industry.",
-   "zh": "Binance 在收到 AI 相關安全警告後，將價值 110 億美元的 248,600 枚比特幣轉移到新錢包，反映加密貨幣產業對密碼學漏洞的日益關注。",
-   "date": "2026-12-06",
+  "XRP-USD": {
+   "en": "XRP Ledger tested quantum-safe security upgrades without requiring a network restart, addressing cryptography vulnerabilities affecting the broader crypto market amid quantum computing concerns.",
+   "zh": "XRP Ledger 在無需重新啟動網路的情況下測試了抗量子安全升級，以應對影響更廣泛加密貨幣市場的密碼學漏洞。",
+   "date": "2026-12-07",
    "kind": "market"
   },
   "BTC-USD": {
-   "en": "Bitcoin fell below $50,000 for the first time in nearly three years, amid quantum security concerns and an AI stock selloff that triggered widespread liquidations across the crypto industry.",
-   "zh": "比特幣跌破 5 萬美元，創近三年新低，受量子安全疑慮和 AI 股票拋售影響，引發整個加密產業大規模清算。",
-   "date": "2026-12-04",
+   "en": "US spot Bitcoin ETF assets fell to $56 billion, dropping 21% in a week as quantum computing fears and broader market concerns triggered $1.8 billion in weekly net outflows.",
+   "zh": "美國現貨 Bitcoin ETF 資產跌至 560 億美元，因量子運算憂慮導致單週資產下降 21%，周度淨流出達 18 億美元。",
+   "date": "2026-12-07",
    "kind": "market"
   }
  }
