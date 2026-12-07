@@ -600,7 +600,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
         <span id="t-cbtn">View DCA Score</span>
       </button>
       <div class="calc-chip-label" id="calcChipWrap" style="display:none;">
-        <span id="t-chiplabel">This week's picks — try instantly</span>
+        <span id="t-chiplabel">Featured picks — try instantly</span>
       </div>
       <div class="calc-chip-row" id="calcChipRow" style="display:none;"></div>
     </div>
@@ -733,7 +733,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     <!-- PICKS SECTION — hidden after first calculate -->
     <div class="picks-section" id="picksSection" style="display:none;">
       <div class="picks-header">
-        <div class="picks-title" id="t-pickstitle">This Week's Picks</div>
+        <div class="picks-title" id="t-pickstitle">Featured Picks</div>
         <div class="picks-updated" id="picksUpdated"></div>
       </div>
       <div class="pick-featured" id="pickFeatured" style="display:none;">
@@ -1518,7 +1518,7 @@ const T = {
     tab1:'DCA Calc', tab2:'Backtest', tab3:'Watchlist',
     calceyebrow:'AI-Powered',
     calctitle:'DCA Strategy Calculator', calcsub:'Track your assets anytime, anywhere — check your DCA Score at a glance&nbsp;<span class="tooltip-wrap" onclick="toggleTooltip(this);event.stopPropagation();" style="position:relative;display:inline-block;"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:10px;font-weight:700;color:var(--accent);cursor:pointer;vertical-align:middle;position:relative;top:-.12em;">?</span><span class="tooltip-bubble" id="calcScoreTooltip" style="max-width:calc(100vw - 48px);">DCA Score is our proprietary AI algorithm — a 0–100 composite metric combining technical market signals (long-term trend, overbought/oversold, drawdown, market fear) with valuation data for eligible assets, continuously refined through ongoing research.</span></span>',
-    calcguide:'Enter any ticker to see your <b>DCA Score</b> instantly — or try an example below', chiplabel:"This week's picks — try instantly",
+    calcguide:'Enter any ticker to see your <b>DCA Score</b> instantly — or try an example below', chiplabel:"Featured picks — try instantly",
     rceyebrow:'10-Year Price &amp; DCA Score', rchilbl:'10-yr high score', rclolbl:'10-yr low score', rarityeyebrow:'10-Year Score Distribution', factorlbl:'Why This Score?', rclegprice:'Price', rclegscore:'DCA Score',
     s1:'DCA Asset', tklabel:'Ticker', tkhint:'Stocks, ETFs, Crypto, TW · e.g. AAPL · 2330.TW · BTC-USD', tickerhint:'⌨️ Switch to EN keyboard for ticker input',
     s2:'Your Plan', blabel:'Monthly Budget (USD)',
@@ -1541,7 +1541,7 @@ const T = {
     btyourasset:'Your Asset',
     btcmp:'Compare Against',
     btwhatif:'Hmm, what if I ...',
-    pickstitle:"This Week's Picks", pickseye:'STRONGEST SIGNAL THIS CYCLE',
+    pickstitle:"Featured Picks", pickseye:'STRONGEST SIGNAL THIS CYCLE',
     insightstitle:'Insights', insightsall:'See All →',
     duelheadline:'Who Really Won?', duelcta:'See the Results', duelsectiontitle:'Backtest',
     'navmenu-explore':'Explore DCA Café', 'navmenu-trending':'Trending', 'navmenu-insights':'Insights', 'navmenu-contact':'Contact Us', 'navmenu-lang':'Language',
@@ -1646,7 +1646,7 @@ const T = {
     tab1:'策略 DCA', tab2:'歷史回測', tab3:'自選清單',
     calceyebrow:'AI 支援',
     calctitle:'策略 DCA 試算', calcsub:'隨時隨地輕鬆掌握，查看你資產的 DCA Score&nbsp;<span class="tooltip-wrap" onclick="toggleTooltip(this);event.stopPropagation();" style="position:relative;display:inline-block;"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:10px;font-weight:700;color:var(--accent);cursor:pointer;vertical-align:middle;position:relative;top:-.12em;">?</span><span class="tooltip-bubble" id="calcScoreTooltip" style="max-width:calc(100vw - 48px);">DCA Score 是我們的獨家 AI 演算法，綜合市場技術面訊號（長期趨勢、超買超賣、回撤幅度、市場恐慌情緒）與部分資產的估值面數據，計算出的 0–100 分綜合指標，並持續透過研究反覆優化精進。</span></span>',
-    calcguide:'輸入任一股票代號，馬上看到 <b>DCA Score</b>——或直接點下方範例試算', chiplabel:'本週精選，直接試算',
+    calcguide:'輸入任一股票代號，馬上看到 <b>DCA Score</b>——或直接點下方範例試算', chiplabel:'精選資產，直接試算',
     rceyebrow:'10 年股價與 DCA 分數', rchilbl:'近10年最高分', rclolbl:'近10年最低分', rarityeyebrow:'近10年分數分布', factorlbl:'為什麼是這個分數？', rclegprice:'股價', rclegscore:'DCA 分數',
     s1:'定投資產', tklabel:'代碼', tkhint:'股票、ETF、台股、加密貨幣 · AAPL · 2330.TW · BTC-USD', tickerhint:'⌨️ 請切換英文鍵盤輸入代號',
     s2:'你的計畫', blabel:'每月預算（美元）',
@@ -1669,7 +1669,7 @@ const T = {
     btyourasset:'你的資產',
     btcmp:'對比資產',
     btwhatif:'呃，如果我 ……',
-    pickstitle:'本週精選資產', pickseye:'本期最強訊號',
+    pickstitle:'精選資產', pickseye:'本期最強訊號',
     insightstitle:'投資見解', insightsall:'查看全部 →',
     duelheadline:'誰才是真的贏家？', duelcta:'看看結果', duelsectiontitle:'歷史回測',
     'navmenu-explore':'探索 DCA Café', 'navmenu-trending':'人氣熱搜', 'navmenu-insights':'投資見解', 'navmenu-contact':'聯絡我們', 'navmenu-lang':'支援語言',
@@ -1910,6 +1910,11 @@ async function loadPicks() {
     if(!res.ok) return;
     const data = await res.json();
     window._picksData = data;
+    // 消息一句話:抓不到就當沒有(卡片照常顯示);絕對路徑,中文版住在 /zh/ 底下
+    try {
+      const nres = await fetch('/news.json?v=' + Date.now());
+      if (nres.ok) window._picksNews = (await nres.json()).items || {};
+    } catch (e) { window._picksNews = {}; }
     renderPicks(data, currentLang);
     renderCalcChips();
   } catch(e) {
@@ -2497,7 +2502,30 @@ function updatePicksNav() {
 // 精選卡說明文字:共用句庫依市場狀態產生(跟計算機同一套規則與用詞)。
 // isFeatured=true 時前面加排名事實、後面加「實際用到的指標」。
 // 句庫載入失敗 → 退回 picks.json 內建的純事實句(update_picks.py 產生)。
+// 精選卡片的消息一句話(news.json,由 dca-media 排程產生;只有我們自己寫的句子與日期)。
+// 沒有、或超過 8 天,就不顯示。標籤用日期,不用「最新／近期」(長青用字規則)。
+function pickNewsPrefix(p, zh) {
+  try {
+    const n = window._picksNews && window._picksNews[p.ticker];
+    if (!n || !n.date) return '';
+    const d = new Date(n.date + 'T12:00:00Z');
+    if (isNaN(d) || (Date.now() - d.getTime()) > 8 * 86400000) return '';
+    const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const txt = String((zh ? n.zh : n.en) || '').trim().replace(/[。.]+$/, '');
+    if (!txt) return '';
+    const m = d.getUTCMonth() + 1, day = d.getUTCDate();
+    const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return zh
+      ? `<span class="pk-news"><b>${m}/${day} 消息：</b>${esc(txt)}。</span> `
+      : `<span class="pk-news"><b>${MON[m - 1]} ${day} news:</b> ${esc(txt)}.</span> `;
+  } catch (e) { return ''; }
+}
+
 function buildPickBlurb(p, data, zh, variant, isFeatured) {
+  return pickNewsPrefix(p, zh) + buildPickBlurbBase(p, data, zh, variant, isFeatured);
+}
+
+function buildPickBlurbBase(p, data, zh, variant, isFeatured) {
   const prsi = (typeof p.prsi === 'number') ? p.prsi : (parseFloat(p.prsi_pct) || 0) / 100;
   const drawdown = parseFloat(p.drawdown) || 0;
   const score = parseFloat(p.score) || 0;
