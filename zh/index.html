@@ -1904,6 +1904,33 @@ document.addEventListener('click', e => {
 <script src="/js/ui-widgets.js?v=73"></script>
 <script>
 
+// 各池輪播:picks.json 的 pool_top 是每池前幾名,依「台北時間每 4 小時一格」挑其中一檔,
+// 同一時段所有人看到同一檔。有近期新聞的優先輪播(沒有任何一檔有新聞時,全部輪播)。
+// 各池錯開一格,避免五張卡同時換。舊資料沒有 pool_top 時維持原本的 data.picks。
+function rotatePicks(data) {
+  try {
+    if (!data || !data.pool_top || !data.picks) return;
+    const news = window._picksNews || {};
+    const fresh = t => {
+      const n = news[t];
+      if (!n || !n.date) return false;
+      const d = new Date(n.date + 'T12:00:00Z');
+      return !isNaN(d) && (Date.now() - d.getTime()) <= 8 * 86400000;
+    };
+    const slot = Math.floor((Date.now() + 8 * 3600000) / (4 * 3600000));
+    const pools = Object.keys(data.pool_top);
+    const out = [];
+    pools.forEach((k, i) => {
+      const lst = data.pool_top[k] || [];
+      if (!lst.length) return;
+      const withNews = lst.filter(p => fresh(p.ticker));
+      const c = withNews.length ? withNews : lst;
+      out.push(c[(slot + i) % c.length]);
+    });
+    if (out.length) data.picks = out;
+  } catch (e) { /* 失敗就用原本的 picks */ }
+}
+
 async function loadPicks() {
   try {
     const res = await fetch(PICKS_URL + '?v=' + Date.now());
@@ -1915,6 +1942,7 @@ async function loadPicks() {
       const nres = await fetch('/news.json?v=' + Date.now());
       if (nres.ok) window._picksNews = (await nres.json()).items || {};
     } catch (e) { window._picksNews = {}; }
+    rotatePicks(data);
     renderPicks(data, currentLang);
     renderCalcChips();
   } catch(e) {
