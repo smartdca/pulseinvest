@@ -2,9 +2,7 @@ name: Update Picks
 
 on:
   schedule:
-    - cron: '0 1 * * 2'
-    - cron: '0 1 * * 5'
-    - cron: '0 1 1 1,4,7,10 *'
+    - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -16,10 +14,15 @@ on:
 permissions:
   contents: write
 
+# 準時觸發由 cron-job.org 負責(GitHub 排程常常晚),上面的排程只是備援;同時間只跑一份
+concurrency:
+  group: update-picks
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
-    # 候選池約 300 檔,每檔間隔 2 秒(降低 Yahoo 負擔),一次約 15~25 分鐘;季度重建再多幾分鐘
+    # 候選池約 340 檔,每檔間隔 2 秒(降低 Yahoo 負擔),一次約 20~30 分鐘;季度重建再多幾分鐘
     timeout-minutes: 60
     steps:
       - name: Checkout repo
