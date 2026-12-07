@@ -1,22 +1,28 @@
 {
- "updated": "2026-12-07T00:12:57Z",
+ "updated": "2026-12-07T02:31:20Z",
  "items": {
   "INTU": {
-   "en": "Intuit introduced TurboTax Intelligence and expanded full-service filing options for the 2026 tax year.",
-   "zh": "Intuit 推出 TurboTax Intelligence 並擴展 2026 稅年的完整申報服務選項。",
-   "date": "2026-12-03",
+   "en": "Intuit lowered its revenue outlook and is accelerating efforts to increase Credit Karma's visibility in AI-generated search results, citing changes in consumer behavior and the rate environment.",
+   "zh": "Intuit 下調營收展望，並加速提升 Credit Karma 在 AI 生成搜尋結果中的能見度，原因是消費者行為改變與利率環境變化。",
+   "date": "2026-12-04",
+   "kind": "company"
+  },
+  "ORCL": {
+   "en": "Oracle's heavy borrowing to build data centers for OpenAI faces uncertainty after the AI company's growth slowed, with OpenAI's annualized revenue stalling near $50 billion versus its internal targets.",
+   "zh": "Oracle 為 OpenAI 興建資料中心而大舉借款，但在 OpenAI 成長放緩後面臨風險，該公司 11 月底年化營收停滯在 500 億美元，低於內部目標。",
+   "date": "2026-12-04",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow and UKG announced an integration to combine their agentic AI capabilities.",
-   "zh": "ServiceNow 與 UKG 宣布整合其智能 AI 功能。",
+   "en": "ServiceNow and UKG announced a collaboration to integrate agentic AI into their platforms to enhance employee productivity and workflow efficiency.",
+   "zh": "ServiceNow 與 UKG 宣佈合作，將 AI 代理整合到他們的平台中，以提升員工生產力與工作流程效率。",
    "date": "2026-12-05",
    "kind": "company"
   },
-  "XRP-USD": {
-   "en": "Ripple prioritizes quantum-resistant defenses for the XRP Ledger starting in 2027 following a U.S. cryptography warning.",
-   "zh": "Ripple 在美國密碼學警告後，將 2027 年訂為 XRP Ledger 量子防禦優先事項。",
-   "date": "2026-12-03",
+  "BTC-USD": {
+   "en": "Binance announced a post-quantum security upgrade for its blockchain, including a cold-wallet migration and at least $10 million allocated for blockchain security work.",
+   "zh": "Binance 宣布推出區塊鏈後量子安全升級計畫，包括冷錢包遷移和至少 1,000 萬美元的區塊鏈安全資金投入。",
+   "date": "2026-12-05",
    "kind": "market"
   }
  }
