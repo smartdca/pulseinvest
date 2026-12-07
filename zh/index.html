@@ -1943,6 +1943,14 @@ async function loadPicks() {
       if (nres.ok) window._picksNews = (await nres.json()).items || {};
     } catch (e) { window._picksNews = {}; }
     rotatePicks(data);
+    // 從桌面圖示(獨立 App 模式)打開時,把紅點補成主卡分數——紅點偶爾會被系統清掉,打開一次就回來
+    try {
+      const sa = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      if (sa && 'setAppBadge' in navigator && 'Notification' in window && Notification.permission === 'granted'
+          && data.featured && typeof data.featured.score === 'number') {
+        navigator.setAppBadge(Math.round(data.featured.score)).catch(() => {});
+      }
+    } catch (e) {}
     renderPicks(data, currentLang);
     renderCalcChips();
   } catch(e) {
