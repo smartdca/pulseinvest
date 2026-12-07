@@ -2521,10 +2521,10 @@ function pickNewsPrefix(p, zh) {
     const txt = String((zh ? n.zh : n.en) || '').trim().replace(/[。.]+$/, '');
     if (!txt) return '';
     const m = d.getUTCMonth() + 1, day = d.getUTCDate();
-    const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const mm = String(m).padStart(2, '0'), dd = String(day).padStart(2, '0');
     return zh
-      ? `<span class="pk-news" style="display:block;margin-bottom:8px"><b>${m}/${day} 消息：</b>${esc(txt)}。</span>`
-      : `<span class="pk-news" style="display:block;margin-bottom:8px"><b>${MON[m - 1]} ${day} news:</b> ${esc(txt)}.</span>`;
+      ? `<span class="pk-news" style="display:block;margin-bottom:8px"><b>${mm}/${dd} news：</b>${esc(txt)}。</span>`
+      : `<span class="pk-news" style="display:block;margin-bottom:8px"><b>${mm}/${dd} news:</b> ${esc(txt)}.</span>`;
   } catch (e) { return ''; }
 }
 
