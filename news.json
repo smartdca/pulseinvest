@@ -1,28 +1,34 @@
 {
- "updated": "2026-12-07T04:22:41Z",
+ "updated": "2026-12-07T05:02:15Z",
  "items": {
   "INTU": {
-   "en": "Intuit cut its revenue outlook as Credit Karma faces headwinds from AI search changes and a shifting rate environment, prompting the company to accelerate efforts to boost Credit Karma's visibility in AI-generated results, CFO Sandeep Aujla said.",
-   "zh": "Intuit 因 AI 搜尋變化和利率環境轉變而下調營收展望，Credit Karma 受到衝擊，該公司加速工作以提升 Credit Karma 在 AI 生成結果中的能見度，財務長 Sandeep Aujla 表示。",
+   "en": "Intuit cut its revenue outlook after changes in consumer behavior and rate-environment shifts hurt Credit Karma, with the company accelerating efforts to boost its visibility in AI-generated search results, CFO Sandeep Aujla said at the UBS AI and Tech Conference.",
+   "zh": "Intuit 因消費者行為改變與利率環境轉變而下調營收展望，Credit Karma 受到衝擊，該公司加速提升其在 AI 生成搜尋結果中的能見度，CFO Sandeep Aujla 在瑞銀 AI 與科技會議上表示。",
    "date": "2026-12-04",
    "kind": "company"
   },
   "ORCL": {
-   "en": "Oracle shares closed below $100 for the first time in three years on December 7, driven by debt concerns and investor worries over OpenAI's growth slowdown ahead of the company's Q2 earnings report.",
-   "zh": "Oracle 股價於 12 月 7 日跌破 100 美元，創下三年新低，投資人擔憂公司債務與 OpenAI 成長放緩，Q2 財報即將公布。",
+   "en": "Oracle shares closed below $100 for the first time in three years, driven by debt concerns and OpenAI growth worries that spooked investors ahead of the company's Q2 results.",
+   "zh": "Oracle 股價跌破 100 美元，創三年新低，債務隱憂與 OpenAI 成長疑慮在公司第二季財報前夕引發投資者恐慌。",
    "date": "2026-12-06",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow shares declined following reports of a legal investigation and an analyst price-target cut, according to multiple reports on December 4.",
-   "zh": "ServiceNow 股價下跌，原因是有報導指出公司面臨法律調查，同時分析師也調降了該股目標價，12 月 4 日報導。",
+   "en": "ServiceNow shares declined following reports of a legal investigation and an analyst price-target reduction.",
+   "zh": "ServiceNow 股價因法律調查報告和分析師下調目標價而下跌。",
    "date": "2026-12-04",
    "kind": "company"
   },
   "XRP-USD": {
-   "en": "Ripple made quantum-resistant security upgrades a priority for the XRP Ledger in 2027 following U.S. government warnings about AI threats to cryptography.",
-   "zh": "Ripple 在美國政府發出 AI 威脅密碼學警告後，將 XRP Ledger 的量子抗性安全升級列為 2027 年優先事項。",
+   "en": "Ripple made quantum-resistant security a 2027 priority for the XRP Ledger following warnings from U.S. security agencies about artificial intelligence threats to cryptography.",
+   "zh": "Ripple 在美國安全機構發布人工智慧威脅密碼學的警告後，將 XRP Ledger 的量子抗性防禦列為 2027 年優先事項。",
    "date": "2026-12-03",
+   "kind": "market"
+  },
+  "QQQ": {
+   "en": "Nvidia fell as much as 9.3% to $136.51 on Friday, marking its biggest intraday drop since mid-November, as OpenAI concerns and a slow 10-Q filing weighed on the chip maker's stock.",
+   "zh": "Nvidia 在週五大跌至 $136.51，跌幅最多達 9.3%，創下 11 月中旬以來最大單日跌幅，受 OpenAI 疑慮與 10-Q 報告進展緩慢的影響。",
+   "date": "2026-12-05",
    "kind": "market"
   },
   "CRM": {
@@ -32,27 +38,33 @@
    "kind": "company"
   },
   "NVDA": {
-   "en": "Nvidia said it is reevaluating some product shipments from Taiwan for compliance with U.S. law, sending the Taiex Index down 5% on Monday.",
-   "zh": "Nvidia 表示正在重新評估台灣部分產品出貨以符合美國法律要求，台股加權指數周一下跌 5%。",
+   "en": "Nvidia said it is reevaluating some product shipments in Taiwan for compliance with US law, causing Taiwan's Taiex Index to tumble 5% on Monday.",
+   "zh": "Nvidia 表示正在重新評估台灣部分產品出貨以符合美國法律，導致台灣加權股價指數週一下跌 5%。",
    "date": "2026-12-06",
+   "kind": "company"
+  },
+  "PODD": {
+   "en": "Insulet faces new competition in insulin patch pumps as rivals MiniMed and Tandem Diabetes Care prepare to launch competing devices in 2027, ending the company's market dominance.",
+   "zh": "胰島素貼片幫浦市場即將迎來競爭，MiniMed 和 Tandem Diabetes Care 預計在 2027 年推出競爭產品，打破 Insulet 長期以來的市場壟斷地位。",
+   "date": "2026-11-30",
    "kind": "company"
   },
   "FICO": {
    "en": "The Mortgage Collaborative requested Fair Isaac delay its 2027 mortgage score pricing transition from January 1 to April 1, 2027.",
-   "zh": "抵押貸款協會正式要求 Fair Isaac 將 2027 年抵押貸款評分定價轉換的生效日期從 1 月 1 日推遲到 4 月 1 日。",
+   "zh": "抵押貸款協會正式要求 Fair Isaac 將 2027 年抵押貸款評分定價轉變的生效日期從 1 月 1 日推遲至 4 月 1 日。",
    "date": "2026-12-01",
    "kind": "company"
   },
   "BNB-USD": {
-   "en": "Binance announced a post-quantum security upgrade including cold-wallet migration and at least $10 million allocated for blockchain security work.",
-   "zh": "Binance 宣佈發佈抗量子升級方案，包括冷錢包遷移及至少 1,000 萬美元的區塊鏈安全投入。",
-   "date": "2026-12-05",
+   "en": "Binance transferred 248,600 bitcoin worth $11 billion to new wallets following AI-related security warnings, in a move reflecting heightened concerns about cryptographic vulnerabilities in the crypto industry.",
+   "zh": "Binance 在收到 AI 相關安全警告後，將價值 110 億美元的 248,600 枚比特幣轉移到新錢包，反映加密貨幣產業對密碼學漏洞的日益關注。",
+   "date": "2026-12-06",
    "kind": "market"
   },
   "BTC-USD": {
-   "en": "Bitcoin rebounded to $44,600 after OpenAI and Anthropic downplayed risks that artificial intelligence poses to cryptographic encryption securing digital wallets.",
-   "zh": "OpenAI 和 Anthropic 淡化人工智慧對加密錢包安全的威脅後，Bitcoin 反彈至 44,600 美元。",
-   "date": "2026-12-05",
+   "en": "Bitcoin fell below $50,000 for the first time in nearly three years, amid quantum security concerns and an AI stock selloff that triggered widespread liquidations across the crypto industry.",
+   "zh": "比特幣跌破 5 萬美元，創近三年新低，受量子安全疑慮和 AI 股票拋售影響，引發整個加密產業大規模清算。",
+   "date": "2026-12-04",
    "kind": "market"
   }
  }
