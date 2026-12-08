@@ -367,6 +367,15 @@ const PX=[], TS=[];
   }
   const f=214/PX[WEEKS-1]; for(let i=0;i<WEEKS;i++) PX[i]=+(PX[i]*f).toFixed(2);
 })();
+/* 線尾圓點與標籤:標籤放在圓點左側,兩個標籤太近時上下錯開,不重疊、不超出圖框 */
+function drawEndMarks(plot,ex,items){
+  [...plot.querySelectorAll('.endmk')].forEach(e=>e.remove());
+  const Hp=plot.clientHeight,Wp=plot.clientWidth,PH=24,GAP=4,list=items.filter(Boolean).sort((a,b)=>a.y-b.y);
+  list.forEach(o=>{const d=document.createElement('div');d.className='endmk dot';d.style.left=ex+'px';d.style.top=o.y+'px';d.style.background=o.c;d.style.boxShadow='0 0 0 3px '+o.c+'33';plot.appendChild(d);o.top=o.y-PH/2;});
+  for(let i=1;i<list.length;i++)list[i].top=Math.max(list[i].top,list[i-1].top+PH+GAP);
+  if(list.length&&list[list.length-1].top>Hp-PH){list[list.length-1].top=Hp-PH;for(let i=list.length-2;i>=0;i--)list[i].top=Math.min(list[i].top,list[i+1].top-PH-GAP);}
+  list.forEach(o=>{const t=document.createElement('div');t.className='endmk pill';t.textContent=o.t;t.style.background=o.c;t.style.right=(Wp-ex+10)+'px';t.style.top=Math.max(0,o.top)+'px';plot.appendChild(t);});
+}
 const DD=[],DEV=[],SCORE=[];
 for(let i=0;i<WEEKS;i++){let hi=PX[i];for(let j=Math.max(0,i-51);j<=i;j++)hi=Math.max(hi,PX[j]);DD.push((PX[i]/hi-1)*100);}
 for(let i=0;i<WEEKS;i++){let s=0,n=0;for(let j=Math.max(0,i-199);j<=i;j++){s+=PX[j];n++;}DEV.push((PX[i]/(s/n)-1)*100);}
@@ -560,13 +569,9 @@ function smooth13(arr){ const H=6, out=new Array(arr.length);
     const Hpx=plot.clientHeight,Wpx=plot.clientWidth;
     yT.forEach(p=>{const el=document.createElement('div');el.className='ylab l';el.style.top=(gyP(p)/VH*Hpx)+'px';el.textContent='$'+Math.round(p);plot.appendChild(el);});
     if(st.score){[{v:100},{v:0}].forEach(o=>{const el=document.createElement('div');el.className='ylab r';el.style.top=(gyS(o.v)/VH*Hpx)+'px';el.textContent=o.v;plot.appendChild(el);});}
-    [...plot.querySelectorAll('.endmk')].forEach(e=>e.remove());
-    {const L=s[N-1],ex=gx(N-1)/VW*Wpx,mkEnd=(y,c,txt,below)=>{
-        const d=document.createElement('div');d.className='endmk dot';d.style.left=ex+'px';d.style.top=y+'px';d.style.background=c;d.style.boxShadow='0 0 0 3px '+c+'33';plot.appendChild(d);
-        const t=document.createElement('div');t.className='endmk pill';t.textContent=txt;t.style.background=c;t.style.right=(Wpx-ex-6)+'px';
-        t.style.top=(below?(y+10<Hpx-24?y+10:y-30):(y-30>0?y-30:y+10))+'px';plot.appendChild(t);};
-      if(st.price)mkEnd(gyP(L.price)/VH*Hpx,'#3a3a3c','$'+Math.round(L.price).toLocaleString('en-US'),true);
-      if(st.score)mkEnd(gyS(smA[N-1])/VH*Hpx,st.scoreColor,String(L.score),false);}
+    drawEndMarks(plot,gx(N-1)/VW*Wpx,[
+      st.price&&{y:gyP(s[N-1].price)/VH*Hpx,c:'#3a3a3c',t:'$'+Math.round(s[N-1].price).toLocaleString('en-US')},
+      st.score&&{y:gyS(smA[N-1])/VH*Hpx,c:st.scoreColor,t:String(s[N-1].score)}]);
     const xrow=$('caXrow');xrow.innerHTML='';const oneYr=st.years===1;
     const marks=[];let mk=null;
     s.forEach((r,i)=>{const d=new Date(r.t);const key=oneYr?d.getFullYear()+'-'+d.getMonth():d.getFullYear();if(key!==mk){mk=key;marks.push({i,d});}});
@@ -637,13 +642,9 @@ function smooth13(arr){ const H=6, out=new Array(arr.length);
     if(isDD){[{v:0,t:'0%'},{v:mMax,t:'-'+mMax.toFixed(0)+'%'}].forEach(o=>addYL('l',gyM(o.v),o.t));}
     else{[mMax,0,mMin].forEach(v=>addYL('l',gyM(v),(v>0?'+':'')+v.toFixed(0)+'%'));}
     [{v:100},{v:0}].forEach(o=>addYL('r',gyS(o.v),o.v));
-    [...plot.querySelectorAll('.endmk')].forEach(e=>e.remove());
-    {const Wp=plot.clientWidth,Hp=plot.clientHeight,ex=gx(N-1)/VW*Wp,curV=raw[N-1],
-       mk=(y,c,txt,below)=>{const d=document.createElement('div');d.className='endmk dot';d.style.left=ex+'px';d.style.top=y+'px';d.style.background=c;d.style.boxShadow='0 0 0 3px '+c+'33';plot.appendChild(d);
-         const t=document.createElement('div');t.className='endmk pill';t.textContent=txt;t.style.background=c;t.style.right=(Wp-ex-6)+'px';
-         t.style.top=(below?(y+10<Hp-24?y+10:y-30):(y-30>0?y-30:y+10))+'px';plot.appendChild(t);};
-      mk(gyM(main[N-1])/VH*Hp,'#3a3a3c',(curV>0?'+':'')+curV.toFixed(0)+'%',true);
-      mk(gyS(scl[N-1])/VH*Hp,'#f08a24',String(Math.round(scl[N-1])),false);}
+    drawEndMarks(plot,gx(N-1)/VW*plot.clientWidth,[
+      {y:gyM(main[N-1])/VH*plot.clientHeight,c:'#3a3a3c',t:(raw[N-1]>0?'+':'')+raw[N-1].toFixed(0)+'%'},
+      {y:gyS(scl[N-1])/VH*plot.clientHeight,c:'#f08a24',t:String(Math.round(scl[N-1]))}]);
     const Wpx=plot.clientWidth,xrow=$('cbXrow');xrow.innerHTML='';const oneYr=st.years===1;
     const marks=[];let mk=null;
     tsl.forEach((t,i)=>{const d=new Date(t);const key=oneYr?d.getFullYear()+'-'+d.getMonth():d.getFullYear();if(key!==mk){mk=key;marks.push({i,d});}});
