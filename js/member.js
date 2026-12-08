@@ -61,8 +61,8 @@ document.getElementById('silverBeanWelcomeModal').addEventListener('click', func
 const MEMBER_STR = {
   zh: {
     titleUnlocked: 'Silver Bean 會員',
-    descUnlocked: '自選清單、配置設定、策略優化、每日推播——都已經解鎖了。',
-    unlockedSince: (date) => `解鎖於 ${date}`,
+    descUnlocked: '自選清單、配置設定、策略優化、推播已解鎖於：',
+    unlockedSince: (date) => `${date}`,
     titleLocked: '尚未解鎖',
     descLocked: '加入主畫面，免費成為 Silver Bean 會員，解鎖自選清單、配置設定、策略優化、每日推播。',
     unlockBtn: '立即加入',
@@ -71,8 +71,8 @@ const MEMBER_STR = {
   },
   en: {
     titleUnlocked: 'Silver Bean Member',
-    descUnlocked: 'Watchlist, allocation settings, strategy optimization, and daily alerts — all unlocked.',
-    unlockedSince: (date) => `Member since ${date}`,
+    descUnlocked: 'Watchlist, allocation settings, strategy optimization, and alerts unlocked on:',
+    unlockedSince: (date) => `${date}`,
     titleLocked: 'Not unlocked yet',
     descLocked: 'Add to Home Screen to become a Silver Bean member for free — unlock the watchlist, allocation settings, strategy optimization, and daily alerts.',
     unlockBtn: 'Join Now',
@@ -97,7 +97,7 @@ function memberApplyLang() {
   const triggerBtn = document.getElementById('memberTriggerBtn');
 
   if (titleEl) titleEl.textContent = unlocked ? S.titleUnlocked : S.titleLocked;
-  if (descEl) descEl.textContent = unlocked ? S.descUnlocked : S.descLocked;
+  if (descEl) { descEl.textContent = unlocked ? S.descUnlocked : S.descLocked; descEl.style.textAlign = 'center'; descEl.style.textWrap = 'balance'; }
 
   if (unlocked) {
     if (statusEl) statusEl.style.display = 'block';
@@ -105,6 +105,7 @@ function memberApplyLang() {
       let dateStr = '';
       try { dateStr = localStorage.getItem(SILVERBEAN_UNLOCK_KEY) || ''; } catch(e) {}
       unlockDateEl.textContent = dateStr ? S.unlockedSince(dateStr) : '';
+      unlockDateEl.style.textAlign = 'center';
     }
     if (unlockBtn) unlockBtn.style.display = 'none';
     if (iconImg) iconImg.style.display = 'inline-block';
