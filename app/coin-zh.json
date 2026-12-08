@@ -1,0 +1,23 @@
+{
+  "id": "/zh/asset/coin.html",
+  "name": "COIN",
+  "short_name": "COIN",
+  "lang": "zh-Hant",
+  "start_url": "/zh/asset/coin.html",
+  "scope": "/zh/asset/coin.html",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#c8813a",
+  "icons": [
+    {
+      "src": "/app/coin.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/coin-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
