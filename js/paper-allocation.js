@@ -97,6 +97,7 @@ function paShareMaps() {
   return { base, tilt };
 }
 // 勾選/取消「套用系統比例」。取消勾選時 paCurrentMap(最後一次手動設定)原封不動,直接恢復
+function paToggleInfo(id) { const e = document.getElementById(id); if (e) e.style.display = e.style.display === 'none' ? '' : 'none'; }
 function paToggleUseSystem(on) {
   if (!paHoldings.length) { const c = $('paUseSystem'); if (c) c.checked = paUseSystem; return; }
   paUseSystem = !!on;

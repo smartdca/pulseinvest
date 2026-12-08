@@ -422,7 +422,7 @@ function removeFromWatchlist(ticker) {
 
 // ── 股價即時跳動 ──
 // 每 60 秒背景更新一次價格數字與股數,不重畫整頁;頁面在背景或不在自選清單時不打 API。
-// 只讀 basic.price,不呼叫 dcaCountHint,不計入 DCA Score 計算次數,分數維持每天算一次。
+// 走 ticker-score?mode=quote(月台看板同一條,全站共用 60 秒快取,只打報價不算分數),不呼叫 dcaCountHint,不計入 DCA Score 計算次數,分數維持每天算一次。
 async function wlLivePriceTick() {
   if (document.hidden || !paHoldings.length) return;
   const list = $('wlList');
@@ -430,9 +430,9 @@ async function wlLivePriceTick() {
   const zh = currentLang === 'zh';
   await Promise.all(paHoldings.map(async h => {
     try {
-      const r = await fetch(`${TICKER_SCORE_API}?ticker=${encodeURIComponent(h.ticker)}&full=1&nm=${getAgeCaps().normalMax}`);
+      const r = await fetch(`${TICKER_SCORE_API}?mode=quote&ticker=${encodeURIComponent(h.ticker)}`);
       const j = await r.json();
-      const p = j && j.basic ? parseFloat(j.basic.price) : 0;
+      const p = j ? parseFloat(j.price) : 0;
       if (!(p > 0)) return;
       h.price = p;
       const el = $(`pa-price-${h.ticker}`);
