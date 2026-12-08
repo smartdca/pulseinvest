@@ -65,7 +65,7 @@ function openBaselineSheet(fromAccount) {
   if (budgetEl) budgetEl.value = (storedB.original && storedB.original !== PA_INTERNAL_BUDGET) ? Math.round(storedB.original) : '';
   // round32新增:「同時套用到虛擬帳戶」勾選項——只有已經開過帳戶的人才看得到;
   // 從帳戶的「調整策略」按鈕進來的話預設幫他打勾(反正還有二次確認擋著,不會誤觸真的套用)。
-  const hasAccount = !!acctLoad();
+  const hasAccount = false; // 虛擬帳戶入口已取消,勾選項不再顯示
   const applyRow = $('bpAcctApplyRow');
   if (applyRow) applyRow.style.display = hasAccount ? 'flex' : 'none';
   const applyChk = $('bpAcctApplyChk');
@@ -272,6 +272,8 @@ function bpOnConfirm() {
   const map = {};
   bpRows.forEach(r => { map[r.ticker] = r.current; });
   paSaveBaselinePct(map);
+  paUseSystem = false;   // 在設定畫面明確設了比例 = 手動設定,取消「套用系統比例」
+  try { localStorage.setItem('pi_use_system_baseline', '0'); } catch(e) {}
   bpOnBudgetChange();
   try { localStorage.setItem('pi_setup_done', '1'); } catch(e) {}
   paManualOverride = null;

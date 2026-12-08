@@ -32,6 +32,10 @@ function pcarOnScroll() {
 function pcarShowDetailForSlide(idx) {
   const wlListEl = $('wlList');
   const acctDetailEl = $('pcarAcctDetail');
+  const sysRowEl = $('paSysRow');
+  if (sysRowEl) sysRowEl.style.display = idx === 2 ? 'none' : '';
+  const noteEl = $('wlCalcNote');
+  if (noteEl) noteEl.style.display = idx === 2 ? 'none' : '';
   if (idx === 2) {
     if (wlListEl) wlListEl.style.display = 'none';
     if (acctDetailEl) acctDetailEl.style.display = 'block';
@@ -82,7 +86,7 @@ function pcarMiniListHtml(rows /* [{ticker,score,amt}] */, zh) {
 // 第三張(虛擬帳戶)整個隱藏,不用反灰——反灰會讓人以為點了會有反應,其實沒帳戶點進去是空的。
 // 用acctLoad()(純檢查,不會像acctEnsureInit()一樣自動幫你開一個)判斷帳戶存不存在。
 function pcarUpdateAcctVisibility() {
-  const hasAccount = !!acctLoad();
+  const hasAccount = false; // 虛擬帳戶入口已取消:第三張一律隱藏(帳戶頁與資料都保留)
   const slide = $('pcarSlideAcct');
   const dot = $('pcarDotAcct');
   if (slide) slide.style.display = hasAccount ? '' : 'none';
@@ -108,30 +112,21 @@ function renderPortfolioCarousel() {
   const zh = currentLang === 'zh';
   pcarPlayNudgeOnce();
 
-  // ── Slide 1: 手動設定 —— 直接讀paHoldings/paLastAlloc,跟自選清單本來的資料同一份 ──
+  // ── Slide 1 / 2:兩張共用同一組基準比例。手動設定 = 照比例;AI = 同一組比例再乘各檔倍數 ──
+  const legendHtml = (pctMap) => paHoldings.map((h,i) => `
+      <div class="pcar-legend-row"><span class="pcar-legend-dot" style="background:${PA_COLORS[i%PA_COLORS.length]}"></span><span class="pcar-legend-t">${h.ticker}</span><span class="pcar-legend-p">${(pctMap[h.ticker]||0).toFixed(0)}%</span></div>`).join('');
   if (paHoldings.length) {
-    const total1 = paHoldings.reduce((s,h) => s + (paLastAlloc[h.ticker]||0), 0) || 1;
-    const entries1 = paHoldings.map((h,i) => ({ color: PA_COLORS[i%PA_COLORS.length], pct: (paLastAlloc[h.ticker]||0)/total1*100 }));
-    pcarDrawMiniDonut('pcarDonutManual', entries1);
+    const sm = paShareMaps();
+    pcarDrawMiniDonut('pcarDonutManual', paHoldings.map((h,i) => ({ color: PA_COLORS[i%PA_COLORS.length], pct: sm.base[h.ticker] || 0 })));
     $('pcarManualCount').textContent = paHoldings.length;
-    $('pcarLegendManual').innerHTML = paHoldings.map((h,i) => `
-      <div class="pcar-legend-row"><span class="pcar-legend-dot" style="background:${PA_COLORS[i%PA_COLORS.length]}"></span><span class="pcar-legend-t">${h.ticker}</span><span class="pcar-legend-p">${((paLastAlloc[h.ticker]||0)/total1*100).toFixed(0)}%</span></div>`).join('');
+    $('pcarLegendManual').innerHTML = legendHtml(sm.base);
+    pcarDrawMiniDonut('pcarDonutAI', paHoldings.map((h,i) => ({ color: PA_COLORS[i%PA_COLORS.length], pct: sm.tilt[h.ticker] || 0 })));
+    $('pcarAICount').textContent = paHoldings.length;
+    $('pcarLegendAI').innerHTML = legendHtml(sm.tilt);
   } else {
     pcarDrawMiniDonut('pcarDonutManual', []);
     $('pcarManualCount').textContent = '0';
     $('pcarLegendManual').innerHTML = '';
-  }
-
-  // ── Slide 2: AI建議 —— 針對同一批資產,即時算一次calcBaselineWeights(),純顯示、不能編輯 ──
-  if (paHoldings.length) {
-    const aiWeights = calcBaselineWeights(paHoldings.map(h => ({ ticker: h.ticker, vol: h.vol, dev: h.currentDeviation })), getAgeBand());
-    const refBudget = paOriginalBudget > 0 ? paOriginalBudget : 0;
-    const entries2 = paHoldings.map((h,i) => ({ color: PA_COLORS[i%PA_COLORS.length], pct: aiWeights[h.ticker] || 0 }));
-    pcarDrawMiniDonut('pcarDonutAI', entries2);
-    $('pcarAICount').textContent = paHoldings.length;
-    $('pcarLegendAI').innerHTML = paHoldings.map((h,i) => `
-      <div class="pcar-legend-row"><span class="pcar-legend-dot" style="background:${PA_COLORS[i%PA_COLORS.length]}"></span><span class="pcar-legend-t">${h.ticker}</span><span class="pcar-legend-p">${(aiWeights[h.ticker]||0).toFixed(0)}%</span></div>`).join('');
-  } else {
     pcarDrawMiniDonut('pcarDonutAI', []);
     $('pcarAICount').textContent = '0';
     $('pcarLegendAI').innerHTML = '';

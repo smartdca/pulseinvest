@@ -30,12 +30,12 @@ memberEnsureUnlockDateRecorded();
 const WELCOME_STR = {
   zh: {
     title: '恭喜，你是 Silver Bean 會員了！',
-    desc: '自選清單、虛擬帳戶、配置設定、每日精選推播——現在都能使用了。',
+    desc: '自選清單、配置設定、策略優化、每日推播——都已經解鎖了。',
     start: '開始使用',
   },
   en: {
     title: "You're a Silver Bean Member!",
-    desc: 'Watchlist, virtual account, allocation settings, and daily top-pick alerts — all unlocked now.',
+    desc: 'Watchlist, allocation settings, strategy optimization, and daily alerts — all unlocked.',
     start: 'Get Started',
   },
 };
@@ -61,20 +61,20 @@ document.getElementById('silverBeanWelcomeModal').addEventListener('click', func
 const MEMBER_STR = {
   zh: {
     titleUnlocked: 'Silver Bean 會員',
-    descUnlocked: '自選清單、虛擬帳戶、配置設定、每日精選推播——都已經解鎖了。',
+    descUnlocked: '自選清單、配置設定、策略優化、每日推播——都已經解鎖了。',
     unlockedSince: (date) => `解鎖於 ${date}`,
     titleLocked: '尚未解鎖',
-    descLocked: '加入主畫面，免費成為 Silver Bean 會員，解鎖自選清單、虛擬帳戶、每日精選推播。',
+    descLocked: '加入主畫面，免費成為 Silver Bean 會員，解鎖自選清單、配置設定、策略優化、每日推播。',
     unlockBtn: '立即加入',
     close: '關閉',
     triggerLabel: '會員身份',
   },
   en: {
     titleUnlocked: 'Silver Bean Member',
-    descUnlocked: 'Watchlist, virtual account, allocation settings, and daily top-pick alerts — all unlocked.',
+    descUnlocked: 'Watchlist, allocation settings, strategy optimization, and daily alerts — all unlocked.',
     unlockedSince: (date) => `Member since ${date}`,
     titleLocked: 'Not unlocked yet',
-    descLocked: 'Add to Home Screen to become a Silver Bean member for free — unlock watchlist, virtual account, and daily top-pick alerts.',
+    descLocked: 'Add to Home Screen to become a Silver Bean member for free — unlock the watchlist, allocation settings, strategy optimization, and daily alerts.',
     unlockBtn: 'Join Now',
     close: 'Close',
     triggerLabel: 'Membership',

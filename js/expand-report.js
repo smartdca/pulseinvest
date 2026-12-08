@@ -39,6 +39,12 @@ async function renderExpandedReport(ticker, containerId) {
     const liveData = (typeof wlCache !== 'undefined' && wlCache[ticker] && wlCache[ticker].data) ? wlCache[ticker].data.data : null;
     data.livePrice = (liveData && liveData.price) ? Number(liveData.price) : null;
     data.liveCurrency = (liveData && liveData.currency) || 'USD';
+    // 圖尾要跟上方大字同一個數字:週序列最後一點是上一個結算週,換成即時價格與即時分數
+    {const n = data.series.length, lastPt = data.series[n - 1];
+     if (data.livePrice) data.series[n - 1] = Object.assign({}, lastPt, { price: +data.livePrice.toFixed(2) });
+     const ph = (typeof paHoldings !== 'undefined' && Array.isArray(paHoldings)) ? paHoldings.find(h => h && h.ticker === ticker && !h.fetchFailed && h.score > 0) : null;
+     data.liveScore = ph ? Math.round(ph.score) : null;
+     if (data.liveScore != null) data.series[n - 1] = Object.assign({}, data.series[n - 1], { score: data.liveScore });}
     container.innerHTML = erBuildHTML(ticker, data, stats, zh);
     const redraw = () => {
       erDrawOverlayChart(data.series, `er-overlay-${ticker}`);
@@ -214,6 +220,35 @@ function erPlaceLabels(plotEl, items) {
     el.style.top = it.top + 'px';
     if (it.color) el.style.color = it.color;
     plotEl.appendChild(el);
+  });
+}
+
+// ── 線尾標籤:圓點在最後一點,標籤放在圓點左側;兩個標籤太近就上下錯開,不重疊、不超出圖框 ──
+// 樣式全用行內設定,不動 main.css。
+function erEndMarks(plot, ex, items) {
+  plot.querySelectorAll('.er-endmk').forEach(e => e.remove());
+  const Hp = plot.clientHeight, Wp = plot.clientWidth, PH = 22, GAP = 4;
+  const list = items.filter(Boolean).sort((a, b) => a.y - b.y);
+  list.forEach(o => {
+    if (o.dot !== false) {
+      const d = document.createElement('div');
+      d.className = 'er-endmk';
+      d.style.cssText = `position:absolute;left:${ex}px;top:${o.y}px;width:9px;height:9px;border-radius:50%;background:${o.c};border:2px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 0 3px ${o.c}33;pointer-events:none;`;
+      plot.appendChild(d);
+    }
+    o.top = o.y - PH / 2;
+  });
+  for (let i = 1; i < list.length; i++) list[i].top = Math.max(list[i].top, list[i - 1].top + PH + GAP);
+  if (list.length && list[list.length - 1].top > Hp - PH) {
+    list[list.length - 1].top = Hp - PH;
+    for (let i = list.length - 2; i >= 0; i--) list[i].top = Math.min(list[i].top, list[i + 1].top - PH - GAP);
+  }
+  list.forEach(o => {
+    const t = document.createElement('div');
+    t.className = 'er-endmk';
+    t.textContent = o.t;
+    t.style.cssText = `position:absolute;right:${Wp - ex + 10}px;top:${Math.max(0, o.top)}px;background:${o.c};color:#fff;font-size:11px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none;`;
+    plot.appendChild(t);
   });
 }
 
@@ -478,6 +513,7 @@ function erDrawOverlayChart(series, svgId) {
     const s = scores.slice(Math.max(0, i - H), Math.min(scores.length, i + H + 1));
     return s.reduce((a, b) => a + b, 0) / s.length;
   });
+  smooth[N - 1] = scores[N - 1];   // 線尾對齊最新分數,不被平滑拉走
   const prices = series.map(d => d.price);
   const pMin = Math.min(...prices), pMax = Math.max(...prices);
 
@@ -509,6 +545,10 @@ function erDrawOverlayChart(series, svgId) {
   [pMin, Math.sqrt(pMin * pMax), pMax].forEach(p => labels.push({ side: 'right', text: '$' + Math.round(p), top: PADT + gyP(p) }));
   erPlaceLabels(plot, labels);
   if (xrow) erPlaceXLabels(xrow, ticks, PADL);
+  erEndMarks(plot, PADL + gx(N - 1), [
+    { y: PADT + gyP(series[N - 1].price), c: '#3a3a3c', t: '$' + Math.round(series[N - 1].price).toLocaleString('en-US') },
+    { y: PADT + gyS(smooth[N - 1]), c: '#c8813a', t: String(Math.round(scores[N - 1])) },
+  ]);
 
   const zhS = typeof currentLang !== 'undefined' ? currentLang === 'zh' : true;
   erAttachScrub(plot, { N, cw, ch, PADL, PADT, info: i => ({

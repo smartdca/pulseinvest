@@ -168,6 +168,9 @@ function handleRefreshWL() {
 let paHoldings = [];        // [{ticker, score, mult, badge, marketState, triggered, vol, rsiPct, drawdown, vix, blackSwan, fetchFailed}]
 let paManualOverride = null; // {ticker, amount}
 let paBaselineSource = 'current'; // 'current' | 'suggested'
+// 勾選「套用系統比例」時,兩邊(手動設定/AI)共用的比例改用系統算的;取消勾選就回到最後一次手動設定(paCurrentMap 一直留在 localStorage,沒被覆蓋)
+let paUseSystem = false;
+try { paUseSystem = localStorage.getItem('pi_use_system_baseline') === '1'; } catch(e) {}
 let paChosenMap = {};
 let paSuggestedMap = {};
 let paCurrentMap = {};
@@ -265,7 +268,11 @@ async function renderWatchlist(forceRefresh) {
       </div>
       <div class="wl-spark" id="pa-spark-${item.ticker}"></div>
       <div class="pa-alloc-row">
-        <span class="pa-alloc-amt" id="pa-amt-${item.ticker}">$0</span>
+        <div class="pa-alloc-main">
+          <span class="pa-alloc-amt" id="pa-amt-${item.ticker}">$0</span>
+          <div class="pa-qty" id="pa-qty-${item.ticker}" style="display:none;" onclick="event.stopPropagation();paCopyQty('${item.ticker}')"></div>
+          <div class="pa-mult" id="pa-mult-${item.ticker}" style="display:none;"></div>
+        </div>
         <span class="pa-alloc-pct" id="pa-pct-${item.ticker}">0%</span>
       </div>
       <div class="pa-slider-row">
@@ -298,6 +305,7 @@ async function renderWatchlist(forceRefresh) {
       h.triggered = result.triggered;
       h.marketState = result.marketState;
       h.vol = data.history && data.history.length >= 20 ? calcAnnualVol(data.history) : 0.3;
+      h.price = parseFloat(data.price) > 0 ? parseFloat(data.price) : null;   // 換算股數用
       // round14新增:補存陪審團組合模式要用的原始指標——RSI用百分位(0-100,跟單一資產navigateToJury格式一致)、
       // drawdown用原始%、vix用result算好的值(跟fetchWLData拿到的是同一份market-wide VIX)、blackSwan沿用既有isBlackSwan()判定結果
       h.rsiPct = Math.round((result.prsi || 0) * 100);
@@ -372,7 +380,7 @@ async function renderWatchlist(forceRefresh) {
     $('paPillCard').style.display = 'none';
     paBaselineSource = 'current';
   }
-  paChosenMap = paBaselineSource === 'suggested' ? paSuggestedMap : paCurrentMap;
+  paChosenMap = paUseSystem ? paSuggestedMap : paCurrentMap;
 
   // ── Budget ──
   const budgetStore = paGetBudget();
@@ -410,3 +418,34 @@ function removeFromWatchlist(ticker) {
   }
   renderWatchlist();
 }
+
+
+// ── 股價即時跳動 ──
+// 每 60 秒背景更新一次價格數字與股數,不重畫整頁;頁面在背景或不在自選清單時不打 API。
+// 只讀 basic.price,不呼叫 dcaCountHint,不計入 DCA Score 計算次數,分數維持每天算一次。
+async function wlLivePriceTick() {
+  if (document.hidden || !paHoldings.length) return;
+  const list = $('wlList');
+  if (!list || list.offsetParent === null) return;
+  const zh = currentLang === 'zh';
+  await Promise.all(paHoldings.map(async h => {
+    try {
+      const r = await fetch(`${TICKER_SCORE_API}?ticker=${encodeURIComponent(h.ticker)}&full=1&nm=${getAgeCaps().normalMax}`);
+      const j = await r.json();
+      const p = j && j.basic ? parseFloat(j.basic.price) : 0;
+      if (!(p > 0)) return;
+      h.price = p;
+      const el = $(`pa-price-${h.ticker}`);
+      if (el) {
+        const cur = el.dataset.currency || 'USD';
+        el.textContent = el.dataset.orig = `${p.toFixed(2)} ${cur}`;
+      }
+      const q = $(`pa-qty-${h.ticker}`);
+      if (q && q.dataset.amt) {
+        const base = q.dataset.base === '' ? null : parseFloat(q.dataset.base);
+        paUpdateCardNumbers(h.ticker, parseFloat(q.dataset.amt), base);
+      }
+    } catch (e) {}
+  }));
+}
+setInterval(wlLivePriceTick, 60000);

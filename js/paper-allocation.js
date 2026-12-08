@@ -28,6 +28,85 @@ function paMergedCurrentBaseline(tickers) {
   return merged;
 }
 
+// ── 股數換算與卡片數字(手動設定、AI 兩邊共用) ──
+function paIsCrypto(ticker) { return /-USD$/i.test(ticker || ''); }
+function paQtyPlain(q) {
+  if (!(q > 0)) return '';
+  const dp = q >= 1 ? 4 : Math.min(8, Math.max(4, 3 - Math.floor(Math.log10(q))));
+  return q.toFixed(dp);
+}
+function paUnitLabel(ticker, zh) {
+  if (paIsCrypto(ticker)) return zh ? '枚' : 'units';
+  return zh ? '股' : 'shares';
+}
+// 把這張卡片的「股數」「倍數算式」更新成最新金額。
+// amt = 這張卡片大字的金額;baseAmt = 乘倍數之前的基準金額(只有 AI 模式才顯示算式)
+function paUpdateCardNumbers(ticker, amt, baseAmt) {
+  const zh = currentLang === 'zh';
+  const h = paHoldings.find(x => x.ticker === ticker);
+  const qtyEl = $(`pa-qty-${ticker}`);
+  if (qtyEl) {
+    const q = (h && h.price && amt > 0) ? amt / h.price : 0;
+    const plain = paQtyPlain(q);
+    qtyEl.dataset.amt = amt; qtyEl.dataset.base = baseAmt == null ? '' : baseAmt;
+    if (plain) {
+      qtyEl.dataset.plain = plain;
+      qtyEl.textContent = '≈ ' + plain + ' ' + paUnitLabel(ticker, zh);
+      qtyEl.style.display = '';
+    } else {
+      qtyEl.dataset.plain = '';
+      qtyEl.style.display = 'none';
+    }
+  }
+  const multEl = $(`pa-mult-${ticker}`);
+  if (multEl) {
+    if (paViewMode === 'ai' && h && baseAmt != null && amt > 0) {
+      const m = Math.round((h.mult || 1) * 100) / 100;
+      multEl.textContent = zh
+        ? `基準 $${baseAmt.toLocaleString()} × 對應倍數 ${m}`
+        : `Base $${baseAmt.toLocaleString()} × multiplier ${m}x`;
+      multEl.style.display = '';
+    } else {
+      multEl.style.display = 'none';
+    }
+  }
+}
+function paCopyQty(ticker) {
+  const el = $(`pa-qty-${ticker}`);
+  if (!el || !el.dataset.plain) return;
+  const plain = el.dataset.plain, zh = currentLang === 'zh', orig = el.textContent;
+  const done = () => { el.textContent = zh ? '已複製 ✓' : 'Copied ✓'; setTimeout(() => { el.textContent = orig; }, 1200); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(plain).then(done, done); return; }
+  } catch(e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = plain; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  } catch(e) {}
+  done();
+}
+// 兩邊共用同一組基準比例(%,加總 100):手動設定照比例投入;AI 同一組比例再乘各檔倍數
+function paShareMaps() {
+  const base = {}, tilt = {};
+  const rawSum = paHoldings.reduce((s, h) => s + (paChosenMap[h.ticker] || 0), 0);
+  const scale = rawSum > 0 ? 100 / rawSum : 0;
+  paHoldings.forEach(h => { base[h.ticker] = (paChosenMap[h.ticker] || 0) * scale; });
+  const tSum = paHoldings.reduce((s, h) => s + base[h.ticker] * (h.mult || 1), 0);
+  paHoldings.forEach(h => { tilt[h.ticker] = tSum > 0 ? base[h.ticker] * (h.mult || 1) / tSum * 100 : 0; });
+  return { base, tilt };
+}
+// 勾選/取消「套用系統比例」。取消勾選時 paCurrentMap(最後一次手動設定)原封不動,直接恢復
+function paToggleUseSystem(on) {
+  if (!paHoldings.length) { const c = $('paUseSystem'); if (c) c.checked = paUseSystem; return; }
+  paUseSystem = !!on;
+  try { localStorage.setItem('pi_use_system_baseline', paUseSystem ? '1' : '0'); } catch(e) {}
+  paChosenMap = paUseSystem ? paSuggestedMap : paCurrentMap;
+  paManualOverride = null;
+  const pill = $('paPillCard'); if (pill && paUseSystem) pill.style.display = 'none';
+  paRenderAllocation(null);
+}
+
 function paTiltedAllocation(holdings, baselineMap, totalBudget, manualOverride) {
   // holdings: [{ticker, mult}]
   // NOTE: caller (paRenderAllocation) only calls this once the baseline %
@@ -95,9 +174,9 @@ function paRenderAllocation(draggingTicker) {
   const zh = currentLang === 'zh';
   // Each tile is a self-contained scenario: its own $ total AND its own
   // % split. Selecting one never writes into the others.
-  const calcMap = paViewMode === 'ai' ? paSuggestedMap : paChosenMap;
-  const actualBudget = paViewMode === 'ai' ? paPlanTotal(paSuggestedMap) : paOriginalBudget;
-  const planTotal = paPlanTotal(paSuggestedMap);
+  const calcMap = paChosenMap;   // 兩邊共用同一組比例
+  const actualBudget = paViewMode === 'ai' ? paPlanTotal(paChosenMap) : paOriginalBudget;
+  const planTotal = paPlanTotal(paChosenMap);
 
   // ── Two tiles ── (independent of allocation state below)
   const budgetEl = $('paTileBudgetVal');
@@ -152,6 +231,7 @@ function paRenderAllocation(draggingTicker) {
       const pctEl = $(`pa-pct-${h.ticker}`);
       if (amtEl) amtEl.textContent = '—';
       if (pctEl) pctEl.textContent = '—';
+      paUpdateCardNumbers(h.ticker, 0, 0);
       const slider = $(`pa-slider-${h.ticker}`);
       if (slider) slider.disabled = true;
     });
@@ -238,39 +318,28 @@ function paRenderAllocation(draggingTicker) {
     </div>`).join('');
 
   // ── Per-card amounts & sliders ──
-  const ageCaps = getAgeCaps();
+  // 滑桿永遠是「基準比例」(兩邊共用同一組);AI 模式的金額 = 預算 × 基準比例 × 該檔倍數。
+  const sysChk = $('paUseSystem');
+  if (sysChk) sysChk.checked = paUseSystem;
+  const sysHint = $('paUseSystemHint');
+  if (sysHint) sysHint.style.display = paUseSystem ? '' : 'none';
+  const shares = paShareMaps();
   paHoldings.forEach((h, i) => {
     const amt = Math.round(alloc[h.ticker] || 0);
-    const pct = finalPct[h.ticker] || 0;
-    let minPctForSlider, maxPctForSlider;
-    if (paViewMode === 'budget') {
-      // The slider IS the baseline here — a shortcut for editing it
-      // directly instead of round-tripping through the setup sheet — so
-      // the multiplier bound (meant for short-term tilting around an
-      // already-set baseline) doesn't apply. Just 0–100%.
-      minPctForSlider = 0;
-      maxPctForSlider = 100;
-    } else {
-      // Bound the slider by this asset's own baseline % × the DCA
-      // multiplier system's floor/ceiling — not a flat % of total budget.
-      const basePct = calcMap[h.ticker] || 0;
-      const isBS = h.marketState === 'Black Swan';
-      const multMin = isBS ? 0.5 : 1.0;
-      const multMax = isBS ? ageCaps.bsMax : ageCaps.normalMax;
-      minPctForSlider = Math.round(basePct * multMin * 10) / 10;
-      maxPctForSlider = Math.max(minPctForSlider, Math.round(basePct * multMax * 10) / 10);
-    }
+    const basePct = shares.base[h.ticker] || 0;
+    const baseAmt = Math.round(paOriginalBudget * basePct / 100);
     const amtEl = $(`pa-amt-${h.ticker}`);
     const pctEl = $(`pa-pct-${h.ticker}`);
     if (amtEl) amtEl.textContent = '$' + amt.toLocaleString();
-    if (pctEl) pctEl.innerHTML = pct.toFixed(1) + '%' + (paViewMode !== 'budget' && paManualOverride && paManualOverride.ticker === h.ticker ? `<span class="pa-pct-tag">${zh?'已調整':'Adjusted'}</span>` : '');
+    if (pctEl) pctEl.textContent = basePct.toFixed(1) + '%';
+    paUpdateCardNumbers(h.ticker, amt, baseAmt);
     const slider = $(`pa-slider-${h.ticker}`);
     if (slider) {
-      slider.disabled = (paViewMode === 'ai');
-      slider.min = minPctForSlider;
-      slider.max = maxPctForSlider;
+      slider.disabled = paUseSystem;
+      slider.min = 0;
+      slider.max = 100;
       slider.step = 0.1;
-      if (h.ticker !== draggingTicker) slider.value = Math.min(maxPctForSlider, Math.max(minPctForSlider, pct));
+      if (h.ticker !== draggingTicker) slider.value = Math.min(100, Math.max(0, basePct));
     }
   });
 
@@ -279,23 +348,22 @@ function paRenderAllocation(draggingTicker) {
 }
 
 function paGetActiveBudget() {
-  return paViewMode === 'ai' ? paPlanTotal(paSuggestedMap) : paOriginalBudget;
+  return paViewMode === 'ai' ? paPlanTotal(paChosenMap) : paOriginalBudget;
 }
 
 // Lightweight update during slider drag — only touches this card, skips
 // donut/legend/other-card redraw so dragging stays smooth on mobile.
 function paOnSliderInput(ticker, value) {
-  const zh = currentLang === 'zh';
   const pct = parseFloat(value) || 0;
-  const activeBudget = paGetActiveBudget();
-  const amt = Math.round((pct / 100) * activeBudget);
-  // Live preview while dragging only ever touches this one card — full
-  // redistribution across other cards happens on release (paOnSliderChange),
-  // so dragging stays smooth.
+  const h = paHoldings.find(x => x.ticker === ticker);
+  const baseAmt = Math.round((pct / 100) * paOriginalBudget);
+  const amt = paViewMode === 'ai' ? Math.round(baseAmt * ((h && h.mult) || 1)) : baseAmt;
+  // 拖動中只更新這一張卡片;其他卡片、甜甜圈等放開後(paOnSliderChange)才整體重算
   const amtEl = $(`pa-amt-${ticker}`);
   if (amtEl) amtEl.textContent = '$' + amt.toLocaleString();
   const pctEl = $(`pa-pct-${ticker}`);
-  if (pctEl) pctEl.innerHTML = pct.toFixed(1) + '%' + (paViewMode !== 'budget' ? `<span class="pa-pct-tag">${zh?'已調整':'Adjusted'}</span>` : '');
+  if (pctEl) pctEl.textContent = pct.toFixed(1) + '%';
+  paUpdateCardNumbers(ticker, amt, baseAmt);
 }
 
 // Tap-to-adjust: nudges the slider by a fixed step (in percentage points).
@@ -342,20 +410,14 @@ function paRedistributeBaselineOnDrag(draggedTicker, newPct) {
 }
 
 function paOnSliderChange(ticker, value) {
+  if (paUseSystem) return;   // 套用系統比例時比例由系統決定,滑桿鎖住
   const pct = parseFloat(value) || 0;
-  if (paViewMode === 'budget') {
-    const newMap = paRedistributeBaselineOnDrag(ticker, pct);
-    paCurrentMap = newMap;
-    paChosenMap = newMap;
-    paSaveBaselinePct(newMap);
-    try { localStorage.setItem('pi_setup_done', '1'); } catch(e) {}
-    paManualOverride = null;
-    paRenderAllocation(ticker);
-    return;
-  }
-  const activeBudget = paGetActiveBudget();
-  const amt = Math.round((pct / 100) * activeBudget);
-  paManualOverride = { ticker, amount: amt };
+  const newMap = paRedistributeBaselineOnDrag(ticker, pct);
+  paCurrentMap = newMap;
+  paChosenMap = newMap;
+  paSaveBaselinePct(newMap);
+  try { localStorage.setItem('pi_setup_done', '1'); } catch(e) {}
+  paManualOverride = null;
   paRenderAllocation(ticker);
 }
 function paEditOriginalBudget() {
@@ -376,11 +438,6 @@ function paSelectPill(which) {
   paBaselineSource = which;
   $('paPillCurrent').classList.toggle('active', which === 'current');
   $('paPillSuggested').classList.toggle('active', which === 'suggested');
-  paChosenMap = which === 'suggested' ? paSuggestedMap : paCurrentMap;
-  if (which === 'suggested') {
-    paSaveBaselinePct(paSuggestedMap);
-    $('paPillCard').style.display = 'none';
-  }
-  paManualOverride = null;
-  paRenderAllocation(null);
+  if (which === 'suggested') { paToggleUseSystem(true); $('paPillCard').style.display = 'none'; return; }
+  paToggleUseSystem(false);
 }
