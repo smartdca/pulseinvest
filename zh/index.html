@@ -217,9 +217,9 @@
 <!-- System font stack: no external font loading needed -->
 <!-- 樣式已搬至 css/main.css(2026-07-24 瘦身①)。此 <link> 必須留在原位:
      head 內、</head> 之前。改用 defer/往下移都會造成遮罩閃動。 -->
-<link rel="stylesheet" href="/css/main.css?v=76">
+<link rel="stylesheet" href="/css/main.css?v=77">
 <!-- 桌機響應式排版(≥960px 生效;手機切「電腦版網站」也能觸發),手機不受影響。必須排在 main.css 之後以覆蓋。 -->
-<link rel="stylesheet" href="/css/web.css?v=76">
+<link rel="stylesheet" href="/css/web.css?v=77">
 <!-- 回測圖表 hover/觸控準星(2026-08-25新增):手機(觸控拖曳)、桌機(滑鼠移過)都要用,
      不屬於 main.css(手機基準)也不屬於 web.css(嚴格桌機限定,見該檔案開頭宣告的契約),
      獨立寫一段全域樣式,兩邊裝置共用同一套視覺/定位機制,只有JS觸發條件不同。 -->
@@ -251,9 +251,9 @@
 #btBoot.off{opacity:0;transition:opacity .28s ease;pointer-events:none;}
 #btBoot .btboot-msg{font-size:14px;color:#a5a29a;font-weight:600;letter-spacing:.3px;}
 </style>
-<script src="/js/score-count.js?v=76"></script>
-<script src="/js/tutorial-bean.js?v=76" defer></script>
-<script src="/js/install-modal.js?v=76"></script>
+<script src="/js/score-count.js?v=77"></script>
+<script src="/js/tutorial-bean.js?v=77" defer></script>
+<script src="/js/install-modal.js?v=77"></script>
 </head>
 <body>
 <!-- ══ 載入罩:網址形如 /?ticker=AAPL#backtest 時鋪上 ══
@@ -1167,7 +1167,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
           <div class="pcar-donut-wrap" id="pcarDonutAI"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarAICount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings2">檔資產</div></div></div>
           <div class="pcar-legend" id="pcarLegendAI"></div>
         </div>
-        <div class="pcar-explain" id="t-pcaraiexp">比例和「手動設定」是同一組，在任一邊調整，另一邊會跟著變。差別在於 AI策略 會再乘上各檔的對應倍數：每檔金額 = 預算 × 比例 × 對應倍數。DCA Score 達 60 才會大於 1.0×，分數越高對應倍數越大，未達 60 則維持 1.0×，所以總額會等於或高於預算。卡片上的股數是用卡片價格換算的約略數字，點一下可複製。</div>
+        <div class="pcar-explain"><span id="t-pcaraiexp">金額 = 預算 × 比例 × 對應倍數</span> <button type="button" class="pa-info-btn" style="margin-left:2px;padding:0 4px;" aria-label="info" onclick="paToggleInfo('t-pcaraimore')">ⓘ</button><div id="t-pcaraimore" style="display:none;margin-top:6px;">與「手動設定」共用同一組比例，任一邊調整，另一邊會跟著變。DCA Score 達 60 對應倍數才會大於 1.0×，未達 60 則維持 1.0×，所以總額會等於或高於預算。</div></div>
       </div>
 
       <!-- Slide 3: 我的虛擬帳戶(自己獨立的持股清單;下面換成pcarAcctDetail,唯讀卡片) -->
@@ -1187,29 +1187,34 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
 
     <!-- 下面這區不會橫滑,單純上下捲動——手動/AI兩張共用既有的#wlList,虛擬帳戶用這顆新的#pcarAcctDetail -->
     <style>
-    .pa-sys-row{display:flex;align-items:flex-start;gap:10px;margin:2px 4px 12px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+    .pa-sys-row{display:flex;align-items:center;gap:10px;margin:2px 4px 12px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
     .pa-sys-row input{width:20px;height:20px;margin-top:1px;accent-color:var(--accent);flex-shrink:0;}
     .pa-sys-row label{font-size:14px;font-weight:650;color:var(--ink);cursor:pointer;}
+    .pa-info-btn{background:none;border:0;font-size:18px;line-height:1;color:var(--ink3);padding:4px;margin-left:auto;cursor:pointer;}
+    .pa-info-box{font-size:12.5px;line-height:1.6;color:var(--ink3);margin:-6px 4px 12px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
     .pa-sys-hint{font-size:12px;color:var(--ink3);line-height:1.5;margin-top:3px;font-weight:400;}
     .pa-alloc-main{min-width:0;}
     .pa-qty{font-size:13px;font-weight:650;color:var(--ink2);margin-top:2px;font-variant-numeric:tabular-nums;cursor:copy;}
     .pa-mult{font-size:11.5px;color:var(--ink3);margin-top:2px;font-variant-numeric:tabular-nums;}
     .pa-calc-note{margin:14px 4px 6px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;font-size:12px;line-height:1.65;color:var(--ink3);}
-    .pa-calc-note ul{margin:6px 0 8px;padding-left:18px;}
-    .pa-calc-title{font-size:13px;font-weight:650;color:var(--ink2);}
-    .pa-calc-note p{margin:0;}
+    .pa-calc-note ul{margin:8px 0 8px;padding-left:18px;}
+    .pa-calc-title{font-size:13px;font-weight:650;color:var(--ink2);cursor:pointer;display:flex;align-items:center;}
+    .pa-calc-title span.arr{margin-left:auto;transition:transform .2s;}
+    .pa-calc-title.open span.arr{transform:rotate(180deg);}
+    .pa-calc-note p{margin:6px 0 0;}
     .pcar-explain{font-size:12px;line-height:1.6;color:var(--ink3);margin-top:10px;}
     </style>
     <div id="paSysRow" class="pa-sys-row">
       <input type="checkbox" id="paUseSystem" onchange="paToggleUseSystem(this.checked)">
-      <div><label for="paUseSystem" id="t-pasys">套用系統比例</label>
-        <div class="pa-sys-hint" id="t-pasyshint">比例由系統依各資產的波動度與偏離程度計算，滑桿暫時鎖住。取消勾選，會回到你最後一次手動設定的比例。</div></div>
+      <label for="paUseSystem" id="t-pasys">套用系統比例</label>
+      <button type="button" class="pa-info-btn" aria-label="info" onclick="paToggleInfo('t-pasyshint')">ⓘ</button>
     </div>
+    <div class="pa-info-box" id="t-pasyshint" style="display:none;">比例由系統依各資產的波動度與偏離程度計算，滑桿暫時鎖住。取消勾選，會回到你上次的手動設定。手動設定與 AI策略共用同一組比例。</div>
     <div id="wlList"></div>
     <div id="pcarAcctDetail" style="display:none;"></div>
     <div class="pa-calc-note" id="wlCalcNote">
-      <div class="pa-calc-title" id="t-wlcalc-h">計算定義</div>
-      <ul>
+      <div class="pa-calc-title" id="wlCalcHead" onclick="this.classList.toggle('open');var b=document.getElementById('wlCalcBody');b.style.display=b.style.display==='none'?'':'none'"><span id="t-wlcalc-h">計算定義</span><span class="arr">⌄</span></div>
+      <ul id="wlCalcBody" style="display:none;">
         <li id="t-wlcalc-1">對應倍數：DCA Score 未達 60 為 1.0×，60 分以上隨分數遞增，不會低於 1.0×。</li>
         <li id="t-wlcalc-2">手動設定：每檔金額 = 預算 × 比例。</li>
         <li id="t-wlcalc-3">AI策略：每檔金額 = 預算 × 比例 × 對應倍數，總額會等於或高於預算。</li>
@@ -1368,16 +1373,16 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
      樣式仍沿用 css/main.css 既有的 .qs-* 規則。移除這一行就等於這一頁沒有這個功能。 -->
 <!-- 首頁金句池(本日精選 / Today's Brew)。必須排在下方所有內嵌 script 之前載入;
      載入失敗時首頁會自動退回內建備用句,不會壞掉。 -->
-<script src="/js/brew-quotes.js?v=76"></script>
+<script src="/js/brew-quotes.js?v=77"></script>
 <!-- 說明文字句庫(計算機結果 + 本週精選共用)。載入失敗時兩邊都有備援文字,不會壞掉。 -->
-<script src="/js/explanations.js?v=76"></script>
+<script src="/js/explanations.js?v=77"></script>
 
-<script src="/js/quick-score.js?v=76"></script>
+<script src="/js/quick-score.js?v=77"></script>
 
 <!-- 網域對照表已移除。logo 網址改由 js/logo.js 依代號直接產生,
      不再需要「代號 → 公司網域」這張手寫表(ETF 與加密貨幣實測都查得到)。 -->
-<script src="/js/logo.js?v=76"></script>
-<script src="/assets.js?v=76"></script>
+<script src="/js/logo.js?v=77"></script>
+<script src="/assets.js?v=77"></script>
 <script>
 const PROXY = 'https://proxy-three-mu-47.vercel.app/api/proxy';
 
@@ -1667,8 +1672,9 @@ const T = {
     'wlcalc-3':'AI Strategy: amount per asset = budget × weight × corresponding multiplier, so the total is equal to or higher than your budget.',
     'wlcalc-4':'Shares = amount ÷ the price on the card, an approximation. Actual order size depends on the broker fill price, fees and minimum trade unit.',
     'wlcalc-5':'The DCA Score is a reference aid for dollar-cost averaging, not a price forecast, a buy or sell order, or a guarantee of returns, and it is not trading advice. Past performance does not predict future results.',
-    'pasyshint':'Weights are set by the system from each asset\'s volatility and distance from its long-term average, so the sliders are locked. Untick to go back to your last manual setting.',
-    'pcaraiexp':'These weights are the same set as Manual: change one side and the other follows. The difference is that AI Strategy also multiplies each asset by its corresponding multiplier: amount = budget × weight × multiplier. The multiplier is above 1.0x only at a DCA Score of 60 or higher and grows with the score; below 60 it stays at 1.0x, so the total is equal to or higher than your budget. The share count on each card is an approximation from the price shown on the card; tap it to copy.',
+    'pasyshint':'Weights are set by the system from each asset\'s volatility and distance from its long-term average, so the sliders are locked. Untick to go back to your last manual setting. Manual and AI Strategy share one set of weights.',
+    'pcaraiexp':'Amount = budget × weight × corresponding multiplier',
+    'pcaraimore':'Uses the same weights as Manual: change one side and the other follows. The multiplier is above 1.0x only at a DCA Score of 60 or higher; below 60 it stays at 1.0x, so the total is equal to or higher than your budget.',
     'pcarjury1':'Portfolio Checkup',
     'acctadjustcancel':'Not now',
     'acctadjustapply':'Apply to account',
@@ -1804,8 +1810,9 @@ const T = {
     'wlcalc-3':'AI策略：每檔金額 = 預算 × 比例 × 對應倍數，總額會等於或高於預算。',
     'wlcalc-4':'股數 = 金額 ÷ 卡片價格，是約略數字。實際下單的股數，會受券商成交價、手續費和最小交易單位影響。',
     'wlcalc-5':'DCA Score 是定期定額的輔助參考，不是價格預測、買賣指令或獲利保證，也不是買賣建議。過去表現不代表未來結果。',
-    'pasyshint':'比例由系統依各資產的波動度與偏離程度計算，滑桿暫時鎖住。取消勾選，會回到你最後一次手動設定的比例。',
-    'pcaraiexp':'比例和「手動設定」是同一組，在任一邊調整，另一邊會跟著變。差別在於 AI策略 會再乘上各檔的對應倍數：每檔金額 = 預算 × 比例 × 對應倍數。DCA Score 達 60 才會大於 1.0×，分數越高對應倍數越大，未達 60 則維持 1.0×，所以總額會等於或高於預算。卡片上的股數是用卡片價格換算的約略數字，點一下可複製。',
+    'pasyshint':'比例由系統依各資產的波動度與偏離程度計算，滑桿暫時鎖住。取消勾選，會回到你上次的手動設定。手動設定與 AI策略共用同一組比例。',
+    'pcaraiexp':'金額 = 預算 × 比例 × 對應倍數',
+    'pcaraimore':'與「手動設定」共用同一組比例，任一邊調整，另一邊會跟著變。DCA Score 達 60 對應倍數才會大於 1.0×，未達 60 則維持 1.0×，所以總額會等於或高於預算。',
     'pcarjury1':'組合策略健檢',
     'acctadjustcancel':'先不要',
     'acctadjustapply':'套用到虛擬帳戶',
@@ -1949,7 +1956,7 @@ document.addEventListener('click', e => {
 });
 
 </script>
-<script src="/js/ui-widgets.js?v=76"></script>
+<script src="/js/ui-widgets.js?v=77"></script>
 <script>
 
 // 各池輪播:picks.json 的 pool_top 是每池前幾名,依「台北時間每 4 小時一格」挑其中一檔,
@@ -2887,7 +2894,7 @@ function setLang(l) {
     'acctinfolbl','acctbudgetkv','acctgoalkv','acctstrategykv','acctstrategynote',
     'accthistlbl','accthistemptytitle','accthistemptybody','acctdeletebtn',
     'pcartitle','pcarmanual','pcarmanualtitle','pcarai','pcaraititle','pcaracct','pcaracctcta',
-    'pcarholdings1','pcarholdings2','pcarholdings3','pcarrefresh1','pcarjury1','pasys','pasyshint','pcaraiexp','wlcalc-h','wlcalc-1','wlcalc-2','wlcalc-3','wlcalc-4','wlcalc-5',
+    'pcarholdings1','pcarholdings2','pcarholdings3','pcarrefresh1','pcarjury1','pasys','pasyshint','pcaraiexp','pcaraimore','wlcalc-h','wlcalc-1','wlcalc-2','wlcalc-3','wlcalc-4','wlcalc-5',
     'acctadjustcancel','acctadjustapply','bpsettingslbl','bpassetslbl',
     'patilebudget2','patileai2','pcaracctbudgetlbl',
     'navmenu-explore','navmenu-trending','navmenu-insights','navmenu-contact','navmenu-lang',
@@ -3043,7 +3050,7 @@ function calcBaselineWeights(assets, ageBand) {
 }
 
 </script>
-<script src="/js/paper-allocation.js?v=76"></script>
+<script src="/js/paper-allocation.js?v=77"></script>
 <script>
 function checkDisclaimer() {
   // 2026-07-23:語意反轉——遮罩預設是「蓋著」的(見 .dm-overlay 的 CSS 註解),
@@ -3941,8 +3948,8 @@ function buildExplanation(state, prsi, drawdown, vix, rsi, mult, zh) {
 }
 
 </script>
-<script src="/js/watchlist.js?v=76"></script>
-<script src="/js/expand-report.js?v=76"></script>
+<script src="/js/watchlist.js?v=77"></script>
+<script src="/js/expand-report.js?v=77"></script>
 <script>
 function renderSparkline(closes, embedded, dates) {
   const wrap = $('priceSparkWrap');
@@ -5079,7 +5086,7 @@ function downsampleHistory(closes, n) {
 }
 
 </script>
-<script src="/js/jury-nav.js?v=76"></script>
+<script src="/js/jury-nav.js?v=77"></script>
 <script>
 // (watchlist.js 已涵蓋: saveToWatchlist ~ renderWatchlist)// High-contrast color palette for donut
 const PA_COLORS = ['#E63946','#2196F3','#4CAF50','#FF9800','#9C27B0','#00BCD4','#FF5722','#8BC34A','#E91E63','#607D8B'];
@@ -5120,12 +5127,12 @@ function miniArcGauge(frac, bandColors, size, onDark){
 
 // (paper-allocation.js 已涵蓋: paBaselineSumState ~ paRenderAllocation)
 </script>
-<script src="/js/portfolio-carousel.js?v=76"></script>
+<script src="/js/portfolio-carousel.js?v=77"></script>
 <!-- 虛擬帳戶 + 推播通知已搬至外部檔(2026-07-24 瘦身②)。
      兩行必須維持此位置與此順序:paper-account 在前,push-notify 在後。 -->
-<script src="/js/paper-account.js?v=76"></script>
-<script src="/js/push-notify.js?v=76"></script>
-<script src="/js/baseline-plan.js?v=76"></script>
+<script src="/js/paper-account.js?v=77"></script>
+<script src="/js/push-notify.js?v=77"></script>
+<script src="/js/baseline-plan.js?v=77"></script>
 <script>
 </script>
 <!-- 2026-09-04:回測分頁已抽出成 /backtest.html,首頁不再有 #btPanel。
@@ -5135,7 +5142,7 @@ function miniArcGauge(frac, bandColors, size, onDark){
        · calcBaseMultiplier / toggleBTDetails 等函式也定義在裡面,萬一還有哪個
          角落在用,函式還在。
      多一行 script 標籤沒有成本,漏刪造成的損失遠大於它。 -->
-<script src="/js/backtest.js?v=76"></script>
+<script src="/js/backtest.js?v=77"></script>
 <script>
 
 function copyResult() {
@@ -5843,8 +5850,8 @@ function dismissToast(){
   </div>
 </div>
 
-<script src="/js/waitlist-upgrade.js?v=76"></script>
-<script src="/js/member.js?v=76"></script>
+<script src="/js/waitlist-upgrade.js?v=77"></script>
+<script src="/js/member.js?v=77"></script>
 <!-- 桌機:金句 →(捲動 or 點擊)→ 變 DCA Score 搜尋框,latch。手機(<960)完全不觸發。 -->
 <script>
 (function(){
@@ -6047,7 +6054,7 @@ function syncLstackTop(){
    這裡量四張卡各段的最大高度,寫成 CSS 變數統一撐開。
    只有桌機橫排時需要(手機是直向堆疊,本來就不會有對齊問題)。 */
 </script>
-<script src="/chrome.js?v=76"></script>
+<script src="/chrome.js?v=77"></script>
 <!-- chrome.js 載入後才有 window.dcaHref。開機時的 setLang 跑得比它早,
      那時選單連結還沒帶語言前綴,所以這裡補刷一次。 -->
 <script>if (typeof syncNavHrefs === 'function') syncNavHrefs();</script>
