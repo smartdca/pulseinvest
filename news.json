@@ -1,70 +1,76 @@
 {
- "updated": "2026-12-08T11:02:27Z",
+ "updated": "2026-12-08T15:32:20Z",
  "items": {
   "NOW": {
-   "en": "ServiceNow shares declined after reports of a legal investigation and an analyst price-target reduction, according to reports.",
-   "zh": "據報導，ServiceNow 股價因法律調查和分析師下調價格目標而下跌。",
-   "date": "2026-12-04",
+   "en": "ServiceNow expanded its partnership with Amazon Web Services to add real-time governance for multi-platform AI agents, connecting its Super Intelligence Control Tower with AWS Bedrock AgentCore for centralized AI policy enforcement and audit.",
+   "zh": "ServiceNow 與 Amazon Web Services 擴大合作，將其 Super Intelligence Control Tower 與 AWS Bedrock AgentCore 連接，為多平台 AI 代理提供即時治理，企業可集中定義、執行和審計 AI 代理政策。",
+   "date": "2026-12-03",
    "kind": "company"
   },
   "VUG": {
-   "en": "US stocks fell led by Tesla and Nvidia, while bond yields and the dollar eased as investors awaited a likely Federal Reserve rate decision.",
-   "zh": "美國股市下跌，Tesla 和 Nvidia 領跌，債券殖利率與美元走弱，投資人等待聯準會可能的升息決定。",
+   "en": "Stocks fell with Tesla and Nvidia declining; yields and the dollar eased ahead of a Federal Reserve decision, affecting broad market performance.",
+   "zh": "股市下跌，Tesla 和 Nvidia 領跌；聯準會決策前殖利率和美元走軟，影響整體市場表現。",
    "date": "2026-12-07",
    "kind": "market"
   },
   "ORCL": {
-   "en": "Oracle stock plunged 9.4% on December 7 as a $2 billion shareholder lawsuit against founder Larry Ellison and co-president Safra Catz went public, accusing them of using AI hype to inflate the stock price amid concerns over Oracle's heavy spending on AI infrastructure and customer concentration.",
-   "zh": "Oracle 股價下跌 9.4%，同日一份 20 億美元股東訴訟公開，指控創辦人 Larry Ellison 和共同總裁 Safra Catz 利用 AI 炒作抬高股價，此時 Oracle 面臨關於其龐大 AI 基礎設施支出和客戶集中度的疑慮。",
-   "date": "2026-12-07",
+   "en": "Oracle shares fell 14% in a week to a 52-week low after a report that OpenAI's revenue stalled nearly 20% below its internal target, with OpenAI making up as much as $300 billion of Oracle's $664 billion backlog.",
+   "zh": "Oracle 股價在一週內下跌 14% 至 52 週低點，原因是有報告指 OpenAI 營收停滯，幾乎比內部目標低 20%，而 OpenAI 佔 Oracle 6,640 億美元訂單預留的多達 3,000 億美元。",
+   "date": "2026-12-08",
    "kind": "company"
   },
   "INTU": {
-   "en": "Intuit cut its revenue outlook after Credit Karma faced headwinds from AI search changes and shifting consumer behavior, prompting the company to accelerate efforts making Credit Karma visible in AI-generated results, CFO Sandeep Aujla said at a UBS conference.",
-   "zh": "Intuit 因信用卡獎勵平台 Credit Karma 受到 AI 搜尋變化和消費者行為轉變的衝擊而下調營收展望，財務長 Sandeep Aujla 在瑞銀會議上表示該公司正加速提升 Credit Karma 在 AI 生成結果中的能見度。",
-   "date": "2026-12-04",
+   "en": "Intuit integrated QuickBooks and its Accountant Suite software directly into Anthropic's Claude AI platform, expanding a partnership to reach new customers and unlock additional value from the financial software.",
+   "zh": "Intuit 將 QuickBooks 和會計師套件軟體直接整合至 Anthropic 旗下 Claude AI 平台，擴大雙方合作以接觸新客戶並為財務軟體創造更多價值。",
+   "date": "2026-12-08",
    "kind": "company"
   },
-  "XRP-USD": {
-   "en": "XRP Ledger tested quantum-safe security without requiring a network restart, addressing cryptography vulnerabilities affecting the broader crypto market.",
-   "zh": "XRP Ledger 測試了量子安全的密碼學防護，無需重啟網路，以應對影響加密貨幣市場的漏洞。",
-   "date": "2026-12-07",
-   "kind": "market"
-  },
   "QQQ": {
-   "en": "US stocks fell with major tech holdings Tesla and Nvidia declining, while bond yields and the dollar eased ahead of an expected Federal Reserve rate increase.",
-   "zh": "美股下跌，科技股主要持股特斯拉和輝達下滑，公債殖利率和美元在聯準會預期升息前走軟。",
+   "en": "Stocks fell as Tesla and Nvidia declined while yields and the dollar eased ahead of a likely Federal Reserve rate decision.",
+   "zh": "股市下跌，Tesla 和 Nvidia 領跌，殖利率和美元在聯準會可能升息前走軟。",
    "date": "2026-12-07",
    "kind": "market"
   },
   "NVDA": {
-   "en": "Nvidia faces a Wednesday deadline to file its delayed quarterly report, with some board members reportedly seeking additional time to address questions about the company's financial controls, according to Semafor.",
-   "zh": "Nvidia 面臨週三的季度報告提交截止期限，據 Semafor 報導，部分董事會成員要求更多時間來解決公司財務控制的問題。",
+   "en": "Nvidia's delayed quarterly filing, citing internal-control weaknesses and an export-control review, creates new complications for the company's $150 billion stock buyback plan.",
+   "zh": "Nvidia 因內部控制缺陷和出口管制審查而延遲季度申報，對該公司 150 億美元股票回購計畫造成新的障礙。",
    "date": "2026-12-08",
    "kind": "company"
   },
   "CRM": {
-   "en": "Salesforce shares fell about 11% in after-hours trading after the company guided fourth-quarter revenue up to $12.29 billion, missing analyst expectations and signaling a slowdown in growth.",
-   "zh": "Salesforce 股價在盤後交易中下跌約 11%，該公司指引第四季營收最高達 $12.29 億，未達分析師預期並暗示成長放緩。",
+   "en": "Salesforce shares fell about 11% in after-hours trading after the company guided fourth-quarter revenue up to $12.29 billion, missing analyst expectations and signaling a slowdown from prior growth rates.",
+   "zh": "Salesforce 在盤後交易中下跌約 11%，該公司第四季營收指引最高達 $12.29 億美元，未達分析師預期並預示增長放緩。",
    "date": "2026-12-07",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac consolidated its Enterprise Fraud Solution and Focused Sequence Model into the FICO Platform to provide unified, real-time fraud detection for financial institutions, adding Vouched's Know Your Agent signals to its marketplace.",
-   "zh": "Fair Isaac 將其企業詐欺解決方案與 Focused Sequence Model 整合至 FICO Platform，為金融機構提供統一的即時詐欺偵測，並在市場上新增 Vouched 的 Know Your Agent 信號功能。",
-   "date": "2026-12-07",
+   "en": "The Mortgage Collaborative formally requested that Fair Isaac delay its 2027 mortgage score pricing transition from January 1 to April 1, 2027, citing concerns about implementation timing.",
+   "zh": "抵押貸款協會正式要求 Fair Isaac 將 2027 年抵押貸款評分定價轉變的生效日期從 1 月 1 日推遲至 4 月 1 日。",
+   "date": "2026-12-01",
+   "kind": "company"
+  },
+  "PODD": {
+   "en": "Insulet appointed Tara Bunch and Patrick Spence as independent directors to its Board of Directors.",
+   "zh": "Insulet 任命 Tara Bunch 與 Patrick Spence 為董事會獨立董事。",
+   "date": "2026-12-08",
    "kind": "company"
   },
   "BNB-USD": {
-   "en": "US Bitcoin ETFs received a net $214 million on Monday as inflows to Fidelity's $340 million fund offset $120 million in withdrawals from BlackRock's IBIT, according to reports.",
-   "zh": "根據報導，美國 Bitcoin ETF 週一淨流入 2.14 億美元，Fidelity 基金流入 3.4 億美元，抵銷了 BlackRock IBIT 基金 1.2 億美元的贖回。",
+   "en": "US spot Bitcoin ETF assets plunged 21% in a week to $56 billion amid quantum computing and artificial-intelligence security fears, with net outflows reaching $1.8 billion.",
+   "zh": "美國現貨 Bitcoin ETF 資產在一週內下跌 21% 至 560 億美元，因量子運算和人工智慧安全疑慮，淨流出達 18 億美元。",
+   "date": "2026-12-07",
+   "kind": "market"
+  },
+  "XRP-USD": {
+   "en": "The XRP Ledger implemented its third quantum-resistant signature system in five days, advancing its security upgrades against potential cryptographic threats from quantum computing.",
+   "zh": "XRP Ledger 在五天內部署了第三套抗量子簽名系統，推進其針對量子運算密碼威脅的安全升級。",
    "date": "2026-12-08",
    "kind": "market"
   },
-  "ADA-USD": {
-   "en": "US spot Bitcoin ETF assets fell to $56 billion as quantum computing fears and AI concerns triggered the steepest weekly outflows of $1.8 billion, dragging the broader crypto market lower.",
-   "zh": "美國現貨 Bitcoin ETF 資產跌至 560 億美元，量子運算憂慮和 AI 擔憂引發單週最大出資 18 億美元，拖累整個加密市場下跌。",
-   "date": "2026-12-07",
+  "BTC-USD": {
+   "en": "US Bitcoin ETFs received a net $214 million on Monday as inflows to Fidelity's fund exceeded $120 million in withdrawals from BlackRock's IBIT, marking a recovery for the asset class.",
+   "zh": "美國現貨比特幣 ETF 周一淨流入 2.14 億美元，Fidelity 基金的流入超過 BlackRock's IBIT 的 1.2 億美元贖回，標誌該資產類別的回升。",
+   "date": "2026-12-08",
    "kind": "market"
   }
  }
