@@ -36,6 +36,11 @@ let bpScrollLockY = 0;
   }, { passive: false });
 })();
 
+let bpSnap = '';
+function bpSnapshot() {
+  const b = $('bpBudgetInput');
+  return JSON.stringify([bpRows.map(r => [r.ticker, r.current]), b ? b.value : '']);
+}
 function openBaselineSheet(fromAccount) {
   // round46新增:基準配置設定是Silver Bean會員專屬功能
   if (typeof requireSilverBean === 'function' && !requireSilverBean()) return;
@@ -71,7 +76,10 @@ function openBaselineSheet(fromAccount) {
   const applyChk = $('bpAcctApplyChk');
   if (applyChk) applyChk.checked = !!(hasAccount && fromAccount);
   bpCancelAddAsset();
+  const privChk = $('bpPrivChk'); if (privChk) privChk.checked = false;
   bpRender();
+  bpSnap = bpSnapshot();
+  bpUpdateSum();
   $('bpOverlay').style.display = 'flex';
   // Prevent body scroll while sheet is open (iOS Safari fix)
   bpScrollLockY = window.scrollY || window.pageYOffset || 0;
@@ -155,7 +163,9 @@ function bpUpdateSum() {
   // Budget must be filled; total just can't exceed 100% (0% is valid —
   // it simply means nothing is allocated to invest yet).
   const budgetFilled = parseFloat(($('bpBudgetInput') ? $('bpBudgetInput').value : '').replace(/[^0-9.]/g,'')) > 0;
-  $('bpConfirmBtn').disabled = (sum > 100 || !budgetFilled);
+  const privChk = $('bpPrivChk');
+  const dirty = bpSnapshot() !== bpSnap;
+  $('bpConfirmBtn').disabled = (sum > 100 || !budgetFilled || (dirty && !(privChk && privChk.checked)));
   // 預算是必填:一開始有配置比例、預算卻還空著時,在預算欄下方提醒並把欄位框成橘色,
   // 讓使用者知道「確定」按不了是卡在這裡(按鈕 disabled 時點了不會有任何反應)。
   const budgetHint = $('bpBudgetHint');

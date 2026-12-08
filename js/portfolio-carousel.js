@@ -34,8 +34,6 @@ function pcarShowDetailForSlide(idx) {
   const acctDetailEl = $('pcarAcctDetail');
   const sysRowEl = $('paSysRow');
   if (sysRowEl) sysRowEl.style.display = idx === 2 ? 'none' : '';
-  const noteEl = $('wlCalcNote');
-  if (noteEl) noteEl.style.display = idx === 2 ? 'none' : '';
   if (idx === 2) {
     if (wlListEl) wlListEl.style.display = 'none';
     if (acctDetailEl) acctDetailEl.style.display = 'block';
