@@ -26,7 +26,26 @@
    ══════════════════════════════════════════════════════════════ */
 window.DCA_ASSETS = [
   /* 本週新資產。 */
-  { ticker:'INTU', duel:true, domain:'intuit.com',
+  { ticker:'COIN', duel:true, domain:'coinbase.com',
+    /* ── 對比卡主角素材:COIN vs SPY ─────────────────────
+       徽章:logo/coin.png(Coinbase 藍底 + 白色 C 標誌,320x320 滿版方形;標誌取自 npm 套件 @thesvg/icons)。
+       wordmark:Coinbase 品牌字樣(Simple Icons 向量檔),Coinbase 藍 #0052FF,貼滿畫布。
+       VS 圖由母圖換色(Coinbase 藍 #0052FF),scripts/duel-vs-recolor.py --color。
+       ──────────────────────────────────────────────── */
+    duelVs:'img/duel-vs-coin-spy.png',
+    duelLogo:'/logo/coin.png',
+    duelWordmark:'img/duel-wordmark-coin.png',
+    /* 字樣微調(手機):Henry 看預覽說左邊上緣差一點、要加高,依預覽量測先放一版;推上線後以 Henry iPhone 實機截圖(measure-duel.py --shot)為準再修。桌機沒有實機截圖,不調。必填,沒填會隱藏字樣。 */
+    duelWmFit:{ m:'translateY(-1.2px) scale(1.065)' },
+    name:{ zh:'Coinbase', en:'Coinbase' }, cat:'growth' },
+
+  /* 資產頁內容更新後,一律搬到第二順位(本週新資產之後);原本在第二的順延到第三。 */
+  { ticker:'BTC',  query:'BTC-USD',
+    duelVs:'img/duel-vs-btc-spy.png',
+    duelWordmark:'img/duel-wordmark-btc.png',
+    name:{ zh:'比特幣', en:'Bitcoin' }, cat:'crypto' },
+
+  { ticker:'INTU', domain:'intuit.com',
     /* ── 對比卡主角素材:INTU vs SPY ─────────────────────
        徽章:logo/intu.png(建置時從 Brandfetch 自動下載的滿版方形圖,藍底白字 intuit)。
        wordmark:從徽章取出白字當透明度,上 Intuit 藍 #236CFF,貼滿畫布(Simple Icons 只有舊版大寫字樣)。
@@ -40,12 +59,6 @@ window.DCA_ASSETS = [
        這個欄位一定要填:沒填的話首頁程式會把左側字樣整塊隱藏。 */
     duelWmFit:{ m:'translateY(0.7px) scale(1.118)' },
     name:{ zh:'Intuit', en:'Intuit' }, cat:'growth' },
-
-  /* 資產頁內容更新後,一律搬到第二順位(本週新資產之後);原本在第二的順延到第三。 */
-  { ticker:'BTC',  query:'BTC-USD',
-    duelVs:'img/duel-vs-btc-spy.png',
-    duelWordmark:'img/duel-wordmark-btc.png',
-    name:{ zh:'比特幣', en:'Bitcoin' }, cat:'crypto' },
 
   /* 舊資產重新置頂:資產頁內容更新後搬回最上面(首頁熱搜卡最左、相關卡最前)。
      置頂只看排序;對比卡主角另看 duel 標記,所以不會跟著換。 */
@@ -242,6 +255,7 @@ window.DCA_LOGO_IMG = {
   BTC: '/logo/btc.png',
   SPY: '/logo/spy.png',
   INTU: '/logo/intu.png',
+  COIN: '/logo/coin.png',
   QQQ: '/logo/qqq.png',
   /* 每週主角:熱搜卡、相關卡、資產頁頂部的 Logo 一律用對決卡確認過的同一張徽章,
      不交給 Brandfetch 自動查(GOOG 查到的是 Alphabet 字樣,跟確認過的 G 不一致)。
