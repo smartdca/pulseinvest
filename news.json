@@ -1,52 +1,82 @@
 {
- "updated": "2026-12-09T05:02:26Z",
+ "updated": "2026-12-09T11:02:30Z",
  "items": {
+  "VUG": {
+   "en": "Global stocks held steady as investors awaited a Federal Reserve decision, though concerns about artificial intelligence weighed on sentiment.",
+   "zh": "全球股市在聯邦準備委員會決議前保持穩定，但對人工智慧的擔憂持續影響市場情緒。",
+   "date": "2026-12-09",
+   "kind": "market"
+  },
   "ORCL": {
-   "en": "Oracle shares fell 2.79% to a three-year low, touching $92.27, after the company warned of a $120 billion capital expenditure increase for AI data center expansion, losing roughly half its value during 2026 ahead of fiscal second-quarter results.",
-   "zh": "Oracle 股價下跌 2.79% 至三年低點 $92.27，此前公司警告將增加 1,200 億美元資本支出用於 AI 資料中心擴張，該股在 2026 年跌幅約 50%，時間點在財務第二季度財報前夕。",
+   "en": "Oracle stock fell 2.79% to a three-year low after the company warned of a $120 billion capital expenditure increase for data center expansion, losing roughly half its value in 2026 ahead of fiscal second-quarter earnings.",
+   "zh": "Oracle 股價因公司警告將增加 1,200 億美元資本支出以擴展資料中心而下跌 2.79%，觸及三年低點，2026 年跌幅約達 50%。",
    "date": "2026-12-08",
    "kind": "company"
   },
   "INTU": {
-   "en": "Intuit shares rose 1.8% after the company expanded its partnership with Anthropic to embed QuickBooks and its Intuit Accountant Suite directly into Claude AI, with over 85,000 businesses already using QuickBooks through the platform.",
-   "zh": "Intuit 股價上漲 1.8%，該公司與 Anthropic 擴大合作，將 QuickBooks 和 Intuit Accountant Suite 直接整合至 Claude AI 平台，超過 85,000 家企業已透過該平台使用 QuickBooks。",
+   "en": "Intuit shares rose 1.8% after the company expanded its partnership with Anthropic to embed QuickBooks and its Accountant Suite directly into the Claude AI platform, making the tools available to U.S. users and giving Intuit access to millions of potential new customers.",
+   "zh": "Intuit 股價上漲 1.8%，此前該公司與 Anthropic 擴大合作，將 QuickBooks 和會計師套件直接整合到 Claude AI 平台中，供美國用戶使用，為 Intuit 提供數百萬潛在新客戶的機會。",
    "date": "2026-12-08",
    "kind": "company"
   },
   "URA": {
-   "en": "The US Senate rejected an effort to block President Trump's nuclear agreement with Saudi Arabia, clearing the path for a major nuclear energy deal in the region.",
-   "zh": "美國參議院否決了阻止川普與沙烏地簽署核能協議的提案，為該地區一項重大核能協議鋪平道路。",
+   "en": "US Senate narrowly rejected a measure to block Trump's proposed nuclear deal with Saudi Arabia, potentially clearing the way for expanded nuclear energy agreements that could boost uranium demand.",
+   "zh": "美國參議院以微弱差距否決了阻止川普與沙烏地簽署核協議的動議，可能為擴大核能協議掃清障礙，進而提高鈾需求。",
    "date": "2026-12-08",
    "kind": "market"
   },
+  "BNB-USD": {
+   "en": "US spot Bitcoin ETFs returned to inflows after six weeks of outflows, with Fidelity attracting roughly $639 million as Bitcoin recovered from a weekend low.",
+   "zh": "美國現貨 Bitcoin ETF 在連續六週淨流出後恢復淨流入，Bitcoin 從周末低點反彈之際，Fidelity 吸引約 6.39 億美元資金。",
+   "date": "2026-12-09",
+   "kind": "market"
+  },
+  "QQQ": {
+   "en": "Global stocks held steady as investors awaited a Federal Reserve decision, while concerns about artificial intelligence weighed on sentiment ahead of the central bank's announcement.",
+   "zh": "全球股市在聯邦準備委員會決議前保持平穩，但人工智慧部門的憂慮持續拖累市場情緒。",
+   "date": "2026-12-09",
+   "kind": "market"
+  },
+  "VOO": {
+   "en": "Global stocks held steady as investors awaited a Federal Reserve decision, though concerns about artificial intelligence stocks persisted, according to Reuters.",
+   "zh": "全球股市在投資者等待聯邦準備委員會決議之際保持穩定，但對人工智慧股票的擔憂依然存在。",
+   "date": "2026-12-09",
+   "kind": "market"
+  },
   "NVDA": {
-   "en": "A Justice Department indictment unsealed against someone accused of smuggling Nvidia chips to China has intensified scrutiny on what senior Nvidia leaders knew about the scheme, according to lawmakers' concerns.",
-   "zh": "美國司法部起訴一人涉嫌將 Nvidia 晶片走私至中國的案件剛解封，引發國會議員對 Nvidia 資深領導層知情程度的關注。",
+   "en": "Nvidia faces a Wednesday deadline to file its delayed Form 10-Q for the October quarter after receiving a five-day extension from regulators, with concerns over potential disclosure and governance issues.",
+   "zh": "Nvidia 面臨 12 月 9 日的截止期限提交 10-Q 表單，該公司上週宣布延遲後獲得五天延期，市場關注潛在的揭露與治理風險。",
    "date": "2026-12-08",
    "kind": "company"
   },
   "UBER": {
    "en": "MoffettNathanson downgraded Uber to Neutral from Buy and cut its price target to $82 from $97, citing slowing U.S. ride growth and growing competition from autonomous vehicles.",
-   "zh": "MoffettNathanson 將 Uber 從買進評級降至中立，並將目標價從 97 美元下調至 82 美元，理由是美國叫車增速放緩及自動駕駛競爭加劇。",
+   "zh": "MoffettNathanson 將 Uber 從買進評級降至中性，並將目標價從 97 美元下調至 82 美元，理由是美國叫車成長放緩且自動駕駛競爭加劇。",
    "date": "2026-12-08",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow outlined a post-quantum cryptography strategy and plans to launch a post-quantum cryptography product in early 2027 to address future cryptographic threats.",
-   "zh": "ServiceNow 公布後量子密碼學策略，計畫在 2027 年初推出後量子密碼學產品以因應未來密碼學威脅。",
+   "en": "ServiceNow outlined a post-quantum cryptography roadmap and plans to launch a post-quantum cryptography product in early 2027 as part of its strategy for cryptographic resilience.",
+   "zh": "ServiceNow 公布後量子密碼學路線圖，計畫在 2027 年初推出後量子密碼學產品，作為密碼學韌性策略的一部分。",
    "date": "2026-12-08",
    "kind": "company"
   },
-  "BNB-USD": {
-   "en": "Bitcoin consolidated near $47,000 as traders awaited the Federal Reserve's interest-rate decision, with thin crypto liquidity potentially amplifying volatility, Talos warned.",
-   "zh": "比特幣在 47,000 美元附近整理，交易者等待美國聯邦準備理事會的利率決策，Talos 警告加密貨幣流動性稀薄可能會加劇波動。",
-   "date": "2026-12-08",
+  "SLV": {
+   "en": "Gold remained subdued as investors awaited the Federal Reserve's interest-rate decision, which typically influences precious metals valuations.",
+   "zh": "黃金在聯邦準備委員會利率決議前走勢疲軟，該決議通常會影響貴金屬估值。",
+   "date": "2026-12-09",
    "kind": "market"
   },
   "XRP-USD": {
-   "en": "XRP Ledger introduced its third quantum-resistant signature system within five days as the blockchain races to protect against cryptographic threats from quantum computing.",
-   "zh": "XRP Ledger 在五天內推出第三個後量子簽名系統，以應對量子運算對密碼學構成的威脅。",
+   "en": "XRP Ledger advanced its quantum-security efforts by implementing a third signature system within five days, as the network continues fortifying against cryptographic threats.",
+   "zh": "XRP Ledger 在五天內推出第三套簽名系統，推進量子安全防護，該網路持續強化抗加密威脅的能力。",
    "date": "2026-12-08",
+   "kind": "market"
+  },
+  "BTC-USD": {
+   "en": "US spot Bitcoin ETFs drew $632 million in inflows after six weeks of outflows totaling $7.8 billion, with Fidelity attracting roughly $639 million as Bitcoin recovered from a weekend low.",
+   "zh": "美國現貨 Bitcoin ETF 在六週淨流出 78 億美元後重新吸引資金 6.32 億美元，富達吸納約 6.39 億美元，同時 Bitcoin 從週末低點反彈。",
+   "date": "2026-12-09",
    "kind": "market"
   }
  }
