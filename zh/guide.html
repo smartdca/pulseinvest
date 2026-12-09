@@ -189,6 +189,8 @@ body.member .badge .bt{background:#f7ead9;color:#8a5a1a}
 :root{--hd:64px}
 .a2h .scr{height:calc(100vh - var(--hd));height:calc(100svh - var(--hd));display:flex;flex-direction:column;padding:62px 24px 20px;padding-top:clamp(44px,9svh,64px);overflow:hidden}
 .a2h .scr>*{flex:none}
+.a2h .scr.steps{height:auto;min-height:calc(100svh - var(--hd));overflow:visible}
+.a2h .scr.steps .track{flex:none;min-height:0;max-height:none}
 .a2h h2{font-size:27px;margin-top:6px}
 .a2h .sub{font-size:14.5px;line-height:1.55;margin-top:8px}
 .a2h .note{margin-top:6px}
@@ -300,10 +302,14 @@ function fit(){
  S.forEach(function(w){W=Math.min(W+0,999)});
  var hw=Math.min.apply(null,S.map(function(w){return (w.clientHeight-12)*1170/2532+12}));
  hw=Math.max(120,Math.min(240,hw));S.forEach(function(w){w.firstElementChild.style.width=hw+'px'});
- var M=[],z=1;document.querySelectorAll('.card:not([hidden])').forEach(function(c){var m=c.querySelector('.mini');if(!m)return;
-  m.style.display='none';m.style.zoom=1;var used=0,top=c.getBoundingClientRect().top;[].forEach.call(c.children,function(e){if(e!==m)used=Math.max(used,e.getBoundingClientRect().bottom-top)});
-  var room=c.clientHeight-used-20;M.push(m);z=Math.min(z,room/335)});
- M.forEach(function(m){m.style.display=z<.45?'none':'';m.style.zoom=z});
+ var M=[],z=1,H=335,mu=0,cs=[].slice.call(document.querySelectorAll('.card:not([hidden])')).filter(function(c){return c.querySelector('.mini')});
+ cs.forEach(function(c){c.style.minHeight=''});
+ cs.forEach(function(c){var m=c.querySelector('.mini');
+  m.style.display='';m.style.zoom=1;H=m.offsetHeight||H;m.style.display='none';var used=0,top=c.getBoundingClientRect().top;[].forEach.call(c.children,function(e){if(e!==m)used=Math.max(used,e.getBoundingClientRect().bottom-top)});
+  mu=Math.max(mu,used);var room=c.clientHeight-used-20;M.push(m);z=Math.min(z,room/H)});
+ z=cs.length?Math.min(1.45,(cs[0].clientWidth-44)/160):1;
+ M.forEach(function(m){m.style.display='';m.style.zoom=z});
+ cs.forEach(function(c){c.style.minHeight=Math.ceil(mu+20+H*z)+'px'});
 }
 addEventListener('load',fit);addEventListener('resize',fit);
 /* 頁首實際高度 → 每屏扣掉它 */
