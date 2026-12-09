@@ -87,6 +87,7 @@
     '/brand.html',
     '/live.html',
     '/real-money.html',
+    '/guide.html',
   /* ZH_READY-ASSETS-END */
   /* ZH_READY-BLOG-START */
     '/blog/amd-comeback.html',
