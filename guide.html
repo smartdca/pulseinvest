@@ -164,7 +164,7 @@ ZH-HEAD-->
 .a2h .dots i.on{width:18px;background:var(--accent);}
 
 body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
-.a2h{max-width:480px;margin:0 auto;overflow-x:clip}
+.a2h{max-width:480px;margin:0 auto;overflow-x:clip;overflow-anchor:none}
 .a2h .scr{min-height:0;padding:44px 24px 12px;min-width:0}
 .a2h[lang=zh] .sub .br{white-space:normal;text-wrap:balance}
 .a2h .ey.step{margin-top:56px}
@@ -303,7 +303,11 @@ if(!isMember)document.querySelectorAll('.card.lock .go').forEach(function(a){a.r
  function done(){b.textContent=ZH?'✓ 收到了，謝謝你敲碗':'✓ Got it, thank you!';b.classList.add('done');b.disabled=true}
  try{if(localStorage.getItem(K))done()}catch(e){}
  b.onclick=function(){if(typeof gtag==='function')gtag('event','autodca_knock');try{localStorage.setItem(K,'1')}catch(e){}done()}})();
+var fitKey='';
 function fit(){
+ var P0=document.getElementById('svhp'),k=[innerWidth,P0?P0.offsetHeight:0,document.documentElement.style.getPropertyValue('--hd'),document.querySelectorAll('.card:not([hidden])').length,document.documentElement.lang,document.querySelector('.a2h')&&document.querySelector('.a2h').lang].join('|');
+ if(P0&&k===fitKey)return;
+ var sy=scrollY;
  /* 所有手機同一尺寸：取最小可用高度 */
  var W=170,S=[].slice.call(document.querySelectorAll('.shot'));
  S.forEach(function(w){W=Math.min(W+0,999)});
@@ -320,6 +324,8 @@ function fit(){
  z=Math.max(.75,Math.min(1.45,zw,(T-mu-20)/H));
  M.forEach(function(m){m.style.display='';m.style.zoom=z});
  var h=Math.ceil(mu+20+H*z);all.forEach(function(c){c.style.minHeight=h+'px'});
+ fitKey=[innerWidth,P.offsetHeight,document.documentElement.style.getPropertyValue('--hd'),all.length,document.documentElement.lang,document.querySelector('.a2h')&&document.querySelector('.a2h').lang].join('|');
+ if(scrollY!==sy)scrollTo(0,sy);
 }
 addEventListener('load',fit);addEventListener('resize',fit);
 /* 頁首實際高度 → 每屏扣掉它 */
