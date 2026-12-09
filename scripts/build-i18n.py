@@ -44,7 +44,7 @@ ASSETDIR = os.path.join(ROOT, 'asset')
 #              所以它只載 web.css、不載 main.css（main.css 的 overflow-x:hidden
 #              會讓子孫的 sticky 全部失效，整頁會疊在一起）。
 ROOT_PAGES = ['index.html', 'trending.html', 'insights.html', 'privacy.html', 'learn.html',
-              'backtest.html', 'brand.html', 'live.html', 'real-money.html']
+              'backtest.html', 'brand.html', 'live.html', 'real-money.html', 'guide.html']
 ZHDIR    = os.path.join(ROOT, 'zh', 'asset')
 CHROME   = os.path.join(ROOT, 'chrome.js')
 SITEMAP  = os.path.join(ROOT, 'sitemap.xml')

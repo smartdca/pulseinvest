@@ -192,7 +192,7 @@
       fgStart:'Get started', fgLearn:'Go deeper', fgMember:'Mobile members', fgAbout:'About DCAcaf\u00e9',
       fStrategy:'Strategy DCA', fBacktest:'Backtest', fTrending:'Trending', fLive:'ST. STATION <span class="f-live">LIVE</span>', fAssets:'Asset pages',
       fLearn:'Learning Space', fInsightsLink:'Insights', fReal:'Real Money',
-      fWatchlist:'Watchlist', fInstall:'Add to Home Screen',
+      fWatchlist:'Watchlist', fInstall:'Add to Home Screen', fStratMgmt:'Strategy management',
       fPrivacy:'Privacy Policy', fValues:'Brand Value', fContact:'Contact us',
       fLangLabel:'Language & Region',
       footerNote:'The DCA Score, built from market data, helps you decide how much to put in and when. It is a tool for thinking, not a recommendation to buy or sell anything.',
@@ -208,7 +208,7 @@
       fgStart:'\u958b\u59cb\u67e5\u770b', fgLearn:'\u6df1\u5165\u4e86\u89e3', fgMember:'\u624b\u6a5f\u6703\u54e1', fgAbout:'\u95dc\u65bc DCAcaf\u00e9',
       fStrategy:'\u7b56\u7565 DCA', fBacktest:'\u6b77\u53f2\u56de\u6e2c', fTrending:'\u4eba\u6c23\u71b1\u641c', fLive:'\u5e02\u5834\u6708\u53f0 <span class="f-live">LIVE</span>', fAssets:'\u8cc7\u7522\u9801\u9762',
       fLearn:'\u5b78\u7fd2\u7a7a\u9593', fInsightsLink:'\u6295\u8cc7\u898b\u89e3', fReal:'\u771f\u5be6\u8cc7\u91d1',
-      fWatchlist:'\u81ea\u9078\u6e05\u55ae', fInstall:'\u52a0\u5165\u4e3b\u756b\u9762',
+      fWatchlist:'\u81ea\u9078\u6e05\u55ae', fInstall:'\u4e00\u9375\u52a0\u5165', fStratMgmt:'\u7b56\u7565\u7ba1\u7406',
       fPrivacy:'\u96b1\u79c1\u653f\u7b56', fValues:'\u54c1\u724c\u50f9\u503c', fContact:'\u806f\u7d61\u6211\u5011',
       fLangLabel:'\u8a9e\u8a00\u8207\u5730\u5340',
       footerNote:'DCA Score \u662f\u7531\u5e02\u5834\u6578\u64da\u7d44\u6210\u7684\u5206\u6578\uff0c\u5e6b\u4f60\u770b\u61c2\u73fe\u5728\u9069\u5408\u6295\u5165\u591a\u5c11\u3001\u4ec0\u9ebc\u6642\u5019\u6295\u5165\u3002\u5b83\u662f\u7528\u4f86\u601d\u8003\u7684\u5de5\u5177\uff0c\u4e0d\u662f\u8cb7\u8ce3\u5efa\u8b70\u3002',
@@ -279,10 +279,9 @@
     /* 尚未開放 / 需要手機才能用的項目:灰掉、不可點 */
     /* 手機會員兩項:預設(手機)顯示可點的連結,灰字備份藏著。
        桌機與「已從主畫面開啟」兩種情況再由下面的規則對調,見 FOOTER ③ 的表格。 */
-    + '#siteFooter .finstall,#siteFooter .fwatch{cursor:pointer;}'
-    + '#siteFooter #t-f-install-off,#siteFooter #t-f-watchlist-off{display:none;}'
+    + '#siteFooter .finstall,#siteFooter .fwatch,#siteFooter .fstrat{cursor:pointer;}'
     /* 已經從主畫面打開的:「加入主畫面」整項拿掉,這一組只剩自選清單 */
-    + '#siteFooter.is-installed .finstall-row{display:none;}'
+    + '#siteFooter.is-installed .finstall-row,#siteFooter.is-installed .fstrat-row{display:none;}'
     + '#siteFooter .flist .off{font-size:var(--ff-link);line-height:1.5;color:#aeaeb2;cursor:default;}'
     /* 資產頁清單:再摺一層,資產再多也不撐長頁面 */
     + '#siteFooter .fsub{margin:0 0 11px;}'
@@ -328,9 +327,8 @@
     + '#siteFooter .flist{padding-bottom:0;}'
     + '#siteFooter .flist li{margin:0 0 11px;}'
     /* 桌機:手機會員兩項一起灰掉。桌機版排版還沒做,不該把人導進去 */
-    + '#siteFooter .finstall,#siteFooter .fwatch{display:none;}'
-    + '#siteFooter #t-f-install-off,#siteFooter #t-f-watchlist-off{display:inline;}'
-    + '#siteFooter .finstall-row{display:list-item;}'
+    + '#siteFooter .flist a.finstall,#siteFooter .flist a.fwatch,#siteFooter .flist a.fstrat{color:#aeaeb2;}'
+    + '#siteFooter .flist a.finstall:hover,#siteFooter .flist a.fwatch:hover,#siteFooter .flist a.fstrat:hover{color:#86868b;}'
     + '#siteFooter .footer-bottom{padding-top:22px;}'
     + '}'
     /* 2026-08-20新增:桌機限定漢堡選單,跟index.html web.css同一套設計(hover展開,
@@ -487,31 +485,22 @@
     +   li('/real-money.html', 't-f-real')
     + '</ul></details>'
 
-    /* ③ 手機會員:自選清單、虛擬帳戶、配置設定、推播都綁在「有沒有從主畫面開」,
+    /* ③ 手機會員:三項都連到教學頁(guide.html)對應段落 #p1 #p2 #p3。
+       自選清單、虛擬帳戶、配置設定、推播都綁在「有沒有從主畫面開」,
        不是帳號、也沒有後端(見 isStandalone() 的說明)。
 
-       三種情境,兩項各自的樣子:
+                      手機／平板(非會員)    手機主畫面(會員)    桌機
+         一鍵加入      → 教學 #p1            整項隱藏             灰字,可點
+         自選清單      → 教學 #p2            → 進自選清單         灰字,可點
+         策略管理      → 教學 #p3            整項隱藏             灰字,可點
 
-                      桌機        手機瀏覽器          手機主畫面
-         自選清單      灰字        可點 → 安裝教學      可點 → 進自選清單
-         加入主畫面    灰字        可點 → 安裝教學      整項隱藏
-
-       桌機一律灰字:自選清單、虛擬帳戶那些面板在 main.css 裡一條桌機規則都沒有,
-       桌機版目前還在 ?desktop=1 的對版階段,沒有正式對外。標題叫「手機會員」
-       就是在講這件事,不必再為桌機做特殊處理。
-
-       手機瀏覽器為什麼不灰掉、也不加鎖頭:因為判斷不出他加過主畫面沒有。
-       對已經加過、只是這次用 Safari 進來的人,灰字跟鎖頭都是錯的訊息。
-       一律可點、點了跳安裝教學,是唯一不會說錯話的做法。
-
-       「加入主畫面」在主畫面裡整項隱藏而不是灰字:那時候它已經沒有意義,
-       留一行灰字只是佔位。隱藏後這一組只剩「自選清單」一項,而且是可點的。 */
+       桌機灰字但可點:自選清單那些面板在桌機還沒做,導去看教學內容;
+       教學頁最後一張卡的連結在桌機不可按(見 guide.html)。 */
     + '<details class="fgroup"><summary id="t-fg-member"></summary>'
     +   '<ul class="flist">'
-    +     '<li><a href="' + fhref('/index.html') + '#watchlist" id="t-f-watchlist" class="fwatch"></a>'
-    +       '<span class="off" id="t-f-watchlist-off"></span></li>'
-    +     '<li class="finstall-row"><a href="#" id="t-f-install" class="finstall"></a>'
-    +       '<span class="off" id="t-f-install-off"></span></li>'
+    +     '<li class="finstall-row"><a href="' + fhref('/guide.html') + '#p1" id="t-f-install" class="finstall"></a></li>'
+    +     '<li><a href="' + fhref('/guide.html') + '#p2" id="t-f-watchlist" class="fwatch"></a></li>'
+    +     '<li class="fstrat-row"><a href="' + fhref('/guide.html') + '#p3" id="t-f-strat" class="fstrat"></a></li>'
     +   '</ul>'
     + '</details>'
 
@@ -555,7 +544,7 @@
       if (document.getElementById('dcaFooterCounterJs')) return;
       var sc = document.createElement('script');
       sc.id = 'dcaFooterCounterJs';
-      sc.src = '/js/footer-counter.js?v=81';
+      sc.src = '/js/footer-counter.js?v=83';
       document.head.appendChild(sc);
     };
     if ('IntersectionObserver' in window) {
@@ -580,8 +569,9 @@
     set('t-f-assets', t.fAssets);
     set('t-f-learn', t.fLearn);         set('t-f-insights2', t.fInsightsLink);
     set('t-f-real', t.fReal);
-    set('t-f-watchlist', t.fWatchlist); set('t-f-watchlist-off', t.fWatchlist);
-    set('t-f-install', t.fInstall);     set('t-f-install-off', t.fInstall);
+    set('t-f-install', t.fInstall);
+    set('t-f-watchlist', t.fWatchlist);
+    set('t-f-strat', t.fStratMgmt);
     set('t-f-privacy2', t.fPrivacy);
     set('t-f-values', t.fValues);
     set('t-f-contact2', t.fContact);
@@ -628,7 +618,7 @@
     var loadInstall = function (cb) {
       if (window.__dcaInstallModal) { cb(); return; }
       var sc = document.createElement('script');
-      sc.src = '/js/install-modal.js?v=81';
+      sc.src = '/js/install-modal.js?v=83';
       sc.onload = cb;
       document.head.appendChild(sc);
     };
@@ -680,27 +670,9 @@
        首頁沒有 #siteHeader(它有自己的頁首),先前這幾段被包在
        「頁首存在才執行」的判斷裡,導致首頁的頁尾語言鈕沒反應、
        桌機四欄也沒被展開。 */
-    /* ① 手機會員兩項的點擊 */
-    /* 「自選清單」:從主畫面開的才讓連結真的跳過去(首頁的 #watchlist 深連結
-       本身也有 isStandaloneMode() 守衛,瀏覽器裡點進去會靜靜停在預設分頁,
-       比灰字更難懂)。其餘一律攔下來改開安裝教學——使用者點它就是想用它,
-       那個彈窗正好告訴他怎麼解鎖。 */
+    /* ① 手機會員三項:都是一般連結。從主畫面開的,「自選清單」改連到清單本身。 */
     var fWatch = document.getElementById('t-f-watchlist');
-    if (fWatch) {
-      fWatch.addEventListener('click', function (e) {
-        if (isStandalone()) return;   /* 放行,交給瀏覽器跳轉 */
-        e.preventDefault();
-        if (typeof window.openInstallModal === 'function') window.openInstallModal();
-      });
-    }
-    /* 「加入主畫面」:開既有的安裝說明彈窗 */
-    var fIns = document.getElementById('t-f-install');
-    if (fIns) {
-      fIns.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (typeof window.openInstallModal === 'function') window.openInstallModal();
-      });
-    }
+    if (fWatch && isStandalone()) fWatch.setAttribute('href', fhref('/index.html') + '#watchlist');
 
     /* ② 分組:手機預設收合(點標題展開),桌機一律展開。
        <details> 收合時內容不會渲染,桌機要用 JS 打開,不能只靠 CSS。 */

@@ -38,8 +38,9 @@
       step2: '往下滑，點選 <strong style="' + ACC + '">「加入主畫面」</strong>',
       step3: '點右上角 <strong style="' + ACC + '">「新增」</strong>，完成！桌面會出現 DCAcafé 圖示。',
       step3Asset: '點右上角 <strong style="' + ACC + '">「新增」</strong>，完成！主畫面出現本頁圖示。',
-      got: '知道了',
-      joinBtn: '馬上加入',
+      got: '看圖文教學',
+      joinBtn: '看圖文教學',
+      closeBtn: '關閉',
       androidInstallText: '點下方按鈕，系統會跳出安裝確認，一鍵完成，不需要任何額外設定。',
       androidInstallBtn: '安裝 DCAcafé',
       androidSkip: '下次再說'
@@ -54,8 +55,9 @@
       step2: 'Scroll down and tap <strong style="' + ACC + '">"Add to Home Screen"</strong>',
       step3: 'Tap <strong style="' + ACC + '">"Add"</strong> in the top-right corner — done! The DCAcafé icon will appear on your home screen.',
       step3Asset: 'Tap <strong style="' + ACC + '">"Add"</strong> in the top-right corner — done! This page’s icon will appear on your home screen.',
-      got: 'Got it',
-      joinBtn: 'Join Now',
+      got: 'View the guide',
+      joinBtn: 'View the guide',
+      closeBtn: 'Close',
       androidInstallText: 'Tap below — your browser will show a native install confirmation. No extra steps needed.',
       androidInstallBtn: 'Install DCAcafé',
       androidSkip: 'Maybe later'
@@ -91,7 +93,7 @@
 
   var FONT = 'font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif);';
   function num(n) {
-    return '<div style="background:#c8813a;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;' + FONT + 'font-size:12px;font-weight:700;flex-shrink:0;">' + n + '</div>';
+    return '<div style="background:#c8813a;color:#fff;width:26px;min-width:26px;max-width:26px;height:26px;min-height:26px;box-sizing:border-box;padding:0;margin:0;line-height:1;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;' + FONT + 'font-size:12px;font-weight:700;flex:0 0 26px;">' + n + '</div>';
   }
   function step(n) {
     return '<div style="display:flex;align-items:flex-start;gap:14px;">' + num(n)
@@ -119,13 +121,18 @@
       +   '<div style="font-size:22px;flex-shrink:0;">📲</div>'
       +   '<div id="installAndroidText" style="flex:1;' + FONT + 'font-size:13px;color:#6e6e73;line-height:1.5;"></div>'
       + '</div>'
-      + '<button type="button" id="t-pwa-got" style="display:block;width:100%;margin-top:24px;background:#f2f2f7;border:none;border-radius:12px;padding:14px;' + FONT + 'font-size:15px;font-weight:600;color:#1c1c1e;cursor:pointer;"></button>'
+      + '<button type="button" id="t-pwa-got" style="display:block;width:100%;margin-top:24px;background:#c8813a;border:none;border-radius:12px;padding:14px;' + FONT + 'font-size:15px;font-weight:700;color:#fff;cursor:pointer;"></button>'
+      + '<button type="button" id="t-pwa-close" style="display:block;width:100%;margin-top:10px;background:none;border:none;padding:10px;' + FONT + 'font-size:14px;color:#999;cursor:pointer;"></button>'
       + '<button type="button" id="installAndroidBtn" style="display:none;width:100%;margin-top:24px;background:#c8813a;border:none;border-radius:12px;padding:14px;' + FONT + 'font-size:15px;font-weight:700;color:#fff;cursor:pointer;"></button>'
       + '<button type="button" id="installAndroidSkip" style="display:none;width:100%;margin-top:10px;background:none;border:none;padding:10px;' + FONT + 'font-size:14px;color:#999;cursor:pointer;"></button>'
       + '</div>';
     document.body.appendChild(m);
     m.addEventListener('click', function (e) { if (e.target === m) window.closeInstallModal(); });
-    document.getElementById('t-pwa-got').onclick = function () { window.closeInstallModal(); };
+    document.getElementById('t-pwa-got').onclick = function () {
+      var u = (window.dcaHref ? window.dcaHref('/guide.html') : '/guide.html') + '#p1';
+      window.open(u, '_blank');
+    };
+    document.getElementById('t-pwa-close').onclick = function () { window.closeInstallModal(); };
     document.getElementById('installAndroidBtn').onclick = function () { window.installAndroidPWA(); };
     document.getElementById('installAndroidSkip').onclick = function () { window.closeInstallModal(); };
     return m;
@@ -154,6 +161,7 @@
       $('installRowAndroid').style.display = 'flex';
       $('installAndroidText').textContent = S.androidInstallText;
       $('t-pwa-got').style.display = 'none';
+      $('t-pwa-close').style.display = 'none';
       $('installAndroidBtn').style.display = 'block';
       $('installAndroidBtn').textContent = S.androidInstallBtn;
       $('installAndroidSkip').style.display = 'block';
@@ -162,6 +170,8 @@
       $('installStepsIOS').style.display = 'flex';
       $('installRowAndroid').style.display = 'none';
       $('t-pwa-got').style.display = 'block';
+      $('t-pwa-close').style.display = 'block';
+      $('t-pwa-close').textContent = S.closeBtn;
       $('t-pwa-got').textContent = openReason === 'silverbean' ? S.joinBtn : S.got;
       $('installAndroidBtn').style.display = 'none';
       $('installAndroidSkip').style.display = 'none';
