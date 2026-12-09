@@ -1020,7 +1020,7 @@ const nx=$('next');
 /* trains come at random: usually every 2–5 minutes, now and then one right behind (about 1 minute);
    the first one comes 90 s after the settings close (they open on arrival), and none arrives while the settings are open */
 function nextGap(){return Math.random()<0.1?55+Math.round(Math.random()*20):120+Math.round(Math.random()*180)}
-let stopDrawn=false,phase='wait',t0=0,left=90,chimed=0;
+let stopDrawn=false,phase='wait',t0=0,left=30,chimed=0;
 /* desktop picture-in-picture: the page sits hidden behind the floating player, and Chrome / Edge slow a hidden page's
    timers down (after a while to once a minute), so the train froze. A worker's timer is not slowed: while the page is
    hidden and the video is showing, it ticks every 16 ms and runs the waiting frames and the clocks registered with every() */
