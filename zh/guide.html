@@ -44,215 +44,73 @@
 <meta name="twitter:title" content="自選清單教學 - DCAcafé">
 <meta name="twitter:description" content="把 DCAcafé 加入主畫面、建立自選清單，在定期定額扣款前查看各資產的 DCA Score 倍數。一步一步照著做。">
 <meta name="twitter:image" content="https://dcacafe.com/og-image.png">
-<style>:root{
-  --bg:#faf9f6; --ink:#1d1d1f; --ink2:#6e6a62; --ink3:#a5a29a;
-  --line:#ececE6; --line2:#f2f0ea; --accent:#c8813a;
-  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','PingFang TC','Helvetica Neue',Arial,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-.a2h{background:var(--bg);}
-.a2h .scr{min-height:100dvh;padding:62px 24px 20px;position:relative;}
-.a2h .ey{font-size:13px;letter-spacing:3px;}
-.a2h[lang=en] .ey{letter-spacing:1.5px;}
-.a2h .ey{color:var(--accent);font-weight:700;text-align:center;}
-.a2h h2{font-size:30px;line-height:1.25;font-weight:800;text-align:center;margin-top:10px;letter-spacing:-.4px;color:var(--ink);}
-.a2h .sub{font-size:15.5px;line-height:1.65;color:var(--ink2);text-align:center;margin:12px auto 0;max-width:360px;}
-.a2h .sub .br{display:block;}
-.a2h[lang=zh] .sub .br{white-space:nowrap;}
-.a2h .nw{white-space:nowrap;}
-.a2h[lang=en] .nw{white-space:normal;}
-.a2h[lang=en] h2{text-wrap:balance;}
-.a2h .note{font-size:12px;color:var(--ink3);text-align:center;margin-top:12px;}
-.a2h .phone{width:200px;height:412px;border-radius:40px;background:#111;padding:7px;margin:16px auto 0;
-  box-shadow:0 30px 60px rgba(0,0,0,.18);}
-.a2h .phone .in,.a2h .mini .in{width:100%;height:100%;overflow:hidden;position:relative;}
-.a2h .phone .in{border-radius:34px;}
-.a2h .island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:64px;height:19px;border-radius:10px;background:#000;z-index:9;}
-.a2h .home{background:linear-gradient(165deg,#d5deec 0%,#a7b6d2 45%,#6b7ea4 100%);height:100%;padding:52px 15px 0;position:relative;}
-.a2h .clk{position:absolute;top:11px;left:22px;font-size:11px;font-weight:700;color:#fff;}
-.a2h .grid{display:grid;grid-template-columns:repeat(4,38px);justify-content:space-between;row-gap:15px;}
-.a2h .app{width:38px;text-align:center;position:relative;}
-.a2h .ic{width:38px;height:38px;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.15);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.a2h .ic img{width:100%;height:100%;display:block;object-fit:cover;}
-.a2h .app>span{display:block;height:11px;line-height:11px;font-size:8.5px;color:#fff;margin-top:4px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.35);white-space:nowrap;}
-.a2h .bdg{position:absolute;z-index:2;top:-7px;right:-9px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#ff3b30;
-  color:#fff;font-size:11px;font-weight:800;line-height:20px;text-align:center;font-variant-numeric:tabular-nums;}
-.a2h .bdg:empty{display:none;}
-.a2h .dock{position:absolute;left:9px;right:9px;bottom:9px;height:60px;border-radius:22px;background:rgba(255,255,255,.3);padding:11px 13px 0;}
-/* 步驟 */
-.a2h .seg{display:flex;width:220px;margin:18px auto 0;background:#ecebe6;border-radius:12px;padding:3px;}
-.a2h .seg button{flex:1;border:none;background:transparent;font-family:inherit;font-size:14px;padding:7px 0;border-radius:9px;
-  color:var(--ink2);font-weight:700;cursor:pointer;}
-.a2h .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1);}
-.a2h .track{display:flex;gap:12px;margin:16px -24px 0;padding:4px 24px 8px;overflow-x:auto;scroll-snap-type:x mandatory;
-  scroll-padding:0 24px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
-.a2h .track::-webkit-scrollbar{display:none;}
-.a2h .card{flex:0 0 290px;scroll-snap-align:start;background:#fff;border-radius:24px;padding:16px 16px 14px;
-  box-shadow:0 10px 30px rgba(0,0,0,.06);height:478px;position:relative;}
-.a2h .card.ch{display:none;}
-.a2h.chrome .card.sf{display:none;}
-.a2h.chrome .card.ch{display:block;}
-.a2h .num{display:inline-block;width:24px;height:24px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;
-  font-size:13px;line-height:24px;text-align:center;vertical-align:middle;}
-.a2h .card h3{display:inline;font-size:17px;font-weight:800;margin-left:6px;vertical-align:middle;color:var(--ink);}
-.a2h .card ol{margin:10px 0 0;list-style:none;font-size:13.5px;line-height:1.6;color:var(--ink2);}
-.a2h .card ol li{position:relative;padding-left:14px;margin-top:3px;}
-.a2h .card ol li:before{content:'•';position:absolute;left:2px;color:var(--accent);}
-.a2h .card ol b{color:var(--ink);}
-.a2h[lang=en] .card h3,.a2h[lang=en] .card li,.a2h[lang=en] .tip{text-wrap:balance;}
-.a2h .tip{font-size:12px;color:var(--ink3);line-height:1.55;margin-top:6px;}
-.a2h .mini{width:134px;height:274px;border-radius:24px;background:#111;padding:5px;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);}
-.a2h .mini .in{border-radius:22px;background:#faf9f6;}
-.a2h .mini .island{top:6px;width:44px;height:13px;}
-.a2h .home .grid{row-gap:13px;}
-.a2h .hl{position:relative;z-index:3;box-shadow:0 0 0 2.5px #ff9f0a,0 0 0 7px rgba(255,159,10,.28) !important;border-radius:8px;}
-.a2h .tag{position:absolute;z-index:4;width:16px;height:16px;border-radius:8px;background:#ff9f0a;color:#fff;font-size:10px;
-  font-weight:900;line-height:16px;text-align:center;}
-.a2h .ap{padding:30px 8px 0;text-align:center;background:#111;color:#fff;height:100%;}
-.a2h .ap.top{padding-top:56px;}
-.a2h .ap .lg{width:28px;height:28px;border-radius:7px;overflow:hidden;margin:6px auto 0;}
-.a2h .ap .lg img{width:100%;height:100%;display:block;object-fit:cover;}
-.a2h .ap .tk{font-size:12px;font-weight:800;margin-top:4px;}
-.a2h .ap .bean{width:46px;height:60px;border-radius:50%;margin:14px auto 0;background:linear-gradient(#8a5a3a 0 58%,#e8604f 58%);transform:rotate(-20deg);}
-.a2h .ap .sc{font-size:24px;font-weight:900;margin-top:6px;font-variant-numeric:tabular-nums;}
-.a2h .ap .sk{font-size:7px;color:#999;letter-spacing:1px;}
-.a2h .sbar{position:absolute;left:5px;right:5px;bottom:7px;height:24px;display:flex;align-items:center;gap:4px;}
-.a2h .pill{height:22px;border-radius:11px;background:rgba(60,60,64,.95);display:flex;align-items:center;justify-content:center;color:#ddd;font-size:8.5px;}
-.a2h .cbar{position:absolute;left:5px;right:5px;top:24px;height:22px;border-radius:11px;background:#2c2c2e;display:flex;align-items:center;
-  justify-content:space-between;padding:0 4px 0 9px;color:#ccc;font-size:8.5px;z-index:2;}
-.a2h .menu{position:absolute;left:10px;right:20px;bottom:38px;background:rgba(40,40,44,.97);border-radius:13px;padding:5px 0;color:#eee;font-size:9px;text-align:left;}
-.a2h .menu div{padding:5px 9px;}
-.a2h .sheet{position:absolute;left:0;right:0;bottom:0;top:46px;background:#f2f2f7;border-radius:16px 16px 0 0;padding:10px 7px;text-align:left;}
-.a2h .sh-h{display:flex;gap:5px;align-items:center;font-size:8px;color:#333;line-height:1.3;}
-.a2h .sh-h i{flex:0 0 22px;height:22px;border-radius:6px;background:#ddd;}
-.a2h .circles{display:flex;justify-content:space-between;margin-top:10px;padding:0 2px;}
-.a2h .circles div{text-align:center;font-size:6.5px;color:#666;width:30px;}
-.a2h .circles i{display:block;width:26px;height:26px;border-radius:13px;background:#fff;margin:0 auto 3px;font-style:normal;font-size:11px;line-height:26px;color:#333;}
-.a2h .list{background:#fff;border-radius:9px;margin-top:10px;}
-.a2h .list div{font-size:8.5px;padding:7px 8px;border-bottom:1px solid #eee;color:#222;}
-.a2h .list div:last-child{border:none;}
-.a2h .addd{position:absolute;inset:0;background:#f2f2f7;padding:28px 7px 0;text-align:left;}
-.a2h .addd .top{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:700;color:#111;}
-.a2h .addd .x{width:18px;height:18px;border-radius:9px;background:#e2e2e7;text-align:center;line-height:18px;font-size:8px;color:#666;}
-.a2h .addd .ok{background:#0a84ff;color:#fff;border-radius:10px;padding:3px 9px;font-size:9.5px;}
-.a2h .row{background:#fff;border-radius:9px;padding:7px;margin-top:12px;display:flex;align-items:center;gap:6px;font-size:9px;color:#111;}
-.a2h .row .ic{flex:0 0 24px;width:24px;height:24px;border-radius:6px;box-shadow:none;}
-.a2h .row small{display:block;font-size:6.5px;color:#999;}
-.a2h .tg{flex:0 0 26px;height:15px;border-radius:8px;background:#34c759;position:relative;margin-left:auto;}
-.a2h .tg:after{content:'';position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:6px;background:#fff;}
-.a2h .dim{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:2;}
-.a2h .dlg{position:absolute;left:8px;right:8px;z-index:3;background:#fff;border-radius:13px;padding:9px;text-align:center;color:#111;}
-.a2h .dlg b{font-size:8.5px;display:block;line-height:1.35;}
-.a2h .dlg small{display:block;font-size:7.5px;color:#777;line-height:1.5;margin-top:4px;}
-.a2h .dlg .btn{margin-top:7px;background:var(--accent);color:#fff;font-size:9.5px;font-weight:800;border-radius:7px;padding:5px 0;}
-.a2h .sys{position:absolute;left:18px;right:18px;z-index:3;background:rgba(245,245,247,.98);border-radius:11px;text-align:center;overflow:hidden;color:#111;}
-.a2h .sys b{display:block;font-size:8.5px;padding:8px 7px 2px;}
-.a2h .sys small{display:block;font-size:7px;color:#666;padding:0 7px 7px;}
-.a2h .sys .bb{display:flex;border-top:1px solid #ddd;font-size:9px;color:#0a84ff;}
-.a2h .sys .bb span{flex:1;padding:6px 0;}
-.a2h .sys .bb span+span{border-left:1px solid #ddd;font-weight:700;}
-.a2h .dots{display:flex;gap:6px;justify-content:center;margin-top:12px;}
-.a2h .dots i{width:6px;height:6px;border-radius:3px;background:#d8d5cd;transition:width .2s;}
-.a2h .dots i.on{width:18px;background:var(--accent);}
-
-body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
-.a2h{max-width:480px;margin:0 auto;overflow-x:clip;overflow-anchor:none}
-.a2h .scr{min-height:0;padding:44px 24px 12px;min-width:0}
-.a2h[lang=zh] .sub .br{white-space:normal;text-wrap:balance}
-.a2h .ey.step{margin-top:56px}
-.a2h .seg.three{width:280px}
-.a2h .card{height:auto;min-height:478px;display:flex;flex-direction:column}
-.a2h .card[hidden]{display:none}
-.a2h .card ol{margin-bottom:8px}
-.a2h .card .mini{position:relative;left:auto;bottom:auto;transform:none;margin:auto auto 0;flex:none}
-.a2h .card .tip{margin-bottom:12px}
-.a2h .track{align-items:stretch}
-.big{width:250px;margin:20px auto 0;background:#111;border-radius:44px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.18)}
-.big .scrn{border-radius:36px;overflow:hidden;background:#fff}
-.big.dk .scrn{background:#666}
-.big img{width:100%;display:block}
-.big .stat{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:10px;font-weight:700;color:#111}
-.big.dk .stat{color:#fff}
-.big .stat i{width:72px;height:20px;border-radius:10px;background:#000}
-.go{display:block;max-width:290px;margin:20px auto 0;background:var(--accent);color:#fff;font-weight:800;font-size:17px;text-align:center;border-radius:14px;padding:14px;text-decoration:none}
-.badge{text-align:center;margin-bottom:12px}
-.badge .bw{position:relative;display:inline-block}
-.badge img{width:58px;height:58px;object-fit:contain;filter:grayscale(1);opacity:.22}
-.badge i{position:absolute;right:-6px;bottom:0;font-style:normal}
-.badge .bt{display:inline-block;background:#efede8;color:#8d897f;border-radius:16px;padding:4px 12px;font-size:13px;font-weight:700}
-body.member .badge img{filter:none;opacity:1}
-body.member .badge i{display:none}
-body.member .badge .bt{background:#f7ead9;color:#8a5a1a}
-.end{max-width:360px;margin:36px auto 0;padding:0 24px 48px;font-size:12px;line-height:1.7;color:var(--ink3);text-align:center}
-
-:root{--hd:64px}
-.a2h .scr{height:calc(100vh - var(--hd));height:calc(100svh - var(--hd));display:flex;flex-direction:column;padding:62px 24px 20px;padding-top:clamp(44px,9svh,64px);overflow:hidden}
-.a2h .scr>*{flex:none}
-.a2h .scr.steps{height:auto;min-height:calc(100svh - var(--hd));overflow:visible}
-.a2h .scr.steps .track{flex:none;min-height:0;max-height:none}
-.a2h h2{font-size:27px;margin-top:6px}
-.a2h .sub{font-size:14.5px;line-height:1.55;margin-top:8px}
-.a2h .note{margin-top:6px}
-.a2h .shot{flex:1 1 0;min-height:0;display:flex;justify-content:center;align-items:flex-start;margin-top:12px;overflow:hidden}
-.a2h .big{margin:0}
-.a2h .seg{margin-top:10px}
-.a2h .track{flex:1 1 0;min-height:0;max-height:520px;margin-top:10px}
-.a2h .card{height:100%;min-height:0;overflow:hidden;padding:14px 14px 10px}
-.a2h .card ol{font-size:13px;line-height:1.5}
-.a2h .card .tip{margin-bottom:4px}
-.a2h .card>*{flex:none}
-.a2h .card .go{margin:8px 0 0;max-width:none;font-size:15px;padding:10px}
-.a2h .badge{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:8px}
-.a2h .badge br{display:none}
-.a2h .badge img{width:30px;height:30px}
-.end{margin-top:0;padding-top:20px}
-
-#siteHeader{display:contents}
-:root{--hd:64px}
-body{padding-top:var(--navh,0px)}
-.a2h .card.cta{display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:center}
-.a2h.chrome .card.cta{display:flex}
-.a2h .card.cta[hidden]{display:none}
+<!-- 跟真實資金頁一樣只吃 web.css（不吃 main.css） -->
+<link rel="stylesheet" href="/css/web.css?v=83">
+<style>
+/* 版面規則同真實資金頁：色彩比照首頁，所有尺寸固定像素，不讀畫面高度，不用程式量測 */
+html body #siteHeader nav{position:fixed;top:0;left:0;right:0;z-index:200;padding-top:calc(18px + env(safe-area-inset-top))}
+:root{--hd:calc(69px + env(safe-area-inset-top,0px))}
+html{scroll-padding-top:calc(var(--hd) + 6px);background:#fbfbfd}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfbfd}
+.a2h{--bg:#fbfbfd;--ink:#1d1d1f;--mid:#6e6e73;--faint:#a5a29a;--rule:#E4E4DC;--brand:#C8813A;
+  max-width:480px;margin:0 auto;padding-top:var(--hd);overflow-x:clip;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.4}
+.a2h[lang=zh]{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+.a2h h2,.a2h h3,.a2h p,.a2h ol{margin:0;padding:0}
+.a2h .nw{white-space:nowrap}
+.a2h[lang=en] .nw{white-space:normal}
+.a2h .sec{padding:30px 0 34px}
+.a2h .scr{padding:0 20px}
+.a2h .ey{font-size:10px;letter-spacing:2.8px;text-transform:uppercase;color:var(--brand);font-weight:600;text-align:center}
+.a2h[lang=zh] .ey{font-size:12px;letter-spacing:3px}
+.a2h h2{font-size:28px;font-weight:650;line-height:1.18;letter-spacing:-.8px;text-align:center;margin-top:12px}
+.a2h[lang=zh] h2{font-size:26px;line-height:1.4;letter-spacing:.01em}
+.a2h[lang=en] h2{text-wrap:balance}
+.a2h .sub{font-size:14px;line-height:1.6;color:var(--mid);text-align:center;max-width:360px;margin:12px auto 0}
+.a2h .sub .br{display:block}
+.a2h[lang=zh] .sub .br{white-space:nowrap}
+.a2h .note{display:none}
+/* 主視覺手機 */
+.a2h .shot{display:flex;justify-content:center;margin-top:22px}
+.a2h .big{width:236px;background:#111;border-radius:42px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.16)}
+.a2h .big img{display:block;width:100%;height:auto;border-radius:34px}
+/* 步驟：橫向滑動，每張卡片固定尺寸 */
+.a2h .steps{margin-top:40px}
+.a2h .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 20px 10px;margin:18px -20px 0;scroll-padding-left:20px}
+.a2h .track::-webkit-scrollbar{display:none}
+.a2h .card{flex:0 0 290px;height:604px;scroll-snap-align:start;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:16px 16px 14px;box-shadow:0 1px 2px rgba(20,20,15,.04),0 8px 22px rgba(20,20,15,.055);display:flex;flex-direction:column}
+.a2h .num{display:inline-block;width:24px;height:24px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:13px;line-height:24px;text-align:center;vertical-align:middle}
+.a2h .card h3{display:inline;font-size:17px;font-weight:700;margin-left:6px;vertical-align:middle;color:var(--ink)}
+.a2h .card ol{margin-top:10px;list-style:none;font-size:13.5px;line-height:1.6;color:var(--mid);counter-reset:k}
+.a2h .card ol li{position:relative;padding-left:20px;margin-top:3px}
+.a2h .card ol li:before{counter-increment:k;content:counter(k);position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:7px;background:#ff9f0a;color:#fff;font-size:9px;font-weight:900;line-height:14px;text-align:center}
+.a2h .card ol b{color:var(--ink)}
+.a2h[lang=en] .card h3,.a2h[lang=en] .card li,.a2h[lang=en] .tip{text-wrap:balance}
+.a2h .tip{font-size:12px;color:var(--faint);line-height:1.55;margin-top:6px}
+.a2h .mini{width:176px;margin:auto auto 0;background:#111;border-radius:28px;padding:5px;flex:none}
+.a2h .mini img{display:block;width:100%;height:auto;border-radius:23px}
+/* 最後一張卡片 */
+.a2h .card.cta{justify-content:center;align-items:center;text-align:center}
 .a2h .card.cta h3{display:block;margin:0;font-size:20px}
-.a2h .card.cta p{font-size:14px;line-height:1.6;color:var(--ink2);margin-top:8px}
-.a2h .card.cta .go{margin-top:20px;font-size:16px;padding:13px}
+.a2h .card.cta p{font-size:14px;line-height:1.6;color:var(--mid);margin-top:8px}
 body:not(.member) .a2h .card.lock h3,body:not(.member) .a2h .card.lock p{color:#b4b1aa}
-body:not(.member) .a2h .card.lock .go{background:#e4e2dc;color:#a5a29a;pointer-events:none}
-.a2h .seg.ph{visibility:hidden}
-.a2h .seg.ph span{flex:1;font-size:14px;padding:7px 0;line-height:normal;text-align:center}
-.a2h .card.keys ol{counter-reset:k}
-.a2h .card.keys ol li{padding-left:20px}
-.a2h .card.keys ol li:before{counter-increment:k;content:counter(k);left:0;top:3px;width:14px;height:14px;border-radius:7px;background:#ff9f0a;color:#fff;font-size:9px;font-weight:900;line-height:14px;text-align:center}
-
-/* 統一手機規格 */
-.a2h .mini{width:160px;height:auto;padding:5px;border-radius:30px;background:#111}
-.a2h .mini img,.big img{display:block;width:100%;height:auto;border-radius:25px}
-.a2h .big{background:#111;padding:6px;border-radius:34px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.big img{border-radius:28px}
-.a2h .card .mini{margin:auto auto 0}
-
-.a2h .scr.s4{padding-bottom:10px;justify-content:center;align-items:stretch;text-align:center}
-.a2h .s4 .go{margin:0 auto;width:100%;max-width:300px;border:2px solid var(--accent);font-family:inherit;cursor:pointer}
-.a2h .s4 .go.alt{margin-top:12px;background:transparent;color:var(--accent)}
-.a2h .s4 .go.done{background:#f7ead9;border-color:#f7ead9;color:#8a5a1a;cursor:default}
-.a2h .s4 .note{margin-top:16px}
-
-.a2h .s4 .bean{width:96px;height:96px;margin:clamp(6px,3svh,24px) auto clamp(8px,3svh,24px);background:url(/img/bean-hint.webp) 0 0/2208px 96px no-repeat;animation:bh 1.9s steps(23) infinite}
+/* 按鈕：膠囊，尺寸比照首頁 */
+.a2h .go{display:block;width:230px;max-width:100%;margin:20px auto 0;padding:13px 0;border:1.5px solid transparent;border-radius:980px;background:var(--brand);color:#fff;font:inherit;font-size:15px;font-weight:700;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(200,129,58,.25)}
+body:not(.member) .a2h .card.lock .go{background:#e4e2dc;color:#a5a29a;box-shadow:none;pointer-events:none}
+.a2h .go.alt{background:#fff;border-color:var(--brand);color:var(--brand);box-shadow:none;margin-top:12px}
+.a2h .go.done{background:#f7ead9;color:#8a5a1a;box-shadow:none;cursor:default}
+.a2h .dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.a2h .dots i{width:6px;height:6px;border-radius:3px;background:#d8d5cc;transition:width .2s,background .2s}
+.a2h .dots i.on{width:18px;background:var(--mid)}
+/* 第 4 段 */
+.a2h .sec4{padding:30px 20px 10px;text-align:center}
+.a2h .sec4 .scr{padding:0}
+.a2h .bean{width:96px;height:96px;margin:22px auto 18px;background:url(/img/bean-hint.webp) 0 0/2208px 96px no-repeat;animation:bh 1.9s steps(23) infinite}
 @keyframes bh{to{background-position:-2208px 0}}
-@media (max-height:600px){.a2h .s4 .bean{zoom:.55}}
-@media (prefers-reduced-motion:reduce){.a2h .s4 .bean{animation:none}}
-/* 按鈕：比照首頁膠囊 */
-.a2h .go,.a2h .card .go,.a2h .card.cta .go,.a2h .s4 .go{display:block;width:230px;max-width:100%;margin-left:auto;margin-right:auto;padding:13px 0;border:1.5px solid transparent;border-radius:980px;font-size:15px;font-weight:700;line-height:1.3;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(200,129,58,.28)}
-.a2h .s4 .go.alt{background:#fff;border-color:var(--accent);color:var(--accent);box-shadow:none}
-.a2h .s4 .go.done{background:#f7ead9;color:#8a5a1a;box-shadow:none}
-body:not(.member) .a2h .card.lock .go{box-shadow:none}
-/* 頁底小字：比照頁尾免責文字 */
-.a2h .end{max-width:none;margin:0;padding:24px 22px 28px;font-size:12px;line-height:1.7;color:#86868b;text-align:left}
-
-/* 目錄連結落點:扣掉頁首 */
-.a2h .sec,.a2h .sec4{scroll-margin-top:var(--hd)}
-/* 桌機:最後一張卡的連結不可按(桌機版自選清單還沒做) */
+@media (prefers-reduced-motion:reduce){.a2h .bean{animation:none}}
+.a2h .end{margin:0;padding:24px 22px 40px;font-size:12px;line-height:1.7;color:#86868b;text-align:justify}
+/* 筆電桌機：最後一張卡片的連結不可點 */
 @media(min-width:960px){.a2h .card.cta .go{background:#e4e2dc;color:#a5a29a;box-shadow:none;pointer-events:none}.a2h .card.cta h3,.a2h .card.cta p{color:#b4b1aa}}
 </style>
 <script>try{if(localStorage.getItem('dca_team')==='1')window['ga-disable-G-Z1JDQB1HTQ']=true}catch(e){}</script>
@@ -261,7 +119,7 @@ body:not(.member) .a2h .card.lock .go{box-shadow:none}
 </head>
 <body>
 <div id="siteHeader"></div>
-<div class="a2h" lang="en"><div class="sec" id="p1"><div class="scr hero"><div class="ey"><span data-zh="① 桌面捷徑">① Home Screen shortcut</span><span class="bt"></span></div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;免登入，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;輕鬆解鎖會員功能。&lt;/span&gt;"><span class="nw">No account needed.</span><br><span class="nw">Unlock member tools in a tap.</span></h2><p class="sub" data-zh="&lt;span class=&quot;br&quot;&gt;把 DCAcafé 加入主畫面，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;就能成為 Silver Bean 會員，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;不用註冊帳號。&lt;/span&gt;"><span class="br">Add DCAcafé to your Home Screen,</span><span class="br">and you become a Silver Bean member.</span><span class="br">No registration.</span></p><p class="note" aria-hidden="true">&nbsp;</p><div class="shot"><div class="big"><img alt="" width="585" height="1266" src="/img/guide/p1h-en.jpg" data-zh-src="/img/guide/p1h-zh.jpg" loading="lazy" decoding="async"></div></div></div><div class="scr steps"><div class="ey" data-zh="簡單加入主畫面">Add it in a few taps</div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;像 App 一樣，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;設定好，即刻取用。&lt;/span&gt;"><span class="nw">Works like an app.</span><br><span class="nw">Set up once, open anytime.</span></h2><div class="track"><div class="card keys"><div class="hd"><span class="num">1</span><h3 data-zh="到首頁，點「☰」">Open the home page, tap ☰</h3></div><ol><li data-zh="用 Safari 打開首頁，點網址列左邊的&lt;b&gt;「☰」&lt;/b&gt;">Open the home page in Safari and tap <b>☰</b> at the left of the address bar</li></ol><div class="tip" data-zh="步驟以 iPhone Safari 示範。">Steps shown on iPhone Safari.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c1-en.jpg" data-zh-src="/img/guide/p1c1-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">2</span><h3 data-zh="點「分享」">Tap Share</h3></div><ol><li data-zh="在選單最上面點&lt;b&gt;「分享」&lt;/b&gt;">Tap <b>Share</b> at the top of the menu</li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c2-en.jpg" data-zh-src="/img/guide/p1c2-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">3</span><h3 data-zh="點「檢視較多」">Tap View More</h3></div><ol><li data-zh="點右邊向下的箭頭&lt;b&gt;「檢視較多」&lt;/b&gt;">Tap the down arrow, <b>View More</b></li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c3-en.jpg" data-zh-src="/img/guide/p1c3-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">4</span><h3 data-zh="點「加入主畫面」">Tap Add to Home Screen</h3></div><ol><li data-zh="往下找到&lt;b&gt;「加入主畫面」&lt;/b&gt;">Scroll down to find <b>Add to Home Screen</b></li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c4-en.jpg" data-zh-src="/img/guide/p1c4-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">5</span><h3 data-zh="確認開關，點「加入」">Check the switch, tap Add</h3></div><ol><li data-zh="&lt;b&gt;「打開為網頁 App」&lt;/b&gt;要是綠色"><b>Open as Web App</b> should be green</li><li data-zh="點右上角的&lt;b&gt;「加入」&lt;/b&gt;">Tap <b>Add</b> at the top right</li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c5-en.jpg" data-zh-src="/img/guide/p1c5-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">6</span><h3 data-zh="打開圖示，選年齡">Open the icon, pick your age</h3></div><ol><li data-zh="選&lt;b&gt;年齡區間&lt;/b&gt;">Pick your <b>age range</b></li><li data-zh="選語言">Pick a language</li></ol><div class="tip" data-zh="回到主畫面，點剛加入的圖示。">Back on the Home Screen, tap the new icon.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c6-en.jpg" data-zh-src="/img/guide/p1c6-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">7</span><h3 data-zh="點「開始使用」，完成！">Tap Get Started — done!</h3></div><ol><li data-zh="看到恭喜畫面，點&lt;b&gt;「開始使用」&lt;/b&gt;">At the congratulations screen, tap <b>Get Started</b></li></ol><div class="tip" data-zh="之後都從主畫面圖示打開。">From now on, always open it from the Home Screen icon.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c7-en.jpg" data-zh-src="/img/guide/p1c7-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card cta"><h3 data-zh="立即免費升級">Upgrade for free</h3><p data-zh="打開首頁，加入好容易。">Open the home page and add it. It is easy.</p><a class="go" data-go="home" target="_blank" rel="noopener" data-zh="前往首頁加入 →">Go to the home page →</a></div></div><div class="dots"></div></div></div><div class="sec" id="p2"><div class="scr hero"><div class="ey"><span data-zh="② 自選清單">② Watchlist</span><span class="bt"></span></div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;你的最愛，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;你的預算。&lt;/span&gt;"><span class="nw">Your favorites,</span><br><span class="nw">your budget.</span></h2><p class="sub" data-zh="&lt;span class=&quot;br&quot;&gt;把想追蹤的標的存進自選清單，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;輸入每期預算與理想資產佔比，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;隨時隨地一目了然。&lt;/span&gt;"><span class="br">Save the assets you follow,</span><span class="br">enter your budget per period and target mix,</span><span class="br">and see it all at a glance, anywhere.</span></p><p class="note" aria-hidden="true">&nbsp;</p><div class="shot"><div class="big"><img alt="" width="585" height="1266" src="/img/guide/p2h-en.jpg" data-zh-src="/img/guide/p2h-zh.jpg" loading="lazy" decoding="async"></div></div></div><div class="scr steps"><div class="ey" data-zh="隨心所欲客製清單">Build your own list</div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;查詢 DCA Score，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;一鍵加入很簡單。&lt;/span&gt;"><span class="nw">Check a DCA Score,</span><br><span class="nw">add it in one tap.</span></h2><div class="track"><div class="card keys"><div class="hd"><span class="num">1</span><h3 data-zh="查分數">Check a score</h3></div><ol><li data-zh="輸入&lt;b&gt;代碼&lt;/b&gt;">Enter a <b>ticker</b></li><li data-zh="點&lt;b&gt;「查看 DCA Score」&lt;/b&gt;">Tap <b>View DCA Score</b></li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c1-en.jpg" data-zh-src="/img/guide/p2c1-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">2</span><h3 data-zh="加入清單">Add to your list</h3></div><ol><li data-zh="看完分數往下滑，點&lt;b&gt;「❤️ 加入自選清單」&lt;/b&gt;">Scroll down after the score and tap <b>❤️ Save to Watchlist</b></li></ol><div class="tip" data-zh="Silver Bean 會員可加入 5 檔資產。">Silver Bean members can add up to 5 assets.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c2-en.jpg" data-zh-src="/img/guide/p2c2-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">3</span><h3 data-zh="打開清單">Open the list</h3></div><ol><li data-zh="回到&lt;b&gt;首頁&lt;/b&gt;，點下方膠囊的&lt;b&gt;「⭐ 自選清單」&lt;/b&gt;">Back on the <b>home page</b>, tap <b>⭐ Watchlist</b> in the bottom pill</li></ol><div class="tip" data-zh="膠囊只在首頁顯示。第一次會自動跳出設定。">The pill only shows on the home page. Setup pops up the first time.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c3-en.jpg" data-zh-src="/img/guide/p2c3-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">4</span><h3 data-zh="預算和比例">Budget and mix</h3></div><ol><li data-zh="&lt;b&gt;定投預算&lt;/b&gt;：必填"><b>Investment Budget</b>: required</li><li data-zh="&lt;b&gt;AI 開關&lt;/b&gt;：自動填比例並鎖住"><b>AI switch</b>: fills the mix and locks it</li><li data-zh="&lt;b&gt;−／＋&lt;/b&gt;：調比例，或直接輸入"><b>− / +</b>: adjust the mix, or type it in</li></ol><div class="tip" data-zh="合計 100% 才會算金額。">Amounts appear once the total is 100%.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c4-en.jpg" data-zh-src="/img/guide/p2c4-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">5</span><h3 data-zh="增減和儲存">Add, remove, save</h3></div><ol><li data-zh="&lt;b&gt;🗑&lt;/b&gt;：移除資產"><b>🗑</b>: remove an asset</li><li data-zh="&lt;b&gt;＋ 新增資產&lt;/b&gt;：從 0% 開始"><b>+ Add Asset</b>: starts at 0%</li><li data-zh="勾&lt;b&gt;本機儲存&lt;/b&gt;，點&lt;b&gt;「確定」&lt;/b&gt;">Tick <b>Stored on this device</b>, tap <b>Confirm</b></li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c5-en.jpg" data-zh-src="/img/guide/p2c5-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card cta lock"><h3 data-zh="12000+ 資產任你選">12,000+ assets to choose from</h3><p data-zh="從輸入第一個代碼開始。">Start by typing your first ticker.</p><a class="go" data-go="home" target="_blank" rel="noopener" data-zh="輸入代碼試算 →">Try a ticker →</a></div></div><div class="dots"></div></div></div><div class="sec" id="p3"><div class="scr hero"><div class="ey"><span data-zh="③ 策略管理">③ Strategy management</span><span class="bt"></span></div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;定投倍數，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;下單前的最後一眼。&lt;/span&gt;"><span class="nw">Your multiplier,</span><br><span class="nw">one last look before you order.</span></h2><p class="sub" data-zh="&lt;span class=&quot;br&quot;&gt;照常下單定期投入，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;扣款前打開清單查看 DCA Score 對應倍數，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;再安心決定是否加碼。&lt;/span&gt;"><span class="br">Place your recurring order as usual.</span><span class="br">Before it goes through, open your list to see the DCA Score multiplier,</span><span class="br">then decide calmly whether to add more.</span></p><p class="note" aria-hidden="true">&nbsp;</p><div class="shot"><div class="big"><img alt="" width="585" height="1266" src="/img/guide/p3h-en.jpg" data-zh-src="/img/guide/p3h-zh.jpg" loading="lazy" decoding="async"></div></div></div><div class="scr steps"><div class="ey" data-zh="安心試算攻略">A calm way to check</div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;加碼紅綠燈，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;經得起細細看。&lt;/span&gt;"><span class="nw">Traffic lights for extra buys,</span><br><span class="nw">made to be looked at closely.</span></h2><div class="track"><div class="card keys"><div class="hd"><span class="num">1</span><h3 data-zh="從膠囊打開清單">Open the list from the pill</h3></div><ol><li data-zh="在&lt;b&gt;首頁&lt;/b&gt;點下方膠囊的&lt;b&gt;「⭐ 自選清單」&lt;/b&gt;">On the <b>home page</b>, tap <b>⭐ Watchlist</b> in the bottom pill</li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c1-en.jpg" data-zh-src="/img/guide/p3c1-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">2</span><h3 data-zh="瀏覽組合現況">See where your mix stands</h3></div><ol><li data-zh="看&lt;b&gt;股價&lt;/b&gt;">Check the <b>price</b></li><li data-zh="看 &lt;b&gt;DCA Score&lt;/b&gt;">Check the <b>DCA Score</b></li><li data-zh="看&lt;b&gt;佔比&lt;/b&gt;和金額">Check the <b>share</b> and amount</li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c2-en.jpg" data-zh-src="/img/guide/p3c2-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">3</span><h3 data-zh="左滑對比 AI 結果">Swipe left to compare with AI</h3></div><ol><li data-zh="&lt;b&gt;策略 DCA&lt;/b&gt;：乘上倍數後的金額"><b>Strategy DCA</b>: the amount after the multiplier</li><li data-zh="&lt;b&gt;佔比&lt;/b&gt;：和手動設定比一比"><b>Share</b>: compare with your manual mix</li></ol><div class="tip" data-zh="想調整或增減，右滑回「手動設定」按 ⚙️。">To adjust or add/remove, swipe back to Manual and tap ⚙️.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c3-en.jpg" data-zh-src="/img/guide/p3c3-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">4</span><h3 data-zh="下單前的最後一眼">One last look before ordering</h3></div><ol><li data-zh="維持現況，或按 &lt;b&gt;⚙️&lt;/b&gt; 調整好">Keep it as is, or tap <b>⚙️</b> to adjust</li><li data-zh="點&lt;b&gt;「↻ AI 智能排序」&lt;/b&gt;重新排序">Tap <b>↻ AI Smart Sort</b> to re-sort</li><li data-zh="再看一眼分數和倍數">Check the scores and multipliers once more</li></ol><div class="tip" data-zh="排序每小時 3 次。">Sorting: 3 times per hour.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c4-en.jpg" data-zh-src="/img/guide/p3c4-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">5</span><h3 data-zh="回券商，舒服下單">Back to your broker, order calmly</h3></div><ol><li data-zh="照確定好的策略下單">Order following the plan you settled on</li><li data-zh="例：NVDA 基準 $150 × 1.4 = &lt;b&gt;$210&lt;/b&gt;">Example: NVDA base $150 × 1.4 = <b>$210</b></li></ol><div class="tip" data-zh="低分、紅色也照原計畫。">Low or red scores: keep to your original plan.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c5-en.jpg" data-zh-src="/img/guide/p3c5-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card cta lock"><h3 data-zh="簡便的即時資訊">Quick live info</h3><p data-zh="下單前看一眼，滿足各種投資策略。">One look before you order, for every investing style.</p><a class="go" data-go="watch" target="_blank" rel="noopener" data-zh="查看自選清單 →">View my watchlist →</a></div></div><div class="dots"></div></div></div><div class="sec4" id="p4"><div class="scr s4"><div class="ey" data-zh="④ 自動定投">④ Auto DCA</div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;想要自動定投？&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;敲碗告訴我們。&lt;/span&gt;"><span class="nw">Want it automated?</span><br><span class="nw">Raise your hand.</span></h2><p class="sub" data-zh="&lt;span class=&quot;br&quot;&gt;喜歡、也認同 DCA Score 這套工具？&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;我們讓系統照客製化策略自動定投，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;歡迎先到真實資金頁看看，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;如果你也想試試，再回來敲個碗，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;我們把完整流程分享在網頁上。&lt;/span&gt;"><span class="br">Like DCA Score as a tool?</span><span class="br">We let a system invest on a custom strategy, automatically.</span><span class="br">Take a look at our real-money page first,</span><span class="br">and if you want to try it too, come back and raise your hand.</span><span class="br">We will share the full walkthrough on the site.</span></p><div class="bean" aria-hidden="true"></div><button type="button" class="go" id="knock" data-zh="敲碗，想看完整流程">I want the walkthrough</button><a class="go alt" data-go="real" data-zh="看我們的真實資金頁 →">See our real-money page →</a></div></div><p class="end" data-zh="DCA Score 是輔助參考，不是買賣指令或獲利保證。系統倍數不低於 1.0。不構成投資建議。畫面與數字為示範。">DCA Score is a reference for recurring investing, not a buy or sell order or a promise of returns. The system multiplier is never below 1.0. This is not investment advice. Screens and numbers are examples.</p></div>
+<div class="a2h" lang="en"><div class="sec" id="p1"><div class="scr hero"><div class="ey"><span data-zh="① 桌面捷徑">① Home Screen shortcut</span><span class="bt"></span></div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;免登入，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;輕鬆解鎖會員功能。&lt;/span&gt;"><span class="nw">No account needed.</span><br><span class="nw">Unlock member tools in a tap.</span></h2><p class="sub" data-zh="&lt;span class=&quot;br&quot;&gt;把 DCAcafé 加入主畫面，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;就能成為 Silver Bean 會員，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;不用註冊帳號。&lt;/span&gt;"><span class="br">Add DCAcafé to your Home Screen,</span><span class="br">and you become a Silver Bean member.</span><span class="br">No registration.</span></p><p class="note" aria-hidden="true">&nbsp;</p><div class="shot"><div class="big"><img alt="" width="585" height="1266" src="/img/guide/p1h-en.jpg" data-zh-src="/img/guide/p1h-zh.jpg" loading="lazy" decoding="async"></div></div></div><div class="scr steps"><div class="ey" data-zh="簡單加入主畫面">Add it in a few taps</div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;像 App 一樣，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;設定好，即刻取用。&lt;/span&gt;"><span class="nw">Works like an app.</span><br><span class="nw">Set up once, open anytime.</span></h2><div class="track"><div class="card keys"><div class="hd"><span class="num">1</span><h3 data-zh="到首頁，點「☰」">Open the home page, tap&nbsp;☰</h3></div><ol><li data-zh="用 Safari 打開首頁，點網址列左邊的&lt;b&gt;「☰」&lt;/b&gt;">Open the home page in Safari and tap <b>☰</b> at the left of the address bar</li></ol><div class="tip" data-zh="步驟以 iPhone Safari 示範。">Steps shown on iPhone Safari.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c1-en.jpg" data-zh-src="/img/guide/p1c1-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">2</span><h3 data-zh="點「分享」">Tap Share</h3></div><ol><li data-zh="在選單最上面點&lt;b&gt;「分享」&lt;/b&gt;">Tap <b>Share</b> at the top of the menu</li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c2-en.jpg" data-zh-src="/img/guide/p1c2-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">3</span><h3 data-zh="點「檢視較多」">Tap View More</h3></div><ol><li data-zh="點右邊向下的箭頭&lt;b&gt;「檢視較多」&lt;/b&gt;">Tap the down arrow, <b>View More</b></li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c3-en.jpg" data-zh-src="/img/guide/p1c3-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">4</span><h3 data-zh="點「加入主畫面」">Tap Add to Home Screen</h3></div><ol><li data-zh="往下找到&lt;b&gt;「加入主畫面」&lt;/b&gt;">Scroll down to find <b>Add to Home Screen</b></li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c4-en.jpg" data-zh-src="/img/guide/p1c4-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">5</span><h3 data-zh="確認開關，點「加入」">Check the switch, tap Add</h3></div><ol><li data-zh="&lt;b&gt;「打開為網頁 App」&lt;/b&gt;要是綠色"><b>Open as Web App</b> should be green</li><li data-zh="點右上角的&lt;b&gt;「加入」&lt;/b&gt;">Tap <b>Add</b> at the top right</li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c5-en.jpg" data-zh-src="/img/guide/p1c5-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">6</span><h3 data-zh="打開圖示，選年齡">Open the icon, pick your age</h3></div><ol><li data-zh="選&lt;b&gt;年齡區間&lt;/b&gt;">Pick your <b>age range</b></li><li data-zh="選語言">Pick a language</li></ol><div class="tip" data-zh="回到主畫面，點剛加入的圖示。">Back on the Home Screen, tap the new icon.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c6-en.jpg" data-zh-src="/img/guide/p1c6-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">7</span><h3 data-zh="點「開始使用」，完成！">Tap Get Started — done!</h3></div><ol><li data-zh="看到恭喜畫面，點&lt;b&gt;「開始使用」&lt;/b&gt;">At the congratulations screen, tap <b>Get Started</b></li></ol><div class="tip" data-zh="之後都從主畫面圖示打開。">From now on, always open it from the Home Screen icon.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p1c7-en.jpg" data-zh-src="/img/guide/p1c7-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card cta"><h3 data-zh="立即免費升級">Upgrade for free</h3><p data-zh="打開首頁，加入好容易。">Open the home page and add it. It is easy.</p><a class="go" data-go="home" target="_blank" rel="noopener" data-zh="前往首頁加入 →">Go to the home page →</a></div></div><div class="dots"></div></div></div><div class="sec" id="p2"><div class="scr hero"><div class="ey"><span data-zh="② 自選清單">② Watchlist</span><span class="bt"></span></div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;你的最愛，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;你的預算。&lt;/span&gt;"><span class="nw">Your favorites,</span><br><span class="nw">your budget.</span></h2><p class="sub" data-zh="&lt;span class=&quot;br&quot;&gt;把想追蹤的標的存進自選清單，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;輸入每期預算與理想資產佔比，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;隨時隨地一目了然。&lt;/span&gt;"><span class="br">Save the assets you follow,</span><span class="br">enter your budget per period and target mix,</span><span class="br">and see it all at a glance, anywhere.</span></p><p class="note" aria-hidden="true">&nbsp;</p><div class="shot"><div class="big"><img alt="" width="585" height="1266" src="/img/guide/p2h-en.jpg" data-zh-src="/img/guide/p2h-zh.jpg" loading="lazy" decoding="async"></div></div></div><div class="scr steps"><div class="ey" data-zh="隨心所欲客製清單">Build your own list</div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;查詢 DCA Score，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;一鍵加入很簡單。&lt;/span&gt;"><span class="nw">Check a DCA Score,</span><br><span class="nw">add it in one tap.</span></h2><div class="track"><div class="card keys"><div class="hd"><span class="num">1</span><h3 data-zh="查分數">Check a score</h3></div><ol><li data-zh="輸入&lt;b&gt;代碼&lt;/b&gt;">Enter a <b>ticker</b></li><li data-zh="點&lt;b&gt;「查看 DCA Score」&lt;/b&gt;">Tap <b>View DCA Score</b></li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c1-en.jpg" data-zh-src="/img/guide/p2c1-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">2</span><h3 data-zh="加入清單">Add to your list</h3></div><ol><li data-zh="看完分數往下滑，點&lt;b&gt;「❤️ 加入自選清單」&lt;/b&gt;">Scroll down after the score and tap <b>❤️ Save to Watchlist</b></li></ol><div class="tip" data-zh="Silver Bean 會員可加入 5 檔資產。">Silver Bean members can add up to 5 assets.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c2-en.jpg" data-zh-src="/img/guide/p2c2-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">3</span><h3 data-zh="打開清單">Open the list</h3></div><ol><li data-zh="回到&lt;b&gt;首頁&lt;/b&gt;，點下方膠囊的&lt;b&gt;「⭐ 自選清單」&lt;/b&gt;">Back on the <b>home page</b>, tap <b>⭐ Watchlist</b> in the bottom pill</li></ol><div class="tip" data-zh="膠囊只在首頁顯示。第一次會自動跳出設定。">The pill only shows on the home page. Setup pops up the first time.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c3-en.jpg" data-zh-src="/img/guide/p2c3-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">4</span><h3 data-zh="預算和比例">Budget and mix</h3></div><ol><li data-zh="&lt;b&gt;定投預算&lt;/b&gt;：必填"><b>Investment Budget</b>: required</li><li data-zh="&lt;b&gt;AI 開關&lt;/b&gt;：自動填比例並鎖住"><b>AI switch</b>: fills the mix and locks it</li><li data-zh="&lt;b&gt;−／＋&lt;/b&gt;：調比例，或直接輸入"><b>− / +</b>: adjust the mix, or type it in</li></ol><div class="tip" data-zh="合計 100% 才會算金額。">Amounts appear once the total is 100%.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c4-en.jpg" data-zh-src="/img/guide/p2c4-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">5</span><h3 data-zh="增減和儲存">Add, remove, save</h3></div><ol><li data-zh="&lt;b&gt;🗑&lt;/b&gt;：移除資產"><b>🗑</b>: remove an asset</li><li data-zh="&lt;b&gt;＋ 新增資產&lt;/b&gt;：從 0% 開始"><b>+ Add Asset</b>: starts at 0%</li><li data-zh="勾&lt;b&gt;本機儲存&lt;/b&gt;，點&lt;b&gt;「確定」&lt;/b&gt;">Tick <b>Stored on this device</b>, tap <b>Confirm</b></li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p2c5-en.jpg" data-zh-src="/img/guide/p2c5-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card cta lock"><h3 data-zh="12000+ 資產任你選">12,000+ assets to choose from</h3><p data-zh="從輸入第一個代碼開始。">Start by typing your first ticker.</p><a class="go" data-go="home" target="_blank" rel="noopener" data-zh="輸入代碼試算 →">Try a ticker →</a></div></div><div class="dots"></div></div></div><div class="sec" id="p3"><div class="scr hero"><div class="ey"><span data-zh="③ 策略管理">③ Strategy management</span><span class="bt"></span></div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;定投倍數，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;下單前的最後一眼。&lt;/span&gt;"><span class="nw">Your multiplier,</span><br><span class="nw">one last look before you order.</span></h2><p class="sub" data-zh="&lt;span class=&quot;br&quot;&gt;照常下單定期投入，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;扣款前打開清單查看 DCA Score 對應倍數，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;再安心決定是否加碼。&lt;/span&gt;"><span class="br">Place your recurring order as usual.</span><span class="br">Before it goes through, open your list to see the DCA Score multiplier,</span><span class="br">then decide calmly whether to add more.</span></p><p class="note" aria-hidden="true">&nbsp;</p><div class="shot"><div class="big"><img alt="" width="585" height="1266" src="/img/guide/p3h-en.jpg" data-zh-src="/img/guide/p3h-zh.jpg" loading="lazy" decoding="async"></div></div></div><div class="scr steps"><div class="ey" data-zh="安心試算攻略">A calm way to check</div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;加碼紅綠燈，&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;經得起細細看。&lt;/span&gt;"><span class="nw">Traffic lights for extra buys,</span><br><span class="nw">made to be looked at closely.</span></h2><div class="track"><div class="card keys"><div class="hd"><span class="num">1</span><h3 data-zh="從膠囊打開清單">Open the list from the pill</h3></div><ol><li data-zh="在&lt;b&gt;首頁&lt;/b&gt;點下方膠囊的&lt;b&gt;「⭐ 自選清單」&lt;/b&gt;">On the <b>home page</b>, tap <b>⭐ Watchlist</b> in the bottom pill</li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c1-en.jpg" data-zh-src="/img/guide/p3c1-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">2</span><h3 data-zh="瀏覽組合現況">See where your mix stands</h3></div><ol><li data-zh="看&lt;b&gt;股價&lt;/b&gt;">Check the <b>price</b></li><li data-zh="看 &lt;b&gt;DCA Score&lt;/b&gt;">Check the <b>DCA Score</b></li><li data-zh="看&lt;b&gt;佔比&lt;/b&gt;和金額">Check the <b>share</b> and amount</li></ol><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c2-en.jpg" data-zh-src="/img/guide/p3c2-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">3</span><h3 data-zh="左滑對比 AI 結果">Swipe left to compare with AI</h3></div><ol><li data-zh="&lt;b&gt;策略 DCA&lt;/b&gt;：乘上倍數後的金額"><b>Strategy DCA</b>: the amount after the multiplier</li><li data-zh="&lt;b&gt;佔比&lt;/b&gt;：和手動設定比一比"><b>Share</b>: compare with your manual mix</li></ol><div class="tip" data-zh="想調整或增減，右滑回「手動設定」按 ⚙️。">To adjust or add/remove, swipe back to Manual and tap ⚙️.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c3-en.jpg" data-zh-src="/img/guide/p3c3-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">4</span><h3 data-zh="下單前的最後一眼">One last look before ordering</h3></div><ol><li data-zh="維持現況，或按 &lt;b&gt;⚙️&lt;/b&gt; 調整好">Keep it as is, or tap <b>⚙️</b> to adjust</li><li data-zh="點&lt;b&gt;「↻ AI 智能排序」&lt;/b&gt;重新排序">Tap <b>↻ AI Smart Sort</b> to re-sort</li><li data-zh="再看一眼分數和倍數">Check the scores and multipliers once more</li></ol><div class="tip" data-zh="排序每小時 3 次。">Sorting: 3 times per hour.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c4-en.jpg" data-zh-src="/img/guide/p3c4-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card keys"><div class="hd"><span class="num">5</span><h3 data-zh="回券商，舒服下單">Back to your broker, order calmly</h3></div><ol><li data-zh="照確定好的策略下單">Order following the plan you settled on</li><li data-zh="例：NVDA 基準 $150 × 1.4 = &lt;b&gt;$210&lt;/b&gt;">Example: NVDA base $150 × 1.4 = <b>$210</b></li></ol><div class="tip" data-zh="低分、紅色也照原計畫。">Low or red scores: keep to your original plan.</div><div class="mini"><img alt="" width="585" height="1266" src="/img/guide/p3c5-en.jpg" data-zh-src="/img/guide/p3c5-zh.jpg" loading="lazy" decoding="async"></div></div><div class="card cta lock"><h3 data-zh="簡便的即時資訊">Quick live info</h3><p data-zh="下單前看一眼，滿足各種投資策略。">One look before you order, for every investing style.</p><a class="go" data-go="watch" target="_blank" rel="noopener" data-zh="查看自選清單 →">View my watchlist →</a></div></div><div class="dots"></div></div></div><div class="sec4" id="p4"><div class="scr s4"><div class="ey" data-zh="④ 自動定投">④ Auto DCA</div><h2 data-zh="&lt;span class=&quot;nw&quot;&gt;想要自動定投？&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;nw&quot;&gt;敲碗告訴我們。&lt;/span&gt;"><span class="nw">Want it automated?</span><br><span class="nw">Raise your hand.</span></h2><p class="sub" data-zh="&lt;span class=&quot;br&quot;&gt;喜歡、也認同 DCA Score 這套工具？&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;我們讓系統照客製化策略自動定投，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;歡迎先到真實資金頁看看，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;如果你也想試試，再回來敲個碗，&lt;/span&gt;&lt;span class=&quot;br&quot;&gt;我們把完整流程分享在網頁上。&lt;/span&gt;"><span class="br">Like DCA Score as a tool?</span><span class="br">We let a system invest on a custom strategy, automatically.</span><span class="br">Take a look at our real-money page first,</span><span class="br">and if you want to try it too, come back and raise your hand.</span><span class="br">We will share the full walkthrough on the site.</span></p><div class="bean" aria-hidden="true"></div><button type="button" class="go" id="knock" data-zh="敲碗，想看完整流程">I want the walkthrough</button><a class="go alt" data-go="real" data-zh="看我們的真實資金頁 →">See our real-money page →</a></div></div><p class="end" data-zh="DCA Score 是輔助參考，不是買賣指令或獲利保證。系統倍數不低於 1.0。不構成投資建議。畫面與數字為示範。">DCA Score is a reference for recurring investing, not a buy or sell order or a promise of returns. The system multiplier is never below 1.0. This is not investment advice. Screens and numbers are examples.</p></div>
 <script>
 /* 本頁文字:英文寫在 HTML,中文放在 data-zh;網址在 /zh/ 時換成中文。放在內容後面立刻跑,不會閃一下英文。 */
 (function(){
@@ -296,35 +154,6 @@ if(!isMember)document.querySelectorAll('.card.lock .go').forEach(function(a){a.r
  function done(){b.textContent=ZH?'✓ 收到了，謝謝你敲碗':'✓ Got it, thank you!';b.classList.add('done');b.disabled=true}
  try{if(localStorage.getItem(K))done()}catch(e){}
  b.onclick=function(){if(typeof gtag==='function')gtag('event','autodca_knock');try{localStorage.setItem(K,'1')}catch(e){}done()}})();
-var fitKey='';
-function fit(){
- var P0=document.getElementById('svhp'),k=[innerWidth,P0?P0.offsetHeight:0,document.documentElement.style.getPropertyValue('--hd'),document.querySelectorAll('.card:not([hidden])').length,document.documentElement.lang,document.querySelector('.a2h')&&document.querySelector('.a2h').lang].join('|');
- if(P0&&k===fitKey)return;
- var sy=scrollY;
- /* 所有手機同一尺寸：取最小可用高度 */
- var W=170,S=[].slice.call(document.querySelectorAll('.shot'));
- S.forEach(function(w){W=Math.min(W+0,999)});
- var hw=Math.min.apply(null,S.map(function(w){return (w.clientHeight-12)*1170/2532+12}));
- hw=Math.max(120,Math.min(240,hw));S.forEach(function(w){w.firstElementChild.style.width=hw+'px'});
- var M=[],z=1,H=335,mu=0,all=[].slice.call(document.querySelectorAll('.card:not([hidden])')),cs=all.filter(function(c){return c.querySelector('.mini')});
- var P=document.getElementById('svhp');if(!P){P=document.createElement('div');P.id='svhp';P.style.cssText='position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(P)}
- var svh=P.offsetHeight||innerHeight,hdv=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hd'))||64,T=svh-hdv-64;
- all.forEach(function(c){c.style.minHeight=''});
- cs.forEach(function(c){var m=c.querySelector('.mini');
-  m.style.display='';m.style.zoom=1;H=m.offsetHeight||H;m.style.display='none';var used=0,top=c.getBoundingClientRect().top;[].forEach.call(c.children,function(e){if(e!==m)used=Math.max(used,e.getBoundingClientRect().bottom-top)});
-  mu=Math.max(mu,used);M.push(m)});
- var zw=cs.length?(cs[0].clientWidth-44)/160:1;
- z=Math.max(.75,Math.min(1.45,zw,(T-mu-20)/H));
- M.forEach(function(m){m.style.display='';m.style.zoom=z});
- var h=Math.ceil(mu+20+H*z);all.forEach(function(c){c.style.minHeight=h+'px'});
- fitKey=[innerWidth,P.offsetHeight,document.documentElement.style.getPropertyValue('--hd'),all.length,document.documentElement.lang,document.querySelector('.a2h')&&document.querySelector('.a2h').lang].join('|');
- if(scrollY!==sy)scrollTo(0,sy);
-}
-addEventListener('load',fit);addEventListener('resize',fit);
-/* 頁首實際高度 → 每屏扣掉它 */
-function hd(){var n=document.querySelector('#siteHeader nav');if(!n)return;var h=Math.round(n.getBoundingClientRect().height);
- var fixed=getComputedStyle(n).position==='fixed';var r=document.documentElement.style;r.setProperty('--hd',h+'px');r.setProperty('--navh',(fixed?h:0)+'px');fit()}
-addEventListener('load',hd);addEventListener('resize',hd);
 document.querySelectorAll('.sec').forEach(function(s){
  var track=s.querySelector('.track'),dots=s.querySelector('.dots'),all=[].slice.call(track.children),tabs=[].slice.call(s.querySelectorAll('.seg button'));
  function vis(){return all.filter(function(c){return !c.hidden})}
@@ -334,7 +163,7 @@ document.querySelectorAll('.sec').forEach(function(s){
   [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}
  function show(t){all.forEach(function(c){c.hidden=!!(t&&c.dataset.b&&c.dataset.b.split(' ').indexOf(t)<0)});
   var v=vis();v.forEach(function(c,k){var n=c.querySelector('.num');if(n)n.textContent=k+1});
-  dots.innerHTML=v.map(function(){return '<i></i>'}).join('');track.scrollLeft=0;mark();fit()}
+  dots.innerHTML=v.map(function(){return '<i></i>'}).join('');track.scrollLeft=0;mark()}
  tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.classList.toggle('on',x===b)});show(b.dataset.t)}});
  track.addEventListener('scroll',mark,{passive:true});
  show(tabs.length?'sf':'');
