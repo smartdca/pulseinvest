@@ -1,75 +1,63 @@
 {
- "updated": "2026-12-08T15:32:20Z",
+ "updated": "2026-12-09T02:32:13Z",
  "items": {
-  "NOW": {
-   "en": "ServiceNow expanded its partnership with Amazon Web Services to add real-time governance for multi-platform AI agents, connecting its Super Intelligence Control Tower with AWS Bedrock AgentCore for centralized AI policy enforcement and audit.",
-   "zh": "ServiceNow 與 Amazon Web Services 擴大合作，將其 Super Intelligence Control Tower 與 AWS Bedrock AgentCore 連接，為多平台 AI 代理提供即時治理，企業可集中定義、執行和審計 AI 代理政策。",
-   "date": "2026-12-03",
+  "FICO": {
+   "en": "Fair Isaac stock fell 61% in 2026 despite posting solid earnings, as a shift in how mortgage lenders evaluate borrowers eroded the company's traditional market dominance and left investors uncertain about its outlook.",
+   "zh": "Fair Isaac 股價在 2026 年下跌 61%，儘管公司發布了不錯的財報，但抵押貸款人評估借款人方式的轉變削弱了該公司在傳統市場的主導地位，令投資者對前景感到困惑。",
+   "date": "2026-12-08",
    "kind": "company"
   },
-  "VUG": {
-   "en": "Stocks fell with Tesla and Nvidia declining; yields and the dollar eased ahead of a Federal Reserve decision, affecting broad market performance.",
-   "zh": "股市下跌，Tesla 和 Nvidia 領跌；聯準會決策前殖利率和美元走軟，影響整體市場表現。",
-   "date": "2026-12-07",
-   "kind": "market"
-  },
   "ORCL": {
-   "en": "Oracle shares fell 14% in a week to a 52-week low after a report that OpenAI's revenue stalled nearly 20% below its internal target, with OpenAI making up as much as $300 billion of Oracle's $664 billion backlog.",
-   "zh": "Oracle 股價在一週內下跌 14% 至 52 週低點，原因是有報告指 OpenAI 營收停滯，幾乎比內部目標低 20%，而 OpenAI 佔 Oracle 6,640 億美元訂單預留的多達 3,000 億美元。",
+   "en": "Oracle stock fell 2.79% to a three-year low of $92.27 after the company warned of a $120 billion capital expenditure increase for AI infrastructure, with shares down roughly 50% during 2026 ahead of fiscal second-quarter results.",
+   "zh": "Oracle 股價下跌 2.79% 至三年低點 $92.27，因公司發布 1,200 億美元資本支出警告以擴展 AI 基礎設施；股價在 2026 年下跌約 50%，距離財務第二季度財報發布僅一週。",
    "date": "2026-12-08",
    "kind": "company"
   },
   "INTU": {
-   "en": "Intuit integrated QuickBooks and its Accountant Suite software directly into Anthropic's Claude AI platform, expanding a partnership to reach new customers and unlock additional value from the financial software.",
-   "zh": "Intuit 將 QuickBooks 和會計師套件軟體直接整合至 Anthropic 旗下 Claude AI 平台，擴大雙方合作以接觸新客戶並為財務軟體創造更多價值。",
+   "en": "Intuit shares rose 1.8% after the company expanded its partnership with Anthropic to embed QuickBooks and its Intuit Accountant Suite directly into Claude AI, with over 85,000 businesses already using QuickBooks through the platform.",
+   "zh": "Intuit 股價上漲 1.8%，此前該公司與 Anthropic 擴大合作，將 QuickBooks 和 Intuit 會計師套件直接整合到 Claude AI 中，已有超過 8.5 萬家企業透過該平台使用 QuickBooks。",
    "date": "2026-12-08",
    "kind": "company"
   },
-  "QQQ": {
-   "en": "Stocks fell as Tesla and Nvidia declined while yields and the dollar eased ahead of a likely Federal Reserve rate decision.",
-   "zh": "股市下跌，Tesla 和 Nvidia 領跌，殖利率和美元在聯準會可能升息前走軟。",
-   "date": "2026-12-07",
+  "URA": {
+   "en": "The US Senate rejected a bid to block Trump's nuclear deal with Saudi Arabia, clearing the way for the agreement to proceed.",
+   "zh": "美國參議院駁回了阻止川普與沙烏地阿拉伯核協議的提案，使該協議得以推進。",
+   "date": "2026-12-08",
    "kind": "market"
-  },
-  "NVDA": {
-   "en": "Nvidia's delayed quarterly filing, citing internal-control weaknesses and an export-control review, creates new complications for the company's $150 billion stock buyback plan.",
-   "zh": "Nvidia 因內部控制缺陷和出口管制審查而延遲季度申報，對該公司 150 億美元股票回購計畫造成新的障礙。",
-   "date": "2026-12-08",
-   "kind": "company"
-  },
-  "CRM": {
-   "en": "Salesforce shares fell about 11% in after-hours trading after the company guided fourth-quarter revenue up to $12.29 billion, missing analyst expectations and signaling a slowdown from prior growth rates.",
-   "zh": "Salesforce 在盤後交易中下跌約 11%，該公司第四季營收指引最高達 $12.29 億美元，未達分析師預期並預示增長放緩。",
-   "date": "2026-12-07",
-   "kind": "company"
-  },
-  "FICO": {
-   "en": "The Mortgage Collaborative formally requested that Fair Isaac delay its 2027 mortgage score pricing transition from January 1 to April 1, 2027, citing concerns about implementation timing.",
-   "zh": "抵押貸款協會正式要求 Fair Isaac 將 2027 年抵押貸款評分定價轉變的生效日期從 1 月 1 日推遲至 4 月 1 日。",
-   "date": "2026-12-01",
-   "kind": "company"
-  },
-  "PODD": {
-   "en": "Insulet appointed Tara Bunch and Patrick Spence as independent directors to its Board of Directors.",
-   "zh": "Insulet 任命 Tara Bunch 與 Patrick Spence 為董事會獨立董事。",
-   "date": "2026-12-08",
-   "kind": "company"
   },
   "BNB-USD": {
-   "en": "US spot Bitcoin ETF assets plunged 21% in a week to $56 billion amid quantum computing and artificial-intelligence security fears, with net outflows reaching $1.8 billion.",
-   "zh": "美國現貨 Bitcoin ETF 資產在一週內下跌 21% 至 560 億美元，因量子運算和人工智慧安全疑慮，淨流出達 18 億美元。",
+   "en": "Binance co-founder CZ urged clear quantum security deadlines and warned that restricting AI research would only give companies limited time to prepare for cryptographic threats facing blockchain networks.",
+   "zh": "幣安共同創辦人 CZ 敦促制定明確的量子安全截止期限，警告限制 AI 研究只會給公司有限時間準備區塊鏈網路面臨的密碼學威脅。",
    "date": "2026-12-07",
    "kind": "market"
   },
+  "UBER": {
+   "en": "Uber stock fell to a fresh 20-month low after MoffettNathanson downgraded it to Neutral from Buy, citing slowing U.S. ride growth and competition from autonomous vehicles, with the analyst cutting their price target to $82 from $97.",
+   "zh": "MoffettNathanson 將 Uber 從買進評級調降至中立，理由是美國叫車成長放緩及自駕車競爭加劇，將目標價從 97 美元降至 82 美元，Uber 股價跌至 20 個月新低。",
+   "date": "2026-12-08",
+   "kind": "company"
+  },
+  "NOW": {
+   "en": "ServiceNow shares have lost about half their value over the past year, closing at $83.49, trading back at a price where the stock has bounced before, though recovery depends on whether the business can regain lost profit margins.",
+   "zh": "ServiceNow 股價在過去一年下跌約 50%，於週一收在 $83.49，回到歷史上曾反彈的價位，但後續表現取決於公司能否恢復已失去的利潤率。",
+   "date": "2026-12-08",
+   "kind": "company"
+  },
+  "MSTR": {
+   "en": "MSCI removed Strategy from its indexes, sending the stock down sharply alongside a Bitcoin crash that has pressured the company's treasury holdings.",
+   "zh": "MSCI 將 Strategy 從其指數中移除，該股隨著比特幣下跌而大幅下滑，對該公司的比特幣資產造成壓力。",
+   "date": "2026-12-08",
+   "kind": "company"
+  },
   "XRP-USD": {
-   "en": "The XRP Ledger implemented its third quantum-resistant signature system in five days, advancing its security upgrades against potential cryptographic threats from quantum computing.",
-   "zh": "XRP Ledger 在五天內部署了第三套抗量子簽名系統，推進其針對量子運算密碼威脅的安全升級。",
+   "en": "XRP Ledger implemented its third quantum-resistant signature system in five days as the blockchain network races to protect against cryptographic threats from quantum computing.",
+   "zh": "XRP Ledger 在五天內推出第三套抗量子簽名系統，加緊保護區塊鏈網路免受量子運算密碼威脅。",
    "date": "2026-12-08",
    "kind": "market"
   },
   "BTC-USD": {
-   "en": "US Bitcoin ETFs received a net $214 million on Monday as inflows to Fidelity's fund exceeded $120 million in withdrawals from BlackRock's IBIT, marking a recovery for the asset class.",
-   "zh": "美國現貨比特幣 ETF 周一淨流入 2.14 億美元，Fidelity 基金的流入超過 BlackRock's IBIT 的 1.2 億美元贖回，標誌該資產類別的回升。",
+   "en": "Bitcoin consolidated near $47,000 as traders awaited the Federal Reserve's interest-rate decision, with thin crypto liquidity potentially amplifying volatility, Talos warned.",
+   "zh": "Bitcoin 在聯邦準備理事會利率決策前整理走勢，徘徊在 47,000 美元附近，Talos 警告加密貨幣流動性稀薄可能加劇波動。",
    "date": "2026-12-08",
    "kind": "market"
   }
