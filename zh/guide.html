@@ -302,14 +302,17 @@ function fit(){
  S.forEach(function(w){W=Math.min(W+0,999)});
  var hw=Math.min.apply(null,S.map(function(w){return (w.clientHeight-12)*1170/2532+12}));
  hw=Math.max(120,Math.min(240,hw));S.forEach(function(w){w.firstElementChild.style.width=hw+'px'});
- var M=[],z=1,H=335,mu=0,cs=[].slice.call(document.querySelectorAll('.card:not([hidden])')).filter(function(c){return c.querySelector('.mini')});
- cs.forEach(function(c){c.style.minHeight=''});
+ var M=[],z=1,H=335,mu=0,all=[].slice.call(document.querySelectorAll('.card:not([hidden])')),cs=all.filter(function(c){return c.querySelector('.mini')});
+ var P=document.getElementById('svhp');if(!P){P=document.createElement('div');P.id='svhp';P.style.cssText='position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(P)}
+ var svh=P.offsetHeight||innerHeight,hdv=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hd'))||64,T=svh-hdv-64;
+ all.forEach(function(c){c.style.minHeight=''});
  cs.forEach(function(c){var m=c.querySelector('.mini');
   m.style.display='';m.style.zoom=1;H=m.offsetHeight||H;m.style.display='none';var used=0,top=c.getBoundingClientRect().top;[].forEach.call(c.children,function(e){if(e!==m)used=Math.max(used,e.getBoundingClientRect().bottom-top)});
-  mu=Math.max(mu,used);var room=c.clientHeight-used-20;M.push(m);z=Math.min(z,room/H)});
- z=cs.length?Math.min(1.45,(cs[0].clientWidth-44)/160):1;
+  mu=Math.max(mu,used);M.push(m)});
+ var zw=cs.length?(cs[0].clientWidth-44)/160:1;
+ z=Math.max(.75,Math.min(1.45,zw,(T-mu-20)/H));
  M.forEach(function(m){m.style.display='';m.style.zoom=z});
- cs.forEach(function(c){c.style.minHeight=Math.ceil(mu+20+H*z)+'px'});
+ var h=Math.ceil(mu+20+H*z);all.forEach(function(c){c.style.minHeight=h+'px'});
 }
 addEventListener('load',fit);addEventListener('resize',fit);
 /* 頁首實際高度 → 每屏扣掉它 */
