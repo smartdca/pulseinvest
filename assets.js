@@ -35,8 +35,9 @@ window.DCA_ASSETS = [
     duelVs:'img/duel-vs-coin-spy.png',
     duelLogo:'/logo/coin.png',
     duelWordmark:'img/duel-wordmark-coin.png',
-    /* 字樣微調(手機):Henry 看預覽說左邊上緣差一點、要加高,依預覽量測先放一版;推上線後以 Henry iPhone 實機截圖(measure-duel.py --shot)為準再修。桌機沒有實機截圖,不調。必填,沒填會隱藏字樣。 */
-    duelWmFit:{ m:'translateY(-1.2px) scale(1.065)' },
+    /* 字樣跟右側 S&P 500(標準,不動)等高:依 Henry iPhone 實機截圖量測(measure-duel.py --shot)。
+       量到左高 50、右高 47,左上緣高 7、下緣高 4 截圖像素 → 縮成 1.001 倍並往下 0.4px,上下緣都對齊。桌機沒有實機截圖,不調。必填,沒填會隱藏字樣。 */
+    duelWmFit:{ m:'translateY(0.4px) scale(1.001)' },
     name:{ zh:'Coinbase', en:'Coinbase' }, cat:'growth' },
 
   /* 資產頁內容更新後,一律搬到第二順位(本週新資產之後);原本在第二的順延到第三。 */
