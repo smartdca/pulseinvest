@@ -8,6 +8,8 @@ on:
       - 'logo/**'
       - 'scripts/asset-template.html'
       - 'scripts/build-assets.py'
+      - 'scripts/asset_static.py'
+      - 'scripts/asset-copy.js'
       - 'scripts/check-links.py'
       - 'chrome.js'
       - 'index.html'
@@ -64,19 +66,25 @@ jobs:
       - name: 產生中文版頁面
         run: python3 scripts/build-i18n.py
 
+      # 推送被拒(Update Scores、Publish Blog 同時推送)時,不用 rebase 合併產物
+      # (Update Scores 每天也會重產 asset/ 與 zh/,同一批檔案會衝突),改成:
+      # 拿最新的 main、重新產生一次再推。產物完全由來源決定,重產就是正確的合併結果。最多試三次。
       - name: 提交結果
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add asset zh app logo chrome.js sitemap.xml
-          if git diff --staged --quiet; then
-            echo "沒有變化,不需要 commit"
-          else
-            git commit -m "build: 自動產生資產頁與中文版頁面"
-            # 推送被拒(Publish Blog 等流程同時推送)時,先同步最新的 main 再推,最多試三次
-            for i in 1 2 3; do
-              git push && exit 0
-              git pull --rebase origin main || { git rebase --abort; exit 1; }
-            done
-            exit 1
-          fi
+          commit() {
+            git add asset zh app logo chrome.js sitemap.xml
+            if git diff --staged --quiet; then echo "沒有變化,不需要 commit"; return 1; fi
+            git commit -q -m "build: 自動產生資產頁與中文版頁面"
+          }
+          commit || exit 0
+          for i in 1 2 3; do
+            git push && exit 0
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/check-links.py || exit 1
+            python3 scripts/fetch-missing-logos.py
+            python3 scripts/build-assets.py && python3 scripts/build-i18n.py || exit 1
+            commit || exit 0
+          done
+          exit 1

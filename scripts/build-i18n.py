@@ -5,7 +5,8 @@ DCAcafé 資產頁中英雙網址產生器
 唯一的來源是 asset/*.html（同時就是線上的英文版）。
 這支程式讀它，產出三樣東西：
 
-  1. zh/asset/*.html   中文版頁面
+  1. zh/asset/*.html   中文版頁面(head 換中文;body 的靜態文字由
+                       scripts/asset_static.py 從頁內 COPY 換成中文,不執行 JS 也讀得到)
   2. chrome.js         更新 ZH_READY-ASSETS 與 FOOTER-ASSETS 兩個區塊
                        （部落格那區由 generate_blog.py 管）
   3. sitemap.xml       更新資產頁區塊（中英各一筆，各帶完整 hreflang）
@@ -27,6 +28,9 @@ asset/ 與 zh/ 底下的檔案都是產物，改了下次會被蓋掉。
 ────────────────────────────────────────────────────────────────
 """
 import io, os, re, sys, datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import asset_static
 
 ROOT     = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETDIR = os.path.join(ROOT, 'asset')
@@ -245,6 +249,8 @@ def main():
     changed = []
     for n in names:
         zh = build_zh(n, read(os.path.join(ASSETDIR, n)), 'asset/' + n)
+        # 資產頁的 body:英文靜態文字換成中文(文字來自頁內 COPY,與 JS 顯示的同一份)
+        zh = asset_static.zh_body(zh)
         if write(os.path.join(ZHDIR, n), zh):
             changed.append('zh/asset/' + n)
 

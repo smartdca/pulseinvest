@@ -11,7 +11,8 @@
 # 【做什麼】
 #   從 assets.js 讀出所有資產(含加密與 ETF),依序向後端
 #   api/ticker-score 問分數,寫進 scores.json:
-#     { "updatedAt": "...", "scores": { "<查詢代號大寫>": { "s": 分數, "at": 秒數 } } }
+#     { "updatedAt": "...", "scores": { "<查詢代號大寫>": { "s": 分數, "at": 秒數, "m": 倍數 } } }
+#   m 是後端回傳的加碼倍數(有回才寫;資產頁靜態 HERO 的「可加碼至 X 倍」用它)。
 #   at 是這一支最後一次成功抓到的時間(Unix 秒),頁面用它判斷太舊就不用。
 #
 # 【失敗處理】
@@ -60,15 +61,15 @@ def fetch_score(q):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 j = json.loads(r.read().decode("utf-8"))
-            s = j.get("score")
-            if s is None and isinstance(j.get("data"), dict):
-                s = j["data"].get("score")
+            d = j["data"] if isinstance(j.get("data"), dict) else {}
+            s = j.get("score", d.get("score"))
+            m = j.get("multiplier", d.get("multiplier"))
             if isinstance(s, (int, float)):
-                return round(float(s), 2)
+                return round(float(s), 2), (round(float(m), 2) if isinstance(m, (int, float)) else None)
         except Exception as e:
             print(f"  {q} 第 {i + 1} 次失敗:{e}")
         time.sleep(2 * (i + 1))
-    return None
+    return None, None
 
 
 def main():
@@ -81,9 +82,11 @@ def main():
     now = int(time.time())
     scores, ok, bad = {}, 0, []
     for q in queries:
-        s = fetch_score(q)
+        s, m = fetch_score(q)
         if s is not None:
             scores[q] = {"s": s, "at": now}
+            if m is not None:
+                scores[q]["m"] = m
             ok += 1
         else:
             bad.append(q)

@@ -1,6 +1,7 @@
 name: Update Scores
 
-# 首頁人氣熱搜、泡泡頁、資產頁相關卡讀的分數檔(scores.json)。
+# 首頁人氣熱搜、泡泡頁、資產頁相關卡讀的分數檔(scores.json),
+# 以及資產頁靜態 HTML 裡的分數(抓完分數後重產 asset/ 與 zh/asset/)。
 # 每個美股交易日收盤後跑一次(主要由 cron-job.org 觸發 workflow_dispatch,
 # 下面的 schedule 是備援);assets.js 有變動(新增資產)時也會立刻補抓。
 # 這支不回報計數器,計數只在訪客瀏覽器裡發生(見 scripts/update_scores.py 開頭)。
@@ -37,21 +38,39 @@ jobs:
       - name: 抓取分數
         run: python3 scripts/update_scores.py
 
+      # 資產頁的靜態 HTML 也帶分數(給不執行 JS 的 AI 爬蟲讀),所以分數更新後在同一個 job
+      # 重產資產頁與中文版,跟 scores.json 一起提交,不另開一次每日 commit。
       # always():部分資產失敗時仍要把抓到的部分提交上去。
-      # 推送被拒(同時有其他流程推送)時,先同步最新的 main 再推,最多試三次。
+      - name: 安裝 Pillow
+        if: ${{ always() }}
+        run: pip install -q pillow
+
+      - name: 重產資產頁(分數寫進靜態 HTML)
+        if: ${{ always() }}
+        run: |
+          python3 scripts/build-assets.py
+          python3 scripts/build-i18n.py
+
+      # 推送被拒(Build assets + i18n、Publish Blog 同時推送)時,不用 rebase 合併產物
+      # (同一批檔案兩邊都改會衝突),改成:拿最新的 main、放回這次的 scores.json、重新產生一次再推。
+      # 產物完全由來源決定,重產的結果就是正確的合併結果。最多試三次。
       - name: 提交結果
         if: ${{ always() }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add scores.json || true
-          if git diff --staged --quiet; then
-            echo "沒有變化,不需要 commit"
-            exit 0
-          fi
-          git commit -m "chore: update scores"
+          commit() {
+            git add scores.json asset zh app chrome.js sitemap.xml || true
+            if git diff --staged --quiet; then echo "沒有變化,不需要 commit"; return 1; fi
+            git commit -q -m "chore: update scores"
+          }
+          commit || exit 0
           for i in 1 2 3; do
             git push && exit 0
-            git pull --rebase origin main || { git rebase --abort; exit 1; }
+            cp scores.json /tmp/scores.json
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/scores.json scores.json
+            python3 scripts/build-assets.py && python3 scripts/build-i18n.py || exit 1
+            commit || exit 0
           done
           exit 1

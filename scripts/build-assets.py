@@ -27,6 +27,9 @@ asset/ 底下的檔案是產物，改了下次會被蓋掉。
 """
 import io, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import asset_static
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL = os.path.join(ROOT, 'scripts', 'asset-template.html')
 DATADIR = os.path.join(ROOT, 'assets-data')
@@ -73,8 +76,10 @@ def grab(name, src, pattern, what):
 # 但那個前提只涵蓋 Google。
 #
 # 這個區塊把「不會變動的內容」直接寫成 HTML,生成時嵌進產物。
-# 即時數字(分數/股價/漲跌幅)刻意不寫,範本裡留「—」給 JS 填 ——
-# 寫死會過期,而過期的金融數字比空著更糟:空著看得出來,過期看不出來。
+# 分數另外處理:由 scripts/asset_static.py 讀每天收盤後更新的 scores.json,
+# 連同「資料更新」時間一起寫進 HERO(Update Scores 流程每天重產一次)。
+# 股價與漲跌幅仍不寫(scores.json 沒有價格),範本裡留「—」給 JS 填。
+# 中文版的靜態內容由 build-i18n.py 從頁內 COPY 產生,不用手寫。
 #
 # 格式:
 #   <!--STATIC
@@ -230,7 +235,7 @@ def add_app_icon(slug, ticker, query, tpl):
     return tpl.replace('</body>', js + '</body>')
 
 
-def build(name, data, tpl):
+def build(name, data, tpl, scores):
     en = grab(name, data, r'<!--EN-HEAD.*?-->\n(.*?)\n<!--/EN-HEAD-->', 'EN-HEAD')
     zh = grab(name, data, r'(<!--ZH-HEAD.*?ZH-HEAD-->)', 'ZH-HEAD')
     asset = grab(name, data, r'<!--ASSET.*?-->\n(.*?)\n<!--/ASSET-->', 'ASSET')
@@ -246,6 +251,8 @@ def build(name, data, tpl):
     ticker = mt.group(1) if mt else query
 
     slug = name[:-5] if name.endswith('.html') else name
+    # 示範用的分數、股價換成 scores.json 的真實分數與「—」
+    asset = asset_static.patch_asset_block(asset, asset_static.score_info(scores, query), name)
     # 三個大區塊必須恰好一個;@QUERY@ 可以出現多次(href 與 data-query 都要)
     for token, val in (('<!--@EN-HEAD@-->', en),
                        ('<!--@ZH-HEAD@-->', zh),
@@ -267,6 +274,9 @@ def build(name, data, tpl):
             die('\u7bc4\u672c\u88e1\u7684 %s \u4e0d\u662f\u6070\u597d\u4e00\u500b' % token)
         tpl = tpl.replace(token, val)
 
+    # HERO 分數、倍數、解讀句、資料更新時間、結尾分數句(沒有分數就維持「—」)
+    tpl = asset_static.fill_score(tpl, asset_static.load_copy(tpl), 'en')
+
     # 產物開頭加註記,提醒不要手改
     tpl = tpl.replace('<html lang="en">',
                       (AUTOGEN % name) + '\n<html lang="en">', 1)
@@ -277,8 +287,8 @@ def build(name, data, tpl):
     if zh_bad:
         die('%s \u7684\u7522\u7269\u51fa\u73fe\u7c21\u9ad4\u5b57\uff1a%s' % (name, zh_bad.group(0)))
 
-    # 硬規則自檢:產物裡不得出現日期
-    bad = re.search(r'20\d{2}-\d{2}-\d{2}', tpl)
+    # 硬規則自檢:產物裡不得出現日期(唯一例外:HERO 的資料更新時間)
+    bad = re.search(r'20\d{2}-\d{2}-\d{2}', asset_static.strip_stamp(tpl))
     if bad:
         die('%s \u7684\u7522\u7269\u51fa\u73fe\u65e5\u671f\uff1a%s' % (name, bad.group(0)))
 
@@ -297,6 +307,7 @@ def main():
     if not os.path.isdir(DATADIR):
         die('\u627e\u4e0d\u5230 assets-data/ \u76ee\u9304')
     tpl = read(TPL)
+    scores = asset_static.load_scores()
 
     names = sorted(f for f in os.listdir(DATADIR) if f.endswith('.html'))
     if not names:
@@ -307,7 +318,7 @@ def main():
         src = read(os.path.join(DATADIR, n))
         if not parse_static(src):
             nostatic.append(n)
-        out = build(n, src, tpl)
+        out = build(n, src, tpl, scores)
         if write(os.path.join(OUTDIR, n), out):
             changed.append('asset/' + n)
 
