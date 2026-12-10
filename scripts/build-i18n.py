@@ -31,6 +31,7 @@ import io, os, re, sys, datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asset_static
+import page_zh_static
 
 ROOT     = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETDIR = os.path.join(ROOT, 'asset')
@@ -261,7 +262,8 @@ def main():
         if not os.path.exists(src):
             print('[build-i18n] 跳過(找不到) %s' % n)
             continue
-        zh = build_zh(n, read(src), n)
+        en = read(src)
+        zh = page_zh_static.apply(n, build_zh(n, en, n), en)
         done_roots.append(n)
         if write(os.path.join(ROOT, 'zh', n), zh):
             changed.append('zh/' + n)

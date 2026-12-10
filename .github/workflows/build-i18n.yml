@@ -10,6 +10,8 @@ on:
       - 'scripts/build-assets.py'
       - 'scripts/asset_static.py'
       - 'scripts/asset-copy.js'
+      - 'scripts/page_zh_static.py'
+      - 'scripts/page-zh-copy.js'
       - 'scripts/check-links.py'
       - 'chrome.js'
       - 'index.html'
