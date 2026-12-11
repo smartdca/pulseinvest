@@ -12,7 +12,9 @@
 #   從 assets.js 讀出所有資產(含加密與 ETF),依序向後端
 #   api/ticker-score 問分數,寫進 scores.json:
 #     { "updatedAt": "...", "scores": { "<查詢代號大寫>": { "s": 分數, "at": 秒數, "m": 倍數 } } }
-#   m 是後端回傳的加碼倍數(有回才寫;資產頁靜態 HERO 的「可加碼至 X 倍」用它)。
+#   m 是加碼倍數(資產頁靜態 HERO 的「可加碼至 X 倍」用它)。精簡版回應沒有倍數,
+#   所以每支另外問一次 full=1(跟資產頁 JS 同一個網址、同一個 multiplier 欄位)。
+#   full=1 失敗只是那支當天沒有 m,分數照常更新。
 #   at 是這一支最後一次成功抓到的時間(Unix 秒),頁面用它判斷太舊就不用。
 #
 # 【失敗處理】
@@ -33,7 +35,9 @@ ASSETS_JS = os.path.join(ROOT, "assets.js")
 OUT       = os.path.join(ROOT, "scores.json")
 API       = os.environ.get("SCORE_API", "https://proxy-three-mu-47.vercel.app/api/ticker-score")
 GAP_SEC   = 0.4     # 每支之間間隔,不要一次轟後端
+FULL_GAP  = 3.5     # full=1 之後多等一下:每支約 4 秒、2 次請求,合計每分鐘不到 30 次(後端上限)
 TRIES     = 3
+FULL_TRIES = 2
 
 
 def read_assets():
@@ -72,6 +76,22 @@ def fetch_score(q):
     return None, None
 
 
+def fetch_multiplier(q):
+    """跟資產頁 JS 打同一個網址(?ticker=X&full=1),取 multiplier;失敗回 None。"""
+    url = API + "?ticker=" + urllib.parse.quote(q) + "&full=1"
+    req = urllib.request.Request(url, headers={"User-Agent": "dcacafe-scores-bot"})
+    for i in range(FULL_TRIES):
+        try:
+            with urllib.request.urlopen(req, timeout=45) as r:
+                j = json.loads(r.read().decode("utf-8"))
+            m = j.get("multiplier")
+            return round(float(m), 2) if isinstance(m, (int, float)) else None
+        except Exception as e:
+            print(f"  {q} 倍數第 {i + 1} 次失敗:{e}")
+        time.sleep(2 * (i + 1))
+    return None
+
+
 def main():
     queries = read_assets()
     try:
@@ -80,9 +100,15 @@ def main():
         old = {}
 
     now = int(time.time())
-    scores, ok, bad = {}, 0, []
+    scores, ok, bad, m_bad = {}, 0, [], []
     for q in queries:
         s, m = fetch_score(q)
+        if s is not None and m is None:
+            time.sleep(GAP_SEC)
+            m = fetch_multiplier(q)
+            if m is None:
+                m_bad.append(q)
+            time.sleep(FULL_GAP)
         if s is not None:
             scores[q] = {"s": s, "at": now}
             if m is not None:
@@ -95,6 +121,8 @@ def main():
         time.sleep(GAP_SEC)
 
     print(f"成功 {ok} / {len(queries)}" + (f",失敗:{', '.join(bad)}" if bad else ""))
+    if m_bad:
+        print(f"倍數沒抓到(當天不寫 m):{', '.join(m_bad)}")
     if ok == 0:
         sys.exit("全部失敗,不改動 scores.json")
 
