@@ -328,7 +328,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
 <body>
 <div id="view">
   <div id="stage">
-    <img id="bg" src="platform_w.webp?p=5" width="2600" height="3840" alt="Empty subway platform with a large wall billboard">
+    <img id="bg" src="platform_w.webp?p=6" width="2600" height="3840" alt="Empty subway platform with a large wall billboard">
     <img id="hi" alt="">
     <canvas id="floorAd"></canvas>
     <div id="flick"></div>
@@ -457,6 +457,11 @@ const ADS={
       slogan:{zh:['Trade all','in one place'],en:['Trade all','in one place']},floor:{base:'_fb',logo:'logoW',pad:[0.19,0.04]},   // black tiles, white logo
       info:{zh:['在 Robinhood 管理你的投資組合：股票、ETF、加密貨幣、選擇權、期貨和預測市場。','最低 $1 就能開始。','前往 Robinhood →'],
             en:['Manage your portfolio on Robinhood: stocks, ETFs, crypto, options, futures, and prediction markets.','Get started with as little as $1.','Go to Robinhood →']}},
+  alpaca:{name:'Alpaca',url:'https://dcacafe.com/go/alpaca',dir:'/media/live/ads/alpaca/',
+      logoW:'full-logo-yellow.svg',logoK:'full-logo-charcoal.svg',markW:'full-logo-yellow.svg',qr:'qr.png',
+      slogan:{zh:['Build and trade','with Alpaca'],en:['Build and trade','with Alpaca']},floor:{base:'_fb',logo:'logoW',pad:[0.19,0.04]},   // black tiles, yellow logo
+      info:{zh:['交易股票、ETF、選擇權與加密貨幣。','在模擬環境中開發、自動執行下單，並連接 AI 代理，全都透過同一個 API。','前往 Alpaca →'],
+            en:['Trade stocks, ETFs, options, and crypto.','Build in paper, automate execution, and connect to agents, all through one API.','Go to Alpaca →']}},
   gemini:{name:'Gemini',url:'https://dcacafe.com/go/gemini',dir:'/media/live/ads/gemini/',
       logoW:'full-logo-white.svg',logoK:'full-logo-black.svg',markW:'square-logo-white.svg',qr:'qr.png',
       slogan:{zh:['交易每一個市場','從地球到外太空'],en:['Trade every market','on Earth and beyond']},floor:{base:'_fw',logo:'logoK',pad:[0.19,0.04]},   // white tiles, black logo
@@ -465,13 +470,13 @@ const ADS={
 /* the words in the offer's place: [big, small] for an offer, or the slogan's two lines */
 const adWords=a=>a.slogan?(a.slogan[LANG]||a.slogan.en):a.offer;
 const FORCE_AD=(k=>ADS[k]?k:null)(new URLSearchParams(location.search).get('ad'));   // ?ad=kraken: that sponsor on the board, loading screen, banner and info page (testing)
-const BOARD_ADS=['tv','kraken','gemini','robinhood'];        // sponsors the board can show when no sponsor train has come yet
+const BOARD_ADS=['tv','kraken','gemini','robinhood','alpaca'];        // sponsors the board can show when no sponsor train has come yet
 const FLOOR={ad:null,base:'_fw'};       // the floor strip: sponsor (null = the plain yellow tactile strip, no ad); base = tiles for a sponsor without its own floor
 /* weighted random pick: {a:2,b:1} -> a two times in three; only keys in ok */
 function wPick(w,ok){const e=Object.entries(w||{}).filter(([k,n])=>ok[k]&&n>0),T=e.reduce((t,[,n])=>t+n,0);let r=Math.random()*T;for(const [k,n] of e){if((r-=n)<0)return k}return null}
 const SITE_AD=FORCE_AD||wPick(Object.fromEntries(BOARD_ADS.map(k=>[k,1])),ADS);   // sponsor of this visit: loading screen, settings banner and the info page, picked once per open
 /* bump when any platform, train or sponsor picture is remade, so phones fetch the new one instead of a cached copy */
-const PIC_V='?p=5';
+const PIC_V='?p=6';
 const adImg=(k,f)=>{const a=ADS[k];a.img=a.img||{};if(!a.img[f]){const i=new Image();i.src=a.dir+a[f]+PIC_V;a.img[f]=i}return a.img[f]};
 const gaEv=(n,o)=>{try{window.gtag&&gtag('event',n,o)}catch(e){}};
 let vMode='inline';const domOn=()=>!document.hidden&&vMode==='inline';   // full screen or picture-in-picture: the page itself rests
@@ -678,6 +683,8 @@ const TRAINS={
   // sponsor trains: w0..w5 are a car's six window sections, left to right as seen when stopped; hit = the QR sticker on w5
   robinhood:{dir:'trains/robinhood/',sc:2,glass:5,ad:{sponsor:'robinhood',url:'https://dcacafe.com/go/robinhood',hit:{p:'w5',x:44,y:453,w:158,h:144}},
       geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}},
+  alpaca:{dir:'trains/alpaca/',sc:2,glass:5,ad:{sponsor:'alpaca',url:'https://dcacafe.com/go/alpaca',hit:{p:'w5',x:44,y:453,w:158,h:144}},
+      geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}},
   gemini:{dir:'trains/gemini/',sc:2,glass:5,ad:{sponsor:'gemini',url:'https://dcacafe.com/go/gemini',hit:{p:'w5',x:44,y:453,w:158,h:144}},
       geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}},
   kraken:{dir:'trains/kraken/',sc:2,glass:5,ad:{sponsor:'kraken',url:'https://dcacafe.com/go/kraken',hit:{p:'w5',x:44,y:453,w:158,h:144}},
@@ -687,7 +694,7 @@ const TRAINS={
 /* window glass variations (scripts/live-train-glass.py): glass1..N laid over window sections at GLASS_BOX
    (x,y,w,h in standard-size picture px), picked at random per window for each train so the windows differ a little */
 const GLASS_BOX=[24,200,148,212];
-const AD_TRAINS=['tv','kraken','gemini','robinhood'],AD_SHARE=0.8;            // share of trains that are sponsor trains; sponsors take turns; never two standard trains in a row
+const AD_TRAINS=['tv','kraken','gemini','robinhood','alpaca'],AD_SHARE=0.83;            // share of trains that are sponsor trains; sponsors take turns; never two standard trains in a row
 /* ad schedule: /media/live/ads/schedule.json says which sponsors run, so rotating them needs no code change.
    {"share":0.5,"trains":{"a":3,"b":1},"board":{"a":1},"floor":"a",
     "rules":[{"from":"YYYY-MM-DD","to":"YYYY-MM-DD","hours":[9,17],"trains":{...},"board":{...},"floor":"b","share":0.6}]}
