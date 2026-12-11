@@ -571,23 +571,23 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     <div class="brew-spacer" id="brewSpacer"></div>
 
     <div class="hero">
-      <div class="hero-tag" id="t-tag">Smart DCA Strategy</div>
-      <h1 id="t-h1">Invest <em>smarter,</em><br>not just regularly.</h1>
-      <p id="t-sub">Stop buying the same amount every month. Let the data tell you when to go bigger — and when to ease back.</p>
-      <div class="disc" id="t-disc">Not investment advice &nbsp;·&nbsp; Past ≠ Future</div>
+      <div class="hero-tag" id="t-tag">智能定投策略</div>
+      <h1 id="t-h1">持續投入，<br><em>尤其是現在。</em></h1>
+      <p id="t-sub">投資最大的錯誤不是買錯股票，而是在市場下跌時停止投入。<br class="dbr">遵行定投紀律，掌握每一次加碼的黃金時刻。</p>
+      <div class="disc" id="t-disc">非投資建議 · 過去不代表未來</div>
     </div>
 
     <div class="calc-zone" id="calcZone">
     <div class="calc-section-header" id="calcSectionHeader">
-      <div class="calc-eyebrow">✨<span id="t-calceyebrow">AI-Powered</span></div>
-      <div class="tbean-row"><div class="calc-title" id="t-calctitle">DCA Strategy Calculator</div><button class="tbean" data-topic="score" type="button"></button></div>
-      <p class="calc-sub" id="t-calcsub">Enter your asset and budget to calculate your DCA Score</p>
-      <p class="calc-guide" id="calcGuide"><span id="t-calcguide">Enter any ticker to see your <b>DCA Score</b> instantly — or try an example below</span></p>
+      <div class="calc-eyebrow">✨<span id="t-calceyebrow">AI 支援</span></div>
+      <div class="tbean-row"><div class="calc-title" id="t-calctitle">策略 DCA 試算</div><button class="tbean" data-topic="score" type="button"></button></div>
+      <p class="calc-sub" id="t-calcsub">隨時隨地輕鬆掌握，查看你資產的 DCA Score&nbsp;<span class="tooltip-wrap" onclick="toggleTooltip(this);event.stopPropagation();" style="position:relative;display:inline-block;"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:10px;font-weight:700;color:var(--accent);cursor:pointer;vertical-align:middle;position:relative;top:-.12em;">?</span><span class="tooltip-bubble" id="calcScoreTooltip" style="max-width:calc(100vw - 48px);">DCA Score 是我們的獨家 AI 演算法，綜合市場技術面訊號（長期趨勢、超買超賣、回撤幅度、市場恐慌情緒）與部分資產的估值面數據，計算出的 0–100 分綜合指標，並持續透過研究反覆優化精進。</span></span></p>
+      <p class="calc-guide" id="calcGuide"><span id="t-calcguide">輸入任一股票代號，馬上看到 <b>DCA Score</b>——或直接點下方範例試算</span></p>
     </div>
     <div class="card" id="calcCard">
-      <div class="card-label" id="t-s1">Stock</div>
+      <div class="card-label" id="t-s1">定投資產</div>
       <div class="field">
-        <label id="t-tklabel">Ticker <span class="lsub" id="t-tkhint">US stocks · e.g. AAPL · SPY · NVDA</span></label>
+        <label id="t-tklabel">代碼</label>
         <div class="ac-wrap">
           <input type="text" id="ticker" placeholder="AAPL · 0050.TW · BTC-USD" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" data-form-type="other" data-lpignore="true" oninput="acSearch('ticker','acDrop1')">
           <div class="ac-dropdown" id="acDrop1"></div>
@@ -597,10 +597,10 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
       </div>
       <div id="turnstile-widget" style="margin-top:10px;"></div>
       <button class="calc-btn" onclick="calculate()" id="btnCalc" style="margin-top:14px;">
-        <span id="t-cbtn">View DCA Score</span>
+        <span id="t-cbtn">查看 DCA Score</span>
       </button>
       <div class="calc-chip-label" id="calcChipWrap" style="display:none;">
-        <span id="t-chiplabel">Featured picks — try instantly</span>
+        <span id="t-chiplabel">精選資產，直接試算</span>
       </div>
       <div class="calc-chip-row" id="calcChipRow" style="display:none;"></div>
     </div>
@@ -645,7 +645,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
             <div class="rating-banner tier3" id="rBanner" style="display:none;">
               <div class="rating-dot" id="rDot">📊</div>
               <div class="rating-text-wrap">
-                <div class="rating-label" id="t-rlabel">MARKET STATE</div>
+                <div class="rating-label" id="t-rlabel">市場狀態</div>
                 <div class="rating-name" id="rName">Normal</div>
                 <div class="rating-mult" id="rMult">Multiplier: 1.00×</div>
               </div>
@@ -662,7 +662,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
                無切換按鈕/無熱區——這兩項是自選清單會員功能,公開頁不放,2026-08-17已與Henry確認)。
                手機不建這塊,預設全域隱藏。 -->
           <div class="result-chart-card" id="resultChartCard">
-            <div class="rc-eyebrow" id="t-rceyebrow">10-Year Price &amp; DCA Score</div>
+            <div class="rc-eyebrow" id="t-rceyebrow">10 年股價與 DCA 分數</div>
             <div class="rc-plot" id="rcPlot">
               <svg id="rcSvg"></svg>
               <div class="rc-scan" id="rcScan"></div>
@@ -672,24 +672,24 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
             </div>
             <div class="rc-xrow" id="rcXrow"></div>
             <div class="rc-legend">
-              <span><i class="rc-legend-swatch price"></i><span id="t-rclegprice">Price</span></span>
-              <span><i class="rc-legend-swatch score"></i><span id="t-rclegscore">DCA Score</span></span>
+              <span><i class="rc-legend-swatch price"></i><span id="t-rclegprice">股價</span></span>
+              <span><i class="rc-legend-swatch score"></i><span id="t-rclegscore">DCA 分數</span></span>
             </div>
             <div class="rc-extremes" style="display:none;">
               <div class="rc-ext">
-                <div class="rc-ext-lbl" id="t-rchilbl">10-yr high score</div>
+                <div class="rc-ext-lbl" id="t-rchilbl">近10年最高分</div>
                 <div class="rc-ext-val" id="rcHiScore">—</div>
                 <div class="rc-ext-sub" id="rcHiSub">—</div>
               </div>
               <div class="rc-ext">
-                <div class="rc-ext-lbl" id="t-rclolbl">10-yr low score</div>
+                <div class="rc-ext-lbl" id="t-rclolbl">近10年最低分</div>
                 <div class="rc-ext-val" id="rcLoScore">—</div>
                 <div class="rc-ext-sub" id="rcLoSub">—</div>
               </div>
             </div>
             <!-- 分數分布直方圖:取代上面舊的極值方塊,真正呈現「這個分數出現頻不頻繁」 -->
             <div class="rarity">
-              <div class="rarity-lbl" id="t-rarityeyebrow">10-Year Score Distribution</div>
+              <div class="rarity-lbl" id="t-rarityeyebrow">近10年分數分布</div>
               <div class="rarity-hist" id="rarityHist"></div>
               <div class="rarity-axis"><span>0</span><span>50</span><span>100</span></div>
               <div class="rarity-text" id="rarityText"></div>
@@ -700,10 +700,10 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
         <!-- 桌機限定:因子橫滑卡獨立區塊(不再包在下面的card fu母卡片裡,
              每張因子卡自己就是獨立卡片,2026-08-18已與Henry確認結構問題)。
              手機這個元素本來就是display:none,搬出來的位置改變不影響手機顯示。 -->
-        <div class="factor-sec-lbl" id="factorSecLbl"><span id="t-factorlbl">Why This Score?</span></div>
+        <div class="factor-sec-lbl" id="factorSecLbl"><span id="t-factorlbl">為什麼是這個分數？</span></div>
 
         <div class="card fu">
-          <div class="card-label" id="t-s3">Why This Score?</div>
+          <div class="card-label" id="t-s3">為什麼是這個分數？</div>
           <!-- Natural language explanation -->
           <p id="explanationText" style="font-size:15px;color:var(--ink2);line-height:1.75;margin-bottom:14px;"></p>
           <div id="reasonsWrap" style="margin-top:12px;">
@@ -721,8 +721,8 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
         </div>
 
         <div class="action-row fu">
-          <button class="act-btn" onclick="scrollToWithNavOffset($('calcCard'))" id="btnRecalc" style="width:100%;"><span class="act-btn-ico">🔄</span> <span id="t-recalc">Recalculate</span></button>
-          <button class="act-btn primary" onclick="saveToWatchlist()" id="btnSave" style="width:100%;"><span class="act-btn-ico" style="color:#e0455c;">❤️</span> <span id="t-btsave">Save to Watchlist</span></button>
+          <button class="act-btn" onclick="scrollToWithNavOffset($('calcCard'))" id="btnRecalc" style="width:100%;"><span class="act-btn-ico">🔄</span> <span id="t-recalc">重新計算</span></button>
+          <button class="act-btn primary" onclick="saveToWatchlist()" id="btnSave" style="width:100%;"><span class="act-btn-ico" style="color:#e0455c;">❤️</span> <span id="t-btsave">加入自選清單</span></button>
         </div>
 
         <!-- round46調整:收起按鈕移到最下面,跟重新計算/加入自選清單放一起,使用者看完完整內容才會被問要不要收合 -->
@@ -733,12 +733,12 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     <!-- PICKS SECTION — hidden after first calculate -->
     <div class="picks-section" id="picksSection" style="display:none;">
       <div class="picks-header">
-        <div class="picks-title" id="t-pickstitle">Today's Featured Picks</div>
+        <div class="picks-title" id="t-pickstitle">本日精選資產</div>
         <div class="picks-updated" id="picksUpdated"></div>
       </div>
       <div class="pick-featured" id="pickFeatured" style="display:none;">
         <div class="pick-featured-idgroup">
-          <div class="pick-featured-eye" id="t-pickseye">STRONGEST SIGNAL THIS CYCLE</div>
+          <div class="pick-featured-eye" id="t-pickseye">本期最強訊號</div>
           <div class="pick-featured-top">
             <div class="pick-logo-wrap" id="featLogo">
               <img id="featLogoImg" style="width:100%;height:100%;object-fit:cover;display:block;">
@@ -769,8 +769,8 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     <!-- INSIGHTS SECTION -->
     <div class="insights-section blog-section" id="insightsSection">
       <div class="insights-header blog-header">
-        <div class="insights-title blog-title" id="t-insightstitle">Insights</div>
-        <a class="insights-all blog-all" href="/insights.html" data-href="/insights.html" id="t-insightsall">See All →</a>
+        <div class="insights-title blog-title" id="t-insightstitle">投資見解</div>
+        <a class="insights-all blog-all" href="/insights.html" data-href="/insights.html" id="t-insightsall">查看全部 →</a>
       </div>
       <!-- 2026-08-20:桌機版「查看全部」文字連結拿掉(見web.css .blog-all
            display:none),動作改成橫滑到最後的空白入口卡(JS渲染時附加,
@@ -792,7 +792,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
          檔名按對戰組合命名(img/duel-vs-<主角>-spy.png),換主角不覆蓋舊圖,配色可各自留存重用。 -->
     <div class="duel-section" id="duelSection">
       <div class="duel-header">
-        <div class="insights-title" id="t-duelsectiontitle">Popular Duel</div>
+        <div class="insights-title" id="t-duelsectiontitle">歷史回測</div>
       </div>
       <div class="duel-card-frame">
         <div class="duel-card">
@@ -812,13 +812,13 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
             </div>
           </div>
           <div class="duel-headline-zone">
-            <div class="duel-headline" id="t-duelheadline">Who Really Won?</div>
+            <div class="duel-headline" id="t-duelheadline">誰才是真的贏家？</div>
           </div>
         </div>
       </div>
       <div class="duel-cta-wrap">
         <div class="duel-cta" onclick="goDuelBacktest()">
-          <span id="t-duelcta">See the Results</span>
+          <span id="t-duelcta">看看結果</span>
         </div>
       </div>
     </div>
@@ -1024,7 +1024,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
          ═══════════════════════════════════════════════════════════════ -->
     <div class="lstack-section" id="lstackSection">
       <div class="lstack-header">
-        <div class="insights-title" id="t-lstacktitle">Learn</div>
+        <div class="insights-title" id="t-lstacktitle">學習空間</div>
       </div>
       <div class="lstack">
 
@@ -1090,10 +1090,10 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
   <!-- WATCHLIST -->
   <div id="wlPanel">
     <div class="page-hero">
-      <div class="page-hero-tag" id="t-wltag">My Watchlist</div>
-      <h2 id="t-wlh1">Your stocks,<br><em>always ready.</em></h2>
-      <p id="t-wlsub">Tap any stock to instantly run a Smart DCA calculation with your saved budget. Signals update every time you refresh.</p>
-      <div class="page-disc" id="t-wldisc">Not investment advice · Past ≠ Future</div>
+      <div class="page-hero-tag" id="t-wltag">我的自選清單</div>
+      <h2 id="t-wlh1">你的持倉，<br><em>按機會排序。</em></h2>
+      <p id="t-wlsub">不用再猜今天該先投哪一支。透過自選清單根據訊號強度排序，一目了然的讓你輕鬆追蹤哪個資產最值得加碼。</p>
+      <div class="page-disc" id="t-wldisc">非投資建議 · 過去不代表未來</div>
     </div>
 
     <div class="pa-pill-card" id="paPillCard" style="display:none;">
@@ -1146,8 +1146,8 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
       <!-- Slide 1: 手動設定(自選清單現在實際生效的那份配置,下面的wlList可編輯) -->
       <div class="pcar-slide">
         <div class="pcar-tag"><span class="ic">✋</span><span id="t-pcarmanual">手動設定</span><button class="pcar-gear" onclick="openBaselineSheet()" aria-label="調整配置">⚙️</button><button class="pcar-member" id="memberTriggerBtn" onclick="openMemberSheet()" aria-label="會員身份">🫆</button><button class="pcar-member" id="notifyTriggerBtn" onclick="openNotifySheet()" aria-label="通知設定">🔔</button></div>
-        <div class="pcar-slide-title" id="t-pcarmanualtitle">我的自選清單</div>
-        <div class="pcar-budget-line" onclick="openBaselineSheet()"><span id="t-patilebudget2">我的預算</span> <b id="pcarBudgetManual">$0</b></div>
+        <div class="pcar-slide-title" id="t-pcarmanualtitle">自選清單</div>
+        <div class="pcar-budget-line" onclick="openBaselineSheet()"><span id="t-patilebudget2">每期預算</span> <b id="pcarBudgetManual">$0</b></div>
         <div class="pcar-donut-row">
           <div class="pcar-donut-wrap" id="pcarDonutManual"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarManualCount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings1">檔資產</div></div></div>
           <div class="pcar-legend" id="pcarLegendManual"></div>
@@ -1160,8 +1160,8 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
 
       <!-- Slide 2: AI建議(針對同一批資產即時算一次AI比例;下面的wlList會切成ai模式,滑桿自動鎖住) -->
       <div class="pcar-slide">
-        <div class="pcar-tag"><span class="ic">✨</span><span id="t-pcarai">AI建議</span></div>
-        <div class="pcar-slide-title" id="t-pcaraititle">依分數自動配置</div>
+        <div class="pcar-tag"><span class="ic">✨</span><span id="t-pcarai">AI 優化</span></div>
+        <div class="pcar-slide-title" id="t-pcaraititle">自選清單</div>
         <div class="pcar-budget-line ai"><span id="t-patileai2">策略 DCA</span> <b id="pcarBudgetAI">$0</b></div>
         <div class="pcar-donut-row">
           <div class="pcar-donut-wrap" id="pcarDonutAI"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarAICount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings2">檔資產</div></div></div>
@@ -1172,9 +1172,9 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
 
       <!-- Slide 3: 我的虛擬帳戶(自己獨立的持股清單;下面換成pcarAcctDetail,唯讀卡片) -->
       <div class="pcar-slide" id="pcarSlideAcct">
-        <div class="pcar-tag acct"><span class="ic">👤</span><span id="t-pcaracct">虛擬帳戶</span></div>
+        <div class="pcar-tag acct"><span class="ic">👤</span><span id="t-pcaracct">我的帳戶</span></div>
         <div class="pcar-slide-title" id="pcarAcctTitle">我的虛擬帳戶</div>
-        <div class="pcar-budget-line acct"><span id="t-pcaracctbudgetlbl">帳戶預算</span> <b id="pcarBudgetAcct">$0</b></div>
+        <div class="pcar-budget-line acct"><span id="t-pcaracctbudgetlbl">DCA 預算</span> <b id="pcarBudgetAcct">$0</b></div>
         <div class="pcar-donut-row">
           <div class="pcar-donut-wrap" id="pcarDonutAcct"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarAcctCount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings3">檔資產</div></div></div>
           <div class="pcar-legend" id="pcarLegendAcct"></div>
@@ -1260,7 +1260,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
 
     <!-- 大師會診(合併組合綜合分數,round27):儀表顯示目前分數,文案帶出「要不要聽大師怎麼說再執行」,
          讀上次健診結果(不即時重算),按鈕連過去看/重新健診 -->
-    <div class="acct-section-title" id="t-acctjurylbl">大師會診</div>
+    <div class="acct-section-title" id="t-acctjurylbl">百位大師 策略會診</div>
     <div class="acct-card" id="acctJuryCard"></div>
 
     <!-- 確認本期投入 -->
@@ -1346,10 +1346,10 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
 <!-- Floating pill tab bar -->
 <div class="tab-bar" role="navigation" aria-label="Main navigation">
   <button class="tab-btn active" onclick="openQuickScore()" id="tabA" aria-label="DCA Calc">
-    <span class="ti">✨</span><span id="t-tab1">DCA Calc</span>
+    <span class="ti">✨</span><span id="t-tab1">策略 DCA</span>
   </button>
   <button class="tab-btn" onclick="if(typeof requireSilverBean !== 'function' || requireSilverBean()) switchTab('watchlist')" id="tabW" aria-label="Watchlist">
-    <span class="ti">⭐</span><span id="t-tab3">Watchlist</span>
+    <span class="ti">⭐</span><span id="t-tab3">自選清單</span>
   </button>
   <!-- 回測與學習空間這兩格已經拿掉。兩者都已是獨立頁面(/backtest.html、/learn.html),
        首頁上各自有卡片可以進去,不需要在這排再佔一格。
