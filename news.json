@@ -1,81 +1,87 @@
 {
- "updated": "2026-12-10T15:32:34Z",
+ "updated": "2026-12-11T02:32:40Z",
  "items": {
   "ORCL": {
-   "en": "Oracle's stock fell after Nscale delayed a $45 billion data center project for Anthropic, hitting neocloud stocks that depend on AI infrastructure spending.",
-   "zh": "Nscale 延遲一項為 Anthropic 興建的 450 億美元資料中心專案後，Oracle 股價下跌，衝擊依賴 AI 基礎設施支出的新興雲端股。",
+   "en": "Oracle rose 3% on December 10 as AI financing concerns spread across data-center stocks ahead of the company's December 14 earnings report.",
+   "zh": "甲骨文 (Oracle) 12 月 10 日上漲 3%，當時 AI 融資擔憂在資料中心類股蔓延，該公司定於 12 月 14 日公布財報。",
    "date": "2026-12-10",
    "kind": "company"
   },
-  "UBER": {
-   "en": "Rivian unveiled a driverless rideshare vehicle designed for Uber deployment and announced a limited rollout of its Point to Point driver-assistance technology, with plans to launch the autonomous vehicle through Uber's network.",
-   "zh": "Rivian 推出為 Uber 量身打造的無人駕駛共乘車輛，並宣布有限推出其 Point to Point 駕駛輔助功能，計畫 2028 年透過 Uber 網路部署自駕車。",
-   "date": "2026-12-10",
-   "kind": "company"
-  },
-  "INTU": {
-   "en": "Intuit's QuickBooks integration with Claude AI has reached 85,000 businesses with 80% returning, signaling strong customer-growth potential through the AI partnership.",
-   "zh": "Intuit 的 QuickBooks 與 Claude AI 整合已達 85,000 家企業，80% 用戶持續使用，顯示透過 AI 夥伴關係的強大客戶成長潛力。",
-   "date": "2026-12-09",
-   "kind": "company"
-  },
-  "BNB-USD": {
-   "en": "Bitcoin fell below $50,000 after the Federal Reserve's hawkish meeting, with the cryptocurrency facing potential record weekly losses as selling pressure mounts near its realized price.",
-   "zh": "美國聯邦準備制度委員會召開鷹派會議後，比特幣跌破 5 萬美元，該加密貨幣因賣壓逼近實現價而面臨創紀錄週線跌勢的風險。",
+  "VUG": {
+   "en": "Stocks fell with AI shares leading declines while bonds attracted safe-haven demand, as reported by Reuters on December 10.",
+   "zh": "股票下跌，AI 股領跌，債券受到避險買盤支撐，據路透社 12 月 10 日報導。",
    "date": "2026-12-10",
    "kind": "market"
   },
-  "VUG": {
-   "en": "The Federal Reserve raised rates by a quarter percentage point and signaled a more hawkish policy outlook, directly impacting valuations across the growth-stock market.",
-   "zh": "美國聯準會調升利率四分之一個百分點，並發出鷹派政策展望訊號，直接衝擊成長股市場的估值。",
-   "date": "2026-12-09",
+  "GEV": {
+   "en": "GE Vernova fell 7% after Nscale paused its Anthropic data center project to secure financing, though the company's data center exposure represents only about 20% of its contracted gas turbine gigawatts as of mid-2026.",
+   "zh": "GE Vernova 股價下跌 7%，原因是 Nscale 暫停 Anthropic 資料中心專案以籌措資金，但該公司的資料中心業務僅佔其 2026 年中簽約天然氣渦輪機容量的約 20%。",
+   "date": "2026-12-10",
+   "kind": "company"
+  },
+  "FICO": {
+   "en": "Fair Isaac's stock fell 43%, valuing the company at 14.5x forward earnings despite only 3% expected growth; mortgage scores accounted for 72% of fourth-quarter revenue growth.",
+   "zh": "Fair Isaac 股價下跌 43%，公司本益比為 14.5 倍（FY2027 調整後盈餘），但預期成長僅 3%；抵押貸款評分佔第四季營收成長的 72%。",
+   "date": "2026-12-10",
+   "kind": "company"
+  },
+  "XRP-USD": {
+   "en": "Bitcoin fell to $47,000 as US inflation data and Federal Reserve rate-hike outlook sparked a sell-off across risk assets including cryptocurrencies.",
+   "zh": "美國通膨數據和聯準會升息展望引發風險資產大拋售，Bitcoin 跌至 47,000 美元，波及包括加密貨幣在內的市場。",
+   "date": "2026-12-10",
    "kind": "market"
   },
   "QQQ": {
-   "en": "Nvidia shares rose after the company filed delayed quarterly earnings, though CEO Jensen Huang faces additional Capitol Hill scrutiny over regulatory issues.",
-   "zh": "Nvidia 股價在公司提交逾期季度財報後上漲，但執行長黃仁勳面臨監管問題相關的國會審查。",
+   "en": "US stocks declined with technology and AI shares leading losses, while bonds attracted safe-haven buying as reported by Reuters.",
+   "zh": "美國股市下跌，科技與 AI 股票領跌，而債券則獲得避險買盤支撐。",
+   "date": "2026-12-10",
+   "kind": "market"
+  },
+  "VOO": {
+   "en": "US stocks fell with steep declines in artificial-intelligence shares, while bonds attracted safe-haven demand, according to Reuters.",
+   "zh": "美國股市下跌，AI 股票大幅下滑，同時債券吸引了避險買盤，據路透社報導。",
    "date": "2026-12-10",
    "kind": "market"
   },
   "NVDA": {
-   "en": "Nscale, an NVIDIA-backed AI infrastructure provider, paused construction on its Monarch Compute Campus in West Virginia due to financing challenges.",
-   "zh": "NVIDIA 資金支持的 AI 基礎設施提供商 Nscale 因融資困難暫停了西弗吉尼亞州 Monarch Compute Campus 的建設。",
+   "en": "Nvidia's delayed quarterly 10-Q filing flagged possible fines and export-control compliance risks, keeping investors focused on the chipmaker's regulatory exposure.",
+   "zh": "Nvidia 延遲的季度 10-Q 申報文件揭示可能面臨罰款和出口管制合規風險，投資者持續關注該晶片製造商的法規風險。",
    "date": "2026-12-10",
    "kind": "company"
   },
-  "CRM": {
-   "en": "Salesforce reported third-quarter fiscal 2027 revenue of $11.6 billion, up 13% year-over-year, as the company continues expanding its AI product portfolio.",
-   "zh": "Salesforce 公布 2027 年第三季財務成績，收入達 11.6 億美元，年增 13%，同時推進 AI 產品組合擴展。",
-   "date": "2026-12-08",
-   "kind": "company"
-  },
-  "FICO": {
-   "en": "Fair Isaac's stock fell 43%, leaving the credit-score company valued at 14.5x forward adjusted earnings despite 3% expected growth, with mortgage scores driving 72% of Q4 revenue.",
-   "zh": "Fair Isaac 股價下跌 43%，信用評分公司估值為預期成長 3% 的 14.5 倍本益比，抵押貸款評分佔第四季營收成長的 72%。",
-   "date": "2026-12-10",
+  "KLAC": {
+   "en": "KLA expects 2027 revenue growth to outpace the broader wafer fabrication equipment market, supported by strong customer demand, new chip factory construction, and more complex semiconductor designs creating a growing backlog.",
+   "zh": "KLA 預期 2027 年營收成長將超越整體晶圓製造設備市場，受惠於強勁客戶需求、新芯片廠建設及更複雜半導體設計帶動的訂單積壓。",
+   "date": "2026-12-06",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow launched the Craft Sharing Protocol (CSP), an open protocol designed to capture and share solutions developed by AI agents and human workers across enterprise environments.",
-   "zh": "ServiceNow 推出 Craft Sharing Protocol (CSP)，這是一個開放協議，用於擷取和分享 AI 代理與人類員工在企業環境中開發的解決方案。",
-   "date": "2026-12-09",
+   "en": "ServiceNow shares fell sharply after earnings but analysts see significant upside ahead, citing the company's AI strategy and growth history as reasons the stock could double in 2027.",
+   "zh": "ServiceNow 股價在財報後大幅下跌，但分析師仍看好前景，認為公司的 AI 策略和成長歷史支持股價在 2027 年可能翻倍。",
+   "date": "2026-12-10",
+   "kind": "company"
+  },
+  "INTU": {
+   "en": "Intuit has lost over half its stock value in a year as Credit Karma's slower-than-expected growth prompted a November revenue guidance cut, raising questions about how much of the company's business depends on that division's recovery.",
+   "zh": "Intuit 股價在一年內下跌逾半，原因是 Credit Karma 成長速度不如預期，促使公司在 11 月下調營收展望，投資人擔憂公司業務有多大程度依賴該部門的復甦。",
+   "date": "2026-12-10",
    "kind": "company"
   },
   "SLV": {
-   "en": "Gold fell from a three-week peak after the Federal Reserve signaled a hawkish outlook that reduced appeal for the precious metal, which typically benefits from lower rate expectations.",
-   "zh": "聯準會發出鷹派展望訊號後，黃金從三週高點下跌，降低貴金屬的吸引力；貴金屬通常受益於降息預期。",
+   "en": "Gold fell from a three-week peak after the Federal Reserve signaled a hawkish outlook, reducing appeal for the precious metal and weighing on assets like silver.",
+   "zh": "聯準會發出鷹派展望後，黃金從三週高點下跌，降低了這種貴金屬的吸引力，對白銀等資產造成壓力。",
    "date": "2026-12-10",
    "kind": "market"
   },
-  "XRP-USD": {
-   "en": "Bitcoin fell below $50,000 as a hawkish Federal Reserve meeting weighed on markets, with the cryptocurrency at risk of its longest weekly loss streak in years if it closes below $46,400.",
-   "zh": "聯準會鷹派立場施壓，比特幣跌破 5 萬美元，若收盤價低於 4.64 萬美元恐創下多年最長週線連跌紀錄。",
+  "BNB-USD": {
+   "en": "Bitcoin fell to $47,000 as US inflation data and Fed rate outlook drove a broader sell-off across risk assets, erasing earlier gains.",
+   "zh": "美國通膨數據與聯準會展望導致比特幣跌至 47,000 美元，風險資產出現廣泛拋售，抵銷稍早漲幅。",
    "date": "2026-12-10",
    "kind": "market"
   },
   "ADA-USD": {
-   "en": "Bitcoin fell below $50,000 as a hawkish Federal Reserve meeting weighed on markets, with the cryptocurrency risking a record streak of 10 consecutive weekly losses if it closes below $46,400.",
-   "zh": "聯邦準備委員會鷹派立場拖累市場，Bitcoin 跌破 50,000 美元，若收盤價低於 46,400 美元，將創連續 10 週下跌的紀錄。",
+   "en": "Bitcoin fell to $47,000 as inflation data showing persistent price pressures and expectations for additional Federal Reserve rate hikes in 2027 sparked a broader selloff across risk assets including cryptocurrencies.",
+   "zh": "美國 11 月通膨居高不下且聯邦準備委員會預期 2027 年將再升息，Bitcoin 跌至 47,000 美元，引發包括加密貨幣在內的風險資產廣泛拋售。",
    "date": "2026-12-10",
    "kind": "market"
   }
