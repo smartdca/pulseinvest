@@ -357,17 +357,17 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
   <div class="bp-sheet">
     <div class="bp-header">
       <button class="bp-back" onclick="closeBaselineSheet()">←</button>
-      <span class="bp-title" id="t-bptitle">動態資產配置策略中心</span>
+      <span class="bp-title" id="t-bptitle">Dynamic Allocation Strategy Center</span>
       <span></span>
     </div>
     <div class="bp-body">
-      <div class="bp-section-label first" id="t-bpsettingslbl">投入設定</div>
+      <div class="bp-section-label first" id="t-bpsettingslbl">Investment Setup</div>
       <div class="bp-settings-card">
         <!-- Budget input -->
         <div style="margin-bottom:4px;">
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
-            <div style="font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);font-family:var(--font-sans);" id="t-bpbudgetlbl">定投預算</div>
-            <span id="t-bpbudgetreq" style="font-size:9px;font-weight:700;letter-spacing:.4px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px;line-height:1.4;font-family:var(--font-sans);">必填</span>
+            <div style="font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);font-family:var(--font-sans);" id="t-bpbudgetlbl">Investment Budget</div>
+            <span id="t-bpbudgetreq" style="font-size:9px;font-weight:700;letter-spacing:.4px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px;line-height:1.4;font-family:var(--font-sans);">Required</span>
           </div>
           <div id="bpBudgetRow" style="display:flex;align-items:center;gap:4px;border-radius:8px;transition:box-shadow .2s;">
             <span style="font-size:16px;font-weight:600;color:var(--ink2);">$</span>
@@ -375,12 +375,12 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
               style="flex:1;border:none;background:transparent;font-size:24px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;outline:none;font-family:var(--font-sans);"
               placeholder="例如：500" oninput="bpOnBudgetChange()">
           </div>
-          <div style="font-size:11px;color:var(--ink3);line-height:1.4;font-family:var(--font-sans);" id="t-bpbudgetsub">每一期(例如每月)計劃投入的金額</div>
+          <div style="font-size:11px;color:var(--ink3);line-height:1.4;font-family:var(--font-sans);" id="t-bpbudgetsub">How much you plan to invest each period (e.g. each month)</div>
           <div class="bp-sum-hint" id="bpBudgetHint" style="display:none;margin:6px 0 0;"></div>
         </div>
         <div class="bp-settings-divider"></div>
         <div class="bp-ai-card">
-          <div class="bp-txt" id="t-bpaitxt">由 AI 依年齡與資產波動性建議比例，可隨時調整</div>
+          <div class="bp-txt" id="t-bpaitxt">AI-suggested split, based on your age & volatility — adjust anytime.</div>
           <label class="bp-switch">
             <input type="checkbox" id="bpManualToggle" onchange="bpOnToggleManual()">
             <span class="bp-slider-track"></span>
@@ -388,9 +388,9 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
         </div>
       </div>
 
-      <div class="bp-section-label" id="t-bpassetslbl">資產配置</div>
+      <div class="bp-section-label" id="t-bpassetslbl">Asset Allocation</div>
       <div class="bp-alloc-head">
-        <span class="bp-lbl" id="t-bpsumlbl">當前資產佔比之和</span>
+        <span class="bp-lbl" id="t-bpsumlbl">Current total allocation</span>
         <span class="bp-sum-val" id="bpSumVal">0%</span>
       </div>
       <div class="bp-sum-hint" id="bpSumHint" style="display:none;"></div>
@@ -406,23 +406,23 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
               onkeydown="if(event.key==='Enter'){event.preventDefault();bpConfirmAddAsset();}">
             <div class="ac-dropdown" id="bpAddDrop"></div>
           </div>
-          <button onclick="bpConfirmAddAsset()" style="border:none;background:var(--accent);color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-sans);flex-shrink:0;" id="t-bpaddconfirm">新增</button>
-          <button onclick="bpCancelAddAsset()" style="border:none;background:none;color:var(--ink3);font-size:13px;cursor:pointer;padding:6px 4px;font-family:var(--font-sans);flex-shrink:0;" id="t-bpaddcancel">取消</button>
+          <button onclick="bpConfirmAddAsset()" style="border:none;background:var(--accent);color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-sans);flex-shrink:0;" id="t-bpaddconfirm">Add</button>
+          <button onclick="bpCancelAddAsset()" style="border:none;background:none;color:var(--ink3);font-size:13px;cursor:pointer;padding:6px 4px;font-family:var(--font-sans);flex-shrink:0;" id="t-bpaddcancel">Cancel</button>
         </div>
       </div>
       <div id="bpAddError" style="display:none;font-size:11.5px;color:var(--red);margin:-2px 0 10px;text-align:center;"></div>
-      <button class="bp-add-btn" onclick="bpAddAsset()" id="t-bpaddbtn">＋ 新增資產</button>
+      <button class="bp-add-btn" onclick="bpAddAsset()" id="t-bpaddbtn">+ Add Asset</button>
     </div>
     <div class="bp-footer">
       <div class="bp-privacy">
-        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;"><input type="checkbox" id="bpPrivChk" onchange="bpUpdateSum()" style="width:18px;height:18px;margin-top:1px;flex-shrink:0;accent-color:var(--accent);"><span class="bp-p-main" id="t-bpprivmain">僅儲存於本機裝置，清除紀錄、桌面捷徑或更換裝置資料將會遺失</span></label>
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;"><input type="checkbox" id="bpPrivChk" onchange="bpUpdateSum()" style="width:18px;height:18px;margin-top:1px;flex-shrink:0;accent-color:var(--accent);"><span class="bp-p-main" id="t-bpprivmain">Stored on this device only — data is lost if you clear records, delete the Home Screen shortcut, or switch devices.</span></label>
       </div>
       <!-- round32新增:只有已經開過虛擬帳戶的人才會看到這個勾選項 -->
       <label class="bp-acct-apply-row" id="bpAcctApplyRow" style="display:none;">
         <input type="checkbox" id="bpAcctApplyChk">
         <span id="t-bpacctapply">同時套用到虛擬帳戶</span>
       </label>
-      <button class="bp-confirm-btn" id="bpConfirmBtn" disabled onclick="bpOnConfirm()"><span id="t-bpconfirmbtn">確定</span></button>
+      <button class="bp-confirm-btn" id="bpConfirmBtn" disabled onclick="bpOnConfirm()"><span id="t-bpconfirmbtn">Confirm</span></button>
     </div>
   </div>
 </div>
@@ -449,15 +449,15 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     <div class="nav-menu-panel">
       <div class="nav-menu-inner">
         <div class="nav-menu-col">
-          <div class="nav-menu-heading" id="t-navmenu-explore">探索 DCA Café</div>
-          <a class="nav-menu-link" href="/trending.html" data-href="/trending.html" id="t-navmenu-trending">人氣熱搜</a>
-          <a class="nav-menu-link" href="/insights.html" data-href="/insights.html" id="t-navmenu-insights">投資見解</a>
-          <a class="nav-menu-link" href="/backtest.html" data-href="/backtest.html" id="t-navmenu-backtest">歷史回測</a>
-          <a class="nav-menu-link" href="/learn.html" data-href="/learn.html" id="t-navmenu-learn">學習空間</a>
-          <a class="nav-menu-link" href="mailto:help@dcacafe.com" id="t-navmenu-contact">聯絡我們</a>
+          <div class="nav-menu-heading" id="t-navmenu-explore">Explore DCA Café</div>
+          <a class="nav-menu-link" href="/trending.html" data-href="/trending.html" id="t-navmenu-trending">Trending</a>
+          <a class="nav-menu-link" href="/insights.html" data-href="/insights.html" id="t-navmenu-insights">Insights</a>
+          <a class="nav-menu-link" href="/backtest.html" data-href="/backtest.html" id="t-navmenu-backtest">Backtest</a>
+          <a class="nav-menu-link" href="/learn.html" data-href="/learn.html" id="t-navmenu-learn">Learn</a>
+          <a class="nav-menu-link" href="mailto:help@dcacafe.com" id="t-navmenu-contact">Contact Us</a>
         </div>
         <div class="nav-menu-col nav-menu-lang">
-          <div class="nav-menu-heading" id="t-navmenu-lang">支援語言</div>
+          <div class="nav-menu-heading" id="t-navmenu-lang">Language</div>
           <!-- lang-ok:語言切換本身,必須指向固定的中英網址 -->
           <a class="nav-menu-lang-btn active" href="/" id="navMenuBtnEn" style="text-decoration:none;">English</a>
           <a class="nav-menu-lang-btn" href="/zh/" id="navMenuBtnZh" style="text-decoration:none;">中文</a>
@@ -579,22 +579,22 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
 
     <div class="hero">
       <div class="hero-tag" id="t-tag">Smart DCA Strategy</div>
-      <h1 id="t-h1">Invest <em>smarter,</em><br>not just regularly.</h1>
-      <p id="t-sub">Stop buying the same amount every month. Let the data tell you when to go bigger — and when to ease back.</p>
-      <div class="disc" id="t-disc">Not investment advice &nbsp;·&nbsp; Past ≠ Future</div>
+      <h1 id="t-h1">Keep investing.<br><em>Even when it hurts.</em></h1>
+      <p id="t-sub">The biggest investing mistake isn't buying the wrong stock —<br class="dbr"> it's stopping when markets drop. Stick to your DCA discipline,<br class="dbr"> and seize the golden moments to add more.</p>
+      <div class="disc" id="t-disc">Not investment advice · Past ≠ Future</div>
     </div>
 
     <div class="calc-zone" id="calcZone">
     <div class="calc-section-header" id="calcSectionHeader">
       <div class="calc-eyebrow">✨<span id="t-calceyebrow">AI-Powered</span></div>
       <div class="tbean-row"><div class="calc-title" id="t-calctitle">DCA Strategy Calculator</div><button class="tbean" data-topic="score" type="button"></button></div>
-      <p class="calc-sub" id="t-calcsub">Enter your asset and budget to calculate your DCA Score</p>
+      <p class="calc-sub" id="t-calcsub">Track your assets anytime, anywhere — check your DCA Score at a glance&nbsp;<span class="tooltip-wrap" onclick="toggleTooltip(this);event.stopPropagation();" style="position:relative;display:inline-block;"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:10px;font-weight:700;color:var(--accent);cursor:pointer;vertical-align:middle;position:relative;top:-.12em;">?</span><span class="tooltip-bubble" id="calcScoreTooltip" style="max-width:calc(100vw - 48px);">DCA Score is our proprietary AI algorithm — a 0–100 composite metric combining technical market signals (long-term trend, overbought/oversold, drawdown, market fear) with valuation data for eligible assets, continuously refined through ongoing research.</span></span></p>
       <p class="calc-guide" id="calcGuide"><span id="t-calcguide">Enter any ticker to see your <b>DCA Score</b> instantly — or try an example below</span></p>
     </div>
     <div class="card" id="calcCard">
-      <div class="card-label" id="t-s1">Stock</div>
+      <div class="card-label" id="t-s1">DCA Asset</div>
       <div class="field">
-        <label id="t-tklabel">Ticker <span class="lsub" id="t-tkhint">US stocks · e.g. AAPL · SPY · NVDA</span></label>
+        <label id="t-tklabel">Ticker</label>
         <div class="ac-wrap">
           <input type="text" id="ticker" placeholder="AAPL · 0050.TW · BTC-USD" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" data-form-type="other" data-lpignore="true" oninput="acSearch('ticker','acDrop1')">
           <div class="ac-dropdown" id="acDrop1"></div>
@@ -733,7 +733,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
         </div>
 
         <!-- round46調整:收起按鈕移到最下面,跟重新計算/加入自選清單放一起,使用者看完完整內容才會被問要不要收合 -->
-        <div class="collapse-toggle fu" onclick="collapseResult()" id="btnCollapseResult"><span class="ct-arrow">▲</span> <span id="t-collapseresult">收起</span></div>
+        <div class="collapse-toggle fu" onclick="collapseResult()" id="btnCollapseResult"><span class="ct-arrow">▲</span> <span id="t-collapseresult">Collapse</span></div>
       </div>
     </div>
 
@@ -799,7 +799,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
          檔名按對戰組合命名(img/duel-vs-<主角>-spy.png),換主角不覆蓋舊圖,配色可各自留存重用。 -->
     <div class="duel-section" id="duelSection">
       <div class="duel-header">
-        <div class="insights-title" id="t-duelsectiontitle">Popular Duel</div>
+        <div class="insights-title" id="t-duelsectiontitle">Backtest</div>
       </div>
       <div class="duel-card-frame">
         <div class="duel-card">
@@ -1041,10 +1041,10 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
           </div>
           <div class="lstack-head">
             <span class="lstack-ico"><svg viewBox="0 40 1000 500" style="--ls-k:4" aria-hidden="true"><use href="#lsIco1"/></svg></span>
-            <h3 id="t-sc1title">先回測，看過去發生過什麼</h3>
+            <h3 id="t-sc1title">Backtest first.</h3>
           </div>
           <div class="lstack-body">
-            <p class="lstack-desc" id="t-sc1desc">把資產放進歷史，<br>對照大盤表現，看看長期投入的結果如何。</p>
+            <p class="lstack-desc" id="t-sc1desc">Run it against the market and see how it actually held up.<br>Years of history, one chart, no guessing.</p>
           </div>
         </article>
 
@@ -1054,10 +1054,10 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
           </div>
           <div class="lstack-head">
             <span class="lstack-ico"><svg viewBox="180 5 640 330" style="--ls-k:4;--ls-num:none" aria-hidden="true"><use href="#lsIco2"/></svg></span>
-            <h3 id="t-sc2title">每次投入前，先看 DCA Score</h3>
+            <h3 id="t-sc2title">Check the DCA Score before you buy.</h3>
           </div>
           <div class="lstack-body">
-            <p class="lstack-desc" id="t-sc2desc">根據資產當下的計算分數，<br>判斷這一次定投，加碼多少更合適。</p>
+            <p class="lstack-desc" id="t-sc2desc">The DCA Score tells you how much more this one can take.<br>Same habit every time, just sized to the moment.</p>
           </div>
         </article>
 
@@ -1067,11 +1067,11 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
           </div>
           <div class="lstack-head">
             <span class="lstack-ico"><svg viewBox="255 80 600 450" style="--ls-k:3" aria-hidden="true"><use href="#lsIco3"/></svg></span>
-            <h3 id="t-sc3title">想知道更多？</h3>
+            <h3 id="t-sc3title">Still have questions?</h3>
           </div>
           <div class="lstack-body">
-            <p class="lstack-desc" id="t-sc3desc">從 DCA Score 怎麼算，<br>到常見問題與完整解答，都可以在這裡找到。</p>
-            <button class="lstack-cta" type="button" onclick="location.href=dcaHref('/learn.html')" id="t-sc3btn">進入學習空間 →</button>
+            <p class="lstack-desc" id="t-sc3desc">We&rsquo;ve answered them all here &mdash; how the DCA Score works,<br>what the multiplier means, and which assets it covers.</p>
+            <button class="lstack-cta" type="button" onclick="location.href=dcaHref('/learn.html')" id="t-sc3btn">Enter Learn &rarr;</button>
           </div>
         </article>
 
@@ -1098,27 +1098,27 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
   <div id="wlPanel">
     <div class="page-hero">
       <div class="page-hero-tag" id="t-wltag">My Watchlist</div>
-      <h2 id="t-wlh1">Your stocks,<br><em>always ready.</em></h2>
-      <p id="t-wlsub">Tap any stock to instantly run a Smart DCA calculation with your saved budget. Signals update every time you refresh.</p>
+      <h2 id="t-wlh1">Your portfolio,<br><em>ranked by opportunity.</em></h2>
+      <p id="t-wlsub">Stop guessing which stock to top up first. Your watchlist ranks every holding by signal strength — giving you an at-a-glance view of exactly where your money works hardest.</p>
       <div class="page-disc" id="t-wldisc">Not investment advice · Past ≠ Future</div>
     </div>
 
     <div class="pa-pill-card" id="paPillCard" style="display:none;">
-      <div class="pa-pill-note" id="t-papillnote">📌 偵測到資產異動，比較一下要套用哪組基準%？</div>
+      <div class="pa-pill-note" id="t-papillnote">📌 We noticed a holding was added or removed. Compare which baseline % to apply?</div>
       <div class="pa-pill-row">
-        <button class="pa-pill active" id="paPillCurrent" onclick="paSelectPill('current')"><span id="t-papillcurrent">我的設定</span></button>
-        <button class="pa-pill" id="paPillSuggested" onclick="paSelectPill('suggested')"><span id="t-papillsuggested">AI建議</span></button>
+        <button class="pa-pill active" id="paPillCurrent" onclick="paSelectPill('current')"><span id="t-papillcurrent">My Settings</span></button>
+        <button class="pa-pill" id="paPillSuggested" onclick="paSelectPill('suggested')"><span id="t-papillsuggested">AI Suggestion</span></button>
       </div>
     </div>
 
     <div style="display:none;">
       <div class="pa-tile-row" id="paBudgetCard" style="display:none;">
         <div class="pa-tile t-budget" id="paTileBudget" onclick="openBaselineSheet()">
-          <div class="pa-tile-label" id="t-patilebudget">我的預算</div>
+          <div class="pa-tile-label" id="t-patilebudget">My Budget</div>
           <div class="pa-tile-value" id="paTileBudgetVal"><span class="kline-loader"><span></span><span></span><span></span></span></div>
         </div>
         <div class="pa-tile t-ai" id="paTileAI" onclick="paApplyPlanAmount()">
-          <div class="pa-tile-label" id="t-patileai">策略 DCA</div>
+          <div class="pa-tile-label" id="t-patileai">AI Strategy</div>
           <div class="pa-tile-value" id="paTileAIVal"><span class="kline-loader"><span></span><span></span><span></span></span></div>
         </div>
       </div>
@@ -1132,7 +1132,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
           <canvas id="paDonut"></canvas>
           <div class="pa-donut-center">
             <div class="pa-num" id="paDonutCount"><span class="kline-loader"><span></span><span></span><span></span></span></div>
-            <div class="pa-clbl" id="t-padonutlbl">檔資產</div>
+            <div class="pa-clbl" id="t-padonutlbl">holdings</div>
           </div>
         </div>
         <div class="pa-legend" id="paLegend"></div>
@@ -1147,46 +1147,46 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
          避免卡片裡的滑桿(左右拖曳)跟carousel的橫滑手勢互相打架。個別資產卡片(含滑桿)固定在下面
          單一區域,不會橫滑,內容跟著上面選到哪一張切換——手動/AI兩張直接沿用既有的#wlList,
          虛擬帳戶那張換成新的#pcarAcctDetail。 -->
-    <div class="pcar-title" id="t-pcartitle">自選資產清單</div>
+    <div class="pcar-title" id="t-pcartitle">Watchlist Assets</div>
     <div class="pcar-carousel" id="pcarCarousel" onscroll="pcarOnScroll()">
 
       <!-- Slide 1: 手動設定(自選清單現在實際生效的那份配置,下面的wlList可編輯) -->
       <div class="pcar-slide">
-        <div class="pcar-tag"><span class="ic">✋</span><span id="t-pcarmanual">手動設定</span><button class="pcar-gear" onclick="openBaselineSheet()" aria-label="調整配置">⚙️</button><button class="pcar-member" id="memberTriggerBtn" onclick="openMemberSheet()" aria-label="會員身份">🫆</button><button class="pcar-member" id="notifyTriggerBtn" onclick="openNotifySheet()" aria-label="通知設定">🔔</button></div>
-        <div class="pcar-slide-title" id="t-pcarmanualtitle">我的自選清單</div>
-        <div class="pcar-budget-line" onclick="openBaselineSheet()"><span id="t-patilebudget2">我的預算</span> <b id="pcarBudgetManual">$0</b></div>
+        <div class="pcar-tag"><span class="ic">✋</span><span id="t-pcarmanual">Manual</span><button class="pcar-gear" onclick="openBaselineSheet()" aria-label="調整配置">⚙️</button><button class="pcar-member" id="memberTriggerBtn" onclick="openMemberSheet()" aria-label="會員身份">🫆</button><button class="pcar-member" id="notifyTriggerBtn" onclick="openNotifySheet()" aria-label="通知設定">🔔</button></div>
+        <div class="pcar-slide-title" id="t-pcarmanualtitle">Watchlist</div>
+        <div class="pcar-budget-line" onclick="openBaselineSheet()"><span id="t-patilebudget2">Budget /period</span> <b id="pcarBudgetManual">$0</b></div>
         <div class="pcar-donut-row">
-          <div class="pcar-donut-wrap" id="pcarDonutManual"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarManualCount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings1">檔資產</div></div></div>
+          <div class="pcar-donut-wrap" id="pcarDonutManual"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarManualCount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings1">holdings</div></div></div>
           <div class="pcar-legend" id="pcarLegendManual"></div>
         </div>
         <div class="pcar-btn-row">
-          <button class="pcar-btn" onclick="handleRefreshWL()"><span class="act-btn-ico">↻</span> <span id="t-pcarrefresh1">AI 智能排序</span></button>
-          <button class="pcar-btn" onclick="navigateToJuryPortfolio()"><span class="act-btn-ico">🩺</span> <span id="t-pcarjury1">組合策略健檢</span></button>
+          <button class="pcar-btn" onclick="handleRefreshWL()"><span class="act-btn-ico">↻</span> <span id="t-pcarrefresh1">AI Smart Sort</span></button>
+          <button class="pcar-btn" onclick="navigateToJuryPortfolio()"><span class="act-btn-ico">🩺</span> <span id="t-pcarjury1">Portfolio Checkup</span></button>
         </div>
       </div>
 
       <!-- Slide 2: AI建議(針對同一批資產即時算一次AI比例;下面的wlList會切成ai模式,滑桿自動鎖住) -->
       <div class="pcar-slide">
-        <div class="pcar-tag"><span class="ic">✨</span><span id="t-pcarai">AI建議</span></div>
-        <div class="pcar-slide-title" id="t-pcaraititle">依分數自動配置</div>
-        <div class="pcar-budget-line ai"><span id="t-patileai2">策略 DCA</span> <b id="pcarBudgetAI">$0</b></div>
+        <div class="pcar-tag"><span class="ic">✨</span><span id="t-pcarai">AI Optimized</span></div>
+        <div class="pcar-slide-title" id="t-pcaraititle">Watchlist</div>
+        <div class="pcar-budget-line ai"><span id="t-patileai2">AI Strategy</span> <b id="pcarBudgetAI">$0</b></div>
         <div class="pcar-donut-row">
-          <div class="pcar-donut-wrap" id="pcarDonutAI"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarAICount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings2">檔資產</div></div></div>
+          <div class="pcar-donut-wrap" id="pcarDonutAI"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarAICount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings2">holdings</div></div></div>
           <div class="pcar-legend" id="pcarLegendAI"></div>
         </div>
-        <div class="pcar-btn-row"><div class="pcar-btn pcar-formula" id="t-pcaraiexp">策略金額 = 基本預算 × 資產比例 × 對應倍數</div></div>
+        <div class="pcar-btn-row"><div class="pcar-btn pcar-formula" id="t-pcaraiexp">$ = base budget × weight × multiplier</div></div>
       </div>
 
       <!-- Slide 3: 我的虛擬帳戶(自己獨立的持股清單;下面換成pcarAcctDetail,唯讀卡片) -->
       <div class="pcar-slide" id="pcarSlideAcct">
-        <div class="pcar-tag acct"><span class="ic">👤</span><span id="t-pcaracct">虛擬帳戶</span></div>
+        <div class="pcar-tag acct"><span class="ic">👤</span><span id="t-pcaracct">My Account</span></div>
         <div class="pcar-slide-title" id="pcarAcctTitle">我的虛擬帳戶</div>
-        <div class="pcar-budget-line acct"><span id="t-pcaracctbudgetlbl">帳戶預算</span> <b id="pcarBudgetAcct">$0</b></div>
+        <div class="pcar-budget-line acct"><span id="t-pcaracctbudgetlbl">DCA Budget</span> <b id="pcarBudgetAcct">$0</b></div>
         <div class="pcar-donut-row">
-          <div class="pcar-donut-wrap" id="pcarDonutAcct"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarAcctCount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings3">檔資產</div></div></div>
+          <div class="pcar-donut-wrap" id="pcarDonutAcct"><div class="pcar-donut-hole"><div class="pcar-donut-num" id="pcarAcctCount"><span class="kline-loader"><span></span><span></span><span></span></span></div><div class="pcar-donut-lbl" id="t-pcarholdings3">holdings</div></div></div>
           <div class="pcar-legend" id="pcarLegendAcct"></div>
         </div>
-        <button class="pcar-cta" onclick="openAccountPanel()" id="t-pcaracctcta">查看帳戶細節 →</button>
+        <button class="pcar-cta" onclick="openAccountPanel()" id="t-pcaracctcta">View account details →</button>
       </div>
 
     </div>
@@ -1212,109 +1212,109 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     </style>
     <div id="paSysRow" class="pa-sys-row">
       <input type="checkbox" id="paUseSystem" onchange="paToggleUseSystem(this.checked)">
-      <label for="paUseSystem" id="t-pasys">套用 AI 策略比例</label>
+      <label for="paUseSystem" id="t-pasys">Apply AI Strategy weights</label>
       <button type="button" class="pa-info-btn" aria-label="info" onclick="paToggleInfo('t-pasyshint')">ⓘ</button>
     </div>
-    <div class="pa-info-box" id="t-pasyshint" style="display:none;">比例分配由 AI 策略依各資產的波動度與偏離程度計算，勾選時滑桿暫時鎖住，取消即回到最後手動設定。</div>
+    <div class="pa-info-box" id="t-pasyshint" style="display:none;">Weights are calculated by the AI Strategy from each asset's volatility and deviation. While ticked, the sliders are locked; untick to return to your last manual setting.</div>
     <div id="wlList"></div>
     <div id="pcarAcctDetail" style="display:none;"></div>
   </div>
 
   <!-- ACCOUNT(隱藏面板,不掛在底部導覽,只靠openAccountPanel()呼叫出來——round20新增) -->
   <div id="acctPanel">
-    <button class="back-link" onclick="closeAccountPanel()" style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink3);background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px;font-family:var(--font-sans);">&larr; <span id="t-acctback">返回自選清單</span></button>
+    <button class="back-link" onclick="closeAccountPanel()" style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink3);background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px;font-family:var(--font-sans);">&larr; <span id="t-acctback">Back to Watchlist</span></button>
 
     <div class="page-hero" style="padding-top:0;">
-      <div class="page-hero-tag" id="t-accttag">帳戶總覽</div>
-      <h2 id="t-accth1">我的虛擬帳戶</h2>
+      <div class="page-hero-tag" id="t-accttag">Account Overview</div>
+      <h2 id="t-accth1">My Paper DCA Account</h2>
     </div>
 
     <!-- 帳戶績效(沒有交易紀錄前顯示empty state,不編數字) -->
-    <div class="acct-section-title" id="t-acctperflbl">帳戶績效</div>
+    <div class="acct-section-title" id="t-acctperflbl">Account Performance</div>
     <div class="acct-card acct-perf-card" id="acctPerfCard">
       <div class="acct-empty">
         <div class="acct-empty-ic">◷</div>
-        <div class="acct-empty-title" id="t-acctperfemptytitle">還沒有任何投入紀錄</div>
-        <div class="acct-empty-body" id="t-acctperfemptybody">第一次投入完成後，這裡會顯示累積投入跟目前市值的對照。</div>
+        <div class="acct-empty-title" id="t-acctperfemptytitle">No investments yet</div>
+        <div class="acct-empty-body" id="t-acctperfemptybody">Once your first investment is executed, you'll see accumulated cost vs. current value here.</div>
       </div>
     </div>
 
     <!-- 整體配置(沿用paDonut同一套畫法，但獨立一顆canvas) -->
-    <div class="acct-section-title" id="t-acctdonutlbl">投資組合配置</div>
+    <div class="acct-section-title" id="t-acctdonutlbl">Portfolio Allocation</div>
     <div class="acct-card pa-donut-card" id="acctDonutCard" style="display:none;">
       <div class="pa-donut-wrap" id="acctDonutWrap">
         <canvas id="acctDonut"></canvas>
         <div class="pa-donut-center">
           <div class="pa-num" id="acctDonutCount"></div>
-          <div class="pa-clbl" id="t-acctdonutclbl">檔資產</div>
+          <div class="pa-clbl" id="t-acctdonutclbl">holdings</div>
         </div>
       </div>
       <div class="pa-legend" id="acctLegend"></div>
     </div>
 
     <!-- 資產現況快照(依分數高→低排序) -->
-    <div class="acct-section-title" id="t-acctassetlbl">資產現況快照</div>
+    <div class="acct-section-title" id="t-acctassetlbl">Holdings Snapshot</div>
     <div id="acctAssetList"></div>
 
     <!-- 投入節奏 -->
     <!-- 調整節奏 bottom sheet(投入節奏卡已在round36併入下方「投入節奏與提醒」卡,sheet本身留在這) -->
     <div class="acct-sheet-backdrop" id="acctSheetBackdrop" onclick="if(event.target===this)closeFreqSheet()">
       <div class="acct-sheet-panel">
-        <div class="acct-sheet-head"><div class="acct-sheet-title" id="t-acctsheettitle">調整投入節奏</div><button class="acct-sheet-close" onclick="closeFreqSheet()">✕</button></div>
+        <div class="acct-sheet-head"><div class="acct-sheet-title" id="t-acctsheettitle">Adjust Cadence</div><button class="acct-sheet-close" onclick="closeFreqSheet()">✕</button></div>
         <div id="acctSheetBody"></div>
       </div>
     </div>
 
     <!-- 大師會診(合併組合綜合分數,round27):儀表顯示目前分數,文案帶出「要不要聽大師怎麼說再執行」,
          讀上次健診結果(不即時重算),按鈕連過去看/重新健診 -->
-    <div class="acct-section-title" id="t-acctjurylbl">大師會診</div>
+    <div class="acct-section-title" id="t-acctjurylbl">100 Masters, Strategy Review</div>
     <div class="acct-card" id="acctJuryCard"></div>
 
     <!-- 確認本期投入 -->
-    <div class="acct-section-title" id="t-acctexeclbl">確認本期投入</div>
+    <div class="acct-section-title" id="t-acctexeclbl">Confirm This Period's Investment</div>
     <div class="acct-card acct-exec-card">
       <div class="acct-amt-display"><div class="acct-amt-num" id="acctExecAmt">$0</div><div class="acct-amt-range" id="acctExecCap">上限 $0</div></div>
       <input type="range" id="acctExecSlider" min="0" max="100" value="0" oninput="acctOnSliderInput()">
       <div class="acct-range-labels"><span id="acctBaseLabel">基準 $0</span><span id="acctCapLabel">AI建議上限 $0</span></div>
       <div class="acct-ai-toggle-row">
-        <div><div class="acct-ai-toggle-text" id="t-acctaitext">套用 AI 建議金額</div><div class="acct-ai-toggle-sub" id="t-acctaisub">依各資產目前分數自動加碼</div></div>
+        <div><div class="acct-ai-toggle-text" id="t-acctaitext">Apply AI-suggested amount</div><div class="acct-ai-toggle-sub" id="t-acctaisub">Auto-boosts based on each asset's current score</div></div>
         <label class="acct-switch"><input type="checkbox" id="acctAiToggle" checked onchange="acctOnAiToggle()"><span class="acct-slider-track"></span></label>
       </div>
       <div class="acct-exec-btn-row">
-        <button class="act-btn" onclick="acctAdjustStrategy()" id="t-acctadjustbtn" style="width:100%;">調整策略</button>
-        <button class="act-btn" onclick="acctConfirmExecute()" id="t-acctconfirmbtn" style="width:100%;background:var(--ink);color:#fff;">確認執行</button>
+        <button class="act-btn" onclick="acctAdjustStrategy()" id="t-acctadjustbtn" style="width:100%;">Adjust Strategy</button>
+        <button class="act-btn" onclick="acctConfirmExecute()" id="t-acctconfirmbtn" style="width:100%;background:var(--ink);color:#fff;">Confirm Execution</button>
       </div>
     </div>
 
     <!-- 投入節奏與提醒(round36合併:原「投入節奏」卡+「提醒設定」卡併成一張,放在原提醒設定的位置。
          「頻率・星期」不再用標籤:值的表格式對列,改成一句生活化的話當主角) -->
-    <div class="acct-section-title" id="t-acctrhythmlbl">投入節奏與提醒</div>
+    <div class="acct-section-title" id="t-acctrhythmlbl">Cadence & Reminders</div>
     <div class="acct-card">
       <div class="acct-inline-head">
-        <span class="acct-inline-title" id="t-acctfreqcur">目前節奏</span>
-        <button class="acct-adjust-btn" onclick="openFreqSheet()" id="t-acctfreqbtn">調整 ›</button>
+        <span class="acct-inline-title" id="t-acctfreqcur">Current cadence</span>
+        <button class="acct-adjust-btn" onclick="openFreqSheet()" id="t-acctfreqbtn">Adjust ›</button>
       </div>
       <div class="acct-rhythm-main" id="acctRhythmMain">—</div>
-      <div class="acct-next-invest" style="margin-top:0;"><div><div class="d" id="t-acctnextlbl">下一次投入</div><div class="n" id="acctNextDate">—</div></div><div style="font-size:12px;color:var(--ink2);font-weight:600;" id="acctNextDays"></div></div>
+      <div class="acct-next-invest" style="margin-top:0;"><div><div class="d" id="t-acctnextlbl">Next investment</div><div class="n" id="acctNextDate">—</div></div><div style="font-size:12px;color:var(--ink2);font-weight:600;" id="acctNextDays"></div></div>
       <div class="acct-rhythm-divider"></div>
-      <div class="acct-remind-label" id="t-acctremindlbl">行事曆提醒</div>
+      <div class="acct-remind-label" id="t-acctremindlbl">Calendar reminders</div>
       <div class="acct-reminder-row">
-        <button class="acct-reminder-btn" onclick="addToGoogleCalendar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> <span id="t-acctgcal">加入 Google 日曆</span></button>
-        <button class="acct-reminder-btn" onclick="addToIcsCalendar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1d1d1f" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg> <span id="t-acctical">加入 Apple/Outlook</span></button>
+        <button class="acct-reminder-btn" onclick="addToGoogleCalendar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> <span id="t-acctgcal">Add to Google Calendar</span></button>
+        <button class="acct-reminder-btn" onclick="addToIcsCalendar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1d1d1f" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg> <span id="t-acctical">Add to Apple/Outlook</span></button>
       </div>
-      <div class="acct-reminder-note" id="t-acctremindernote">會依照你目前的投入頻率跟星期產生提醒，之後調整節奏要記得手動更新</div>
+      <div class="acct-reminder-note" id="t-acctremindernote">Generated from your current frequency & weekday. If you adjust the cadence later, remember to update the reminder manually.</div>
     </div>
 
     <!-- 帳戶資訊 -->
-    <div class="acct-section-title" id="t-acctinfolbl">帳戶資訊</div>
+    <div class="acct-section-title" id="t-acctinfolbl">Account Info</div>
     <div class="acct-card">
-      <div class="acct-kv-row"><div class="acct-kv-label" id="t-acctbudgetkv">基準預算</div><div class="acct-kv-val" id="acctBudgetVal">—</div></div>
-      <div class="acct-kv-row"><div class="acct-kv-label" id="t-acctgoalkv">目標・年限</div><div class="acct-kv-val" id="acctGoalVal">—</div></div>
+      <div class="acct-kv-row"><div class="acct-kv-label" id="t-acctbudgetkv">Baseline budget</div><div class="acct-kv-val" id="acctBudgetVal">—</div></div>
+      <div class="acct-kv-row"><div class="acct-kv-label" id="t-acctgoalkv">Goal · Timeline</div><div class="acct-kv-val" id="acctGoalVal">—</div></div>
       <div class="acct-kv-row">
-        <div class="acct-kv-label" id="t-acctstrategykv">投入策略</div>
+        <div class="acct-kv-label" id="t-acctstrategykv">Strategy</div>
         <div style="text-align:right;"><div class="acct-kv-val" id="acctStrategyVal">—</div></div>
       </div>
-      <div class="acct-strategy-note" id="t-acctstrategynote">開戶當下選的策略，不是每個帳戶都必然是定期定投</div>
+      <div class="acct-strategy-note" id="t-acctstrategynote">The strategy you chose at account creation — not every account is DCA.</div>
       <div class="acct-id-row">
         <div class="acct-id-code" id="acctIdCode">—</div>
         <div class="acct-id-icons">
@@ -1326,17 +1326,17 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     </div>
 
     <!-- 投資歷史 -->
-    <div class="acct-section-title" id="t-accthistlbl">投資歷史</div>
+    <div class="acct-section-title" id="t-accthistlbl">Investment History</div>
     <div class="acct-card" id="acctHistCard">
       <div class="acct-empty">
         <div class="acct-empty-ic">◷</div>
-        <div class="acct-empty-title" id="t-accthistemptytitle">還沒有任何投入紀錄</div>
-        <div class="acct-empty-body" id="t-accthistemptybody">完成第一次投入後，每一期的執行紀錄會累積在這裡。</div>
+        <div class="acct-empty-title" id="t-accthistemptytitle">No investments yet</div>
+        <div class="acct-empty-body" id="t-accthistemptybody">Once your first period is executed, each investment will show up here.</div>
       </div>
     </div>
 
     <!-- round25新增:刪除/關閉帳戶,放最下面、視覺弱化,避免誤觸 -->
-    <button class="acct-delete-btn" onclick="acctDeleteConfirm()" id="t-acctdeletebtn">刪除或關閉帳戶</button>
+    <button class="acct-delete-btn" onclick="acctDeleteConfirm()" id="t-acctdeletebtn">Delete or close this account</button>
   </div>
 
   <!-- LEARN -->
@@ -5710,9 +5710,9 @@ window.addEventListener('DOMContentLoaded', () => {
     <span style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;overflow:hidden;flex-shrink:0;background:#fff;border:1px solid #d1d1d6;box-shadow:0 1px 3px rgba(0,0,0,0.12);"><img src="/IMG_9104.png" style="width:40px;height:40px;object-fit:contain;display:block;"></span>
     <div style="flex:1;min-width:0;">
       <img src="/IMG_9110.png" alt="DCAcafé" style="height:18px;max-width:120px;object-fit:contain;display:block;">
-      <div id="t-pwa-tagline-s" style="font-family:var(--font-sans);font-size:12px;color:#6e6e73;margin-top:2px;line-height:1.15;">圍繞你而設計的投資體驗。</div>
+      <div id="t-pwa-tagline-s" style="font-family:var(--font-sans);font-size:12px;color:#6e6e73;margin-top:2px;line-height:1.15;">An investing experience designed around you.</div>
     </div>
-    <button id="t-pwa-get" onclick="openInstallModal();dismissToast();" style="background:#c8813a;border:none;border-radius:8px;padding:8px 14px;font-family:var(--font-sans);font-size:13px;font-weight:600;color:#fff;cursor:pointer;flex-shrink:0;">取得</button>
+    <button id="t-pwa-get" onclick="openInstallModal();dismissToast();" style="background:#c8813a;border:none;border-radius:8px;padding:8px 14px;font-family:var(--font-sans);font-size:13px;font-weight:600;color:#fff;cursor:pointer;flex-shrink:0;">Get</button>
     <button onclick="dismissToast()" style="background:none;border:none;color:#c7c7cc;font-size:18px;cursor:pointer;padding:0 0 0 4px;line-height:1;flex-shrink:0;">✕</button>
   </div>
 </div>

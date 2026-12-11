@@ -12,6 +12,7 @@ on:
       - 'scripts/asset-copy.js'
       - 'scripts/page_zh_static.py'
       - 'scripts/page-zh-copy.js'
+      - 'scripts/sync-home-static.py'
       - 'scripts/check-links.py'
       - 'chrome.js'
       - 'index.html'
@@ -64,6 +65,10 @@ jobs:
       - name: 產生資產頁
         run: python3 scripts/build-assets.py
 
+      # 首頁英文靜態文字同步成 JS 會換上的英文(給不執行 JS 的 AI 爬蟲讀;畫面不變)
+      - name: 同步首頁英文靜態文字
+        run: python3 scripts/sync-home-static.py
+
       # 再由 asset/*.html 產出中文版、更新 chrome.js 與 sitemap.xml
       - name: 產生中文版頁面
         run: python3 scripts/build-i18n.py
@@ -76,7 +81,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           commit() {
-            git add asset zh app logo chrome.js sitemap.xml
+            git add asset zh app logo chrome.js sitemap.xml index.html
             if git diff --staged --quiet; then echo "沒有變化,不需要 commit"; return 1; fi
             git commit -q -m "build: 自動產生資產頁與中文版頁面"
           }
@@ -86,6 +91,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/check-links.py || exit 1
             python3 scripts/fetch-missing-logos.py
+            python3 scripts/sync-home-static.py || exit 1
             python3 scripts/build-assets.py && python3 scripts/build-i18n.py || exit 1
             commit || exit 0
           done

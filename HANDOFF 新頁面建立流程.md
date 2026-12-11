@@ -41,7 +41,8 @@
 - 中文版由 `scripts/build-i18n.py` 從英文版自動產生。新頁面要把檔名加進 `ROOT_PAGES`。
 - 中文 head 文案寫在英文檔的 `ZH-HEAD` 註解區塊。
 - 頁面內中英文字串：英文寫在 HTML，載入時依 `window.DCA_LANG` 換成中文。
-- 給 AI 爬蟲（不執行 JS）：learn／brand／guide／real-money 的中文版，建置時就由 `scripts/page_zh_static.py` 把同一份中文寫進靜態 HTML。中文來源照舊放頁內（guide 用 `data-zh`；learn 的 `T.zh`＋`FAQ.zh`；brand 的 `var ZH`；real-money 的 `if(ZHL){…}` 區塊只能寫 `$('id').textContent=`／`.innerHTML=`）。改這些寫法要同步改 `scripts/page-zh-copy.js`，否則建置會停下來。新頁面要同樣處理，在 `page_zh_static.PAGES` 加檔名並寫一個轉接。
+- 給 AI 爬蟲（不執行 JS）：首頁／learn／brand／guide／real-money 的中文版，建置時就由 `scripts/page_zh_static.py` 把同一份中文寫進靜態 HTML。中文來源照舊放頁內（首頁 `T.zh`＋`setLang()` 的 `ids`；guide 用 `data-zh`；learn 的 `T.zh`＋`FAQ.zh`；brand 的 `var ZH`；real-money 的 `if(ZHL){…}` 區塊只能寫 `$('id').textContent=`／`.innerHTML=`）。改這些寫法要同步改 `scripts/page-zh-copy.js`，否則建置會停下來。新頁面要同樣處理，在 `page_zh_static.PAGES` 加檔名並寫一個轉接。
+- 首頁英文版 `index.html` 是原稿：`scripts/sync-home-static.py`（Build assets + i18n 每次跑）把 `ids` 清單對應元素的靜態文字同步成 `T.en`，有改動就由 bot 一起 commit。改首頁英文文案只要改 `T.en`，HTML 裡的靜態字會自動跟上；改了 HTML 靜態字但沒改 `T.en`，會被蓋回 `T.en`。
 - 頁面裡有寫死 `/頁面.html` 的連結：改用 `window.dcaHref`，或加 `lang-ok` 註解說明，否則 `check-links` 會擋。
 - **`.github/workflows/build-i18n.yml` 的 `paths` 清單要加上新頁面檔名**，否則之後單獨改這一頁不會觸發建置、中文版不會更新（真實資金頁當初就漏了）。
 - `sitemap.xml`、選單 `ZH_READY` 清單由 CI 自動維護，不要手改。

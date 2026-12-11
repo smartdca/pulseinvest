@@ -1,4 +1,4 @@
-"""根目錄雙語頁(learn / brand / guide / real-money)的中文版靜態內文。
+"""根目錄雙語頁(index / learn / brand / guide / real-money)的中文版靜態內文。
 
 這幾頁的 HTML 寫英文,中文存在頁內 JS(或 data-zh 屬性),瀏覽器執行 JS 後才換上。
 不執行 JS 的 AI 爬蟲讀 zh/ 頁面只會看到英文。build-i18n 產生 zh/ 頁面後呼叫 apply(),
@@ -6,7 +6,7 @@
 
 文字來源:
   guide.html       每個元素自己的 data-zh 屬性
-  learn / brand / real-money   scripts/page-zh-copy.js 從頁內 JS 讀出 { id: 中文 }
+  index / learn / brand / real-money   scripts/page-zh-copy.js 從頁內 JS 讀出 { id: 中文 }
 讀不到中文、或一個元素都對不上,就丟出例外讓建置停下來。
 """
 import json
@@ -16,7 +16,7 @@ import tempfile
 from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = ('learn.html', 'brand.html', 'guide.html', 'real-money.html')
+PAGES = ('index.html', 'learn.html', 'brand.html', 'guide.html', 'real-money.html')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
         'meta', 'source', 'track', 'wbr'}
 
@@ -88,16 +88,31 @@ def _replace(src, found, value_of):
     return ''.join(out), len(outer)
 
 
-def _js_map(name, src):
+def _js_map(name, src, lang='zh'):
     with tempfile.TemporaryDirectory() as d:
         tmp = os.path.join(d, name)
         with open(tmp, 'w', encoding='utf-8') as f:
             f.write(src)
-        r = subprocess.run(['node', os.path.join(HERE, 'page-zh-copy.js'), tmp],
+        r = subprocess.run(['node', os.path.join(HERE, 'page-zh-copy.js'), tmp, lang],
                            capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip())
     return json.loads(r.stdout)
+
+
+def replace_ids(name, body, m, quiet=False):
+    """把 body 裡 id 在 m 的元素內文換成 m[id]['html'];回傳 (新 body, 換了幾處)。"""
+    p = _Finder(body, want_id=set(m))
+    p.feed(body)
+    p.close()
+    hit = {k[1] for _, _, k in p.found}
+    miss = sorted(set(m) - hit)
+    if not hit:
+        raise RuntimeError('%s:文字資料對不上頁面上任何元素' % name)
+    if miss and not quiet:
+        # 頁內 JS 也是找不到就略過(if(el)),這裡照做,只提示
+        print('[build-i18n] 提示 %s:文字資料有、頁面上沒有的 id:%s' % (name, ', '.join(miss)))
+    return _replace(body, p.found, lambda k: m[k[1]]['html'])
 
 
 def _body_split(h):
@@ -123,17 +138,6 @@ def apply(name, zh_html, en_src):
         # data-zh 的值經過 HTML 屬性解碼,就是 JS 換上的 innerHTML
         body, n = _replace(body, p.found, lambda k: k[1])
     else:
-        m = _js_map(name, en_src)
-        p = _Finder(body, want_id=set(m))
-        p.feed(body)
-        p.close()
-        hit = {k[1] for _, _, k in p.found}
-        miss = sorted(set(m) - hit)
-        if not hit:
-            raise RuntimeError('%s:中文資料對不上頁面上任何元素' % name)
-        if miss:
-            # 頁內 JS 也是找不到就略過(if(el)),這裡照做,只提示
-            print('[build-i18n] 提示 %s:中文資料有、頁面上沒有的 id:%s' % (name, ', '.join(miss)))
-        body, n = _replace(body, p.found, lambda k: m[k[1]]['html'])
+        body, n = replace_ids(name, body, _js_map(name, en_src))
     print('[build-i18n] zh/%s 靜態中文:%d 處' % (name, n))
     return head + body

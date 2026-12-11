@@ -1,17 +1,23 @@
-// 讀一支根目錄雙語頁(learn / brand / real-money),把頁內 JS 在中文版會換上的文字,
+// 讀一支根目錄雙語頁(index / learn / brand / real-money),把頁內 JS 在中文版會換上的文字,
 // 輸出成 JSON:{ "元素 id": { "html": "…" } }。
+// 首頁另可指定 en:輸出英文版 JS 會換上的文字(給 scripts/sync-home-static.py 同步英文靜態)。
 //
 // 給 scripts/page_zh_static.py 用:build-i18n 產生 zh/ 頁面時,直接把這些中文寫進靜態 HTML,
 // 不執行 JS 的 AI 爬蟲也讀得到。文字來源仍是各頁自己的中文資料,不另外手寫副本。
 // 讀不出來就以非 0 結束,讓建置停下來。
 //
 // 用法:node scripts/page-zh-copy.js learn.html
+//       node scripts/page-zh-copy.js index.html en
 const fs = require('fs');
 const path = require('path');
 
 const file = process.argv[2];
 const html = fs.readFileSync(file, 'utf8');
 const page = path.basename(file);
+const lang = process.argv[3] || 'zh';
+if (lang !== 'zh' && !(lang === 'en' && page === 'index.html')) {
+  console.error('[page-zh-copy] ' + page + ':不支援語言 ' + lang); process.exit(1);
+}
 
 function die(msg) { console.error('[page-zh-copy] ' + page + ':' + msg); process.exit(1); }
 
@@ -52,6 +58,12 @@ const out = {};
 if (page === 'brand.html') {
   const ZH = evalExpr(literal('var ZH = {'));
   for (const k in ZH) out[k] = { html: ZH[k] };
+
+} else if (page === 'index.html') {
+  // 首頁:setLang() 依 ids 清單把 T[l][k] 換進 #t-k(T[l][k] 有值才換)
+  const T = evalExpr(literal('const T = {'));
+  const ids = evalExpr(literal('  const ids = ['));
+  ids.forEach(k => { if (T[lang][k]) out['t-' + k] = { html: T[lang][k] }; });
 
 } else if (page === 'learn.html') {
   const T = evalExpr(literal('const T = {'));
