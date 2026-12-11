@@ -1,63 +1,75 @@
 {
- "updated": "2026-12-11T05:02:19Z",
+ "updated": "2026-12-11T11:02:47Z",
  "items": {
   "VUG": {
-   "en": "US stocks fell sharply with AI shares leading declines while bonds rallied as a safe haven, according to Reuters.",
-   "zh": "美國股市大幅下跌，AI 類股領跌，債券則獲得安全資產買盤支撐，據 Reuters 報導。",
+   "en": "US stocks fell with AI shares selling off while bonds attracted safe-haven demand, according to Reuters reporting on market movements.",
+   "zh": "根據路透社報導，美股下跌，AI 股票遭拋售，債券則吸引避險資金流入。",
    "date": "2026-12-10",
    "kind": "market"
   },
   "GEV": {
-   "en": "GE Vernova fell 7% after Nscale paused its Anthropic data center project to secure financing, though data centers represent only about 20% of the company's contracted gas gigawatts as of mid-2026.",
-   "zh": "GE Vernova 下跌 7%，原因是 Nscale 暫停 Anthropic 資料中心專案以籌措資金，但資料中心僅佔該公司截至 2026 年中契約化燃氣發電量的約 20%。",
+   "en": "GE Vernova fell 7% after Nscale paused its Anthropic data-center project to secure financing, though the company's data-center exposure represents only about 20% of its contracted gas gigawatts.",
+   "zh": "GE Vernova 下跌 7%，原因是 Nscale 暫停 Anthropic 數據中心項目以籌集資金，但該公司的數據中心業務僅占其合約天然氣發電量的約 20%。",
    "date": "2026-12-10",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac's stock fell 43%, valuing the company at 14.5x forward adjusted earnings despite just 3% expected growth; mortgage scores accounted for 72% of Q4 revenue expansion.",
-   "zh": "Fair Isaac 股價下跌 43%，公司本益比為 14.5 倍（基於 FY2027 調整後盈餘），儘管預期成長僅 3%；抵押貸款評分佔第四季營收成長的 72%。",
+   "en": "Fair Isaac's stock fell 43%, leaving the company valued at 14.5 times adjusted fiscal 2027 earnings against 3% expected growth, with mortgage scores driving 72% of fourth-quarter revenue.",
+   "zh": "Fair Isaac 股價下跌 43%，公司本益比為 14.5 倍（2027 會計年度調整後盈餘），預期成長率僅 3%，其中房貸評分推動第四季營收成長的 72%。",
    "date": "2026-12-10",
    "kind": "company"
   },
   "XRP-USD": {
-   "en": "Bitcoin fell to $47,000 as U.S. inflation data showing persistent price pressures and an uncertain Federal Reserve outlook weighed on the broader crypto market.",
-   "zh": "美國通膨數據持續高漲且聯準會前景不明，Bitcoin 跌至 47,000 美元，波及整個加密貨幣市場。",
-   "date": "2026-12-10",
+   "en": "Japan's SBI reported a $100 million paper loss on its XRP treasury firm Evernorth, directly impacting XRP as the stablecoin and ecosystem asset faces valuation pressure from a major institutional holder.",
+   "zh": "日本 SBI 在 XRP 資金公司 Evernorth 上面臨 1 億美元的帳面虧損，對 XRP 造成直接衝擊。",
+   "date": "2026-12-11",
    "kind": "market"
   },
   "QQQ": {
-   "en": "Stock market fell sharply with AI shares under pressure while bonds rallied as a safe haven, as reported by Reuters.",
-   "zh": "股市大幅下跌，AI 股票承壓，債券因避險需求而上漲，據路透社報導。",
+   "en": "Stocks declined with AI shares selling off while bonds attracted safe-haven demand, according to Reuters.",
+   "zh": "美股下跌且 AI 股票拋售，債券吸引避險需求。",
    "date": "2026-12-10",
    "kind": "market"
   },
   "VOO": {
-   "en": "US stocks fell with significant declines in artificial intelligence shares, while bonds attracted safe-haven buying amid broader market weakness.",
-   "zh": "美股下跌，人工智慧股票大幅下滑，同時債券吸引避險買盤",
+   "en": "US stocks sold off and AI shares declined, while bonds attracted safe-haven buying, in a sharp market pullback reported by Reuters.",
+   "zh": "美國股票大幅下跌，AI 股票下跌，債券則吸引避險買盤，根據路透社報導。",
    "date": "2026-12-10",
    "kind": "market"
   },
   "NVDA": {
-   "en": "Nvidia's delayed quarterly filing flagged possible fines and export-control risks, weighing on the stock as investors assessed compliance exposure following the submission.",
-   "zh": "Nvidia 延遲提交的季度申報文件涉及可能的罰款和出口管制風險，投資者評估公司的合規風險敞口後股價承壓。",
-   "date": "2026-12-10",
+   "en": "Nvidia's delayed 10-Q filing disclosed material weaknesses in internal controls, government investigations into export-control compliance, potential fines related to chip shipments, and financing challenges at an Nvidia-backed data center partner, Nscale.",
+   "zh": "Nvidia 遲交的 10-Q 申報文件揭露內部控制存在重大缺陷、政府調查晶片出口合規問題、潛在罰款風險，以及由 Nvidia 支持的資料中心合作夥伴 Nscale 面臨融資困難。",
+   "date": "2026-12-11",
    "kind": "company"
   },
   "KLAC": {
-   "en": "Citigroup cut its price target for KLA to $210 from $275 while maintaining a Buy rating on the semiconductor equipment maker.",
-   "zh": "花旗集團將 KLA 的目標股價從 275 美元下調至 210 美元，同時維持買入評級。",
+   "en": "KLA expects to outgrow the broader wafer fabrication equipment market in 2027, supported by strong customer demand, new chip factory construction, and more complex semiconductor designs, CFO Bren Higgins said at a UBS conference.",
+   "zh": "KLA 財務長 Bren Higgins 在瑞銀集團會議表示，該公司預期 2027 年成長速度將超越整體晶圓製造設備市場，受惠於客戶需求強勁、新晶片廠興建及半導體設計複雜度提升。",
+   "date": "2026-12-06",
+   "kind": "company"
+  },
+  "NOW": {
+   "en": "ServiceNow shares fell sharply after earnings but analysts see a large rebound opportunity ahead, with some projecting the stock could double in 2027 based on the company's AI strategy and historical performance.",
+   "zh": "ServiceNow 在公佈財報後股價大幅下跌，但分析師認為反彈空間龐大，部分預測基於公司 AI 策略與歷史表現，2027 年股價可能翻倍。",
+   "date": "2026-12-10",
+   "kind": "company"
+  },
+  "INTU": {
+   "en": "Intuit said artificial intelligence helped its engineers build software 40% faster, as the company expanded automation capabilities in its tax and accounting products.",
+   "zh": "Intuit 表示人工智慧協助工程師加快軟體開發速度 40%，同時公司擴展稅務與會計產品的自動化功能。",
    "date": "2026-12-10",
    "kind": "company"
   },
   "SLV": {
-   "en": "Gold fell from a three-week peak as the Federal Reserve's hawkish outlook reduced appeal for the non-yielding precious metal.",
-   "zh": "美國聯準會採取強硬立場前景削弱對不產生收益貴金屬的吸引力後，黃金從三週高點跌落。",
+   "en": "Gold dropped from a three-week high as the Federal Reserve's hawkish interest-rate outlook reduced demand for the precious metal, according to Reuters.",
+   "zh": "美國聯邦準備理事會(Fed)採取鷹派利率展望，減低了對貴金屬的需求，金價從三週高點下跌，據路透社報導。",
    "date": "2026-12-10",
    "kind": "market"
   },
-  "BNB-USD": {
-   "en": "Bitcoin fell to $47,000 as US inflation data and Federal Reserve outlook concerns triggered a broader sell-off across risk assets, erasing earlier gains.",
-   "zh": "美國通膨數據和聯準會展望引發風險資產普遍拋售，Bitcoin 跌至 $47,000，抹去先前漲幅。",
+  "ADA-USD": {
+   "en": "Bitcoin fell to $47,000 as US inflation data and Federal Reserve outlook concerns fueled selling across risk assets including cryptocurrencies.",
+   "zh": "比特幣跌至 $47,000，美國通膨數據與聯準會展望引發加密資產等風險資產大幅拋售。",
    "date": "2026-12-10",
    "kind": "market"
   }
