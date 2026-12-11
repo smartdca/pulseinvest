@@ -428,6 +428,10 @@ Google Sheets（ID `1msqXlcSfVVNkfPFzMQelHQq3YjDrkwP5B95liXylNug`）
   點泡泡/卡片進資產頁那次由資產頁自己記（asset-page），不另外記。下方「加到主畫面」示意分數不記。
   ch 沿用 index-hot／trending／asset-related。排程本身不回報計數，也不要併進 push/Alpaca/Brew/Bot 那些直接寫計數的排程。
 - **`js/score-count.js` 只由「每週新增資產」這邊改**；其他對話框要動之前先 pull 最新版。
+- **加碼倍數**：每支另外打一次 `ticker-score?ticker=X&full=1` 取 `multiplier` 存成 `m`（資產頁靜態「可加碼至 X 倍」用）；每支間隔約 4 秒，避開後端每分鐘 30 次上限。
+- **IndexNow（通知 Bing）**：Update Scores 與 Build assets + i18n 的 bot commit 推送成功後，跑 `scripts/indexnow.py`，
+  把那個 commit 改到的頁面（只送 sitemap.xml 裡有的網址，中英互相帶上）送給 `api.indexnow.org`。
+  驗證金鑰檔在根目錄（檔名＝金鑰＋`.txt`，金鑰也寫在程式裡），**不要刪、不要改名**。失敗只印訊息，不影響分數與建置。
 - **待辦：資產數到 30 支左右，跟 Henry 討論泡泡頁的顯示上限與挑選方法。**
   （泡泡總面積固定、隨數量縮小，最小直徑 40px；手機約 40 支以內好看，約 100 支開始互相重疊。）
 

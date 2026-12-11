@@ -87,7 +87,8 @@ jobs:
           }
           commit || exit 0
           for i in 1 2 3; do
-            git push && exit 0
+            # 推送成功 → 通知 Bing 這次更新的頁面(IndexNow;失敗不影響結果)
+            git push && { python3 scripts/indexnow.py || true; exit 0; }
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/check-links.py || exit 1
             python3 scripts/fetch-missing-logos.py
