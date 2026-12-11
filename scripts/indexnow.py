@@ -45,6 +45,9 @@ def changed_pages():
             continue
         pages.add(p)
         pages.add(p[3:] if p.startswith('zh/') else 'zh/' + p)   # 中英互相帶上
+    # 新文章上線時,文章列表頁(insights)也跟著變,一起送
+    if any(p.startswith(('blog/', 'zh/blog/')) for p in pages):
+        pages.update({'insights.html', 'zh/insights.html'})
     return pages
 
 
