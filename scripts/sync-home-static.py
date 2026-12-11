@@ -6,6 +6,9 @@ index.html 是原稿、直接上線,不經過建置。頁內 T.en 是訪客實�
 就讀到舊文案、中英混雜。這支把 setLang() 的 ids 清單對應元素的內文,換成 T.en 的同一份文字;
 訪客看到的畫面不變。
 
+另外把 learn.html(FAQPage)、brand.html(DCA Score 定義)的英文結構化資料
+從頁面現有文字重新產生、寫回原稿 <head>(page_zh_static.ld_tags)。
+
 Build assets + i18n 每次都會跑;有改動就連同產物一起 commit。重跑結果相同(沒變就不寫檔)。
 用法:python3 scripts/sync-home-static.py
 """
@@ -32,5 +35,19 @@ def main():
     print('[sync-home-static] index.html 英文靜態文字已更新(%d 處)' % n)
 
 
+def sync_ld():
+    for name in ('learn.html', 'brand.html'):
+        path = os.path.join(ROOT, name)
+        src = open(path, encoding='utf-8').read()
+        out = pz.put_ld(src, pz.ld_tags(name, src, 'en'))
+        if out == src:
+            print('[sync-home-static] %s 結構化資料無變化' % name)
+            continue
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(out)
+        print('[sync-home-static] %s 結構化資料已更新' % name)
+
+
 if __name__ == '__main__':
     main()
+    sync_ld()

@@ -454,6 +454,8 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
           <a class="nav-menu-link" href="/insights.html" data-href="/insights.html" id="t-navmenu-insights">Insights</a>
           <a class="nav-menu-link" href="/backtest.html" data-href="/backtest.html" id="t-navmenu-backtest">Backtest</a>
           <a class="nav-menu-link" href="/learn.html" data-href="/learn.html" id="t-navmenu-learn">Learn</a>
+          <a class="nav-menu-link" href="/real-money.html" data-href="/real-money.html" id="t-navmenu-real">Real Money</a>
+          <a class="nav-menu-link" href="/brand.html" data-href="/brand.html" id="t-navmenu-brand">Brand Value</a>
           <a class="nav-menu-link" href="mailto:help@dcacafe.com" id="t-navmenu-contact">Contact Us</a>
         </div>
         <div class="nav-menu-col nav-menu-lang">
@@ -1576,7 +1578,7 @@ const T = {
     insightstitle:'Insights', insightsall:'See All →',
     duelheadline:'Who Really Won?', duelcta:'See the Results', duelsectiontitle:'Backtest',
     'navmenu-explore':'Explore DCA Café', 'navmenu-trending':'Trending', 'navmenu-insights':'Insights', 'navmenu-contact':'Contact Us', 'navmenu-lang':'Language',
-    'navmenu-backtest':'Backtest', 'navmenu-learn':'Learn',
+    'navmenu-backtest':'Backtest', 'navmenu-learn':'Learn', 'navmenu-real':'Real Money', 'navmenu-brand':'Brand Value',
     'lstacktitle':'Learn',
     'sc1title':'Backtest first.',
     'sc1desc':"Run it against the market and see how it actually held up.<br>Years of history, one chart, no guessing.",
@@ -1707,7 +1709,7 @@ const T = {
     insightstitle:'投資見解', insightsall:'查看全部 →',
     duelheadline:'誰才是真的贏家？', duelcta:'看看結果', duelsectiontitle:'歷史回測',
     'navmenu-explore':'探索 DCA Café', 'navmenu-trending':'人氣熱搜', 'navmenu-insights':'投資見解', 'navmenu-contact':'聯絡我們', 'navmenu-lang':'支援語言',
-    'navmenu-backtest':'歷史回測', 'navmenu-learn':'學習空間',
+    'navmenu-backtest':'歷史回測', 'navmenu-learn':'學習空間', 'navmenu-real':'真實資金', 'navmenu-brand':'品牌價值',
     'lstacktitle':'學習空間',
     'sc1title':'先回測，看過去發生過什麼',
     'sc1desc':'把資產放進歷史，<br>對照大盤表現，看看長期投入的結果如何。',
@@ -2880,7 +2882,7 @@ function setLang(l) {
     'acctadjustcancel','acctadjustapply','bpsettingslbl','bpassetslbl',
     'patilebudget2','patileai2','pcaracctbudgetlbl',
     'navmenu-explore','navmenu-trending','navmenu-insights','navmenu-contact','navmenu-lang',
-    'navmenu-backtest','navmenu-learn',
+    'navmenu-backtest','navmenu-learn','navmenu-real','navmenu-brand',
     'lstacktitle','sc1title','sc1desc','sc2title','sc2desc','sc3title','sc3desc','sc3btn'];
   ids.forEach(k => { const el=$('t-'+k); if(el && t[k]) el.innerHTML=t[k]; });
   // 預算欄的範例提示字是 placeholder 屬性,不在上面 t- 文字替換的範圍內,另外處理

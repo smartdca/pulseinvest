@@ -43,6 +43,7 @@
 - 頁面內中英文字串：英文寫在 HTML，載入時依 `window.DCA_LANG` 換成中文。
 - 給 AI 爬蟲（不執行 JS）：首頁／learn／brand／guide／real-money 的中文版，建置時就由 `scripts/page_zh_static.py` 把同一份中文寫進靜態 HTML。中文來源照舊放頁內（首頁 `T.zh`＋`setLang()` 的 `ids`；guide 用 `data-zh`；learn 的 `T.zh`＋`FAQ.zh`；brand 的 `var ZH`；real-money 的 `if(ZHL){…}` 區塊只能寫 `$('id').textContent=`／`.innerHTML=`）。改這些寫法要同步改 `scripts/page-zh-copy.js`，否則建置會停下來。新頁面要同樣處理，在 `page_zh_static.PAGES` 加檔名並寫一個轉接。
 - 首頁英文版 `index.html` 是原稿：`scripts/sync-home-static.py`（Build assets + i18n 每次跑）把 `ids` 清單對應元素的靜態文字同步成 `T.en`，有改動就由 bot 一起 commit。改首頁英文文案只要改 `T.en`，HTML 裡的靜態字會自動跟上；改了 HTML 靜態字但沒改 `T.en`，會被蓋回 `T.en`。
+- 結構化資料（給 AI 搜尋讀，訪客看不到）：`learn.html` 的 FAQPage（`faqLd`，來源是頁內 `FAQ` 資料，「回報 bug」那則不放）、`brand.html` 的 DCA Score 定義（`termLd`，來源是長文 `#what-is-dca-score` 小標下一段）。英文版由 `sync-home-static.py` 重產寫回原稿，中文版由 `page_zh_static.apply()` 寫進 `zh/`。**不要手改這兩段 ld+json**，改 FAQ 資料或長文定義句就會自動跟上。`brand.html` 長文的 `#what-is-dca-score` 小標和緊接的那一段不能拿掉，否則建置會停。
 - 頁面裡有寫死 `/頁面.html` 的連結：改用 `window.dcaHref`，或加 `lang-ok` 註解說明，否則 `check-links` 會擋。
 - **`.github/workflows/build-i18n.yml` 的 `paths` 清單要加上新頁面檔名**，否則之後單獨改這一頁不會觸發建置、中文版不會更新（真實資金頁當初就漏了）。
 - `sitemap.xml`、選單 `ZH_READY` 清單由 CI 自動維護，不要手改。

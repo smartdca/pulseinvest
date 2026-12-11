@@ -7,6 +7,7 @@
 // 讀不出來就以非 0 結束,讓建置停下來。
 //
 // 用法:node scripts/page-zh-copy.js learn.html
+//      node scripts/page-zh-copy.js learn.html en faq   (FAQ 陣列,給結構化資料)
 //       node scripts/page-zh-copy.js index.html en
 const fs = require('fs');
 const path = require('path');
@@ -15,7 +16,8 @@ const file = process.argv[2];
 const html = fs.readFileSync(file, 'utf8');
 const page = path.basename(file);
 const lang = process.argv[3] || 'zh';
-if (lang !== 'zh' && !(lang === 'en' && page === 'index.html')) {
+const mode = process.argv[4] || '';   // 'faq':只輸出 learn.html 的 FAQ[lang] 陣列(結構化資料用)
+if (lang !== 'zh' && !(lang === 'en' && (page === 'index.html' || mode === 'faq'))) {
   console.error('[page-zh-copy] ' + page + ':不支援語言 ' + lang); process.exit(1);
 }
 
@@ -64,6 +66,11 @@ if (page === 'brand.html') {
   const T = evalExpr(literal('const T = {'));
   const ids = evalExpr(literal('  const ids = ['));
   ids.forEach(k => { if (T[lang][k]) out['t-' + k] = { html: T[lang][k] }; });
+
+} else if (page === 'learn.html' && mode === 'faq') {
+  const FAQ = evalExpr(literal('const FAQ = {'));
+  process.stdout.write(JSON.stringify(FAQ[lang]));
+  process.exit(0);
 
 } else if (page === 'learn.html') {
   const T = evalExpr(literal('const T = {'));

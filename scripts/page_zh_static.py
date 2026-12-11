@@ -9,8 +9,10 @@
   index / learn / brand / real-money   scripts/page-zh-copy.js 從頁內 JS 讀出 { id: 中文 }
 讀不到中文、或一個元素都對不上,就丟出例外讓建置停下來。
 """
+import html
 import json
 import os
+import re
 import subprocess
 import tempfile
 from html.parser import HTMLParser
@@ -88,12 +90,12 @@ def _replace(src, found, value_of):
     return ''.join(out), len(outer)
 
 
-def _js_map(name, src, lang='zh'):
+def _js_map(name, src, lang='zh', mode=None):
     with tempfile.TemporaryDirectory() as d:
         tmp = os.path.join(d, name)
         with open(tmp, 'w', encoding='utf-8') as f:
             f.write(src)
-        r = subprocess.run(['node', os.path.join(HERE, 'page-zh-copy.js'), tmp, lang],
+        r = subprocess.run(['node', os.path.join(HERE, 'page-zh-copy.js'), tmp, lang] + ([mode] if mode else []),
                            capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip())
@@ -113,6 +115,72 @@ def replace_ids(name, body, m, quiet=False):
         # 頁內 JS 也是找不到就略過(if(el)),這裡照做,只提示
         print('[build-i18n] 提示 %s:文字資料有、頁面上沒有的 id:%s' % (name, ', '.join(miss)))
     return _replace(body, p.found, lambda k: m[k[1]]['html'])
+
+
+# ── 結構化資料(ld+json):給 Bing／ChatGPT 等讀的機器格式,訪客看不到 ──
+# learn.html:FAQPage(來源 = 頁內 FAQ 資料);brand.html:DefinedTerm「DCA Score」
+# (來源 = 長文裡 #what-is-dca-score 小標下一段)。英文版由 sync-home-static.py 寫回原稿,
+# 中文版由 apply() 寫進 zh/ 頁面。都從頁面現有文字產生,不另外維護一份。
+LD_IDS = ('faqLd', 'termLd')
+_LD_RE = re.compile(r'\n?<script type="application/ld\+json" id="(?:%s)">.*?</script>' % '|'.join(LD_IDS), re.S)
+
+
+def _text(h):
+    t = re.sub(r'<svg.*?</svg>', '', h, flags=re.S)
+    t = re.sub(r'<br\s*/?>', ' ', t)
+    t = re.sub(r'<[^>]+>', '', t)
+    return re.sub(r'\s+', ' ', html.unescape(t)).strip()
+
+
+def _ld_tag(id_, obj):
+    j = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return '<script type="application/ld+json" id="%s">%s</script>' % (id_, j)
+
+
+def _page_url(head):
+    m = re.search(r'<link rel="canonical" href="([^"]+)"', head)
+    if not m:
+        raise RuntimeError('找不到 canonical')
+    return m.group(1)
+
+
+def ld_tags(name, page, lang):
+    """回傳要放進 <head> 的 ld+json 字串(沒有就回 '')。page 是該語言的完整頁面。"""
+    head, body = _body_split(page)
+    url = _page_url(head)
+    if name == 'learn.html':
+        items = _js_map(name, page, lang, 'faq')
+        # 「回報 bug」那則是聯絡方式,不是問答,不放
+        qa = [i for i in items if '<svg' not in i['a']]
+        obj = {'@context': 'https://schema.org', '@type': 'FAQPage',
+               'inLanguage': 'zh-Hant' if lang == 'zh' else 'en', 'url': url,
+               'mainEntity': [{'@type': 'Question', 'name': _text(i['q']),
+                               'acceptedAnswer': {'@type': 'Answer', 'text': _text(i['a'])}}
+                              for i in qa]}
+        return _ld_tag('faqLd', obj)
+    if name == 'brand.html':
+        m = re.search(r'<h2[^>]*id="what-is-dca-score"[^>]*>(.*?)</h2>\s*<p>(.*?)</p>', body, re.S)
+        if not m:
+            raise RuntimeError('brand.html:找不到 #what-is-dca-score 的小標和定義段')
+        obj = {'@context': 'https://schema.org', '@type': 'DefinedTerm',
+               '@id': url + '#what-is-dca-score', 'name': 'DCA Score',
+               'description': _text(m.group(2)),
+               'inLanguage': 'zh-Hant' if lang == 'zh' else 'en',
+               'url': url + '#what-is-dca-score',
+               'inDefinedTermSet': {'@type': 'DefinedTermSet', 'name': 'DCAcafé',
+                                    'url': 'https://dcacafe.com/zh/' if lang == 'zh' else 'https://dcacafe.com/'}}
+        return _ld_tag('termLd', obj)
+    return ''
+
+
+def put_ld(page, tags):
+    """移除舊的 faqLd／termLd,把 tags 放到 </head> 前。"""
+    page = _LD_RE.sub('', page)
+    if not tags:
+        return page
+    if page.count('</head>') != 1:
+        raise RuntimeError('</head> 不是剛好一個')
+    return page.replace('</head>', tags + '\n</head>', 1)
 
 
 def _body_split(h):
@@ -140,4 +208,5 @@ def apply(name, zh_html, en_src):
     else:
         body, n = replace_ids(name, body, _js_map(name, en_src))
     print('[build-i18n] zh/%s 靜態中文:%d 處' % (name, n))
-    return head + body
+    page = head + body
+    return put_ld(page, ld_tags(name, page, 'zh'))
