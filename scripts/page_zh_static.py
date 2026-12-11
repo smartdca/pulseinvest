@@ -191,10 +191,28 @@ def _body_split(h):
     return h[:i], h[i:]
 
 
+_NAV_RE = re.compile(r'href="(/[^"#?]+)" data-href="\1"')
+
+
+def zh_nav_links(h):
+    """寫死在 HTML 的選單連結(data-href)在中文頁改成直接指向 /zh/ 版本,
+    和 chrome.js 的 dcaHref 執行後一樣;讓不執行 JS 的爬蟲也能從中文頁走到中文頁。
+    只換有中文版的頁(zh/ 底下真的有那支檔案)。"""
+    root = os.path.dirname(HERE)
+
+    def sub(m):
+        p = m.group(1)
+        if p.startswith('/zh/') or not os.path.exists(os.path.join(root, 'zh', p.lstrip('/'))):
+            return m.group(0)
+        return 'href="/zh%s" data-href="%s"' % (p, p)
+    return _NAV_RE.sub(sub, h)
+
+
 def apply(name, zh_html, en_src):
     """name:頁檔名;zh_html:build_zh 產生的中文頁;en_src:英文來源(讀 JS 中文用)。"""
     if name not in PAGES:
         return zh_html
+    zh_html = zh_nav_links(zh_html)
     head, body = _body_split(zh_html)
 
     if name == 'guide.html':
@@ -209,4 +227,76 @@ def apply(name, zh_html, en_src):
         body, n = replace_ids(name, body, _js_map(name, en_src))
     print('[build-i18n] zh/%s 靜態中文:%d 處' % (name, n))
     page = head + body
+    if name == 'index.html':
+        page = put_footer(page, 'zh')
     return put_ld(page, ld_tags(name, page, 'zh'))
+
+
+# ══ 頁尾靜態版 ══
+# 頁尾由 chrome.js 在瀏覽器裡產生(f.innerHTML = FOOTER),原始碼裡是空的 <div id="siteFooter">,
+# 不執行 JS 的爬蟲讀不到資產頁連結。這裡從 chrome.js 讀出同一份文字與資產清單,
+# 在建置時寫進原始碼;chrome.js 執行時會整塊換掉,訪客看到的畫面不變。
+_FOOT_RE = re.compile(r'<div id="siteFooter">(?:<!-- STATIC-FOOTER -->.*?<!-- /STATIC-FOOTER -->)?</div>', re.S)
+
+
+def _chrome():
+    return open(os.path.join(os.path.dirname(HERE), 'chrome.js'), encoding='utf-8').read()
+
+
+def _js_str(s):
+    s = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), s)
+    return s.replace("\\'", "'").replace('\\\\', '\\')
+
+
+def _chrome_t(js, lang):
+    m = re.search(r'\n    %s: \{(.*?)\n    \}' % lang, js, re.S)
+    if not m:
+        raise RuntimeError('chrome.js:找不到 T.%s' % lang)
+    return {k: _js_str(v) for k, v in re.findall(r"(\w+)\s*:\s*'((?:[^'\\]|\\.)*)'", m.group(1))}
+
+
+def static_footer(lang):
+    js = _chrome()
+    t = _chrome_t(js, lang)
+    zh_ready = set(re.findall(r"'(/[^']+)'", js[js.index('var ZH_READY = ['):js.index('];', js.index('var ZH_READY = ['))]))
+    assets = re.findall(r"\{ t:'([^']+)', href:'([^']+)' \}",
+                        js[js.index('/* FOOTER-ASSETS-START */'):js.index('/* FOOTER-ASSETS-END */')])
+    if not assets:
+        raise RuntimeError('chrome.js:FOOTER-ASSETS 是空的')
+
+    def href(p):
+        # 跟首頁選單同一個寫法:href 是這個語言的網址,data-href 是英文原路徑(check-links 規則)
+        if p.startswith('mailto:'):
+            return p
+        path = p.split('#')[0]
+        h = '/zh' + p if lang == 'zh' and path in zh_ready else p
+        return '%s" data-href="%s' % (h, p)
+
+    def li(p, key):
+        return '<li><a href="%s">%s</a></li>' % (href(p), t[key])
+
+    def group(key, items):
+        return '<details class="fgroup"><summary>%s</summary><ul class="flist">%s</ul></details>' % (t[key], ''.join(items))
+
+    asset_list = ''.join('<li><a href="%s">%s</a></li>' % (href(h), html.escape(n)) for n, h in assets)
+    out = ('<!-- STATIC-FOOTER --><footer class="site-footer"><div class="site-footer-inner">'
+           '<div class="footer-note">%s</div><div class="footer-cols">' % html.escape(t['footerNote'])
+           + group('fgStart', [li('/index.html', 'fStrategy'), li('/trending.html', 'fTrending'), li('/live.html', 'fLive'),
+                               '<li><details class="fsub"><summary>%s</summary><ul>%s</ul></details></li>' % (t['fAssets'], asset_list)])
+           + group('fgLearn', [li('/backtest.html', 'fBacktest'), li('/learn.html', 'fLearn'),
+                               li('/insights.html', 'fInsightsLink'), li('/real-money.html', 'fReal')])
+           + group('fgMember', ['<li><a href="%s#p%d">%s</a></li>' % (href('/guide.html'), i + 1, t[k])  # lang-ok:href() 已帶 data-href
+                                for i, k in enumerate(('fInstall', 'fWatchlist', 'fStratMgmt'))])
+           + group('fgAbout', [li('/privacy.html', 'fPrivacy'), li('/brand.html', 'fValues'),
+                               li('mailto:help@dcacafe.com', 'fContact')])
+           + '</div><div class="footer-copy">%s</div><div class="footer-disclaimer">%s</div>'
+             % (html.escape(t['footerCopy']), html.escape(t['footerDisclaimer']))
+           + '</div></footer><!-- /STATIC-FOOTER -->')
+    return out
+
+
+def put_footer(page, lang):
+    if not _FOOT_RE.search(page):
+        raise RuntimeError('找不到 <div id="siteFooter"></div>')
+    block = '<div id="siteFooter">%s</div>' % static_footer(lang)
+    return _FOOT_RE.sub(lambda m: block, page, count=1)

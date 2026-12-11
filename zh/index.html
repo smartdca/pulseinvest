@@ -236,9 +236,9 @@
 <!-- System font stack: no external font loading needed -->
 <!-- 樣式已搬至 css/main.css(2026-07-24 瘦身①)。此 <link> 必須留在原位:
      head 內、</head> 之前。改用 defer/往下移都會造成遮罩閃動。 -->
-<link rel="stylesheet" href="/css/main.css?v=83">
+<link rel="stylesheet" href="/css/main.css?v=84">
 <!-- 桌機響應式排版(≥960px 生效;手機切「電腦版網站」也能觸發),手機不受影響。必須排在 main.css 之後以覆蓋。 -->
-<link rel="stylesheet" href="/css/web.css?v=83">
+<link rel="stylesheet" href="/css/web.css?v=84">
 <!-- 回測圖表 hover/觸控準星(2026-08-25新增):手機(觸控拖曳)、桌機(滑鼠移過)都要用,
      不屬於 main.css(手機基準)也不屬於 web.css(嚴格桌機限定,見該檔案開頭宣告的契約),
      獨立寫一段全域樣式,兩邊裝置共用同一套視覺/定位機制,只有JS觸發條件不同。 -->
@@ -270,9 +270,9 @@
 #btBoot.off{opacity:0;transition:opacity .28s ease;pointer-events:none;}
 #btBoot .btboot-msg{font-size:14px;color:#a5a29a;font-weight:600;letter-spacing:.3px;}
 </style>
-<script src="/js/score-count.js?v=83"></script>
-<script src="/js/tutorial-bean.js?v=83" defer></script>
-<script src="/js/install-modal.js?v=83"></script>
+<script src="/js/score-count.js?v=84"></script>
+<script src="/js/tutorial-bean.js?v=84" defer></script>
+<script src="/js/install-modal.js?v=84"></script>
 </head>
 <body>
 <!-- ══ 載入罩:網址形如 /?ticker=AAPL#backtest 時鋪上 ══
@@ -462,12 +462,12 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
       <div class="nav-menu-inner">
         <div class="nav-menu-col">
           <div class="nav-menu-heading" id="t-navmenu-explore">探索 DCA Café</div>
-          <a class="nav-menu-link" href="/trending.html" data-href="/trending.html" id="t-navmenu-trending">人氣熱搜</a>
-          <a class="nav-menu-link" href="/insights.html" data-href="/insights.html" id="t-navmenu-insights">投資見解</a>
-          <a class="nav-menu-link" href="/backtest.html" data-href="/backtest.html" id="t-navmenu-backtest">歷史回測</a>
-          <a class="nav-menu-link" href="/learn.html" data-href="/learn.html" id="t-navmenu-learn">學習空間</a>
-          <a class="nav-menu-link" href="/real-money.html" data-href="/real-money.html" id="t-navmenu-real">真實資金</a>
-          <a class="nav-menu-link" href="/brand.html" data-href="/brand.html" id="t-navmenu-brand">品牌價值</a>
+          <a class="nav-menu-link" href="/zh/trending.html" data-href="/trending.html" id="t-navmenu-trending">人氣熱搜</a>
+          <a class="nav-menu-link" href="/zh/insights.html" data-href="/insights.html" id="t-navmenu-insights">投資見解</a>
+          <a class="nav-menu-link" href="/zh/backtest.html" data-href="/backtest.html" id="t-navmenu-backtest">歷史回測</a>
+          <a class="nav-menu-link" href="/zh/learn.html" data-href="/learn.html" id="t-navmenu-learn">學習空間</a>
+          <a class="nav-menu-link" href="/zh/real-money.html" data-href="/real-money.html" id="t-navmenu-real">真實資金</a>
+          <a class="nav-menu-link" href="/zh/brand.html" data-href="/brand.html" id="t-navmenu-brand">品牌價值</a>
           <a class="nav-menu-link" href="mailto:help@dcacafe.com" id="t-navmenu-contact">聯絡我們</a>
         </div>
         <div class="nav-menu-col nav-menu-lang">
@@ -791,7 +791,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     <div class="insights-section blog-section" id="insightsSection">
       <div class="insights-header blog-header">
         <div class="insights-title blog-title" id="t-insightstitle">投資見解</div>
-        <a class="insights-all blog-all" href="/insights.html" data-href="/insights.html" id="t-insightsall">查看全部 →</a>
+        <a class="insights-all blog-all" href="/zh/insights.html" data-href="/insights.html" id="t-insightsall">查看全部 →</a>
       </div>
       <!-- 2026-08-20:桌機版「查看全部」文字連結拿掉(見web.css .blog-all
            display:none),動作改成橫滑到最後的空白入口卡(JS渲染時附加,
@@ -1383,16 +1383,16 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
      樣式仍沿用 css/main.css 既有的 .qs-* 規則。移除這一行就等於這一頁沒有這個功能。 -->
 <!-- 首頁金句池(本日精選 / Today's Brew)。必須排在下方所有內嵌 script 之前載入;
      載入失敗時首頁會自動退回內建備用句,不會壞掉。 -->
-<script src="/js/brew-quotes.js?v=83"></script>
+<script src="/js/brew-quotes.js?v=84"></script>
 <!-- 說明文字句庫(計算機結果 + 本週精選共用)。載入失敗時兩邊都有備援文字,不會壞掉。 -->
-<script src="/js/explanations.js?v=83"></script>
+<script src="/js/explanations.js?v=84"></script>
 
-<script src="/js/quick-score.js?v=83"></script>
+<script src="/js/quick-score.js?v=84"></script>
 
 <!-- 網域對照表已移除。logo 網址改由 js/logo.js 依代號直接產生,
      不再需要「代號 → 公司網域」這張手寫表(ETF 與加密貨幣實測都查得到)。 -->
-<script src="/js/logo.js?v=83"></script>
-<script src="/assets.js?v=83"></script>
+<script src="/js/logo.js?v=84"></script>
+<script src="/assets.js?v=84"></script>
 <script>
 const PROXY = 'https://proxy-three-mu-47.vercel.app/api/proxy';
 
@@ -1952,7 +1952,7 @@ document.addEventListener('click', e => {
 });
 
 </script>
-<script src="/js/ui-widgets.js?v=83"></script>
+<script src="/js/ui-widgets.js?v=84"></script>
 <script>
 
 // 各池輪播:picks.json 的 pool_top 是每池前幾名,依「台北時間每 4 小時一格」挑其中一檔,
@@ -3046,7 +3046,7 @@ function calcBaselineWeights(assets, ageBand) {
 }
 
 </script>
-<script src="/js/paper-allocation.js?v=83"></script>
+<script src="/js/paper-allocation.js?v=84"></script>
 <script>
 function checkDisclaimer() {
   // 2026-07-23:語意反轉——遮罩預設是「蓋著」的(見 .dm-overlay 的 CSS 註解),
@@ -3944,8 +3944,8 @@ function buildExplanation(state, prsi, drawdown, vix, rsi, mult, zh) {
 }
 
 </script>
-<script src="/js/watchlist.js?v=83"></script>
-<script src="/js/expand-report.js?v=83"></script>
+<script src="/js/watchlist.js?v=84"></script>
+<script src="/js/expand-report.js?v=84"></script>
 <script>
 function renderSparkline(closes, embedded, dates) {
   const wrap = $('priceSparkWrap');
@@ -5082,7 +5082,7 @@ function downsampleHistory(closes, n) {
 }
 
 </script>
-<script src="/js/jury-nav.js?v=83"></script>
+<script src="/js/jury-nav.js?v=84"></script>
 <script>
 // (watchlist.js 已涵蓋: saveToWatchlist ~ renderWatchlist)// High-contrast color palette for donut
 const PA_COLORS = ['#E63946','#2196F3','#4CAF50','#FF9800','#9C27B0','#00BCD4','#FF5722','#8BC34A','#E91E63','#607D8B'];
@@ -5123,12 +5123,12 @@ function miniArcGauge(frac, bandColors, size, onDark){
 
 // (paper-allocation.js 已涵蓋: paBaselineSumState ~ paRenderAllocation)
 </script>
-<script src="/js/portfolio-carousel.js?v=83"></script>
+<script src="/js/portfolio-carousel.js?v=84"></script>
 <!-- 虛擬帳戶 + 推播通知已搬至外部檔(2026-07-24 瘦身②)。
      兩行必須維持此位置與此順序:paper-account 在前,push-notify 在後。 -->
-<script src="/js/paper-account.js?v=83"></script>
-<script src="/js/push-notify.js?v=83"></script>
-<script src="/js/baseline-plan.js?v=83"></script>
+<script src="/js/paper-account.js?v=84"></script>
+<script src="/js/push-notify.js?v=84"></script>
+<script src="/js/baseline-plan.js?v=84"></script>
 <script>
 </script>
 <!-- 2026-09-04:回測分頁已抽出成 /backtest.html,首頁不再有 #btPanel。
@@ -5138,7 +5138,7 @@ function miniArcGauge(frac, bandColors, size, onDark){
        · calcBaseMultiplier / toggleBTDetails 等函式也定義在裡面,萬一還有哪個
          角落在用,函式還在。
      多一行 script 標籤沒有成本,漏刪造成的損失遠大於它。 -->
-<script src="/js/backtest.js?v=83"></script>
+<script src="/js/backtest.js?v=84"></script>
 <script>
 
 function copyResult() {
@@ -5716,7 +5716,7 @@ window.addEventListener('DOMContentLoaded', () => {
 <!-- 共用頁尾(2026-09-01改版):原本寫死在本頁的頁尾已移除,
      改由 chrome.js 注入,與資產頁 / insights 等頁面同一份。
      文案、網站地圖、語言鈕、免責聲明都在 chrome.js 裡改,全站一次生效。 -->
-<div id="siteFooter"></div>
+<div id="siteFooter"><!-- STATIC-FOOTER --><footer class="site-footer"><div class="site-footer-inner"><div class="footer-note">DCA Score 是由市場數據組成的分數，幫你看懂適合投入多少、什麼時候投入。它是用來思考的工具，不是買賣指令。</div><div class="footer-cols"><details class="fgroup"><summary>開始查看</summary><ul class="flist"><li><a href="/zh/index.html" data-href="/index.html">策略 DCA</a></li><li><a href="/zh/trending.html" data-href="/trending.html">人氣熱搜</a></li><li><a href="/zh/live.html" data-href="/live.html">市場月台 <span class="f-live">LIVE</span></a></li><li><details class="fsub"><summary>資產頁面</summary><ul><li><a href="/zh/asset/aapl.html" data-href="/asset/aapl.html">AAPL</a></li><li><a href="/zh/asset/adbe.html" data-href="/asset/adbe.html">ADBE</a></li><li><a href="/zh/asset/amd.html" data-href="/asset/amd.html">AMD</a></li><li><a href="/zh/asset/be.html" data-href="/asset/be.html">BE</a></li><li><a href="/zh/asset/btc.html" data-href="/asset/btc.html">BTC</a></li><li><a href="/zh/asset/coin.html" data-href="/asset/coin.html">COIN</a></li><li><a href="/zh/asset/cost.html" data-href="/asset/cost.html">COST</a></li><li><a href="/zh/asset/dis.html" data-href="/asset/dis.html">DIS</a></li><li><a href="/zh/asset/gld.html" data-href="/asset/gld.html">GLD</a></li><li><a href="/zh/asset/goog.html" data-href="/asset/goog.html">GOOG</a></li><li><a href="/zh/asset/intc.html" data-href="/asset/intc.html">INTC</a></li><li><a href="/zh/asset/intu.html" data-href="/asset/intu.html">INTU</a></li><li><a href="/zh/asset/meta.html" data-href="/asset/meta.html">META</a></li><li><a href="/zh/asset/msft.html" data-href="/asset/msft.html">MSFT</a></li><li><a href="/zh/asset/mu.html" data-href="/asset/mu.html">MU</a></li><li><a href="/zh/asset/nbis.html" data-href="/asset/nbis.html">NBIS</a></li><li><a href="/zh/asset/nflx.html" data-href="/asset/nflx.html">NFLX</a></li><li><a href="/zh/asset/nke.html" data-href="/asset/nke.html">NKE</a></li><li><a href="/zh/asset/nvda.html" data-href="/asset/nvda.html">NVDA</a></li><li><a href="/zh/asset/sndk.html" data-href="/asset/sndk.html">SNDK</a></li><li><a href="/zh/asset/tsla.html" data-href="/asset/tsla.html">TSLA</a></li><li><a href="/zh/asset/uber.html" data-href="/asset/uber.html">UBER</a></li><li><a href="/zh/asset/xle.html" data-href="/asset/xle.html">XLE</a></li></ul></details></li></ul></details><details class="fgroup"><summary>深入了解</summary><ul class="flist"><li><a href="/zh/backtest.html" data-href="/backtest.html">歷史回測</a></li><li><a href="/zh/learn.html" data-href="/learn.html">學習空間</a></li><li><a href="/zh/insights.html" data-href="/insights.html">投資見解</a></li><li><a href="/zh/real-money.html" data-href="/real-money.html">真實資金</a></li></ul></details><details class="fgroup"><summary>手機會員</summary><ul class="flist"><li><a href="/zh/guide.html" data-href="/guide.html#p1">一鍵加入</a></li><li><a href="/zh/guide.html" data-href="/guide.html#p2">自選清單</a></li><li><a href="/zh/guide.html" data-href="/guide.html#p3">策略管理</a></li></ul></details><details class="fgroup"><summary>關於 DCAcafé</summary><ul class="flist"><li><a href="/zh/privacy.html" data-href="/privacy.html">隱私政策</a></li><li><a href="/zh/brand.html" data-href="/brand.html">品牌價值</a></li><li><a href="mailto:help@dcacafe.com">聯絡我們</a></li></ul></details></div><div class="footer-copy">© 2026 DCAcafé 版權所有</div><div class="footer-disclaimer">DCAcafé 僅供參考，不構成任何投資建議。所有投資決策風險由使用者自行承擔。過去績效不代表未來結果。市場數據來源：Yahoo Finance。站上各頁的計算所取的資料區間與取樣方式不完全相同，同一項數字在不同頁面可能會有小幅落差。DCAcafé 所提供之所有資料僅供參考之用，並非用於交易或投資決策之目的。</div></div></footer><!-- /STATIC-FOOTER --></div>
 
 <!-- PWA Install Toast -->
 <div id="installToast" style="display:none;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:999;width:calc(100% - 32px);max-width:400px;">
@@ -5846,8 +5846,8 @@ function dismissToast(){
   </div>
 </div>
 
-<script src="/js/waitlist-upgrade.js?v=83"></script>
-<script src="/js/member.js?v=83"></script>
+<script src="/js/waitlist-upgrade.js?v=84"></script>
+<script src="/js/member.js?v=84"></script>
 <!-- 桌機:金句 →(捲動 or 點擊)→ 變 DCA Score 搜尋框,latch。手機(<960)完全不觸發。 -->
 <script>
 (function(){
@@ -6050,7 +6050,7 @@ function syncLstackTop(){
    這裡量四張卡各段的最大高度,寫成 CSS 變數統一撐開。
    只有桌機橫排時需要(手機是直向堆疊,本來就不會有對齊問題)。 */
 </script>
-<script src="/chrome.js?v=83"></script>
+<script src="/chrome.js?v=84"></script>
 <!-- chrome.js 載入後才有 window.dcaHref。開機時的 setLang 跑得比它早,
      那時選單連結還沒帶語言前綴,所以這裡補刷一次。 -->
 <script>if (typeof syncNavHrefs === 'function') syncNavHrefs();</script>
