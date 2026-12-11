@@ -275,7 +275,8 @@ def build(name, data, tpl, scores):
         tpl = tpl.replace(token, val)
 
     # HERO 分數、倍數、解讀句、資料更新時間、結尾分數句(沒有分數就維持「—」)
-    tpl = asset_static.fill_score(tpl, asset_static.load_copy(tpl), 'en')
+    C = asset_static.load_copy(tpl)
+    tpl = asset_static.add_ld(asset_static.fill_score(tpl, C, 'en'), C, 'en')
 
     # 產物開頭加註記,提醒不要手改
     tpl = tpl.replace('<html lang="en">',

@@ -397,6 +397,9 @@ STATIC-->
    解讀句與「資料更新」時間寫進 HERO（Update Scores 流程每天重產一次資產頁）。
    ASSET 區塊裡的 `score`／`tier`／`price`／`change` 是什麼值都沒關係，建置時一律換成真實分數或「—」；
    新資產在分數流程跑過之前，分數維持「—」。股價、漲跌幅仍留「—」給 JS 填。
+4. **結構化資料不用寫。** `scripts/asset_static.py` 的 `add_ld` 在建置時把網站路徑（crumbLd，
+   名稱＝`company` 去掉「· 交易所」＋代號）與 FAQ（faqLd，來自 COPY 的 `faq`）寫進 `<head>`，中英各一份。
+   給 Bing／ChatGPT 等 AI 搜尋讀；JS 執行時 faqLd 換上的是同一份內容。
 
 ### 漏寫會怎樣
 

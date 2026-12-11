@@ -164,6 +164,41 @@ def fill_score(h, C, lang):
 STAMP_RE = re.compile(r'<div class="hero-updated" id="heroUpdated">[^<]*</div>')
 
 
+# ── 結構化資料(ld+json):網站路徑＋FAQ ─────────────────────────
+# Bing 表明 schema 會幫它的 AI 理解頁面(ChatGPT 搜尋用 Bing 索引),所以建置時就寫進 <head>,
+# 不執行 JS 也讀得到。FAQPage 與 js/asset-page.js 用同一份 COPY.asset.faq、同一個 id(faqLd),
+# JS 執行時會換上一模一樣的內容。網站路徑(crumbLd)JS 不碰。
+LD_RE = re.compile(r'\n?<script type="application/ld\+json" id="(?:faqLd|crumbLd)">.*?</script>', re.S)
+
+
+def _ld_tag(id_, obj):
+    j = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return '<script type="application/ld+json" id="%s">%s</script>' % (id_, j)
+
+
+def add_ld(h, C, lang):
+    x = Ctx(C, lang)
+    m = re.search(r'<link rel="canonical" href="([^"]+)"', h)
+    if not m:
+        die('找不到 canonical,無法寫網站路徑')
+    url = m.group(1)
+    home = 'https://dcacafe.com/zh/' if lang == 'zh' else 'https://dcacafe.com/'
+    # 路徑名稱要短:公司名(去掉「· 交易所」)＋代號,例如 NVIDIA Corporation (NVDA)
+    co = (x.R(x.A['company']) or '').split(' · ')[0].strip()
+    name = '%s (%s)' % (co, x.A['ticker']) if co else x.A['ticker']
+    crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'DCAcafé', 'item': home},
+        {'@type': 'ListItem', 'position': 2, 'name': name, 'item': url}]}
+    faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': x.R(f['q']),
+         'acceptedAnswer': {'@type': 'Answer', 'text': x.R(f['a'])}} for f in x.A['faq']]}
+    h = LD_RE.sub('', h)
+    tags = '\n' + _ld_tag('crumbLd', crumb) + '\n' + _ld_tag('faqLd', faq) + '\n'
+    if h.count('</head>') != 1:
+        die('</head> 不是剛好一個')
+    return h.replace('</head>', tags + '</head>', 1)
+
+
 def strip_stamp(h):
     return STAMP_RE.sub('', h)
 
@@ -287,5 +322,5 @@ def zh_body(h):
         return _set(b, r'(<button class="btn" onclick="ctaGo\(\)">)(.*?)(</button>)', esc(x.R(c['btn'])), 'CTA 按鈕')
     h = _section(h, 'cta', cta)
 
-    # 英文版填進去的分數段落,換成中文
-    return fill_score(h, C, 'zh')
+    # 英文版填進去的分數段落與結構化資料,換成中文
+    return add_ld(fill_score(h, C, 'zh'), C, 'zh')
