@@ -429,6 +429,10 @@
 <link rel="stylesheet" href="/css/asset-web.css?v=83">
 <script src="/js/score-count.js?v=83"></script>
 <script src="/js/install-modal.js?v=83"></script>
+
+
+<script type="application/ld+json" id="crumbLd">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DCAcafé","item":"https://dcacafe.com/zh/"},{"@type":"ListItem","position":2,"name":"Bitcoin (BTC)","item":"https://dcacafe.com/zh/asset/btc.html"}]}</script>
+<script type="application/ld+json" id="faqLd">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DCAcafé 對 BTC 的分數，是投資建議嗎？","acceptedAnswer":{"@type":"Answer","text":"不是。DCAcafé 是一個數據工具，幫你思考 BTC 的投入時機與金額分配，所有決策都是你自己做的。過去表現不代表未來結果。"}},{"@type":"Question","name":"BTC 的數據來自哪裡？","acceptedAnswer":{"@type":"Answer","text":"BTC 的價格與 RSI 來自 Yahoo Finance 公開 API，VIX 來自 CBOE，市值、流通量與歷史最高來自 CoinGecko，市場情緒來自 alternative.me，已實現價格、MVRV 等鏈上數據來自 Bitview。資料每日更新一次。"}},{"@type":"Question","name":"加密的 DCA Score 跟股票的算法一樣嗎？","acceptedAnswer":{"@type":"Answer","text":"大致相同，但少了估值那一項。股票的 DCA Score 會納入 P·FCF，BTC 沒有現金流可算，所以這個因子不會出現；其餘的 200 週均線位置、RSI、回撤與市場波動，計算方式完全一致。"}},{"@type":"Question","name":"BTC 的「加碼倍數」是什麼意思？","acceptedAnswer":{"@type":"Answer","text":"當 BTC 的 DCA Score 達 60 分以上，系統會算出超過基本預算的對應投入金額。分數越高、對應上限越高，最高到基本預算的 1.8 倍。這是系統算出的當期上限，不是規定，你可以自行調整。"}},{"@type":"Question","name":"為什麼 BTC 對應的加碼金額會變動？","acceptedAnswer":{"@type":"Answer","text":"因為市場條件在變。系統每次都會重新讀取 BTC 的 RSI、回撤與 VIX 來計算。這正是重點：讓投入金額跟著市場調整，而不是反過來。"}}]}</script>
 </head>
 <body>
 <!-- ══════════════════════════════════════════════════════════════════
