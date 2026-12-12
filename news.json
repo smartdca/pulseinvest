@@ -1,81 +1,81 @@
 {
- "updated": "2026-12-12T05:02:29Z",
+ "updated": "2026-12-12T11:02:20Z",
  "items": {
   "ADA-USD": {
-   "en": "Bitcoin fell to $47,000 as US inflation data and Fed rate outlook triggered a broader selloff across risk assets including cryptocurrencies.",
-   "zh": "美國通膨數據與聯準會利率展望引發風險資產大拋售，Bitcoin 跌至 47,000 美元，加密貨幣市場遭波及。",
+   "en": "Bitcoin fell to $47,000 as mounting concerns over US inflation and Federal Reserve rate-hike prospects triggered a broader selloff across risk assets, erasing earlier gains.",
+   "zh": "比特幣因美國通膨疑慮和聯準會升息前景加重，跌至 47,000 美元，引發風險資產廣泛拋售，抵銷稍早漲幅。",
    "date": "2026-12-10",
    "kind": "market"
   },
+  "VUG": {
+   "en": "The Nasdaq and S&P 500 closed higher on a pause in technology stock selling and a decline in oil prices.",
+   "zh": "那斯達克與標普 500 指數在科技股拋售暫歇和油價下跌之際收高。",
+   "date": "2026-12-11",
+   "kind": "market"
+  },
   "TMUS": {
-   "en": "T-Mobile and Serve Robotics announced a multi-year partnership to connect 1,700 autonomous delivery robots to T-Mobile's 5G-Advanced network, advancing physical AI capabilities.",
-   "zh": "T-Mobile 與 Serve Robotics 宣佈多年策略夥伴關係，將 1,700 部自主配送機器人連接至 T-Mobile 的 5G Advanced 網絡，推進實體 AI 發展。",
+   "en": "T-Mobile partnered with Serve Robotics to connect 1,700 autonomous delivery robots to its 5G-Advanced network under a multi-year agreement supporting last-mile delivery for DoorDash, Uber Eats, and Grubhub.",
+   "zh": "T-Mobile 與 Serve Robotics 簽訂多年合作協議，將 1,700 台自主配送機器人連接至 T-Mobile 的 5G-Advanced 網路，為 DoorDash、Uber Eats 和 Grubhub 提供最後一哩配送服務。",
    "date": "2026-12-11",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac stock fell 61% despite posting solid earnings, as a shift in how mortgage lenders evaluate borrowers has eroded the company's dominance in a business it once controlled, and its outlook left Wall Street uncertain.",
-   "zh": "Fair Isaac 股價下跌 61%，儘管公司發佈不錯的財報，但抵押貸款人評估借款人方式的悄然轉變已削弱該公司在曾經主導業務中的優勢，其前景展望使華爾街感到困惑。",
+   "en": "Fair Isaac stock fell 61% amid a shift in how mortgage lenders evaluate borrowers, threatening the company's historic dominance in credit scoring despite posting solid earnings.",
+   "zh": "Fair Isaac 股價下跌 61%，因為抵押貸款放貸人評估借款人的方式出現轉變，威脅該公司在信用評分領域的歷史性主導地位，儘管其財報表現穩健。",
    "date": "2026-12-08",
    "kind": "company"
   },
   "XRP-USD": {
-   "en": "Japan's SBI reported a $100 million paper loss on its XRP treasury firm Evernorth, directly affecting a major holder of the asset.",
-   "zh": "日本 SBI 在 XRP 資產管理公司 Evernorth 上虧損約 1 億美元，直接影響這項資產的主要持有者。",
-   "date": "2026-12-11",
-   "kind": "market"
-  },
-  "VUG": {
-   "en": "Nasdaq and S&P 500 closed higher on a pause in technology-sector selling and lower oil prices, according to Reuters.",
-   "zh": "根據路透社報導，美國那斯達克指數和標普 500 指數收高，受惠於科技股賣壓暫停和油價下跌。",
+   "en": "Japan's SBI reported a $100 million paper loss on its stake in XRP treasury firm Evernorth, according to the report.",
+   "zh": "日本 SBI 在 XRP 金庫公司 Evernorth 的持股上錄得 1 億美元帳面虧損。",
    "date": "2026-12-11",
    "kind": "market"
   },
   "QQQ": {
-   "en": "Nasdaq rose as technology selling paused and oil prices declined, according to Reuters.",
-   "zh": "根據路透社報導，科技股拋售暫停、油價下跌之際，Nasdaq 指數上漲。",
+   "en": "The Nasdaq and S&P 500 closed higher on December 12 as a pause in technology selling and a decline in oil prices supported equities.",
+   "zh": "那斯達克與 S&P 500 在 12 月 12 日收高，科技類股拋售暫停及油價下跌支撐股市表現。",
    "date": "2026-12-11",
    "kind": "market"
   },
   "VOO": {
-   "en": "The S&P 500 and Nasdaq closed higher on December 12 as a slowdown in technology selling and declining oil prices supported the broader market bounce.",
-   "zh": "S&P 500 和 Nasdaq 在 12 月 12 日收盤上漲，科技股拋售放緩和油價下跌支撐了整體市場反彈。",
+   "en": "The Nasdaq and S&P 500 rose as technology selling paused and oil prices fell, according to Reuters.",
+   "zh": "根據路透社報導，科技股拋售暫停、油價下跌，那斯達克與標普 500 指數上漲。",
    "date": "2026-12-11",
    "kind": "market"
   },
   "CRM": {
-   "en": "Salesforce and Google Cloud launched Geminiforce, integrating Gemini AI agents with Salesforce, Slack, and Tableau to let workers trigger sales and workflow actions directly inside Google Workspace using live CRM data.",
-   "zh": "Salesforce 與 Google Cloud 推出 Geminiforce，將 Gemini AI 代理整合至 Salesforce、Slack 和 Tableau，讓員工可直接在 Google Workspace 內使用即時 CRM 資料觸發銷售和工作流程動作。",
-   "date": "2026-12-09",
+   "en": "Salesforce shares fell to become the cheapest in its peer group after Q3 revenue grew 13% but the company issued softer fourth-quarter guidance.",
+   "zh": "Salesforce 股價下跌至同業最便宜水準，儘管第三季營收成長 13%，但公司發布的第四季展望較為疲弱。",
+   "date": "2026-12-11",
    "kind": "company"
   },
   "PEP": {
-   "en": "PepsiCo halted a major North American supply chain integration project and replaced several U.S. leaders as it refocuses on growth amid weak domestic demand and margin pressures.",
-   "zh": "PepsiCo 暫停北美供應鏈整合計畫並更換美國領導層，因應國內需求疲軟和利潤率受壓而重新專注於成長。",
+   "en": "PepsiCo overhauled its U.S. leadership and scrapped a planned North American supply chain integration, with the stock falling as the company works to stabilize its struggling domestic business amid persistent inflation and weak consumer demand.",
+   "zh": "PepsiCo 改組美國領導層並放棄北美供應鏈整合計畫，該公司股價下跌，因其努力在持續通膨和消費疲軟中穩定國內業務。",
    "date": "2026-12-09",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow reported a 13-fold surge in production consumption of its AI products year-to-date through Q3, with CFO Gina Mastantuono backing the company's $30 billion revenue target, citing faster-than-expected adoption.",
-   "zh": "ServiceNow 報告截至第三季度止年初至今生產消費量成長 13 倍，執行長兼財務長 Gina Mastantuono 支持公司 300 億美元營收目標，指出採用速度超預期。",
+   "en": "ServiceNow reported a 13-fold surge in production consumption of its AI products year to date through the third quarter, with CFO Gina Mastantuono backing the company's $30 billion revenue goal.",
+   "zh": "ServiceNow 報告其 AI 產品的生產使用量在第三季止年度迄今成長 13 倍，首席財務官 Gina Mastantuono 支持公司 30 億美元營收目標。",
    "date": "2026-12-11",
    "kind": "company"
   },
   "MSTR": {
-   "en": "Strategy fell 6% as bitcoin slid following the Federal Reserve's rate hike, with CEO Michael Saylor telling investors to focus on the company's core bitcoin holdings rather than quantum computing concerns.",
-   "zh": "Strategy 因比特幣在聯邦準備委員會升息後下滑而下跌 6%，執行長 Michael Saylor 告訴投資者應專注於公司的核心比特幣資產而非量子運算風險。",
+   "en": "Strategy fell 6% as bitcoin declined following the Federal Reserve's rate hike, with CEO Saylor noting the company's 12% annual preferred-stock yield poses greater risk than quantum-computing concerns.",
+   "zh": "Strategy 因比特幣在聯準會升息後下跌而下跌 6%，執行長 Saylor 表示公司 12% 年優先股配息風險大於量子運算憂慮。",
    "date": "2026-12-11",
    "kind": "company"
   },
   "BNB-USD": {
-   "en": "Bitcoin traded around $48,000 as oil prices slid 4%, marking a broad market move affecting the crypto asset alongside traditional commodities and equities.",
-   "zh": "比特幣在油價下跌 4% 之際交投於 48,000 美元左右，顯示加密資產與傳統商品及股票的廣泛市場聯動。",
+   "en": "Bitcoin fell nearly 5% to $46,700 as artificial intelligence funding concerns triggered selloffs in Asian technology stocks, weighing on the broader cryptocurrency market.",
+   "zh": "比特幣跌幅接近 5% 至 46,700 美元，受人工智慧融資憂慮拖累亞洲科技股下滑影響，加密貨幣市場承壓。",
    "date": "2026-12-11",
    "kind": "market"
   },
   "DOGE-USD": {
-   "en": "Bitcoin traded around $48,000 as oil prices fell 4 percent, with crude sliding to its lowest level since early August amid broader market shifts.",
-   "zh": "比特幣在油價下跌 4% 時交易價格約為 48,000 美元，原油跌至自 8 月初以來的最低水準。",
+   "en": "Bitcoin traded around $48,000 as oil prices slid 4%, with the cryptocurrency's movement linked to broader market shifts in energy and equities.",
+   "zh": "油價下跌 4% 之際，Bitcoin 交易價格約在 $48,000，加密貨幣走勢與更廣泛的能源及股票市場波動相關聯。",
    "date": "2026-12-11",
    "kind": "market"
   }
