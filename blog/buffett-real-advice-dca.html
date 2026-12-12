@@ -384,7 +384,7 @@ const zh={
   footerCopy:'© 2026 DCAcafé 版權所有',
   footerDisclaimer:'DCAcafé 僅供參考，不構成任何投資建議。所有投資決策風險由使用者自行承擔。過去績效不代表未來結果。市場數據來源：Yahoo Finance。',
   articleDisclaimer:'本文僅供參考，不構成任何財務或投資建議。過去表現不代表未來結果。· 照片來源：André François McKenzie / Unsplash',
-  scoreInfo:'DCA Score 是我們的獨家 AI 演算法，綜合市場技術面訊號（長期趨勢、超買超賣、回撤幅度、市場恐慌情緒）與部分資產的估值面數據，計算出的 0–100 分綜合指標，並持續透過研究反覆優化精進。'
+  scoreInfo:'什麼是 DCA Score？<a href="/zh/brand.html#what-is-dca-score" style="color:#e6b673;text-decoration:underline;">看完整說明 →</a>',
 };
 const en={
   cat:'Deep Dive · Strategy',
@@ -401,7 +401,7 @@ const en={
   footerCopy:'© 2026 DCAcafé. All rights reserved.',
   footerDisclaimer:'DCAcafe is an informational tool only and does not constitute financial or investment advice. All investment decisions are made solely at your own risk. Past performance is not indicative of future results. Market data provided by Yahoo Finance.',
   articleDisclaimer:'This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · ',
-  scoreInfo:'DCA Score is our proprietary AI algorithm — a 0–100 composite metric combining technical market signals (long-term trend, overbought/oversold, drawdown, market fear) with valuation data for eligible assets, continuously refined through ongoing research.'
+  scoreInfo:'What is DCA Score? <a href="/brand.html#what-is-dca-score" style="color:#e6b673;text-decoration:underline;">Read the full explanation →</a>', // lang-ok
 };
 
 let currentLang = (window.DCA_LANG === 'zh') ? 'zh' : 'en';
@@ -429,7 +429,7 @@ function applyLang(lang){
   if(document.getElementById('listenBar').classList.contains('show')){
     stopListen();
   }
-  document.querySelectorAll('.score-info-bubble').forEach(el => el.textContent = d.scoreInfo);
+  document.querySelectorAll('.score-info-bubble').forEach(el => el.innerHTML = d.scoreInfo);
 }
 
 // 2026-08-20改用chrome.js的hook機制(跟insights.html同一套模式)——

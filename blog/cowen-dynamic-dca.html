@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 桌機預覽開關(2026-08-20新增,跟index.html/insights.html同一套機制,
+     共用localStorage key,三頁狀態互通):網址加 ?desktop=1 → 強制 1200
+     版面;?desktop=0 → 還原手機版。必須放在viewport之後、CSS之前。 -->
+<script>
+(function(){
+  try{
+    var s = location.search || '';
+    if(/[?&]desktop=0(\b|$)/.test(s)){ localStorage.removeItem('forceDesktop'); }
+    else if(/[?&]desktop=1(\b|$)/.test(s)){ localStorage.setItem('forceDesktop','1'); }
+    if(localStorage.getItem('forceDesktop')==='1'){
+      var vp = document.querySelector('meta[name="viewport"]');
+      if(vp){ vp.setAttribute('content','width=1200'); }
+      document.documentElement.setAttribute('data-preview-desktop','1');
+    }
+  }catch(e){}
+})();
+</script>
+<title>Bitcoin Crashed. While Others Ran, a YouTuber With a Million Subscribers Quietly Started Buying — DCAcafé</title>
+<meta name="description" content="Benjamin Cowen's Dynamic DCA strategy: no bottom-guessing, no chasing highs. How does it turn market panic into a chance to accumulate Bitcoin?">
+<link rel="canonical" href="https://dcacafe.com/blog/cowen-dynamic-dca.html">
+<link rel="alternate" hreflang="en" href="https://dcacafe.com/blog/cowen-dynamic-dca.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://dcacafe.com/zh/blog/cowen-dynamic-dca.html">
+<link rel="alternate" hreflang="x-default" href="https://dcacafe.com/blog/cowen-dynamic-dca.html">
+<meta property="og:locale" content="en_US">
+<script>window.DCA_LANG='en';window.DCA_LANG_LOCKED=true;</script>
+<link rel="icon" type="image/png" href="/IMG_9104.png">
+<link rel="apple-touch-icon" href="/IMG_9104.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dcacafe.com/blog/cowen-dynamic-dca.html">
+<meta property="og:title" content="Bitcoin Crashed. While Others Ran, a YouTuber With a Million Subscribers Quietly Started Buying">
+<meta property="og:description" content="Benjamin Cowen's Dynamic DCA strategy: no bottom-guessing, no chasing highs. How does it turn market panic into a chance to accumulate Bitcoin?">
+<meta property="og:image" content="https://dcacafe.com/blog/img/blog-cowen-dynamic-dca-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bitcoin Crashed. While Others Ran, a YouTuber With a Million Subscribers Quietly Started Buying">
+<!-- 團隊流量排除:網址加 ?team=on 之後,這支瀏覽器的造訪不再送進 GA4;?team=off 還原 -->
+<script>
+(function(){
+  try{
+    var t = new URLSearchParams(location.search).get('team');
+    if(t === 'on') localStorage.setItem('dca_team', '1');
+    if(t === 'off') localStorage.removeItem('dca_team');
+    if(localStorage.getItem('dca_team') === '1') window['ga-disable-G-Z1JDQB1HTQ'] = true;
+  }catch(e){}
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1JDQB1HTQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z1JDQB1HTQ');
+</script>
+<meta name="twitter:description" content="Benjamin Cowen's Dynamic DCA strategy: no bottom-guessing, no chasing highs. How does it turn market panic into a chance to accumulate Bitcoin?">
+<meta name="twitter:image" content="https://dcacafe.com/blog/img/blog-cowen-dynamic-dca-hero.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Bitcoin Crashed. While Others Ran, a YouTuber With a Million Subscribers Quietly Started Buying",
+  "description": "Benjamin Cowen's Dynamic DCA strategy: no bottom-guessing, no chasing highs. How does it turn market panic into a chance to accumulate Bitcoin?",
+  "image": "https://dcacafe.com/blog/img/blog-cowen-dynamic-dca-hero.jpg",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": {
+    "@type": "Organization",
+    "name": "DCAcafé",
+    "url": "https://dcacafe.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DCAcafé",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dcacafe.com/IMG_9104.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dcacafe.com/blog/cowen-dynamic-dca.html"
+  }
+}
+</script>
+<style>
+:root{--bg:#fbfbfd;--bg2:#f5f5f7;--surface:#fff;--border:#e6e6ea;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#9a9a9f;--accent:#c8813a;--al:#faf3e8;--green:#1c7a45;--gl:#e6f5ec;--font-sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',Arial,sans-serif;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);--sh-lg:0 4px 12px rgba(0,0,0,.05),0 16px 48px rgba(0,0,0,.08);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;-webkit-font-smoothing:antialiased;letter-spacing:-.1px;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.05);}
+.nav-logo{display:flex;align-items:center;text-decoration:none;}
+.lang-bar-nav{display:flex;gap:8px;}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px 80px;}
+.article-hero{padding:38px 0 0;}
+.article-category{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:650;font-family:var(--font-sans);margin-bottom:15px;}
+.article-category::before{content:'';width:18px;height:1.5px;background:var(--accent);display:inline-block;}
+.breadcrumb{display:block;font-size:13px;color:var(--ink2);text-decoration:none;font-family:var(--font-sans);margin-bottom:13px;}
+.breadcrumb:active{color:var(--accent);}
+.article-title{font-family:var(--font-sans);font-weight:650;font-size:clamp(24px,5vw,34px);line-height:1.15;letter-spacing:-.6px;margin-bottom:15px;}
+.article-title em{font-style:normal;color:var(--accent);}
+.article-subtitle{font-size:16px;line-height:1.6;color:var(--ink2);margin-bottom:24px;}
+.article-meta{display:flex;align-items:center;gap:10px;padding:15px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:30px;flex-wrap:wrap;}
+.meta-date{font-size:12px;color:var(--ink3);font-family:var(--font-sans);font-variant-numeric:tabular-nums;}
+.meta-date-label{opacity:.7;margin-right:2px;}
+.meta-tag{font-size:11px;font-weight:600;font-family:var(--font-sans);background:var(--al);color:var(--accent);padding:3px 10px;border-radius:20px;}
+.meta-read{font-size:12px;color:var(--ink3);font-family:var(--font-sans);font-variant-numeric:tabular-nums;}
+.lang-bar{display:flex;gap:8px;margin-bottom:30px;}
+.lang-btn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:transparent;font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:var(--font-sans);transition:all .25s cubic-bezier(.4,0,.2,1);}
+.lang-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.hero-img{width:100%;border-radius:20px;overflow:hidden;margin-bottom:34px;aspect-ratio:16/9;}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.article-body{font-size:16px;line-height:1.78;color:#3a3a3c;}
+.article-body p{margin-bottom:19px;}
+.article-body strong{font-weight:600;color:var(--ink);}
+.article-body h2{font-family:var(--font-sans);font-weight:650;font-size:22px;line-height:1.25;margin:38px 0 15px;letter-spacing:-.4px;color:var(--ink);}
+.article-body h2 em{font-style:normal;color:var(--accent);}
+.pullquote{border-left:3px solid var(--accent);padding:15px 19px;margin:30px 0;background:var(--al);border-radius:0 14px 14px 0;}
+.pullquote p{font-family:var(--font-sans);font-weight:650;font-size:18px;line-height:1.5;color:var(--ink);margin:0;}
+.pullquote p em{font-style:normal;color:var(--accent);}
+.inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
+.inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
+.disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
+.zh-content{display:none;}
+.en-content{display:block;}
+#shareToast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(29,29,31,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;padding:11px 21px;border-radius:24px;font-size:13px;font-family:var(--font-sans);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+#shareToast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.tab-bar{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:200;display:flex;align-items:center;background:rgba(29,29,31,.78);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-radius:44px;padding:5px 6px;gap:2px;width:fit-content;box-shadow:0 12px 36px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.08);}
+.tab-btn{flex:none;padding:8px 26px;border:none;background:transparent;border-radius:36px;font-size:11px;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;transition:all .25s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;-webkit-tap-highlight-color:transparent;}
+.tab-btn.active{background:rgba(255,255,255,.16);color:#fff;}
+.tab-btn svg{width:18px;height:18px;}
+.tab-btn.liked svg{fill:var(--accent);stroke:var(--accent);}
+.tab-like-count{font-variant-numeric:tabular-nums;}
+.site-footer{background:var(--bg2);border-top:1px solid var(--border);padding:30px 20px 44px;margin-top:34px;}
+.site-footer-inner{max-width:520px;margin:0 auto;}
+.site-footer-top{display:flex;flex-direction:column;gap:12px;margin-bottom:22px;background:var(--surface);padding:15px 17px;border-radius:14px;box-shadow:var(--sh);}
+.footer-brand{display:flex;align-items:center;flex-shrink:0;}
+.footer-brand span{color:var(--accent);}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+.footer-links a{font-size:14px;color:var(--ink2);text-decoration:none;}
+.footer-links a:hover{color:var(--ink);}
+.site-footer-top a{-webkit-text-decoration:none;text-decoration:none;background:transparent !important;color:var(--ink2) !important;font-size:14px;white-space:nowrap;}
+.footer-divider{height:1px;background:var(--border);margin-bottom:16px;}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-copy{font-size:11px;color:var(--ink3);font-family:var(--font-sans);}
+.footer-disclaimer{font-size:11px;color:var(--ink3);line-height:1.6;margin-top:12px;}
+.ticker-row-wrap{margin:0 0 24px;}
+.ticker-row-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);font-family:var(--font-sans);font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.ticker-row-label .tooltip-wrap{vertical-align:middle;}
+.ticker-row{display:flex;gap:6px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;}
+.ticker-row::-webkit-scrollbar{display:none;}
+.dca-chip{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;max-width:110px;font-size:12px;font-weight:600;font-family:var(--font-sans);background:var(--bg2);color:var(--ink2);padding:5px 12px;border-radius:20px;text-decoration:none;border:1px solid var(--border);transition:background .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dca-chip:active{background:var(--al);}
+.dca-chip-score{font-variant-numeric:tabular-nums;font-weight:650;}
+.dca-chip.triggered{background:var(--gl);color:var(--green);border-color:transparent;}
+.dca-chip.triggered .dca-chip-score{color:var(--green);}
+.dca-chip.unavailable{opacity:.55;}
+.ticker-row .dca-chip:nth-child(n+4){display:none;}
+.dca-chip.unavailable .dca-chip-score{font-weight:500;}
+.footer-spacer{height:96px;}
+.listen-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.listen-btn{display:inline-flex;align-items:center;gap:6px;background:var(--al);color:var(--accent);border:none;border-radius:20px;padding:6px 13px;font-size:12px;font-weight:600;font-family:var(--font-sans);cursor:pointer;-webkit-tap-highlight-color:transparent;margin-left:auto;}
+.listen-btn svg{width:14px;height:14px;}
+.highlight-active{background:linear-gradient(transparent 60%, var(--al) 60%);}
+.listen-bar{position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px);opacity:0;pointer-events:none;z-index:300;display:flex;align-items:center;gap:2px;background:rgba(29,29,31,.86);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-radius:30px;padding:8px 10px 8px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s;}
+.listen-bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto;}
+.listen-title{font-size:12px;color:rgba(255,255,255,.55);max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:8px;}
+.listen-ctrl-btn{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:transparent;border:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.listen-ctrl-btn.play-pause{width:36px;height:36px;background:rgba(255,255,255,.15);}
+.listen-ctrl-btn svg{width:16px;height:16px;}
+.listen-ctrl-btn.play-pause svg{width:18px;height:18px;}
+.speed-btn{font-size:11px;font-weight:600;color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);border:none;border-radius:14px;padding:5px 9px;margin-left:2px;cursor:pointer;font-family:var(--font-sans);min-width:34px;}
+.voice-btn{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:transparent;border:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.voice-btn svg{width:15px;height:15px;}
+.listen-close{color:rgba(255,255,255,.4);margin-left:4px;}
+.voice-panel{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);z-index:301;background:rgba(29,29,31,.94);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-radius:16px;padding:8px;box-shadow:0 12px 36px rgba(0,0,0,.28);width:260px;max-height:280px;overflow-y:auto;display:none;}
+.voice-panel.show{display:block;}
+.voice-panel-title{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.4);padding:8px 10px 6px;}
+.voice-option{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:10px;font-size:13px;color:rgba(255,255,255,.85);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.voice-option:active{background:rgba(255,255,255,.08);}
+.voice-option.selected{background:rgba(200,129,58,.25);color:#fff;}
+.voice-option.selected::after{content:'✓';color:var(--accent);font-weight:700;margin-left:8px;}
+.voice-option-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tooltip-wrap{position:relative;display:inline-flex;align-items:center;}
+.tooltip-icon{cursor:pointer;font-size:16px;line-height:1;user-select:none;-webkit-user-select:none;}
+.tooltip-bubble{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:#1d1d1f;color:#f5f5f7;font-size:12px;line-height:1.6;
+  padding:11px 15px;border-radius:12px;width:240px;
+  border:none;
+  box-shadow:var(--sh-lg);
+  font-family:var(--font-sans);z-index:500;
+}
+.tooltip-bubble::after{
+  content:'';position:absolute;top:100%;left:var(--arrow-left, 50%);transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:#1d1d1f;
+}
+.tooltip-bubble.arrow-flip::after{
+  top:auto;bottom:100%;
+  border-top-color:transparent;border-bottom-color:#1d1d1f;
+}
+.tooltip-wrap.open .tooltip-bubble{display:block;}
+
+/* ═══════════════════════════════════════════════════════════════
+   桌機版(2026-08-20新增)—— 這支範本原本只有手機版。跟Henry確認過的
+   方向:頁首/頁尾改用chrome.js共用元件(HTML結構那邊處理,這裡只管CSS);
+   底部兩條膠囊列(讚/分享、朗讀控制)維持浮動在畫面下方,不搬去側邊欄,
+   只是桌機版重新調整樣式——這是風險最低的做法,語音面板的定位邏輯
+   全部沒有改動,不用重新驗證那一大段複雜的JS。
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 960px) {
+  /* 內文閱讀寬度:不比照首頁1100px那種寬版,文章本身需要一個「舒適閱讀
+     寬度」上限,太寬的一行字閱讀體驗反而差。 */
+  .wrap { max-width: 720px; padding: 0 40px 100px; }
+  .article-hero { padding: 56px 0 0; }
+  .article-category { font-size: 12px; letter-spacing: 2.5px; margin-bottom: 20px; }
+  .breadcrumb { display: none; }
+  /* DCA Score chips桌機版明確強制同一行,不換行(2026-08-20新增)——
+     桌機閱讀欄寬度(720px)已經足夠容納最多3個chip,不需要像手機那樣
+     靠overflow-x:auto橫向捲動。2026-08-20再修正:「DCA SCORE」標籤本身
+     跟後面的chip列,原本是各自一行(label先, chip另起一行),Henry要的是
+     標籤+chip全部擠在同一排——.ticker-row-wrap改成flex row,標籤不換行
+     縮到內容寬度,chip列接在後面。 */
+  .ticker-row-wrap { display: flex; align-items: center; gap: 14px; }
+  .ticker-row-label { margin-bottom: 0; flex-shrink: 0; white-space: nowrap; }
+  .ticker-row { flex-wrap: nowrap; overflow-x: visible; }
+  .dca-chip { max-width: none; }
+  .article-title { font-size: 42px; line-height: 1.14; letter-spacing: -.8px; margin-bottom: 20px; }
+  .article-subtitle { font-size: 19px; line-height: 1.65; margin-bottom: 30px; }
+  .article-meta { padding: 18px 0; margin-bottom: 36px; }
+  .meta-date, .meta-read { font-size: 13px; }
+  .meta-tag { font-size: 12px; padding: 4px 12px; }
+  .hero-img { margin-bottom: 42px; }
+  .article-body { font-size: 18px; line-height: 1.85; }
+  .article-body p { margin-bottom: 24px; }
+  .article-body h2 { font-size: 27px; margin: 48px 0 18px; }
+  .pullquote { padding: 20px 26px; margin: 38px 0; }
+  .pullquote p { font-size: 21px; }
+
+  /* 讚/分享膠囊列:維持浮動在畫面下方,只是桌機版稍微放大、留更多下緣
+     間距(桌機沒有iPhone底部安全區域的問題,不用貼那麼緊)。 */
+  .tab-bar { bottom: 32px; padding: 7px 8px; }
+  .tab-btn { padding: 10px 30px; font-size: 12px; }
+
+  /* 朗讀控制列:同樣維持浮動+平常隱藏、點了才顯示(邏輯完全不動),
+     只放大尺寸跟間距,桌機滑鼠操作需要的點擊區域比手指觸控更寬鬆。 */
+  .listen-bar { bottom: 32px; padding: 10px 14px 10px 20px; gap: 4px; }
+  .listen-title { font-size: 13px; max-width: 140px; margin-right: 10px; }
+  .listen-ctrl-btn { width: 34px; height: 34px; }
+  .listen-ctrl-btn.play-pause { width: 42px; height: 42px; }
+  .speed-btn { font-size: 12px; padding: 6px 11px; }
+}
+</style>
+<script src="/js/score-count.js?v=84"></script>
+</head>
+<body>
+<!-- 共用頁首(chrome.js注入)——2026-08-20改用共用元件,不再自己刻一份。
+     以後chrome.js改一次(例如加選單項目),首頁/insights.html/所有文章頁
+     會一起套用,不用三個地方各改一次。 -->
+<div id="siteHeader"></div>
+<div class="wrap">
+  <article>
+    <div class="article-hero">
+      <a href="/insights.html" class="breadcrumb" id="breadcrumb">← Insights</a>
+      <div class="article-category" id="cat">Deep Dive · Bitcoin</div>
+      <h1 class="article-title" id="ttl">Bitcoin Crashed. While Others Ran, a YouTuber With a Million Subscribers Quietly Started Buying</h1>
+      <p class="article-subtitle" id="sub">Benjamin Cowen's Dynamic DCA strategy: no bottom-guessing, no chasing highs. How does it turn market panic into a chance to accumulate Bitcoin?</p>
+      <div class="article-meta">
+        <span class="meta-date"><span class="meta-date-label" id="dateLabel">📅</span> 2026-12-13</span>
+        <span class="meta-tag" id="tag">Benjamin Cowen</span>
+        <button class="listen-btn" onclick="startListen()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span id="listenBtnLabel">Listen</span>
+        </button>
+        <span class="meta-read" id="read">9 min</span>
+      </div>
+      <div class="ticker-row-wrap"><div class="ticker-row-label">DCA Score <span class="tooltip-wrap" onclick="toggleTooltip(this,event);event.stopPropagation();"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;">?</span><span class="tooltip-bubble score-info-bubble" style="width:220px;text-transform:none;letter-spacing:normal;font-weight:400;"></span></span></div><div class="ticker-row"><a href="https://dcacafe.com/?ticker=BTC-USD" class="dca-chip" data-ticker="BTC-USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'BTC-USD'});}">BTC <span class="dca-chip-score">--</span></a></div></div>
+    </div>
+    <div class="hero-img">
+      <img src="/blog/img/blog-cowen-dynamic-dca-hero.jpg" alt="Bitcoin Crashed. While Others Ran, a YouTuber With a Million Subscribers Quietly Started Buying" loading="eager">
+    </div>
+    <div class="en-content article-body">
+<p id="en-0" class="listen-block">In early December 2026, Bitcoin and the wider crypto market were hit by a violent sell-off. On December 1, Bitcoin was trading near $61,000. By December 5 it had briefly dropped to about $41,000, a two-year low, and panic spread fast. While many investors stood on the sidelines or rushed to sell, Benjamin Cowen, a YouTuber with a million subscribers, followed a strategy he has run for years and began buying more.</p>
+<p id="en-1" class="listen-block">This wasn't a spur-of-the-moment attempt to catch the bottom. It was the Dynamic DCA strategy he began building back in 2019. When market risk falls, he invests more; when risk rises, he slows down and may even sell in stages. He doesn't need to guess where the bottom is. Rules set in advance decide his next move. So how does it actually work?</p>
+<h2 id="en-2" class="listen-block">The Lower the Risk, the More You Invest</h2>
+<p id="en-3" class="listen-block">Traditional DCA (dollar-cost averaging) is simple: whether the market goes up or down, you invest a fixed amount at fixed intervals. For example, you buy $100 of Bitcoin every week and build your position over time.</p>
+<p id="en-4" class="listen-block">Benjamin Cowen's Dynamic DCA adds one more variable: market risk. His basic logic is that the higher the risk, the less you invest; the lower the risk, the harder you buy.</p>
+<p id="en-5" class="listen-block">Say your weekly base amount is X, or $100. You can then adjust how many times X you invest based on the risk range:<br>Risk 0.4 to 0.5: invest 1X<br>Risk 0.3 to 0.4: invest 2X<br>Risk 0.2 to 0.3: invest 3X<br>Risk keeps falling: raise the multiple according to rules set in advance</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-risk-multiplier.jpg" alt="Bitcoin price and risk metric chart, with x, 2x, 3x, 4x and 5x investment multiples marked below risk 0.5" loading="lazy"></div>
+<p id="en-6" class="listen-block">This approach doesn't wait for a big crash before buying. It keeps adjusting how much money goes in across different risk ranges. When Bitcoin sits in a relatively high-risk zone, there's no rush to put in a lot of money. When the market pulls back and the risk metric falls with it, the amount invested steadily rises.</p>
+<p id="en-7" class="listen-block">That way, even if the market never drops to the low you were hoping for, you still hold a position and won't miss the next rally entirely, while keeping cash ready for better buying opportunities. The basics of this risk-tier approach are covered in <a href="btc-dynamic-dca-benjamin-cowen.html">Dynamic DCA: How Benjamin Cowen Navigates Bitcoin</a>.</p>
+<h2 id="en-8" class="listen-block">Why a "Gray Zone" Matters</h2>
+<p id="en-9" class="listen-block">Besides adjusting how much to buy, Cowen points to another key design choice: the gray zone.</p>
+<p id="en-10" class="listen-block">If a strategy has only a single buy threshold and a single sell threshold, it's easy to trade back and forth whenever the market chops around. Say the risk metric climbs from 0.4 to 0.6 one day and drops back the next. An investor might keep buying and selling, racking up trading costs and getting pushed around by short-term swings.</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-risk-gauge.jpg" alt="An analog gauge labeled RISK on a desk, with blue, gray and red sections and the needle resting in the gray middle" loading="lazy"></div>
+<p id="en-11" class="listen-block">So he splits the risk range into three parts:<br>Below 0.4: the buying zone, investing more as risk falls.<br>0.4 to 0.6: the gray zone, with no extra buying and no selling.<br>Above 0.6: start selling in stages.</p>
+<p id="en-12" class="listen-block">The point of this design is that you don't have to react to every market move. While the risk metric sits in the middle, you let the market do what it does, and you only act when it enters a range you defined in advance.</p>
+<div class="pullquote"><p>A strategy isn't only about deciding when to buy or sell. <em>It also has to know when to do nothing at all.</em></p></div>
+<h2 id="en-13" class="listen-block">Selling 87% of His Bitcoin: You Don't Have to Sell at the Top</h2>
+<p id="en-14" class="listen-block">The most notable part of this strategy is how Cowen has actually carried it out.</p>
+<p id="en-15" class="listen-block">When he shared the method publicly in September 2020, Bitcoin's risk metric was around 0.4 to 0.5. Then the market launched a powerful rally, and the risk metric kept climbing until it reached the 0.9 to 1 high-risk zone.</p>
+<p id="en-16" class="listen-block">Near the 2021 market high, Cowen said publicly more than once that he had sold about 87% of his Bitcoin, at a price of roughly $58,000. But Bitcoin didn't fall right after he sold. It kept rising to $61,000 and even $64,000.</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-buy-sell-zones.jpg" alt="Bitcoin risk metric chart with a green buy zone below 0.4, a red sell zone above 0.6 and a gray zone in between" loading="lazy"></div>
+<p id="en-17" class="listen-block">An outcome like that makes it easy to wonder whether you sold too early. Especially when plenty of people were still calling for $100,000, or even $300,000, selling ahead of time didn't look like the best call.</p>
+<p id="en-18" class="listen-block">But Cowen stresses that the goal of an investment strategy isn't to sell at the top every time. Looking back, when he was steadily accumulating Bitcoin in the low-risk zones of 2019 and 2020, he didn't know whether another big bull market would come. He simply wanted to hold enough to take part if the market surged. As risk rose, he sold in stages according to the rules he had set.</p>
+<p id="en-19" class="listen-block">That experience reflects an important idea: how well a strategy is executed shouldn't be judged only by the highest or lowest price in hindsight. Even if the market keeps rising after you sell, following the plan still matters as long as your rules were triggered.</p>
+<h2 id="en-20" class="listen-block">Every Bitcoin Cycle Is Different</h2>
+<p id="en-21" class="listen-block">Looking at the cycle that peaked in October 2025, Cowen believes it played out more like 2019 than the broad, powerful rally of 2020 and 2021. He also said in late 2025 that the window for a broad euphoric rally in that cycle had basically passed.</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-cycles.jpg" alt="A Bitcoin coin beside glowing waves of different heights, representing how each cycle differs" loading="lazy"></div>
+<p id="en-22" class="listen-block">He has also noticed a parallel between monetary policy and Bitcoin's cycles. In 2019, Bitcoin turned lower from relatively high levels around the time the Federal Reserve ended quantitative tightening (QT). Something similar happened in 2025: Bitcoin peaked in October, about two months before the Fed ended QT in December.</p>
+<p id="en-23" class="listen-block">That doesn't mean the end of QT always marks a Bitcoin top. But these historical parallels are still useful information when gauging market risk.</p>
+<h2 id="en-24" class="listen-block">Why You Shouldn't Fixate on Buying the Bottom</h2>
+<p id="en-25" class="listen-block">When markets fall, the most common question is: "Is this the bottom?" Cowen is quite cautious about that question. He notes that plenty of people confidently announce that the bottom is in, only to be proven wrong later.</p>
+<p id="en-26" class="listen-block">Bitcoin's history shows just how hard it is to call a bottom. Take the 2018 bear market. Bitcoin started falling from about $6,000, with several rebounds along the way of roughly 9%, 15%, 27% and 13%. Each one could have convinced investors the market had bottomed, yet the price still ended up falling to about $3,100.</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-falling-knife.jpg" alt="A Bitcoin coin and a kitchen knife falling together against a red down-trending candlestick chart" loading="lazy"></div>
+<p id="en-27" class="listen-block">The March 2020 pandemic crash looked completely different. Bitcoin fell almost straight down, and the risk metric quickly dropped close to 0.1. The two declines took very different shapes, and there was no way to know in advance which kind the next one would be.</p>
+<p id="en-28" class="listen-block">What's more, Bitcoin's fair-value model may drift higher over time. So from a risk-metric point of view, buying at about $3,800 in March 2020 may have been an even more attractive risk level than buying at about $3,100 in late 2018.</p>
+<p id="en-29" class="listen-block">The 2022 bear market offered another example. Bitcoin never fell into the extremely low-risk zone of 0.1. An investor who insisted on waiting for the risk metric to hit 0.1 before buying could have missed the entire relatively low accumulation range. So rather than waiting for a number that may never come, it makes more sense to adjust how much you invest as risk changes.</p>
+<h2 id="en-30" class="listen-block">Invest More When Risk Is Low, and Get Back to Living the Rest of the Time</h2>
+<p id="en-31" class="listen-block">Discussing the early December 2026 drop, Cowen also explained how he saw the market. By the risk metric he uses, Bitcoin was around 0.3, already a relatively low-risk zone. For investors using Dynamic DCA, that means they can start investing more. If risk keeps falling, they raise the multiple as planned. If the market rebounds and risk climbs back into the gray zone, the extra buying stops.</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-risk-history.jpg" alt="Historical chart of Bitcoin price and its risk metric, with the latest risk reading at about 0.309" loading="lazy"></div>
+<p id="en-32" class="listen-block">His rule is simple: when risk drops below a preset threshold, buy; when the conditions aren't met, there's nothing extra to do. He has even said he would rather spend his time playing chess, playing ball or doing sports with his kids than staring at market screens all day, wondering whether the price will fall further or whether he has missed the best buying opportunity.</p>
+<p id="en-33" class="listen-block">That's the part of the strategy most worth thinking about. Investors often spend huge amounts of time following news, analyzing prices and hunting for the bottom, but watching the market every day doesn't lead to better decisions. Once a strategy has already defined when to buy, when to sell and when to do nothing, a lot of unnecessary emotional noise goes away.</p>
+<p id="en-34" class="listen-block">Of course, no risky asset becomes risk-free just because its price has dropped. Even after a big pullback, Bitcoin can keep falling. The risk metric is a tool for reading market conditions, not an answer that predicts the future. What really matters isn't finding a magic number that lets you buy at the bottom and sell at the top every time, but building a set of rules you can follow again and again.</p>
+<h2 id="en-35" class="listen-block">Have a Strategy, Follow It, and Stick With It</h2>
+<p id="en-36" class="listen-block">Looking back at what Cowen has shared over the years, what he keeps stressing isn't any particular threshold. It's three things: have your own strategy, carry it out, and stick with it when the market is at its loudest. As he has put it, having a plan is better than not having one, and once your strategy is set, following it is what lets you sleep at night.</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-chess.jpg" alt="A sunny living room table with a chess game in progress, a child's wooden toy car and a smartphone left to one side" loading="lazy"></div>
+<p id="en-37" class="listen-block">As for the strategy itself, everyone's is different. His sell thresholds and buying multiples were designed around his own money, income and tolerance for risk. They're worth learning from, but there's no need to copy them. For people who still work a job and get a regular paycheck, a strategy can be much simpler: keep your regular DCA going, invest a little more when the market clearly pulls back, and do nothing the rest of the time.</p>
+<p id="en-38" class="listen-block">The simpler the rules, the easier they are to stick with, and the longer you stick with them, the more time works in your favor. The hours you save from watching the market can go, as <a href="invest-less-live-more.html">Don't Let Investing Take Over Your Life</a> puts it, to the people who matter most.</p>
+<p class="source-note">Benjamin Cowen's strategy, remarks and risk metric charts come from public content on his YouTube channel, Into The Cryptoverse. Bitcoin prices for December 2026 draw on Bloomberg, CryptoTimes and other financial media. This article is educational and does not constitute investment advice.</p>
+
+    </div>
+    <div class="zh-content article-body">
+<p id="zh-0" class="listen-block">2026 年 12 月初，比特幣與加密貨幣市場遭遇劇烈拋售。12 月 1 日比特幣還在 6.1 萬美元附近，12 月 5 日一度跌到約 4.1 萬美元，創下兩年來的低點，市場恐慌情緒迅速升溫。當許多投資人還在觀望，甚至急著賣出手中部位時，百萬 YouTuber Benjamin Cowen 卻依照一套執行多年的策略，逐步加大買進。</p>
+<p id="zh-1" class="listen-block">這並不是臨時起意的抄底，而是他早在 2019 年就開始建立的動態 DCA（Dynamic DCA）策略。市場風險下降，就增加投入；風險升高，就放慢腳步，甚至分批賣出。他不需要猜測市場底部，而是讓預先設定好的規則決定下一步。究竟這套方法如何運作？</p>
+<h2 id="zh-2" class="listen-block">風險越低，投入越多</h2>
+<p id="zh-3" class="listen-block">傳統 DCA（定期定額）的概念很簡單：不論市場上漲或下跌，都按照固定時間投入固定金額。例如每週買進 100 美元的比特幣，長期持續累積部位。</p>
+<p id="zh-4" class="listen-block">Benjamin Cowen 的動態 DCA 則多了一個變數：市場風險。他的基本邏輯是，風險越高，投入金額越少；風險越低，則增加買入力道。</p>
+<p id="zh-5" class="listen-block">假設每週的基準投入金額為 X，也就是 100 美元，便可以依照風險區間調整投入倍數：<br>風險 0.4～0.5：投入 1X<br>風險 0.3～0.4：投入 2X<br>風險 0.2～0.3：投入 3X<br>風險繼續下降：依照預先設定的規則提高投入倍數</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-risk-multiplier.jpg" alt="比特幣價格與風險指標走勢圖，風險 0.5 以下標示 x、2x、3x、4x、5x 的投入倍數" loading="lazy"></div>
+<p id="zh-6" class="listen-block">這套方法並不是等到市場大跌才開始買進，而是在不同風險區間持續調整資金配置。當比特幣處於相對高風險的位置時，不急著投入大量資金；當市場出現回檔，風險指標隨之下降，就逐步增加投入。</p>
+<p id="zh-7" class="listen-block">如此一來，即使市場沒有跌到預期中的最低點，手上仍然持有一定部位，不至於完全錯過後續上漲，同時也保留資金等待更好的買進機會。這套風險分層的基本做法，在〈<a href="btc-dynamic-dca-benjamin-cowen.html">動態定投：Benjamin Cowen 如何操作比特幣</a>〉介紹過。</p>
+<h2 id="zh-8" class="listen-block">為什麼需要「灰色地帶」？</h2>
+<p id="zh-9" class="listen-block">除了買進金額的調整，Cowen 也提到另一個重要設計：灰色地帶（Gray Zone）。</p>
+<p id="zh-10" class="listen-block">如果策略只有單一買進和賣出門檻，很容易在市場震盪時反覆交易。例如風險指標某天從 0.4 上升到 0.6，隔天又回落，投資人可能因此不斷買進、賣出，增加交易成本，也容易受到短期波動影響。</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-risk-gauge.jpg" alt="桌上一個標示 RISK 的指針儀表，藍色、灰色、紅色三段，指針停在中間灰色區" loading="lazy"></div>
+<p id="zh-11" class="listen-block">因此，他將風險區間分成三個部分：<br>低於 0.4：進入買進區域，依照風險程度增加投入。<br>0.4～0.6：灰色地帶，不額外加碼，也不賣出。<br>高於 0.6：開始分批賣出。</p>
+<p id="zh-12" class="listen-block">這個設計的重點，是不必對每一次市場變動做出反應。當風險指標處於中間區域時，就讓市場自行波動，只有進入預先設定的區間，才執行相對應的動作。</p>
+<div class="pullquote"><p>策略不只是決定什麼時候買賣，<em>也必須知道什麼時候應該什麼都不做。</em></p></div>
+<h2 id="zh-13" class="listen-block">賣掉 87% 的比特幣：不必賣在最高點</h2>
+<p id="zh-14" class="listen-block">這套策略最值得注意的部分，是 Cowen 過去實際執行的經驗。</p>
+<p id="zh-15" class="listen-block">2020 年 9 月他公開這套方法時，比特幣的風險指標大約落在 0.4～0.5。沒想到接下來市場展開強勁上漲，風險指標一路攀升，最高進入 0.9 至 1 的高風險區域。</p>
+<p id="zh-16" class="listen-block">到了 2021 年市場高點附近，Cowen 曾多次公開表示，自己已經賣出約 87% 的比特幣部位，當時價格大約在 58,000 美元。但賣出之後，比特幣並沒有立刻下跌，而是繼續上漲到 61,000 美元，甚至 64,000 美元。</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-buy-sell-zones.jpg" alt="比特幣風險指標走勢圖，0.4 以下為綠色買進區，0.6 以上為紅色賣出區，中間是灰色地帶" loading="lazy"></div>
+<p id="zh-17" class="listen-block">這樣的結果很容易讓人懷疑自己是不是賣得太早。尤其當市場上仍有許多人看好 100,000 美元，甚至喊出 300,000 美元的目標價時，提前賣出看起來似乎不是最好的決定。</p>
+<p id="zh-18" class="listen-block">不過，Cowen 強調，投資策略的目的並不是每次都賣在最高點。回頭看，他在 2019、2020 年的低風險區域逐步累積比特幣時，也不知道未來是否一定會出現另一波大牛市。他只是希望自己持有足夠的部位，萬一市場大幅上漲，就能參與其中。當市場風險逐漸升高，他也依照原先設定的規則分批賣出。</p>
+<p id="zh-19" class="listen-block">這段經歷反映出一個重要觀念：策略執行的好壞，不應該只用事後的最高價或最低價衡量。即使賣出後市場還繼續上漲，只要原本的規則已經觸發，依照計畫執行仍然有其意義。</p>
+<h2 id="zh-20" class="listen-block">每一輪比特幣週期都不相同</h2>
+<p id="zh-21" class="listen-block">談到 2025 年 10 月見頂的這一輪週期，Cowen 認為，它的走勢其實更接近 2019 年，而不是 2020～2021 年那種全面性的強勁上漲。他也曾在 2025 年底表示，這一輪出現全面性狂歡式上漲（Euphoric Rally）的時間窗口，基本上已經過去。</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-cycles.jpg" alt="一枚比特幣旁邊，發光的波浪線高低起伏，象徵每一輪週期都不同" loading="lazy"></div>
+<p id="zh-22" class="listen-block">他另外觀察到貨幣政策與比特幣週期之間的相似之處。2019 年，美國聯準會（Fed）結束量化緊縮（QT）前後，比特幣在相對高檔出現週期性轉折；2025 年也出現類似的現象：比特幣在 10 月見頂，距離 Fed 在 12 月結束 QT 只差約兩個月。</p>
+<p id="zh-23" class="listen-block">這不代表每次 QT 結束都必然造成比特幣見頂，但這些歷史上的相似性，仍是觀察市場風險時值得參考的資訊。</p>
+<h2 id="zh-24" class="listen-block">為什麼不要執著於買在最低點？</h2>
+<p id="zh-25" class="listen-block">市場下跌時，最常聽到的問題就是：「這裡是不是底部？」Cowen 對這個問題相當謹慎。他認為，市場上有不少人信心滿滿地宣布底部已經出現，但事後往往證明判斷並不正確。</p>
+<p id="zh-26" class="listen-block">回顧比特幣歷史，更能看出預測底部有多困難。以 2018 年熊市為例，比特幣從約 6,000 美元開始下跌，過程中出現過多次反彈，幅度分別約為 9%、15%、27% 和 13%。每一次反彈，都可能讓投資人以為市場已經觸底，但最終價格仍然下跌到約 3,100 美元。</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-falling-knife.jpg" alt="一枚比特幣和一把菜刀一起落下，背景是下跌的紅色 K 線" loading="lazy"></div>
+<p id="zh-27" class="listen-block">反觀 2020 年 3 月的疫情崩盤，走勢就完全不同。比特幣幾乎直線下跌，風險指標也快速降至接近 0.1 的位置。兩次下跌型態截然不同，事前根本無法確定下一次市場會是哪一種走勢。</p>
+<p id="zh-28" class="listen-block">更值得注意的是，隨著時間推移，比特幣的公允價值模型也可能逐漸上移。因此，從風險指標的角度來看，2020 年 3 月在約 3,800 美元買進的風險位置，甚至可能比 2018 年底在約 3,100 美元買進更有吸引力。</p>
+<p id="zh-29" class="listen-block">2022 年熊市又提供了另一個例子。當時比特幣並沒有跌到 0.1 的極低風險區域。如果投資人堅持一定要等到風險指標降至 0.1 才願意買進，就可能錯過整個相對低檔的累積區間。因此，與其等待一個不確定是否會出現的數字，不如依照風險變化，逐步調整投入金額。</p>
+<h2 id="zh-30" class="listen-block">低風險時增加投入，其餘時間回歸生活</h2>
+<p id="zh-31" class="listen-block">談到 2026 年 12 月初這波下跌，Cowen 也說明了他眼中的市場狀態。按照他使用的風險指標，比特幣大約落在 0.3 附近，已經屬於相對低風險區域。對採用動態 DCA 的投資人來說，這代表可以開始增加投入。如果風險繼續下降，就依照原先設定提高投入倍數；如果市場反彈，風險重新回升至灰色地帶，則停止額外加碼。</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-risk-history.jpg" alt="比特幣價格與風險指標的歷史走勢圖，風險指標最新值約 0.309" loading="lazy"></div>
+<p id="zh-32" class="listen-block">他的原則很簡單：當風險低於預設門檻，就執行買進；不符合條件時，就不需要額外操作。他甚至提到，自己寧可把時間拿去下棋、打球，或陪孩子運動，也不想整天盯著市場螢幕，反覆思考價格是不是還會下跌、自己是不是錯過了最好的買進機會。</p>
+<p id="zh-33" class="listen-block">這也是整套策略最值得思考的地方。投資人往往花費大量時間追蹤新聞、分析價格、尋找市場底部，但每天盯著市場，不代表就能做出更好的決策。當策略已經設定好買進、賣出與不操作的條件，就能減少許多不必要的情緒干擾。</p>
+<p id="zh-34" class="listen-block">當然，任何風險資產都不可能因為價格下跌，就變成沒有風險的投資。比特幣即使已經大幅回檔，仍然可能繼續下跌。風險指標只是協助判斷市場狀態的工具，而不是預測未來的答案。真正重要的，不是找到一個神奇數字，讓自己每次都買在最低點、賣在最高點，而是建立一套能夠重複執行的規則。</p>
+<h2 id="zh-35" class="listen-block">有策略、照著做、堅持下去</h2>
+<p id="zh-36" class="listen-block">回頭看 Cowen 這些年的分享，他反覆強調的不是哪個門檻數字，而是三件事：要有自己的策略、照著策略執行、在市場最吵的時候堅持下去。他說過，有計畫總比沒有計畫好；策略定好了照著做，晚上才睡得著。</p>
+<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-chess.jpg" alt="陽光下的客廳桌上擺著下到一半的西洋棋、小孩的木頭玩具車，手機蓋在一旁" loading="lazy"></div>
+<p id="zh-37" class="listen-block">至於策略本身，每個人都不一樣。他的賣出門檻、加碼倍數，是配合自己的資金、收入和能承受的風險設計的，可以參考，不需要照抄。對還在上班、每月固定領薪水的人來說，策略也許簡單得多：定期定額照常投入，市場明顯回檔時多投入一點，其他時候什麼都不用做。</p>
+<p id="zh-38" class="listen-block">規則越簡單，越容易堅持；能堅持下去，時間才會站在你這邊。省下來的盯盤時間，就像〈<a href="invest-less-live-more.html">別讓投資佔據生活</a>〉說的，留給更重要的人。</p>
+<p class="source-note">Benjamin Cowen 的策略、發言與風險指標圖表出自其 YouTube 頻道 Into The Cryptoverse 的公開內容；2026 年 12 月比特幣價格參考 Bloomberg、CryptoTimes 等財經媒體報導。本文僅供教育用途，不構成投資建議。</p>
+
+    </div>
+    <div class="ticker-row-wrap"><div class="ticker-row-label">DCA Score <span class="tooltip-wrap" onclick="toggleTooltip(this,event);event.stopPropagation();"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;">?</span><span class="tooltip-bubble score-info-bubble" style="width:220px;text-transform:none;letter-spacing:normal;font-weight:400;"></span></span></div><div class="ticker-row"><a href="https://dcacafe.com/?ticker=BTC-USD" class="dca-chip" data-ticker="BTC-USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'BTC-USD'});}">BTC <span class="dca-chip-score">--</span></a></div></div>
+    <div class="article-footer">
+      <p class="disclaimer" id="articleDisclaimer">This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · </p>
+    </div>
+  </article>
+</div>
+<!-- 共用頁尾(chrome.js注入,含安裝彈窗,不用另外刻一份installModal) -->
+<div id="siteFooter"></div>
+
+<div class="footer-spacer"></div>
+<div class="tab-bar">
+  <button class="tab-btn" id="likeBtn" onclick="toggleLike()" aria-label="Like">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+    <span id="likeLabel">Like</span><span class="tab-like-count" id="likeCount"></span>
+  </button>
+  <button class="tab-btn" onclick="sharePost()" aria-label="Share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    <span id="shareLabel">Share</span>
+  </button>
+</div>
+
+<div class="listen-bar" id="listenBar">
+  <span class="listen-title" id="listenTitle"></span>
+  <button class="listen-ctrl-btn" onclick="skipParagraph(-1)" aria-label="Previous">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path></svg>
+  </button>
+  <button class="listen-ctrl-btn play-pause" id="playPauseBtn" onclick="togglePlayPause()" aria-label="Play/Pause">
+    <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+    <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>
+  </button>
+  <button class="listen-ctrl-btn" onclick="skipParagraph(1)" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"></path></svg>
+  </button>
+  <button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+  <button class="voice-btn" onclick="toggleVoicePanel()" aria-label="Choose voice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
+  </button>
+  <button class="listen-ctrl-btn listen-close" onclick="stopListen()" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+</div>
+<div class="voice-panel" id="voicePanel">
+  <div class="voice-panel-title" id="voicePanelTitle">Voice</div>
+  <div id="voiceList"></div>
+</div>
+<script>
+const POST_SLUG = 'cowen-dynamic-dca';
+const PROXY_BASE = 'https://proxy-three-mu-47.vercel.app';
+
+const zh={
+  cat:'深度分析 · 比特幣',
+  ttl:'比特幣崩盤，別人忙著逃命，百萬 YouTuber 卻悄悄啟動買進計畫？',
+  sub:'Benjamin Cowen 的動態 DCA 策略：不猜底、不追高，如何利用市場恐慌累積比特幣？',
+  tag:'Benjamin Cowen',
+  read:'9 min',
+  like:'讚',
+  share:'分享',
+  copied:'已複製連結',
+  breadcrumb:'← 投資見解',
+  footerInsights:'投資見解',
+  footerPrivacy:'隱私政策',
+  footerCopy:'© 2026 DCAcafé 版權所有',
+  footerDisclaimer:'DCAcafé 僅供參考，不構成任何投資建議。所有投資決策風險由使用者自行承擔。過去績效不代表未來結果。市場數據來源：Yahoo Finance。',
+  articleDisclaimer:'本文僅供參考，不構成任何財務或投資建議。過去表現不代表未來結果。· 照片來源：André François McKenzie / Unsplash',
+  scoreInfo:'什麼是 DCA Score？<a href="/zh/brand.html#what-is-dca-score" style="color:#e6b673;text-decoration:underline;">看完整說明 →</a>',
+};
+const en={
+  cat:'Deep Dive · Bitcoin',
+  ttl:'Bitcoin Crashed. While Others Ran, a YouTuber With a Million Subscribers Quietly Started Buying',
+  sub:'Benjamin Cowen\'s Dynamic DCA strategy: no bottom-guessing, no chasing highs. How does it turn market panic into a chance to accumulate Bitcoin?',
+  tag:'Benjamin Cowen',
+  read:'9 min',
+  like:'Like',
+  share:'Share',
+  copied:'Link copied',
+  breadcrumb:'← Insights',
+  footerInsights:'Insights',
+  footerPrivacy:'Privacy Policy',
+  footerCopy:'© 2026 DCAcafé. All rights reserved.',
+  footerDisclaimer:'DCAcafe is an informational tool only and does not constitute financial or investment advice. All investment decisions are made solely at your own risk. Past performance is not indicative of future results. Market data provided by Yahoo Finance.',
+  articleDisclaimer:'This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · ',
+  scoreInfo:'What is DCA Score? <a href="/brand.html#what-is-dca-score" style="color:#e6b673;text-decoration:underline;">Read the full explanation →</a>', // lang-ok
+};
+
+let currentLang = (window.DCA_LANG === 'zh') ? 'zh' : 'en';
+
+if(typeof gtag === 'function'){
+  gtag('event', 'article_view', {article_slug: POST_SLUG, lang: currentLang});
+}
+
+function applyLang(lang){
+  const isZh = lang === 'zh';
+  document.querySelector('.en-content').style.display = isZh ? 'none' : 'block';
+  document.querySelector('.zh-content').style.display = isZh ? 'block' : 'none';
+  const d = isZh ? zh : en;
+  document.getElementById('cat').textContent = d.cat;
+  document.getElementById('ttl').textContent = d.ttl;
+  document.getElementById('sub').textContent = d.sub;
+  document.getElementById('tag').textContent = d.tag;
+  document.getElementById('read').textContent = d.read;
+  document.getElementById('likeLabel').textContent = d.like;
+  document.getElementById('shareLabel').textContent = d.share;
+  document.getElementById('breadcrumb').textContent = d.breadcrumb;
+  document.getElementById('articleDisclaimer').textContent = d.articleDisclaimer;
+  const listenBtnLabel = document.getElementById('listenBtnLabel');
+  if(listenBtnLabel) listenBtnLabel.textContent = isZh ? '朗讀本文' : 'Listen';
+  if(document.getElementById('listenBar').classList.contains('show')){
+    stopListen();
+  }
+  document.querySelectorAll('.score-info-bubble').forEach(el => el.innerHTML = d.scoreInfo);
+}
+
+// 2026-08-20改用chrome.js的hook機制(跟insights.html同一套模式)——
+// chrome.js的語言鈕按下時會呼叫window.applyPageLang(lang),不再是這支
+// 範本自己刻的setLang(lang,e)綁在自己的nav按鈕上(nav已經改用chrome.js)。
+window.applyPageLang = applyLang;
+applyLang(currentLang);
+
+// 桌機限定(2026-08-20新增):nav在chrome.js的桌機覆寫裡是position:fixed,
+// 脫離文件流——下面的.wrap需要補上對應的頂部留白,不然文章標題會被nav
+// 蓋住。動態量測nav高度,不寫死px(比照insights.html/index.html同一套
+// syncNavOffset模式)。chrome.js非同步注入nav,用短暫輪詢等它插入DOM。
+function syncArticleNavOffset() {
+  const wrap = document.querySelector('.wrap');
+  if (!wrap) return;
+  if (window.innerWidth < 960) { wrap.style.paddingTop = ''; return; }
+  const nav = document.querySelector('#siteHeader nav');
+  const navH = nav ? nav.getBoundingClientRect().height : 0;
+  wrap.style.paddingTop = navH + 'px';
+}
+function waitForNavThenSyncArticle(triesLeft) {
+  const nav = document.querySelector('#siteHeader nav');
+  if (nav || triesLeft <= 0) { syncArticleNavOffset(); return; }
+  setTimeout(() => waitForNavThenSyncArticle(triesLeft - 1), 50);
+}
+waitForNavThenSyncArticle(20);
+let articleNavResizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(articleNavResizeTimer);
+  articleNavResizeTimer = setTimeout(syncArticleNavOffset, 150);
+});
+
+// ── Read-aloud ───────────────────────────────────────────────────────────
+const synth = window.speechSynthesis;
+let listenParas = [];
+let listenIdx = 0;
+let listenPlaying = false;
+let listenSpeeds = [1, 1.25, 1.5, 0.75];
+let listenSpeedIdx = 0;
+let availableVoices = [];
+let selectedVoice = null;
+const listenLabels = {
+  en: { title: 'Article', voiceTitle: 'Voice', btn: 'Listen' },
+  zh: { title: '文章', voiceTitle: '選擇語音', btn: '朗讀本文' }
+};
+
+function getListenParas(){
+  const isZh = currentLang === 'zh';
+  const container = document.querySelector(isZh ? '.zh-content' : '.en-content');
+  return Array.from(container.querySelectorAll('.listen-block'));
+}
+
+function loadVoices(){
+  if(!synth) return;
+  availableVoices = synth.getVoices();
+  const isZh = currentLang === 'zh';
+  availableVoices.sort((a,b) => {
+    const aMatch = isZh ? a.lang.startsWith('zh') : a.lang.startsWith('en');
+    const bMatch = isZh ? b.lang.startsWith('zh') : b.lang.startsWith('en');
+    return (aMatch ? 0 : 1) - (bMatch ? 0 : 1);
+  });
+  if(!selectedVoice && availableVoices.length){
+    selectedVoice = availableVoices.find(v => isZh ? v.lang.startsWith('zh') : v.lang.startsWith('en')) || availableVoices[0];
+  }
+}
+if(synth){ synth.onvoiceschanged = loadVoices; loadVoices(); }
+
+function renderVoiceList(){
+  const list = document.getElementById('voiceList');
+  if(!availableVoices.length){ list.innerHTML = ''; return; }
+  list.innerHTML = availableVoices.map((v,i) => `
+    <div class="voice-option ${selectedVoice && v.name===selectedVoice.name ? 'selected':''}" onclick="pickVoice(${i})">
+      <span class="voice-option-name">${v.name} (${v.lang})</span>
+    </div>
+  `).join('');
+}
+
+function pickVoice(i){
+  selectedVoice = availableVoices[i];
+  renderVoiceList();
+  document.getElementById('voicePanel').classList.remove('show');
+  if(listenPlaying) speakCurrent();
+}
+
+function toggleVoicePanel(){
+  renderVoiceList();
+  document.getElementById('voicePanel').classList.toggle('show');
+}
+
+function highlightListenPara(el){
+  listenParas.forEach(p => p.classList.remove('highlight-active'));
+  if(el){
+    el.classList.add('highlight-active');
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+function speakCurrent(){
+  if(!synth || !listenParas.length) return;
+  synth.cancel();
+  const el = listenParas[listenIdx];
+  highlightListenPara(el);
+  const utter = new SpeechSynthesisUtterance(el.textContent);
+  if(selectedVoice) utter.voice = selectedVoice;
+  utter.lang = selectedVoice ? selectedVoice.lang : (currentLang === 'zh' ? 'zh-TW' : 'en-US');
+  utter.rate = listenSpeeds[listenSpeedIdx];
+  utter.onend = () => {
+    if(listenIdx < listenParas.length - 1){
+      listenIdx++;
+      speakCurrent();
+    } else {
+      stopListen();
+    }
+  };
+  synth.speak(utter);
+  listenPlaying = true;
+  updatePlayPauseIcon();
+}
+
+function startListen(){
+  if(!synth) return;
+  listenParas = getListenParas();
+  if(!listenParas.length) return;
+  listenIdx = 0;
+  document.getElementById('listenTitle').textContent = listenLabels[currentLang].title;
+  document.getElementById('voicePanelTitle').textContent = listenLabels[currentLang].voiceTitle;
+  document.getElementById('listenBar').classList.add('show');
+  loadVoices();
+  speakCurrent();
+}
+
+function togglePlayPause(){
+  if(!synth) return;
+  if(listenPlaying){
+    synth.pause();
+    listenPlaying = false;
+  } else {
+    if(synth.paused){ synth.resume(); } else { speakCurrent(); }
+    listenPlaying = true;
+  }
+  updatePlayPauseIcon();
+}
+
+function updatePlayPauseIcon(){
+  document.getElementById('playIcon').style.display = listenPlaying ? 'none' : 'block';
+  document.getElementById('pauseIcon').style.display = listenPlaying ? 'block' : 'none';
+}
+
+function skipParagraph(dir){
+  if(!listenParas.length) return;
+  listenIdx = Math.max(0, Math.min(listenParas.length - 1, listenIdx + dir));
+  speakCurrent();
+}
+
+function cycleSpeed(){
+  listenSpeedIdx = (listenSpeedIdx + 1) % listenSpeeds.length;
+  document.getElementById('speedBtn').textContent = listenSpeeds[listenSpeedIdx] + 'x';
+  if(listenPlaying) speakCurrent();
+}
+
+function stopListen(){
+  if(synth) synth.cancel();
+  listenPlaying = false;
+  document.getElementById('listenBar').classList.remove('show');
+  document.getElementById('voicePanel').classList.remove('show');
+  listenParas.forEach(p => p.classList.remove('highlight-active'));
+}
+
+// ── Tooltip (round17 final fix, synced from index.html) ──────────────────
+function toggleTooltip(el, e) {
+  if (e) e.stopPropagation();
+  else if (typeof event !== 'undefined') event.stopPropagation();
+  document.querySelectorAll('.tooltip-wrap.open').forEach(t => { if(t!==el) t.classList.remove('open'); });
+  const opening = !el.classList.contains('open');
+  el.classList.toggle('open');
+  // 直接用視窗座標定位並夾在螢幕邊界內——不管中英文字長短、圖示落在畫面哪個位置，
+  // 泡泡永遠不會切邊，也不會跟底部固定的讚/分享列疊在一起。箭頭永遠對準圖示。
+  if (opening) {
+    const bubble = el.querySelector('.tooltip-bubble');
+    const icon = el.querySelector('.tooltip-icon, [style*="border-radius:50%"]') || el;
+    if (bubble) {
+      const margin = 12;
+      const bottomBarReserve = 100; // 底部固定的讚/分享列高度,泡泡不能被它蓋住
+      const bw = bubble.offsetWidth || 240;
+      const bh = bubble.offsetHeight || 60;
+      const iconRect = icon.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      let left = iconRect.left + iconRect.width / 2 - bw / 2;
+      left = Math.max(margin, Math.min(vw - bw - margin, left));
+
+      let top = iconRect.top - bh - 8; // 預設開在圖示上方
+      let flipped = false;
+      const spaceBelow = vh - bottomBarReserve - iconRect.bottom - 8;
+      if (top < margin) {
+        top = iconRect.bottom + 8; flipped = true;
+      } else if (bh > spaceBelow && top >= margin) {
+        // 上方空間更充足時優先往上開,避免蓋到底部固定列
+      }
+      // 若往下開會超出底部固定列預留區,強制改回往上開(只要上方放得下)
+      if (flipped && (top + bh) > (vh - bottomBarReserve) && (iconRect.top - bh - 8) >= margin) {
+        top = iconRect.top - bh - 8; flipped = false;
+      }
+
+      bubble.style.position = 'fixed';
+      bubble.style.left = left + 'px';
+      bubble.style.top = top + 'px';
+      bubble.style.right = 'auto';
+      bubble.style.bottom = 'auto';
+      bubble.style.transform = 'none';
+      bubble.classList.toggle('arrow-flip', flipped);
+
+      const arrowLeft = Math.max(14, Math.min(bw - 14, iconRect.left + iconRect.width / 2 - left));
+      bubble.style.setProperty('--arrow-left', arrowLeft + 'px');
+    }
+  }
+}
+document.addEventListener('click', () => {
+  document.querySelectorAll('.tooltip-wrap.open').forEach(t => t.classList.remove('open'));
+});
+
+// ── DCA Score chips ─────────────────────────────────────────────────────
+// Show only the 3 tickers with the highest DCA Score, ordered high to low;
+// tickers without a score (N/A) go last. Each ticker is fetched once even
+// though the row appears twice (mobile + desktop layout).
+const _chipScores = {};
+function fetchChipScore(ticker) {
+  if(!_chipScores[ticker]) {
+    _chipScores[ticker] = fetch(`${PROXY_BASE}/api/ticker-score?ticker=${ticker}`)
+      .then(res => res.ok ? res.json() : null)
+      .catch(() => null);
+  }
+  return _chipScores[ticker];
+}
+document.querySelectorAll('.ticker-row').forEach(async row => {
+  const chips = Array.from(row.querySelectorAll('.dca-chip'));
+  const results = await Promise.all(chips.map(async chip => {
+    const data = await fetchChipScore(chip.dataset.ticker);
+    const scoreEl = chip.querySelector('.dca-chip-score');
+    if(data && typeof data.score === 'number' && isFinite(data.score)) {
+      if(scoreEl) scoreEl.textContent = Math.round(data.score);
+      chip.classList.add(data.triggered ? 'triggered' : 'normal');
+      return { chip, score: data.score };
+    }
+    if(scoreEl) scoreEl.textContent = 'N/A';
+    chip.classList.add('unavailable');
+    return { chip, score: -Infinity };
+  }));
+  results.sort((a, b) => b.score - a.score);
+  results.forEach((r, i) => {
+    if(i < 3) row.appendChild(r.chip); else r.chip.remove();
+  });
+});
+
+// PWA Install Modal 邏輯已經搬到chrome.js(window.openInstallModal/
+// closeInstallModal,含點擊背景關閉),這裡不用重複刻一份——2026-08-20
+// 移除,原本這裡對#installModal呼叫addEventListener會因為元素已經不在
+// 這支範本裡(改用chrome.js注入)而噴null錯誤。
+
+// ── Like button ──────────────────────────────────────────────────────────
+let deviceId = localStorage.getItem('dcacafe_device_id');
+if(!deviceId){
+  deviceId = (crypto.randomUUID ? crypto.randomUUID() : (Date.now()+'-'+Math.random()));
+  localStorage.setItem('dcacafe_device_id', deviceId);
+}
+
+function renderLikeCount(count){
+  const el = document.getElementById('likeCount');
+  el.textContent = (count && count > 0) ? (' ' + count) : '';
+}
+
+function setLikedUI(liked){
+  document.getElementById('likeBtn').classList.toggle('liked', liked);
+}
+
+fetch(`${PROXY_BASE}/api/like-calendar?type=like&slug=${POST_SLUG}`)
+  .then(r => r.json())
+  .then(d => {
+    renderLikeCount(d.count);
+    const likedKey = `liked_${POST_SLUG}`;
+    setLikedUI(localStorage.getItem(likedKey) === '1');
+  })
+  .catch(()=>{});
+
+function toggleLike(){
+  const likedKey = `liked_${POST_SLUG}`;
+  const alreadyLiked = localStorage.getItem(likedKey) === '1';
+  const action = alreadyLiked ? 'unlike' : 'like';
+
+  setLikedUI(!alreadyLiked);
+
+  fetch(`${PROXY_BASE}/api/like-calendar?type=like`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ slug: POST_SLUG, deviceId, action })
+  })
+  .then(r => r.json())
+  .then(d => {
+    localStorage.setItem(likedKey, alreadyLiked ? '0' : '1');
+    renderLikeCount(d.count);
+  })
+  .catch(()=>{
+    // Revert UI on failure
+    setLikedUI(alreadyLiked);
+  });
+}
+
+// ── Share button ─────────────────────────────────────────────────────────
+function sharePost(){
+  if(typeof gtag === 'function'){
+    gtag('event', 'article_share', {article: POST_SLUG, method: 'click'});
+  }
+  const shareData = {
+    title: document.title,
+    text: currentLang === 'zh' ? zh.sub : en.sub,
+    url: 'https://dcacafe.com/blog/cowen-dynamic-dca.html'
+  };
+  if(navigator.share){
+    navigator.share(shareData).then(()=>{
+      if(typeof gtag === 'function'){
+        gtag('event', 'article_share', {article: POST_SLUG, method: 'complete'});
+      }
+    }).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(shareData.url).then(showToast).catch(()=>{});
+  }
+}
+
+function showToast(){
+  let t=document.getElementById('shareToast');
+  if(!t){
+    t=document.createElement('div');
+    t.id='shareToast';
+    document.body.appendChild(t);
+  }
+  t.textContent = currentLang === 'zh' ? zh.copied : en.copied;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+</script>
+<script src="/chrome.js?v=84"></script>
+</body>
+</html>
