@@ -118,6 +118,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
 .inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
 .zh-content{display:none;}
@@ -434,10 +435,10 @@ for post in posts:
       <img src="{hero_src}" alt="{L_title}" loading="eager">
     </div>
     <div class="en-content article-body">
-{body_en}
+{body_en if lang == 'en' else ''}
     </div>
     <div class="zh-content article-body">
-{body_zh}
+{body_zh if lang == 'zh' else ''}
     </div>
     {ticker_row_html}
     <div class="article-footer">

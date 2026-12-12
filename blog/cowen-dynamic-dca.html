@@ -122,6 +122,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
 .inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
 .zh-content{display:none;}
@@ -334,54 +335,6 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 
     </div>
     <div class="zh-content article-body">
-<p id="zh-0" class="listen-block">2026 年 12 月初，比特幣與加密貨幣市場遭遇劇烈拋售。12 月 1 日比特幣還在 6.1 萬美元附近，12 月 5 日一度跌到約 4.1 萬美元，創下兩年來的低點，市場恐慌情緒迅速升溫。當許多投資人還在觀望，甚至急著賣出手中部位時，百萬 YouTuber Benjamin Cowen 卻依照一套執行多年的策略，逐步加大買進。</p>
-<p id="zh-1" class="listen-block">這並不是臨時起意的抄底，而是他早在 2019 年就開始建立的動態 DCA（Dynamic DCA）策略。市場風險下降，就增加投入；風險升高，就放慢腳步，甚至分批賣出。他不需要猜測市場底部，而是讓預先設定好的規則決定下一步。究竟這套方法如何運作？</p>
-<h2 id="zh-2" class="listen-block">風險越低，投入越多</h2>
-<p id="zh-3" class="listen-block">傳統 DCA（定期定額）的概念很簡單：不論市場上漲或下跌，都按照固定時間投入固定金額。例如每週買進 100 美元的比特幣，長期持續累積部位。</p>
-<p id="zh-4" class="listen-block">Benjamin Cowen 的動態 DCA 則多了一個變數：市場風險。他的基本邏輯是，風險越高，投入金額越少；風險越低，則增加買入力道。</p>
-<p id="zh-5" class="listen-block">假設每週的基準投入金額為 X，也就是 100 美元，便可以依照風險區間調整投入倍數：<br>風險 0.4～0.5：投入 1X<br>風險 0.3～0.4：投入 2X<br>風險 0.2～0.3：投入 3X<br>風險繼續下降：依照預先設定的規則提高投入倍數</p>
-<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-risk-multiplier.jpg" alt="比特幣價格與風險指標走勢圖，風險 0.5 以下標示 x、2x、3x、4x、5x 的投入倍數" loading="lazy"></div>
-<p id="zh-6" class="listen-block">這套方法並不是等到市場大跌才開始買進，而是在不同風險區間持續調整資金配置。當比特幣處於相對高風險的位置時，不急著投入大量資金；當市場出現回檔，風險指標隨之下降，就逐步增加投入。</p>
-<p id="zh-7" class="listen-block">如此一來，即使市場沒有跌到預期中的最低點，手上仍然持有一定部位，不至於完全錯過後續上漲，同時也保留資金等待更好的買進機會。這套風險分層的基本做法，在〈<a href="btc-dynamic-dca-benjamin-cowen.html">動態定投：Benjamin Cowen 如何操作比特幣</a>〉介紹過。</p>
-<h2 id="zh-8" class="listen-block">為什麼需要「灰色地帶」？</h2>
-<p id="zh-9" class="listen-block">除了買進金額的調整，Cowen 也提到另一個重要設計：灰色地帶（Gray Zone）。</p>
-<p id="zh-10" class="listen-block">如果策略只有單一買進和賣出門檻，很容易在市場震盪時反覆交易。例如風險指標某天從 0.4 上升到 0.6，隔天又回落，投資人可能因此不斷買進、賣出，增加交易成本，也容易受到短期波動影響。</p>
-<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-risk-gauge.jpg" alt="桌上一個標示 RISK 的指針儀表，藍色、灰色、紅色三段，指針停在中間灰色區" loading="lazy"></div>
-<p id="zh-11" class="listen-block">因此，他將風險區間分成三個部分：<br>低於 0.4：進入買進區域，依照風險程度增加投入。<br>0.4～0.6：灰色地帶，不額外加碼，也不賣出。<br>高於 0.6：開始分批賣出。</p>
-<p id="zh-12" class="listen-block">這個設計的重點，是不必對每一次市場變動做出反應。當風險指標處於中間區域時，就讓市場自行波動，只有進入預先設定的區間，才執行相對應的動作。</p>
-<div class="pullquote"><p>策略不只是決定什麼時候買賣，<em>也必須知道什麼時候應該什麼都不做。</em></p></div>
-<h2 id="zh-13" class="listen-block">賣掉 87% 的比特幣：不必賣在最高點</h2>
-<p id="zh-14" class="listen-block">這套策略最值得注意的部分，是 Cowen 過去實際執行的經驗。</p>
-<p id="zh-15" class="listen-block">2020 年 9 月他公開這套方法時，比特幣的風險指標大約落在 0.4～0.5。沒想到接下來市場展開強勁上漲，風險指標一路攀升，最高進入 0.9 至 1 的高風險區域。</p>
-<p id="zh-16" class="listen-block">到了 2021 年市場高點附近，Cowen 曾多次公開表示，自己已經賣出約 87% 的比特幣部位，當時價格大約在 58,000 美元。但賣出之後，比特幣並沒有立刻下跌，而是繼續上漲到 61,000 美元，甚至 64,000 美元。</p>
-<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-buy-sell-zones.jpg" alt="比特幣風險指標走勢圖，0.4 以下為綠色買進區，0.6 以上為紅色賣出區，中間是灰色地帶" loading="lazy"></div>
-<p id="zh-17" class="listen-block">這樣的結果很容易讓人懷疑自己是不是賣得太早。尤其當市場上仍有許多人看好 100,000 美元，甚至喊出 300,000 美元的目標價時，提前賣出看起來似乎不是最好的決定。</p>
-<p id="zh-18" class="listen-block">不過，Cowen 強調，投資策略的目的並不是每次都賣在最高點。回頭看，他在 2019、2020 年的低風險區域逐步累積比特幣時，也不知道未來是否一定會出現另一波大牛市。他只是希望自己持有足夠的部位，萬一市場大幅上漲，就能參與其中。當市場風險逐漸升高，他也依照原先設定的規則分批賣出。</p>
-<p id="zh-19" class="listen-block">這段經歷反映出一個重要觀念：策略執行的好壞，不應該只用事後的最高價或最低價衡量。即使賣出後市場還繼續上漲，只要原本的規則已經觸發，依照計畫執行仍然有其意義。</p>
-<h2 id="zh-20" class="listen-block">每一輪比特幣週期都不相同</h2>
-<p id="zh-21" class="listen-block">談到 2025 年 10 月見頂的這一輪週期，Cowen 認為，它的走勢其實更接近 2019 年，而不是 2020～2021 年那種全面性的強勁上漲。他也曾在 2025 年底表示，這一輪出現全面性狂歡式上漲（Euphoric Rally）的時間窗口，基本上已經過去。</p>
-<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-cycles.jpg" alt="一枚比特幣旁邊，發光的波浪線高低起伏，象徵每一輪週期都不同" loading="lazy"></div>
-<p id="zh-22" class="listen-block">他另外觀察到貨幣政策與比特幣週期之間的相似之處。2019 年，美國聯準會（Fed）結束量化緊縮（QT）前後，比特幣在相對高檔出現週期性轉折；2025 年也出現類似的現象：比特幣在 10 月見頂，距離 Fed 在 12 月結束 QT 只差約兩個月。</p>
-<p id="zh-23" class="listen-block">這不代表每次 QT 結束都必然造成比特幣見頂，但這些歷史上的相似性，仍是觀察市場風險時值得參考的資訊。</p>
-<h2 id="zh-24" class="listen-block">為什麼不要執著於買在最低點？</h2>
-<p id="zh-25" class="listen-block">市場下跌時，最常聽到的問題就是：「這裡是不是底部？」Cowen 對這個問題相當謹慎。他認為，市場上有不少人信心滿滿地宣布底部已經出現，但事後往往證明判斷並不正確。</p>
-<p id="zh-26" class="listen-block">回顧比特幣歷史，更能看出預測底部有多困難。以 2018 年熊市為例，比特幣從約 6,000 美元開始下跌，過程中出現過多次反彈，幅度分別約為 9%、15%、27% 和 13%。每一次反彈，都可能讓投資人以為市場已經觸底，但最終價格仍然下跌到約 3,100 美元。</p>
-<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-falling-knife.jpg" alt="一枚比特幣和一把菜刀一起落下，背景是下跌的紅色 K 線" loading="lazy"></div>
-<p id="zh-27" class="listen-block">反觀 2020 年 3 月的疫情崩盤，走勢就完全不同。比特幣幾乎直線下跌，風險指標也快速降至接近 0.1 的位置。兩次下跌型態截然不同，事前根本無法確定下一次市場會是哪一種走勢。</p>
-<p id="zh-28" class="listen-block">更值得注意的是，隨著時間推移，比特幣的公允價值模型也可能逐漸上移。因此，從風險指標的角度來看，2020 年 3 月在約 3,800 美元買進的風險位置，甚至可能比 2018 年底在約 3,100 美元買進更有吸引力。</p>
-<p id="zh-29" class="listen-block">2022 年熊市又提供了另一個例子。當時比特幣並沒有跌到 0.1 的極低風險區域。如果投資人堅持一定要等到風險指標降至 0.1 才願意買進，就可能錯過整個相對低檔的累積區間。因此，與其等待一個不確定是否會出現的數字，不如依照風險變化，逐步調整投入金額。</p>
-<h2 id="zh-30" class="listen-block">低風險時增加投入，其餘時間回歸生活</h2>
-<p id="zh-31" class="listen-block">談到 2026 年 12 月初這波下跌，Cowen 也說明了他眼中的市場狀態。按照他使用的風險指標，比特幣大約落在 0.3 附近，已經屬於相對低風險區域。對採用動態 DCA 的投資人來說，這代表可以開始增加投入。如果風險繼續下降，就依照原先設定提高投入倍數；如果市場反彈，風險重新回升至灰色地帶，則停止額外加碼。</p>
-<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-risk-history.jpg" alt="比特幣價格與風險指標的歷史走勢圖，風險指標最新值約 0.309" loading="lazy"></div>
-<p id="zh-32" class="listen-block">他的原則很簡單：當風險低於預設門檻，就執行買進；不符合條件時，就不需要額外操作。他甚至提到，自己寧可把時間拿去下棋、打球，或陪孩子運動，也不想整天盯著市場螢幕，反覆思考價格是不是還會下跌、自己是不是錯過了最好的買進機會。</p>
-<p id="zh-33" class="listen-block">這也是整套策略最值得思考的地方。投資人往往花費大量時間追蹤新聞、分析價格、尋找市場底部，但每天盯著市場，不代表就能做出更好的決策。當策略已經設定好買進、賣出與不操作的條件，就能減少許多不必要的情緒干擾。</p>
-<p id="zh-34" class="listen-block">當然，任何風險資產都不可能因為價格下跌，就變成沒有風險的投資。比特幣即使已經大幅回檔，仍然可能繼續下跌。風險指標只是協助判斷市場狀態的工具，而不是預測未來的答案。真正重要的，不是找到一個神奇數字，讓自己每次都買在最低點、賣在最高點，而是建立一套能夠重複執行的規則。</p>
-<h2 id="zh-35" class="listen-block">有策略、照著做、堅持下去</h2>
-<p id="zh-36" class="listen-block">回頭看 Cowen 這些年的分享，他反覆強調的不是哪個門檻數字，而是三件事：要有自己的策略、照著策略執行、在市場最吵的時候堅持下去。他說過，有計畫總比沒有計畫好；策略定好了照著做，晚上才睡得著。</p>
-<div class="inline-img"><img src="/blog/img/blog-cowen-dynamic-dca-chess.jpg" alt="陽光下的客廳桌上擺著下到一半的西洋棋、小孩的木頭玩具車，手機蓋在一旁" loading="lazy"></div>
-<p id="zh-37" class="listen-block">至於策略本身，每個人都不一樣。他的賣出門檻、加碼倍數，是配合自己的資金、收入和能承受的風險設計的，可以參考，不需要照抄。對還在上班、每月固定領薪水的人來說，策略也許簡單得多：定期定額照常投入，市場明顯回檔時多投入一點，其他時候什麼都不用做。</p>
-<p id="zh-38" class="listen-block">規則越簡單，越容易堅持；能堅持下去，時間才會站在你這邊。省下來的盯盤時間，就像〈<a href="invest-less-live-more.html">別讓投資佔據生活</a>〉說的，留給更重要的人。</p>
-<p class="source-note">Benjamin Cowen 的策略、發言與風險指標圖表出自其 YouTube 頻道 Into The Cryptoverse 的公開內容；2026 年 12 月比特幣價格參考 Bloomberg、CryptoTimes 等財經媒體報導。本文僅供教育用途，不構成投資建議。</p>
 
     </div>
     <div class="ticker-row-wrap"><div class="ticker-row-label">DCA Score <span class="tooltip-wrap" onclick="toggleTooltip(this,event);event.stopPropagation();"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;">?</span><span class="tooltip-bubble score-info-bubble" style="width:220px;text-transform:none;letter-spacing:normal;font-weight:400;"></span></span></div><div class="ticker-row"><a href="https://dcacafe.com/?ticker=BTC-USD" class="dca-chip" data-ticker="BTC-USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'BTC-USD'});}">BTC <span class="dca-chip-score">--</span></a></div></div>

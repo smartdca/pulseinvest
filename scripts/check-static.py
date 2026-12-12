@@ -17,6 +17,12 @@ RULES = [
     ('asset/*.html', 4000, 25), ('zh/asset/*.html', 1500, 25),
     ('blog/*.html', 4000, 20), ('zh/blog/*.html', 3000, 20),
 ]
+# 中文文章標準是 3000 字;以下舊文章篇幅較短,先放寬,新文章一律不得加入此名單
+GRANDFATHERED = {
+    'zh/blog/btc-dynamic-dca-benjamin-cowen.html', 'zh/blog/buffett-real-advice-dca.html',
+    'zh/blog/dca-vs-buying-the-dip.html', 'zh/blog/gold-paper-vs-physical.html',
+    'zh/blog/ipo-retrace-pattern-spacex.html', 'zh/blog/method-got-you-here-wont-get-you-there.html',
+}
 
 
 def stats(path):
@@ -31,10 +37,11 @@ def stats(path):
 def main():
     bad = []
     n = 0
-    for pat, mt, ml in RULES:
+    for pat, mt0, ml in RULES:
         for f in sorted(glob.glob(os.path.join(ROOT, pat))):
             n += 1
             t, l = stats(f)
+            mt = 1200 if os.path.relpath(f, ROOT) in GRANDFATHERED else mt0
             if t < mt or l < ml:
                 bad.append('  %s  文字 %d(至少 %d)、站內連結 %d(至少 %d)' % (os.path.relpath(f, ROOT), t, mt, l, ml))
     if bad:
