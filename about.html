@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<!-- 團隊流量排除:網址加 ?team=on 之後,這支瀏覽器的造訪不再送進 GA4;?team=off 還原 -->
+<script>
+(function(){
+  try{
+    var t = new URLSearchParams(location.search).get('team');
+    if(t === 'on') localStorage.setItem('dca_team', '1');
+    if(t === 'off') localStorage.removeItem('dca_team');
+    if(localStorage.getItem('dca_team') === '1') window['ga-disable-G-Z1JDQB1HTQ'] = true;
+  }catch(e){}
+})();
+</script>
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1JDQB1HTQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z1JDQB1HTQ');
+</script>
+<title>About DCAcafé</title>
+<!-- 移除 noindex。隱私政策是正常頁面,Google 早就不把它視為薄內容,
+     反而是信任訊號的一部分。同時補上 canonical / og / twitter,讓分享預覽正常。 -->
+<link rel="canonical" href="https://dcacafe.com/about.html">
+<!-- ▼▼ 中英雙網址:中文版由 scripts/build-i18n.py 自動產生,不要手改 /zh 底下的檔 ▼▼ -->
+<link rel="alternate" hreflang="en" href="https://dcacafe.com/about.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://dcacafe.com/zh/about.html">
+<link rel="alternate" hreflang="x-default" href="https://dcacafe.com/about.html">
+<meta name="description" content="Who is behind DCAcafé, what the DCA Score is, how it is built, and where its data comes from.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DCAcafé">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://dcacafe.com/about.html">
+<meta property="og:title" content="About DCAcafé">
+<meta property="og:description" content="Who is behind DCAcafé, what the DCA Score is, how it is built, and where its data comes from.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About DCAcafé">
+<meta name="twitter:description" content="Who is behind DCAcafé, what the DCA Score is, how it is built, and where its data comes from.">
+<!--ZH-HEAD  中文版 head 文案。這段在英文版是註解,不會輸出;
+     scripts/build-i18n.py 會把它換進 /zh 版的 head。改中文文案只改這裡。
+<title>關於我們 - DCAcafé</title>
+<meta name="description" content="認識 DCAcafé：誰在經營、DCA Score 是什麼、怎麼做出來，以及資料來源。">
+<meta property="og:title" content="關於我們 - DCAcafé">
+<meta property="og:description" content="認識 DCAcafé：誰在經營、DCA Score 是什麼、怎麼做出來，以及資料來源。">
+<meta name="twitter:title" content="關於我們 - DCAcafé">
+<meta name="twitter:description" content="認識 DCAcafé：誰在經營、DCA Score 是什麼、怎麼做出來，以及資料來源。">
+ZH-HEAD-->
+<!-- ▼▼ 語言鎖:本頁語言由「網址」決定,不再讀 localStorage。
+     chrome.js 讀到 DCA_LANG_LOCKED 後,會把語言鈕改成真的連結(<a href>)。 ▼▼ -->
+<script>window.DCA_LANG='en';window.DCA_LANG_LOCKED=true;</script>
+<style>
+:root {
+  --bg:#f7f5f0;--bg2:#eeeae2;--surface:#fff;--border:#e0dbd0;
+  --ink:#1a1814;--ink2:#6b6560;--ink3:#aba69e;
+  --accent:#c8813a;
+  /* 改用站上共用的系統字型。原本載入 DM Sans / DM Serif / DM Mono,
+     跟其他頁面完全不一樣,版權那行還是等寬字,讀起來也吃力。 */
+  --font-sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','PingFang TC','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:680px;margin:0 auto;padding:40px 20px 80px;}
+h1{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:8px;}
+.updated{font-size:13px;color:var(--ink3);margin-bottom:36px;}
+h2{font-size:19px;font-weight:700;letter-spacing:-.2px;margin:34px 0 10px;}
+p{color:var(--ink2);line-height:1.8;margin-bottom:12px;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+@media(min-width:960px){
+  .wrap{max-width:760px;padding:64px 20px 100px;}
+  h1{font-size:42px;letter-spacing:-1.2px;}
+  h2{font-size:21px;margin:44px 0 12px;}
+  p{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- 共用頁首:原本自己刻的 Logo + 語言鈕已移除,改由 chrome.js 注入,
+     與資產頁 / insights 同一份(含漢堡選單)。 -->
+<div id="siteHeader"></div>
+
+<div class="wrap" id="content"><!-- STATIC-PRIVACY --><h1>About DCAcafé</h1><div class="updated"></div><p>DCAcafé is a free tool for people who invest on a regular schedule. It turns an asset's real-time state into a single 0–100 number, the DCA Score, and uses that number to show how much of your regular DCA amount to put in this time: the normal amount, or more. Never less. <a href="/brand.html#what-is-dca-score" data-href="/brand.html#what-is-dca-score">Read the full explanation →</a></p><h2>Who is behind it</h2><p>DCAcafé was founded and is run by a Serial Entrepreneur who is a long-time dollar-cost averaging investor.</p><h2>Why we built it</h2><p>The hard part of dollar-cost averaging is not choosing a strategy. It is the moment the order goes in: is it too expensive, should I wait a little longer? We built the DCA Score to give a last, consistent look right before you invest, so it is easier to stick to the plan.</p><h2>What you can do here</h2><p><strong>Score lookup.</strong> Enter a stock, ETF or crypto ticker and see its DCA Score in seconds.</p><p><strong>Backtest.</strong> <a href="/backtest.html" data-href="/backtest.html">Compare approaches</a> using years of real market history.</p><p><strong>Watchlist.</strong> Track the assets you care about, ranked by opportunity.</p><p><strong>Weekly picks.</strong> See where the strongest signals are each week. We show the state of the score only, never a buy recommendation.</p><p><strong>Insights.</strong> Weekly articles on strategy and markets, in our <a href="/insights.html" data-href="/insights.html">Insights section</a>.</p><p><strong>Portfolio Checkup.</strong> A review of your portfolio from the point of view of several well-known investors.</p><p><strong>Real money record.</strong> We run a real-money DCA account with one order per asset on every trading day, and publish the record on the <a href="/real-money.html" data-href="/real-money.html">Real Money page</a>.</p><h2>How the DCA Score works</h2><p>The DCA Score is built on a few core technical indicators: long-term trend position, the historical percentile of RSI, the drawdown relative to the historical maximum, and the VIX fear index. For some assets we also include valuation data. Every asset uses the same method, with no special settings for individual assets. Market data comes from Yahoo Finance and Financial Modeling Prep and is updated every trading day after the US market closes. For the full explanation, see <a href="/brand.html#what-is-dca-score" data-href="/brand.html#what-is-dca-score">What is the DCA Score</a>.</p><h2>What it is not</h2><p>The DCA Score is a reference for regular investing. It is not a buy or sell instruction, a price forecast, or a promise of returns. When the score is low, keep to your original plan; the multiplier is never below 1.0. Nothing on this site is investment advice, and all investment decisions and risks are yours.</p><h2>Contact us</h2><p>Questions, corrections or partnership ideas: <a href="mailto:help@dcacafe.com">help@dcacafe.com</a>. You can also find us on <a href="https://www.youtube.com/@DCA_cafe" target="_blank" rel="noopener">YouTube</a>, <a href="https://x.com/DCA_cafe" target="_blank" rel="noopener">X</a> and <a href="https://www.instagram.com/dcascore/" target="_blank" rel="noopener">Instagram</a>.</p><!-- /STATIC-PRIVACY --></div>
+
+<!-- 共用頁尾:改由 chrome.js 注入,全站同一份 -->
+<div id="siteFooter"><!-- STATIC-FOOTER --><footer class="site-footer"><div class="site-footer-inner"><div class="footer-note">The DCA Score, built from market data, helps you decide how much to put in and when. It is a tool for thinking, not a buy or sell instruction.</div><div class="footer-cols"><details class="fgroup"><summary>Get started</summary><ul class="flist"><li><a href="/index.html" data-href="/index.html">Strategy DCA</a></li><li><a href="/trending.html" data-href="/trending.html">Trending</a></li><li><a href="/live.html" data-href="/live.html">ST. STATION <span class="f-live">LIVE</span></a></li><li><details class="fsub"><summary>Asset pages</summary><ul><li><a href="/asset/aapl.html" data-href="/asset/aapl.html">AAPL</a></li><li><a href="/asset/adbe.html" data-href="/asset/adbe.html">ADBE</a></li><li><a href="/asset/amd.html" data-href="/asset/amd.html">AMD</a></li><li><a href="/asset/be.html" data-href="/asset/be.html">BE</a></li><li><a href="/asset/btc.html" data-href="/asset/btc.html">BTC</a></li><li><a href="/asset/coin.html" data-href="/asset/coin.html">COIN</a></li><li><a href="/asset/cost.html" data-href="/asset/cost.html">COST</a></li><li><a href="/asset/dis.html" data-href="/asset/dis.html">DIS</a></li><li><a href="/asset/gld.html" data-href="/asset/gld.html">GLD</a></li><li><a href="/asset/goog.html" data-href="/asset/goog.html">GOOG</a></li><li><a href="/asset/intc.html" data-href="/asset/intc.html">INTC</a></li><li><a href="/asset/intu.html" data-href="/asset/intu.html">INTU</a></li><li><a href="/asset/meta.html" data-href="/asset/meta.html">META</a></li><li><a href="/asset/msft.html" data-href="/asset/msft.html">MSFT</a></li><li><a href="/asset/mu.html" data-href="/asset/mu.html">MU</a></li><li><a href="/asset/nbis.html" data-href="/asset/nbis.html">NBIS</a></li><li><a href="/asset/nflx.html" data-href="/asset/nflx.html">NFLX</a></li><li><a href="/asset/nke.html" data-href="/asset/nke.html">NKE</a></li><li><a href="/asset/nvda.html" data-href="/asset/nvda.html">NVDA</a></li><li><a href="/asset/sndk.html" data-href="/asset/sndk.html">SNDK</a></li><li><a href="/asset/tsla.html" data-href="/asset/tsla.html">TSLA</a></li><li><a href="/asset/uber.html" data-href="/asset/uber.html">UBER</a></li><li><a href="/asset/xle.html" data-href="/asset/xle.html">XLE</a></li></ul></details></li></ul></details><details class="fgroup"><summary>Go deeper</summary><ul class="flist"><li><a href="/backtest.html" data-href="/backtest.html">Backtest</a></li><li><a href="/learn.html" data-href="/learn.html">Learning Space</a></li><li><a href="/insights.html" data-href="/insights.html">Insights</a></li><li><a href="/real-money.html" data-href="/real-money.html">Real Money</a></li></ul></details><details class="fgroup"><summary>Mobile members</summary><ul class="flist"><li><a href="/guide.html" data-href="/guide.html#p1">Add to Home Screen</a></li><li><a href="/guide.html" data-href="/guide.html#p2">Watchlist</a></li><li><a href="/guide.html" data-href="/guide.html#p3">Strategy management</a></li></ul></details><details class="fgroup"><summary>About DCAcafé</summary><ul class="flist"><li><a href="/about.html" data-href="/about.html">About us</a></li><li><a href="/privacy.html" data-href="/privacy.html">Privacy Policy</a></li><li><a href="/brand.html" data-href="/brand.html">Brand Value</a></li><li><a href="mailto:help@dcacafe.com">Contact us</a></li></ul></details></div><div class="footer-copy">© 2026 DCAcafé. All rights reserved.</div><div class="footer-disclaimer">DCAcafé is an informational tool only and does not constitute financial or investment advice. All investment decisions are made solely at your own risk. Past performance is not indicative of future results. Market data provided by Yahoo Finance. All data provided on DCAcafé is provided for informational purposes only, and is not intended for trading or investing purposes. Figures shown across the site are calculated from different data windows and sampling methods, so the same measure may differ slightly from one page to another.</div></div></footer><!-- /STATIC-FOOTER --></div>
+
+<script>
+const T = {
+  "en": {
+    "title": "About DCAcafé",
+    "updated": "",
+    "copy": "© DCAcafé. All rights reserved.",
+    "sections": [
+      {
+        "p": "DCAcafé is a free tool for people who invest on a regular schedule. It turns an asset's real-time state into a single 0–100 number, the DCA Score, and uses that number to show how much of your regular DCA amount to put in this time: the normal amount, or more. Never less. <a href=\"/brand.html#what-is-dca-score\" data-href=\"/brand.html#what-is-dca-score\">Read the full explanation →</a>"
+      },
+      {
+        "h": "Who is behind it"
+      },
+      {
+        "p": "DCAcafé was founded and is run by a Serial Entrepreneur who is a long-time dollar-cost averaging investor."
+      },
+      {
+        "h": "Why we built it"
+      },
+      {
+        "p": "The hard part of dollar-cost averaging is not choosing a strategy. It is the moment the order goes in: is it too expensive, should I wait a little longer? We built the DCA Score to give a last, consistent look right before you invest, so it is easier to stick to the plan."
+      },
+      {
+        "h": "What you can do here"
+      },
+      {
+        "p": "<strong>Score lookup.</strong> Enter a stock, ETF or crypto ticker and see its DCA Score in seconds."
+      },
+      {
+        "p": "<strong>Backtest.</strong> <a href=\"/backtest.html\" data-href=\"/backtest.html\">Compare approaches</a> using years of real market history."
+      },
+      {
+        "p": "<strong>Watchlist.</strong> Track the assets you care about, ranked by opportunity."
+      },
+      {
+        "p": "<strong>Weekly picks.</strong> See where the strongest signals are each week. We show the state of the score only, never a buy recommendation."
+      },
+      {
+        "p": "<strong>Insights.</strong> Weekly articles on strategy and markets, in our <a href=\"/insights.html\" data-href=\"/insights.html\">Insights section</a>."
+      },
+      {
+        "p": "<strong>Portfolio Checkup.</strong> A review of your portfolio from the point of view of several well-known investors."
+      },
+      {
+        "p": "<strong>Real money record.</strong> We run a real-money DCA account with one order per asset on every trading day, and publish the record on the <a href=\"/real-money.html\" data-href=\"/real-money.html\">Real Money page</a>."
+      },
+      {
+        "h": "How the DCA Score works"
+      },
+      {
+        "p": "The DCA Score is built on a few core technical indicators: long-term trend position, the historical percentile of RSI, the drawdown relative to the historical maximum, and the VIX fear index. For some assets we also include valuation data. Every asset uses the same method, with no special settings for individual assets. Market data comes from Yahoo Finance and Financial Modeling Prep and is updated every trading day after the US market closes. For the full explanation, see <a href=\"/brand.html#what-is-dca-score\" data-href=\"/brand.html#what-is-dca-score\">What is the DCA Score</a>."
+      },
+      {
+        "h": "What it is not"
+      },
+      {
+        "p": "The DCA Score is a reference for regular investing. It is not a buy or sell instruction, a price forecast, or a promise of returns. When the score is low, keep to your original plan; the multiplier is never below 1.0. Nothing on this site is investment advice, and all investment decisions and risks are yours."
+      },
+      {
+        "h": "Contact us"
+      },
+      {
+        "p": "Questions, corrections or partnership ideas: <a href=\"mailto:help@dcacafe.com\">help@dcacafe.com</a>. You can also find us on <a href=\"https://www.youtube.com/@DCA_cafe\" target=\"_blank\" rel=\"noopener\">YouTube</a>, <a href=\"https://x.com/DCA_cafe\" target=\"_blank\" rel=\"noopener\">X</a> and <a href=\"https://www.instagram.com/dcascore/\" target=\"_blank\" rel=\"noopener\">Instagram</a>."
+      }
+    ]
+  },
+  "zh": {
+    "title": "關於我們",
+    "updated": "",
+    "copy": "© DCAcafé 版權所有",
+    "sections": [
+      {
+        "p": "DCAcafé 是一個免費的定期定額輔助工具，給固定時間投資的人使用。它把一項資產的即時狀態轉成一個 0–100 的數字，也就是 DCA Score，再用這個數字顯示這一期投入多少：基準金額，或更多，不會更少。<a href=\"/brand.html#what-is-dca-score\" data-href=\"/brand.html#what-is-dca-score\">看完整說明 →</a>"
+      },
+      {
+        "h": "誰在經營"
+      },
+      {
+        "p": "DCAcafé 由一位長期定期定額的 Serial Entrepreneur 創立並營運。"
+      },
+      {
+        "h": "為什麼做"
+      },
+      {
+        "p": "定期定額最難的不是選策略，而是下單那一刻的猶豫：是不是太貴了？要不要再等等？我們做出 DCA Score，是想在下單前提供一次固定的最後確認，讓人更容易照計畫執行。"
+      },
+      {
+        "h": "這裡可以做什麼"
+      },
+      {
+        "p": "<strong>查詢分數。</strong>輸入股票、ETF 或加密貨幣代號，幾秒內看到 DCA Score。"
+      },
+      {
+        "p": "<strong>歷史回測。</strong>用過去多年的真實市場資料，<a href=\"/backtest.html\" data-href=\"/backtest.html\">比較不同做法</a>的結果。"
+      },
+      {
+        "p": "<strong>自選清單。</strong>追蹤你關心的資產，依機會大小排序。"
+      },
+      {
+        "p": "<strong>每週精選。</strong>每週整理訊號最強的資產。我們只呈現分數狀態，不做買賣推薦。"
+      },
+      {
+        "p": "<strong>文章。</strong>每週的策略與市場文章，收在 <a href=\"/insights.html\" data-href=\"/insights.html\">Insights</a>。"
+      },
+      {
+        "p": "<strong>投資組合健檢。</strong>從幾位知名投資人的角度，檢視你的投資組合。"
+      },
+      {
+        "p": "<strong>真實資金紀錄。</strong>我們用真實資金做定期定額，每個交易日每檔資產一筆，並把紀錄公開在<a href=\"/real-money.html\" data-href=\"/real-money.html\">真實資金頁</a>。"
+      },
+      {
+        "h": "DCA Score 怎麼運作"
+      },
+      {
+        "p": "DCA Score 以幾項基礎技術面指標為底：長期趨勢位置、RSI 歷史百分位、相對歷史最大回撤的跌幅，以及 VIX 恐慌指數；部分資產另外納入估值面數據。所有資產用同一套方法，不為個別資產另設參數。市場資料來自 Yahoo Finance 與 Financial Modeling Prep，每個交易日美股收盤後更新。完整說明請看<a href=\"/brand.html#what-is-dca-score\" data-href=\"/brand.html#what-is-dca-score\">DCA Score 是什麼</a>。"
+      },
+      {
+        "h": "它不是什麼"
+      },
+      {
+        "p": "DCA Score 是定期定額的輔助參考，不是買賣指令、價格預測或獲利保證。分數低時維持原計畫，倍數不會低於 1.0。本站內容不構成投資建議，所有投資決定與風險由使用者自行承擔。"
+      },
+      {
+        "h": "聯絡我們"
+      },
+      {
+        "p": "有問題、更正或合作想法，請來信 <a href=\"mailto:help@dcacafe.com\">help@dcacafe.com</a>。也可以在 <a href=\"https://www.youtube.com/@DCA_cafe\" target=\"_blank\" rel=\"noopener\">YouTube</a>、<a href=\"https://x.com/DCA_cafe\" target=\"_blank\" rel=\"noopener\">X</a>、<a href=\"https://www.instagram.com/dcascore/\" target=\"_blank\" rel=\"noopener\">Instagram</a> 找到我們。"
+      }
+    ]
+  }
+};
+
+/* 語言切換:頁首/頁尾的語言鈕由 chrome.js 提供,它會呼叫這支全域 setLang。
+   原本會直接抓 btnEn / btnZh 兩顆按鈕,那兩顆已隨舊頁首移除,
+   全部改成先確認元素存在再操作。
+   本頁已鎖語言(見 head 的 DCA_LANG),語言鈕改成換網址,
+   這支 setLang 不再寫 localStorage。 */
+function setLang(l) {
+  /* 鎖定頁不再寫 localStorage,語言以網址為準 */
+  var bEn = document.getElementById('btnEn'), bZh = document.getElementById('btnZh');
+  if (bEn) bEn.classList.toggle('active', l === 'en');
+  if (bZh) bZh.classList.toggle('active', l === 'zh');
+  const t = T[l];
+  let html = '<h1>' + t.title + '</h1><div class="updated">' + t.updated + '</div>';
+  t.sections.forEach(s => {
+    if (s.h) html += '<h2>' + s.h + '</h2>';
+    if (s.p) html += '<p>' + s.p + '</p>';
+  });
+  document.getElementById('content').innerHTML = html;
+  fixLinks();
+  const fc = document.getElementById('footer-copy');
+  if (fc) fc.textContent = t.copy;
+  document.documentElement.lang = (l === 'zh') ? 'zh-Hant' : 'en';
+}
+
+/* 內部連結的語言:chrome.js 載入後才有 window.dcaHref;先用鎖定語言補 /zh,載入後再校正一次 */
+function fixLinks() {
+  document.querySelectorAll('#content a[data-href]').forEach(function (a) {
+    var p = a.getAttribute('data-href');
+    try { a.setAttribute('href', typeof window.dcaHref === 'function' ? window.dcaHref(p) : p); } catch (e) {}
+  });
+}
+window.addEventListener('load', fixLinks);
+const lang = (window.DCA_LANG === 'zh') ? 'zh' : 'en';   // 由網址鎖定,不再讀 localStorage
+setLang(lang);
+</script>
+
+<script src="/chrome.js?v=86"></script>
+</body>
+</html>

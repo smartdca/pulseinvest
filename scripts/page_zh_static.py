@@ -287,7 +287,7 @@ def static_footer(lang):
                                li('/insights.html', 'fInsightsLink'), li('/real-money.html', 'fReal')])
            + group('fgMember', ['<li><a href="%s#p%d">%s</a></li>' % (href('/guide.html'), i + 1, t[k])  # lang-ok:href() 已帶 data-href
                                 for i, k in enumerate(('fInstall', 'fWatchlist', 'fStratMgmt'))])
-           + group('fgAbout', [li('/privacy.html', 'fPrivacy'), li('/brand.html', 'fValues'),
+           + group('fgAbout', [li('/about.html', 'fAbout'), li('/privacy.html', 'fPrivacy'), li('/brand.html', 'fValues'),
                                li('mailto:help@dcacafe.com', 'fContact')])
            + '</div><div class="footer-copy">%s</div><div class="footer-disclaimer">%s</div>'
              % (html.escape(t['footerCopy']), html.escape(t['footerDisclaimer']))

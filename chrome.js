@@ -82,6 +82,7 @@
     '/trending.html',
     '/insights.html',
     '/privacy.html',
+    '/about.html',
     '/learn.html',
     '/backtest.html',
     '/brand.html',
@@ -195,7 +196,7 @@
       fStrategy:'Strategy DCA', fBacktest:'Backtest', fTrending:'Trending', fLive:'ST. STATION <span class="f-live">LIVE</span>', fAssets:'Asset pages',
       fLearn:'Learning Space', fInsightsLink:'Insights', fReal:'Real Money',
       fWatchlist:'Watchlist', fInstall:'Add to Home Screen', fStratMgmt:'Strategy management',
-      fPrivacy:'Privacy Policy', fValues:'Brand Value', fContact:'Contact us',
+      fPrivacy:'Privacy Policy', fAbout:'About us', fValues:'Brand Value', fContact:'Contact us',
       fLangLabel:'Language & Region',
       footerNote:'The DCA Score, built from market data, helps you decide how much to put in and when. It is a tool for thinking, not a buy or sell instruction.',
       footerCopy: '\u00a9 2026 DCAcaf\u00e9. All rights reserved.',
@@ -211,7 +212,7 @@
       fStrategy:'\u7b56\u7565 DCA', fBacktest:'\u6b77\u53f2\u56de\u6e2c', fTrending:'\u4eba\u6c23\u71b1\u641c', fLive:'\u5e02\u5834\u6708\u53f0 <span class="f-live">LIVE</span>', fAssets:'\u8cc7\u7522\u9801\u9762',
       fLearn:'\u5b78\u7fd2\u7a7a\u9593', fInsightsLink:'\u6295\u8cc7\u898b\u89e3', fReal:'\u771f\u5be6\u8cc7\u91d1',
       fWatchlist:'\u81ea\u9078\u6e05\u55ae', fInstall:'\u4e00\u9375\u52a0\u5165', fStratMgmt:'\u7b56\u7565\u7ba1\u7406',
-      fPrivacy:'\u96b1\u79c1\u653f\u7b56', fValues:'\u54c1\u724c\u50f9\u503c', fContact:'\u806f\u7d61\u6211\u5011',
+      fPrivacy:'\u96b1\u79c1\u653f\u7b56', fAbout:'\u95dc\u65bc\u6211\u5011', fValues:'\u54c1\u724c\u50f9\u503c', fContact:'\u806f\u7d61\u6211\u5011',
       fLangLabel:'\u8a9e\u8a00\u8207\u5730\u5340',
       footerNote:'DCA Score \u662f\u7531\u5e02\u5834\u6578\u64da\u7d44\u6210\u7684\u5206\u6578\uff0c\u5e6b\u4f60\u770b\u61c2\u9069\u5408\u6295\u5165\u591a\u5c11\u3001\u4ec0\u9ebc\u6642\u5019\u6295\u5165\u3002\u5b83\u662f\u7528\u4f86\u601d\u8003\u7684\u5de5\u5177\uff0c\u4e0d\u662f\u8cb7\u8ce3\u6307\u4ee4\u3002',
       footerCopy: '\u00a9 2026 DCAcaf\u00e9 \u7248\u6b0a\u6240\u6709',
@@ -508,6 +509,7 @@
 
     /* ④ 關於 */
     + '<details class="fgroup"><summary id="t-fg-about"></summary><ul class="flist">'
+    +   li('/about.html', 't-f-about')
     +   li('/privacy.html', 't-f-privacy2')
     +   li('/brand.html', 't-f-values')
     +   li('mailto:help@dcacafe.com', 't-f-contact2')
@@ -546,7 +548,7 @@
       if (document.getElementById('dcaFooterCounterJs')) return;
       var sc = document.createElement('script');
       sc.id = 'dcaFooterCounterJs';
-      sc.src = '/js/footer-counter.js?v=85';
+      sc.src = '/js/footer-counter.js?v=86';
       document.head.appendChild(sc);
     };
     if ('IntersectionObserver' in window) {
@@ -574,6 +576,7 @@
     set('t-f-install', t.fInstall);
     set('t-f-watchlist', t.fWatchlist);
     set('t-f-strat', t.fStratMgmt);
+    set('t-f-about', t.fAbout);
     set('t-f-privacy2', t.fPrivacy);
     set('t-f-values', t.fValues);
     set('t-f-contact2', t.fContact);
@@ -620,7 +623,7 @@
     var loadInstall = function (cb) {
       if (window.__dcaInstallModal) { cb(); return; }
       var sc = document.createElement('script');
-      sc.src = '/js/install-modal.js?v=85';
+      sc.src = '/js/install-modal.js?v=86';
       sc.onload = cb;
       document.head.appendChild(sc);
     };

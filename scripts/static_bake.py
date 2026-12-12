@@ -27,7 +27,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import page_zh_static as pz  # noqa: E402
 
-ROOT_PAGES = ['index.html', 'trending.html', 'insights.html', 'privacy.html', 'learn.html',
+ROOT_PAGES = ['index.html', 'trending.html', 'insights.html', 'privacy.html', 'about.html', 'learn.html',
               'backtest.html', 'brand.html', 'live.html', 'real-money.html', 'guide.html']
 
 
@@ -140,7 +140,7 @@ def bake_page(path, rel, en_src=None):
     new = page
     if re.search(r'<div id="siteFooter">', new):
         new = pz.put_footer(new, lang)
-    if in_root and name == 'privacy.html':
+    if in_root and name in ('privacy.html', 'about.html'):
         src = en_src if en_src is not None else page
         new = put_block(new, r'<div class="wrap" id="content">', 'PRIVACY', privacy_html(src, lang))
     if in_root and name == 'insights.html':

@@ -9,6 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (檔案或萬用字元, 最少文字數, 最少站內連結數)
 RULES = [
     ('privacy.html', 3000, 20), ('zh/privacy.html', 1200, 20),
+    ('about.html', 2000, 20), ('zh/about.html', 800, 20),
     ('insights.html', 3000, 30), ('zh/insights.html', 1500, 30),
     ('index.html', 4000, 40), ('zh/index.html', 1800, 40),
     ('learn.html', 2000, 20), ('zh/learn.html', 1000, 20),

@@ -21,6 +21,7 @@ on:
       - 'trending.html'
       - 'insights.html'
       - 'privacy.html'
+      - 'about.html'
       - 'learn.html'
       - 'backtest.html'
       - 'brand.html'
@@ -87,7 +88,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           commit() {
-            git add asset zh app logo chrome.js sitemap.xml index.html trending.html insights.html privacy.html learn.html backtest.html brand.html live.html real-money.html guide.html
+            git add asset zh app logo chrome.js sitemap.xml index.html trending.html insights.html privacy.html about.html learn.html backtest.html brand.html live.html real-money.html guide.html
             if git diff --staged --quiet; then echo "沒有變化,不需要 commit"; return 1; fi
             git commit -q -m "build: 自動產生資產頁與中文版頁面"
           }
