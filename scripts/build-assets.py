@@ -228,11 +228,23 @@ def add_app_icon(slug, ticker, query, tpl):
     if not m:
         die('%s \u627e\u4e0d\u5230 viewport' % slug)
     tpl = tpl[:m.end()] + head + tpl[m.end():]
-    js = ('<script src="/js/app-badge.js?v=84" data-name="%s" data-query="%s"></script>\n'
+    js = ('<script src="/js/app-badge.js?v=85" data-name="%s" data-query="%s"></script>\n'
           % (name, query))
     if tpl.count('</body>') != 1:
         die('%s \u7684 </body> \u4e0d\u662f\u6070\u597d\u4e00\u500b' % slug)
     return tpl.replace('</body>', js + '</body>')
+
+
+def related_links(self_ticker):
+    """從 assets.js 讀其他資產,輸出純連結(data-href 讓中文版自動帶 /zh)。"""
+    src = read(os.path.join(ROOT, 'assets.js'))
+    out = []
+    for t in re.findall(r"\{\s*ticker:'([^']+)'", src):
+        if t.upper() == (self_ticker or '').upper():
+            continue
+        h = '/asset/%s.html' % t.lower()
+        out.append('<a class="hot-card" href="%s" data-href="%s">%s</a>' % (h, h, t))
+    return ''.join(out)
 
 
 def build(name, data, tpl, scores):
@@ -263,6 +275,10 @@ def build(name, data, tpl, scores):
     if tpl.count('@QUERY@') < 1:
         die('\u7bc4\u672c\u88e1\u627e\u4e0d\u5230 @QUERY@')
     tpl = tpl.replace('@QUERY@', query)
+
+    # 相關資產:靜態連結清單(JS 載入後會換成卡片版),給不執行 JS 的爬蟲一組站內連結
+    tpl = tpl.replace('<div class="insights-scroll" id="relGrid"></div>',
+                      '<div class="insights-scroll" id="relGrid">%s</div>' % related_links(ticker), 1)
 
     # STATIC:有就用,沒有就套中性備援(絕不留下別支資產的內容)
     static = parse_static(data) or {}

@@ -309,9 +309,11 @@ def zh_body(h):
     def related(b):
         b = _set(b, r'(<div class="eyebrow" id="relEyebrow">)(.*?)(</div>)', '相關資產', '相關資產')
         b = _set(b, r'(<h2 class="sec-title" id="relTitle">)(.*?)(</h2>)',
-                 '同類熱門，即將登場。', '相關資產標題')
-        return _set(b, r'(<div class="related-ph" id="relPh">)(.*?)(</div>)',
-                    '更多資產陸續上線', '相關資產佔位')
+                 '熱搜精選。', '相關資產標題')
+        b = re.sub(r'(<div class="insights-scroll" id="relGrid">)(.*?)(</div>)',
+                   lambda m: m.group(1) + m.group(2).replace('href="/asset/', 'href="/zh/asset/') + m.group(3), b, count=1, flags=re.S)  # lang-ok
+        return _set(b, r'(<div class="related-ph" id="relPh"[^>]*>)(.*?)(</div>)',
+                    '', '相關資產佔位')
     h = _section(h, 'related', related)
 
     def cta(b):

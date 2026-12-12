@@ -313,8 +313,8 @@ function applyStatic() {
   { const zh = LANG === 'zh';
     const setId = (id,t)=>{ const e=document.getElementById(id); if(e) e.textContent=t; };
     setId('relEyebrow', zh?'相關資產':'Related assets');
-    setId('relTitle', zh?'同類熱門，即將登場。':'More like this, coming soon.');
-    setId('relPh', zh?'更多資產陸續上線':'More assets coming soon'); }
+    setId('relTitle', zh?'熱搜精選。':'Popular picks.');
+    setId('relPh', ''); }
   // FAQPage 結構化資料:從同一份 faq 生成,文字與畫面一致、隨語言同步
   try {
     const ld = { '@context':'https://schema.org', '@type':'FAQPage',
@@ -746,12 +746,12 @@ function renderRelated(){
   if(!list) return;
   const zh = LANG === 'zh';
   if(eb) eb.textContent = zh ? '人氣資產' : 'Popular';
-  if(tt) tt.innerHTML = wrapTitle(zh ? '熱搜精選，陸續登場。' : 'Popular picks, more soon.');
+  if(tt) tt.innerHTML = wrapTitle(zh ? '熱搜精選。' : 'Popular picks.');
   const self = (COPY.asset.ticker || '').toUpperCase();
   const arr = (window.DCA_ASSETS || []).filter(a => (a.ticker || '').toUpperCase() !== self);
   if(!arr.length){ list.innerHTML = ''; if(dotsEl){ dotsEl.innerHTML = ''; } if(ph) ph.style.display = ''; return; }
   if(ph) ph.style.display = 'none';
-  const moreTxt = zh ? '更多資產<br>持續更新' : 'More assets<br>coming soon';
+  const moreTxt = zh ? '看全部<br>資產' : 'See all<br>assets';
   list.innerHTML = arr.map(a => {
     // logo 交給 js/logo.js,與首頁人氣熱搜卡同一套,不再自己拼網址。
     return `<a class="hot-card" href="${LHREF('/asset/' + (a.ticker||'').toLowerCase() + '.html')}">`

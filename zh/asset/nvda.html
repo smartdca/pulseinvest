@@ -71,7 +71,7 @@
      chrome.js 讀到 DCA_LANG_LOCKED 後，會把語言鈕改成真的連結（<a href>）。
      這兩行必須在 assets.js / chrome.js 之前。 ▼▼ -->
 <script>window.DCA_LANG='zh';window.DCA_LANG_LOCKED=true;</script>
-<script src="/assets.js?v=84"></script>
+<script src="/assets.js?v=85"></script>
 <style>
   :root{
     --ink:#1d1d1f; --ink2:#6e6a62; --ink3:#a5a29a;
@@ -426,9 +426,9 @@
   .ws-stack i{display:block;}
 </style>
 <!-- 桌機版共用樣式(三支資產頁共用一份;改版面只改這一支)。必須放在上面 </style> 之後 -->
-<link rel="stylesheet" href="/css/asset-web.css?v=84">
-<script src="/js/score-count.js?v=84"></script>
-<script src="/js/install-modal.js?v=84"></script>
+<link rel="stylesheet" href="/css/asset-web.css?v=85">
+<script src="/js/score-count.js?v=85"></script>
+<script src="/js/install-modal.js?v=85"></script>
 
 
 <script type="application/ld+json" id="crumbLd">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DCAcafé","item":"https://dcacafe.com/zh/"},{"@type":"ListItem","position":2,"name":"NVIDIA Corporation (NVDA)","item":"https://dcacafe.com/zh/asset/nvda.html"}]}</script>
@@ -646,15 +646,15 @@
   <div class="rule"></div>
   <section id="related" class="gut">
     <div class="eyebrow" id="relEyebrow">相關資產</div>
-    <h2 class="sec-title" id="relTitle">同類熱門，即將登場。</h2>
-    <div class="insights-scroll" id="relGrid"></div>
+    <h2 class="sec-title" id="relTitle">熱搜精選。</h2>
+    <div class="insights-scroll" id="relGrid"><a class="hot-card" href="/zh/asset/coin.html" data-href="/zh/asset/coin.html">COIN</a><a class="hot-card" href="/zh/asset/btc.html" data-href="/zh/asset/btc.html">BTC</a><a class="hot-card" href="/zh/asset/intu.html" data-href="/zh/asset/intu.html">INTU</a><a class="hot-card" href="/zh/asset/sndk.html" data-href="/zh/asset/sndk.html">SNDK</a><a class="hot-card" href="/zh/asset/be.html" data-href="/zh/asset/be.html">BE</a><a class="hot-card" href="/zh/asset/cost.html" data-href="/zh/asset/cost.html">COST</a><a class="hot-card" href="/zh/asset/dis.html" data-href="/zh/asset/dis.html">DIS</a><a class="hot-card" href="/zh/asset/intc.html" data-href="/zh/asset/intc.html">INTC</a><a class="hot-card" href="/zh/asset/msft.html" data-href="/zh/asset/msft.html">MSFT</a><a class="hot-card" href="/zh/asset/nbis.html" data-href="/zh/asset/nbis.html">NBIS</a><a class="hot-card" href="/zh/asset/gld.html" data-href="/zh/asset/gld.html">GLD</a><a class="hot-card" href="/zh/asset/xle.html" data-href="/zh/asset/xle.html">XLE</a><a class="hot-card" href="/zh/asset/goog.html" data-href="/zh/asset/goog.html">GOOG</a><a class="hot-card" href="/zh/asset/nke.html" data-href="/zh/asset/nke.html">NKE</a><a class="hot-card" href="/zh/asset/adbe.html" data-href="/zh/asset/adbe.html">ADBE</a><a class="hot-card" href="/zh/asset/uber.html" data-href="/zh/asset/uber.html">UBER</a><a class="hot-card" href="/zh/asset/amd.html" data-href="/zh/asset/amd.html">AMD</a><a class="hot-card" href="/zh/asset/meta.html" data-href="/zh/asset/meta.html">META</a><a class="hot-card" href="/zh/asset/mu.html" data-href="/zh/asset/mu.html">MU</a><a class="hot-card" href="/zh/asset/tsla.html" data-href="/zh/asset/tsla.html">TSLA</a><a class="hot-card" href="/zh/asset/nflx.html" data-href="/zh/asset/nflx.html">NFLX</a><a class="hot-card" href="/zh/asset/aapl.html" data-href="/zh/asset/aapl.html">AAPL</a></div>
     <div class="insights-dots" id="relDots"></div>
     <!-- 桌機限定:左右箭頭(跟首頁人氣熱搜同一套)。手機由 asset-web.css 的全域規則隱藏。 -->
     <div class="rel-nav">
       <button class="rel-nav-btn" aria-label="Previous" onclick="relTrackNav(-1)">‹</button>
       <button class="rel-nav-btn" aria-label="Next" onclick="relTrackNav(1)">›</button>
     </div>
-    <div class="related-ph" id="relPh">更多資產陸續上線</div>
+    <div class="related-ph" id="relPh" style="display:none"></div>
   </section>
 
   <!-- ═══ CTA ═══ -->
@@ -1000,10 +1000,10 @@ const COPY = {
      ▲ -->
 <!-- logo.js 必須在 asset-page.js 之前:asset-page.js 一載入就會跑 applyStatic(),
      那裡面已經在呼叫 createLogoImg()。順序反了會掉到文字後備。 -->
-<script src="/js/logo.js?v=84"></script>
-<script src="/js/asset-page.js?v=84"></script>
-<script src="/js/asset-share.js?v=84"></script>
-<script src="/chrome.js?v=84"></script>
+<script src="/js/logo.js?v=85"></script>
+<script src="/js/asset-page.js?v=85"></script>
+<script src="/js/asset-share.js?v=85"></script>
+<script src="/chrome.js?v=85"></script>
 <script>
 /* 頁面內寫死的站內連結(帶 data-href)跟著本頁語言走:中文頁連到 /zh/ 版本。dcaHref 由 chrome.js 提供 */
 (function(){
@@ -1113,6 +1113,6 @@ const COPY = {
   window.__webSync = runAll;
 })();
 </script>
-<script src="/js/app-badge.js?v=84" data-name="NVDA" data-query="NVDA"></script>
+<script src="/js/app-badge.js?v=85" data-name="NVDA" data-query="NVDA"></script>
 </body>
 </html>
