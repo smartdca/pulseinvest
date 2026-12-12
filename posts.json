@@ -219,8 +219,8 @@
     "date": "2026-06-18",
     "category_en": "Deep Dive · Bitcoin",
     "category_zh": "深度分析 · 比特幣",
-    "tag_en": "Strategy",
-    "tag_zh": "策略",
+    "tag_en": "Benjamin Cowen",
+    "tag_zh": "Benjamin Cowen",
     "read_time": 3,
     "hero_image": "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=800&q=80",
     "hero_image_credit": "Photo by André François McKenzie on Unsplash",
@@ -4413,8 +4413,8 @@
     "date": "2026-10-03",
     "category_en": "Deep Dive · Investing Mindset",
     "category_zh": "深度分析 · 投資心態",
-    "tag_en": "Mindset",
-    "tag_zh": "心態",
+    "tag_en": "Benjamin Cowen",
+    "tag_zh": "Benjamin Cowen",
     "read_time": 8,
     "tickers": [
       "BTC-USD",
@@ -8349,6 +8349,428 @@
       {
         "type": "source",
         "content": "AMD 財務數據出自 AMD 2026 年第三季財報（2026 年 11 月 3 日）；OpenAI、Meta、Anthropic 合作內容參考 AMD 新聞稿與 SEC 文件；股價與市值參考 CNBC 等財經媒體報導。本文僅供教育用途，不構成投資建議。"
+      }
+    ]
+  },
+  {
+    "slug": "cowen-dynamic-dca",
+    "date": "2026-12-13",
+    "category_en": "Deep Dive · Bitcoin",
+    "category_zh": "深度分析 · 比特幣",
+    "tag_en": "Benjamin Cowen",
+    "tag_zh": "Benjamin Cowen",
+    "read_time": 9,
+    "tickers": [
+      "BTC-USD"
+    ],
+    "hero_image": "img/blog-cowen-dynamic-dca-hero.jpg",
+    "hero_image_credit": "",
+    "title_en": "Bitcoin Crashed. While Others Ran, a YouTuber With a Million Subscribers Quietly Started Buying",
+    "title_zh": "比特幣崩盤，別人忙著逃命，百萬 YouTuber 卻悄悄啟動買進計畫？",
+    "subtitle_en": "Benjamin Cowen's Dynamic DCA strategy: no bottom-guessing, no chasing highs. How does it turn market panic into a chance to accumulate Bitcoin?",
+    "subtitle_zh": "Benjamin Cowen 的動態 DCA 策略：不猜底、不追高，如何利用市場恐慌累積比特幣？",
+    "teaser_en": "When Bitcoin crashed to $41K in December 2026, most people panicked. Benjamin Cowen followed a set of rules he wrote years ago. Here's how his Dynamic DCA works.",
+    "teaser_zh": "2026 年 12 月比特幣跌到 4.1 萬美元，多數人慌了，Benjamin Cowen 卻照著多年前寫好的規則加大買進。他的動態 DCA 是怎麼運作的？",
+    "body_en": [
+      {
+        "type": "p",
+        "content": "In early December 2026, Bitcoin and the wider crypto market were hit by a violent sell-off. On December 1, Bitcoin was trading near $61,000. By December 5 it had briefly dropped to about $41,000, a two-year low, and panic spread fast. While many investors stood on the sidelines or rushed to sell, Benjamin Cowen, a YouTuber with a million subscribers, followed a strategy he has run for years and began buying more."
+      },
+      {
+        "type": "p",
+        "content": "This wasn't a spur-of-the-moment attempt to catch the bottom. It was the Dynamic DCA strategy he began building back in 2019. When market risk falls, he invests more; when risk rises, he slows down and may even sell in stages. He doesn't need to guess where the bottom is. Rules set in advance decide his next move. So how does it actually work?"
+      },
+      {
+        "type": "h2",
+        "content": "The Lower the Risk, the More You Invest"
+      },
+      {
+        "type": "p",
+        "content": "Traditional DCA (dollar-cost averaging) is simple: whether the market goes up or down, you invest a fixed amount at fixed intervals. For example, you buy $100 of Bitcoin every week and build your position over time."
+      },
+      {
+        "type": "p",
+        "content": "Benjamin Cowen's Dynamic DCA adds one more variable: market risk. His basic logic is that the higher the risk, the less you invest; the lower the risk, the harder you buy."
+      },
+      {
+        "type": "p",
+        "content": "Say your weekly base amount is X, or $100. You can then adjust how many times X you invest based on the risk range:<br>Risk 0.4 to 0.5: invest 1X<br>Risk 0.3 to 0.4: invest 2X<br>Risk 0.2 to 0.3: invest 3X<br>Risk keeps falling: raise the multiple according to rules set in advance"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-risk-multiplier.jpg",
+        "alt": "Bitcoin price and risk metric chart, with x, 2x, 3x, 4x and 5x investment multiples marked below risk 0.5"
+      },
+      {
+        "type": "p",
+        "content": "This approach doesn't wait for a big crash before buying. It keeps adjusting how much money goes in across different risk ranges. When Bitcoin sits in a relatively high-risk zone, there's no rush to put in a lot of money. When the market pulls back and the risk metric falls with it, the amount invested steadily rises."
+      },
+      {
+        "type": "p",
+        "content": "That way, even if the market never drops to the low you were hoping for, you still hold a position and won't miss the next rally entirely, while keeping cash ready for better buying opportunities. The basics of this risk-tier approach are covered in <a href=\"btc-dynamic-dca-benjamin-cowen.html\">Dynamic DCA: How Benjamin Cowen Navigates Bitcoin</a>."
+      },
+      {
+        "type": "h2",
+        "content": "Why a \"Gray Zone\" Matters"
+      },
+      {
+        "type": "p",
+        "content": "Besides adjusting how much to buy, Cowen points to another key design choice: the gray zone."
+      },
+      {
+        "type": "p",
+        "content": "If a strategy has only a single buy threshold and a single sell threshold, it's easy to trade back and forth whenever the market chops around. Say the risk metric climbs from 0.4 to 0.6 one day and drops back the next. An investor might keep buying and selling, racking up trading costs and getting pushed around by short-term swings."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-risk-gauge.jpg",
+        "alt": "An analog gauge labeled RISK on a desk, with blue, gray and red sections and the needle resting in the gray middle"
+      },
+      {
+        "type": "p",
+        "content": "So he splits the risk range into three parts:<br>Below 0.4: the buying zone, investing more as risk falls.<br>0.4 to 0.6: the gray zone, with no extra buying and no selling.<br>Above 0.6: start selling in stages."
+      },
+      {
+        "type": "p",
+        "content": "The point of this design is that you don't have to react to every market move. While the risk metric sits in the middle, you let the market do what it does, and you only act when it enters a range you defined in advance."
+      },
+      {
+        "type": "pullquote",
+        "content": "A strategy isn't only about deciding when to buy or sell. <em>It also has to know when to do nothing at all.</em>"
+      },
+      {
+        "type": "h2",
+        "content": "Selling 87% of His Bitcoin: You Don't Have to Sell at the Top"
+      },
+      {
+        "type": "p",
+        "content": "The most notable part of this strategy is how Cowen has actually carried it out."
+      },
+      {
+        "type": "p",
+        "content": "When he shared the method publicly in September 2020, Bitcoin's risk metric was around 0.4 to 0.5. Then the market launched a powerful rally, and the risk metric kept climbing until it reached the 0.9 to 1 high-risk zone."
+      },
+      {
+        "type": "p",
+        "content": "Near the 2021 market high, Cowen said publicly more than once that he had sold about 87% of his Bitcoin, at a price of roughly $58,000. But Bitcoin didn't fall right after he sold. It kept rising to $61,000 and even $64,000."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-buy-sell-zones.jpg",
+        "alt": "Bitcoin risk metric chart with a green buy zone below 0.4, a red sell zone above 0.6 and a gray zone in between"
+      },
+      {
+        "type": "p",
+        "content": "An outcome like that makes it easy to wonder whether you sold too early. Especially when plenty of people were still calling for $100,000, or even $300,000, selling ahead of time didn't look like the best call."
+      },
+      {
+        "type": "p",
+        "content": "But Cowen stresses that the goal of an investment strategy isn't to sell at the top every time. Looking back, when he was steadily accumulating Bitcoin in the low-risk zones of 2019 and 2020, he didn't know whether another big bull market would come. He simply wanted to hold enough to take part if the market surged. As risk rose, he sold in stages according to the rules he had set."
+      },
+      {
+        "type": "p",
+        "content": "That experience reflects an important idea: how well a strategy is executed shouldn't be judged only by the highest or lowest price in hindsight. Even if the market keeps rising after you sell, following the plan still matters as long as your rules were triggered."
+      },
+      {
+        "type": "h2",
+        "content": "Every Bitcoin Cycle Is Different"
+      },
+      {
+        "type": "p",
+        "content": "Looking at the cycle that peaked in October 2025, Cowen believes it played out more like 2019 than the broad, powerful rally of 2020 and 2021. He also said in late 2025 that the window for a broad euphoric rally in that cycle had basically passed."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-cycles.jpg",
+        "alt": "A Bitcoin coin beside glowing waves of different heights, representing how each cycle differs"
+      },
+      {
+        "type": "p",
+        "content": "He has also noticed a parallel between monetary policy and Bitcoin's cycles. In 2019, Bitcoin turned lower from relatively high levels around the time the Federal Reserve ended quantitative tightening (QT). Something similar happened in 2025: Bitcoin peaked in October, about two months before the Fed ended QT in December."
+      },
+      {
+        "type": "p",
+        "content": "That doesn't mean the end of QT always marks a Bitcoin top. But these historical parallels are still useful information when gauging market risk."
+      },
+      {
+        "type": "h2",
+        "content": "Why You Shouldn't Fixate on Buying the Bottom"
+      },
+      {
+        "type": "p",
+        "content": "When markets fall, the most common question is: \"Is this the bottom?\" Cowen is quite cautious about that question. He notes that plenty of people confidently announce that the bottom is in, only to be proven wrong later."
+      },
+      {
+        "type": "p",
+        "content": "Bitcoin's history shows just how hard it is to call a bottom. Take the 2018 bear market. Bitcoin started falling from about $6,000, with several rebounds along the way of roughly 9%, 15%, 27% and 13%. Each one could have convinced investors the market had bottomed, yet the price still ended up falling to about $3,100."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-falling-knife.jpg",
+        "alt": "A Bitcoin coin and a kitchen knife falling together against a red down-trending candlestick chart"
+      },
+      {
+        "type": "p",
+        "content": "The March 2020 pandemic crash looked completely different. Bitcoin fell almost straight down, and the risk metric quickly dropped close to 0.1. The two declines took very different shapes, and there was no way to know in advance which kind the next one would be."
+      },
+      {
+        "type": "p",
+        "content": "What's more, Bitcoin's fair-value model may drift higher over time. So from a risk-metric point of view, buying at about $3,800 in March 2020 may have been an even more attractive risk level than buying at about $3,100 in late 2018."
+      },
+      {
+        "type": "p",
+        "content": "The 2022 bear market offered another example. Bitcoin never fell into the extremely low-risk zone of 0.1. An investor who insisted on waiting for the risk metric to hit 0.1 before buying could have missed the entire relatively low accumulation range. So rather than waiting for a number that may never come, it makes more sense to adjust how much you invest as risk changes."
+      },
+      {
+        "type": "h2",
+        "content": "Invest More When Risk Is Low, and Get Back to Living the Rest of the Time"
+      },
+      {
+        "type": "p",
+        "content": "Discussing the early December 2026 drop, Cowen also explained how he saw the market. By the risk metric he uses, Bitcoin was around 0.3, already a relatively low-risk zone. For investors using Dynamic DCA, that means they can start investing more. If risk keeps falling, they raise the multiple as planned. If the market rebounds and risk climbs back into the gray zone, the extra buying stops."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-risk-history.jpg",
+        "alt": "Historical chart of Bitcoin price and its risk metric, with the latest risk reading at about 0.309"
+      },
+      {
+        "type": "p",
+        "content": "His rule is simple: when risk drops below a preset threshold, buy; when the conditions aren't met, there's nothing extra to do. He has even said he would rather spend his time playing chess, playing ball or doing sports with his kids than staring at market screens all day, wondering whether the price will fall further or whether he has missed the best buying opportunity."
+      },
+      {
+        "type": "p",
+        "content": "That's the part of the strategy most worth thinking about. Investors often spend huge amounts of time following news, analyzing prices and hunting for the bottom, but watching the market every day doesn't lead to better decisions. Once a strategy has already defined when to buy, when to sell and when to do nothing, a lot of unnecessary emotional noise goes away."
+      },
+      {
+        "type": "p",
+        "content": "Of course, no risky asset becomes risk-free just because its price has dropped. Even after a big pullback, Bitcoin can keep falling. The risk metric is a tool for reading market conditions, not an answer that predicts the future. What really matters isn't finding a magic number that lets you buy at the bottom and sell at the top every time, but building a set of rules you can follow again and again."
+      },
+      {
+        "type": "h2",
+        "content": "Have a Strategy, Follow It, and Stick With It"
+      },
+      {
+        "type": "p",
+        "content": "Looking back at what Cowen has shared over the years, what he keeps stressing isn't any particular threshold. It's three things: have your own strategy, carry it out, and stick with it when the market is at its loudest. As he has put it, having a plan is better than not having one, and once your strategy is set, following it is what lets you sleep at night."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-chess.jpg",
+        "alt": "A sunny living room table with a chess game in progress, a child's wooden toy car and a smartphone left to one side"
+      },
+      {
+        "type": "p",
+        "content": "As for the strategy itself, everyone's is different. His sell thresholds and buying multiples were designed around his own money, income and tolerance for risk. They're worth learning from, but there's no need to copy them. For people who still work a job and get a regular paycheck, a strategy can be much simpler: keep your regular DCA going, invest a little more when the market clearly pulls back, and do nothing the rest of the time."
+      },
+      {
+        "type": "p",
+        "content": "The simpler the rules, the easier they are to stick with, and the longer you stick with them, the more time works in your favor. The hours you save from watching the market can go, as <a href=\"invest-less-live-more.html\">Don't Let Investing Take Over Your Life</a> puts it, to the people who matter most."
+      },
+      {
+        "type": "source",
+        "content": "Benjamin Cowen's strategy, remarks and risk metric charts come from public content on his YouTube channel, Into The Cryptoverse. Bitcoin prices for December 2026 draw on Bloomberg, CryptoTimes and other financial media. This article is educational and does not constitute investment advice."
+      }
+    ],
+    "body_zh": [
+      {
+        "type": "p",
+        "content": "2026 年 12 月初，比特幣與加密貨幣市場遭遇劇烈拋售。12 月 1 日比特幣還在 6.1 萬美元附近，12 月 5 日一度跌到約 4.1 萬美元，創下兩年來的低點，市場恐慌情緒迅速升溫。當許多投資人還在觀望，甚至急著賣出手中部位時，百萬 YouTuber Benjamin Cowen 卻依照一套執行多年的策略，逐步加大買進。"
+      },
+      {
+        "type": "p",
+        "content": "這並不是臨時起意的抄底，而是他早在 2019 年就開始建立的動態 DCA（Dynamic DCA）策略。市場風險下降，就增加投入；風險升高，就放慢腳步，甚至分批賣出。他不需要猜測市場底部，而是讓預先設定好的規則決定下一步。究竟這套方法如何運作？"
+      },
+      {
+        "type": "h2",
+        "content": "風險越低，投入越多"
+      },
+      {
+        "type": "p",
+        "content": "傳統 DCA（定期定額）的概念很簡單：不論市場上漲或下跌，都按照固定時間投入固定金額。例如每週買進 100 美元的比特幣，長期持續累積部位。"
+      },
+      {
+        "type": "p",
+        "content": "Benjamin Cowen 的動態 DCA 則多了一個變數：市場風險。他的基本邏輯是，風險越高，投入金額越少；風險越低，則增加買入力道。"
+      },
+      {
+        "type": "p",
+        "content": "假設每週的基準投入金額為 X，也就是 100 美元，便可以依照風險區間調整投入倍數：<br>風險 0.4～0.5：投入 1X<br>風險 0.3～0.4：投入 2X<br>風險 0.2～0.3：投入 3X<br>風險繼續下降：依照預先設定的規則提高投入倍數"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-risk-multiplier.jpg",
+        "alt": "比特幣價格與風險指標走勢圖，風險 0.5 以下標示 x、2x、3x、4x、5x 的投入倍數"
+      },
+      {
+        "type": "p",
+        "content": "這套方法並不是等到市場大跌才開始買進，而是在不同風險區間持續調整資金配置。當比特幣處於相對高風險的位置時，不急著投入大量資金；當市場出現回檔，風險指標隨之下降，就逐步增加投入。"
+      },
+      {
+        "type": "p",
+        "content": "如此一來，即使市場沒有跌到預期中的最低點，手上仍然持有一定部位，不至於完全錯過後續上漲，同時也保留資金等待更好的買進機會。這套風險分層的基本做法，在〈<a href=\"btc-dynamic-dca-benjamin-cowen.html\">動態定投：Benjamin Cowen 如何操作比特幣</a>〉介紹過。"
+      },
+      {
+        "type": "h2",
+        "content": "為什麼需要「灰色地帶」？"
+      },
+      {
+        "type": "p",
+        "content": "除了買進金額的調整，Cowen 也提到另一個重要設計：灰色地帶（Gray Zone）。"
+      },
+      {
+        "type": "p",
+        "content": "如果策略只有單一買進和賣出門檻，很容易在市場震盪時反覆交易。例如風險指標某天從 0.4 上升到 0.6，隔天又回落，投資人可能因此不斷買進、賣出，增加交易成本，也容易受到短期波動影響。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-risk-gauge.jpg",
+        "alt": "桌上一個標示 RISK 的指針儀表，藍色、灰色、紅色三段，指針停在中間灰色區"
+      },
+      {
+        "type": "p",
+        "content": "因此，他將風險區間分成三個部分：<br>低於 0.4：進入買進區域，依照風險程度增加投入。<br>0.4～0.6：灰色地帶，不額外加碼，也不賣出。<br>高於 0.6：開始分批賣出。"
+      },
+      {
+        "type": "p",
+        "content": "這個設計的重點，是不必對每一次市場變動做出反應。當風險指標處於中間區域時，就讓市場自行波動，只有進入預先設定的區間，才執行相對應的動作。"
+      },
+      {
+        "type": "pullquote",
+        "content": "策略不只是決定什麼時候買賣，<em>也必須知道什麼時候應該什麼都不做。</em>"
+      },
+      {
+        "type": "h2",
+        "content": "賣掉 87% 的比特幣：不必賣在最高點"
+      },
+      {
+        "type": "p",
+        "content": "這套策略最值得注意的部分，是 Cowen 過去實際執行的經驗。"
+      },
+      {
+        "type": "p",
+        "content": "2020 年 9 月他公開這套方法時，比特幣的風險指標大約落在 0.4～0.5。沒想到接下來市場展開強勁上漲，風險指標一路攀升，最高進入 0.9 至 1 的高風險區域。"
+      },
+      {
+        "type": "p",
+        "content": "到了 2021 年市場高點附近，Cowen 曾多次公開表示，自己已經賣出約 87% 的比特幣部位，當時價格大約在 58,000 美元。但賣出之後，比特幣並沒有立刻下跌，而是繼續上漲到 61,000 美元，甚至 64,000 美元。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-buy-sell-zones.jpg",
+        "alt": "比特幣風險指標走勢圖，0.4 以下為綠色買進區，0.6 以上為紅色賣出區，中間是灰色地帶"
+      },
+      {
+        "type": "p",
+        "content": "這樣的結果很容易讓人懷疑自己是不是賣得太早。尤其當市場上仍有許多人看好 100,000 美元，甚至喊出 300,000 美元的目標價時，提前賣出看起來似乎不是最好的決定。"
+      },
+      {
+        "type": "p",
+        "content": "不過，Cowen 強調，投資策略的目的並不是每次都賣在最高點。回頭看，他在 2019、2020 年的低風險區域逐步累積比特幣時，也不知道未來是否一定會出現另一波大牛市。他只是希望自己持有足夠的部位，萬一市場大幅上漲，就能參與其中。當市場風險逐漸升高，他也依照原先設定的規則分批賣出。"
+      },
+      {
+        "type": "p",
+        "content": "這段經歷反映出一個重要觀念：策略執行的好壞，不應該只用事後的最高價或最低價衡量。即使賣出後市場還繼續上漲，只要原本的規則已經觸發，依照計畫執行仍然有其意義。"
+      },
+      {
+        "type": "h2",
+        "content": "每一輪比特幣週期都不相同"
+      },
+      {
+        "type": "p",
+        "content": "談到 2025 年 10 月見頂的這一輪週期，Cowen 認為，它的走勢其實更接近 2019 年，而不是 2020～2021 年那種全面性的強勁上漲。他也曾在 2025 年底表示，這一輪出現全面性狂歡式上漲（Euphoric Rally）的時間窗口，基本上已經過去。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-cycles.jpg",
+        "alt": "一枚比特幣旁邊，發光的波浪線高低起伏，象徵每一輪週期都不同"
+      },
+      {
+        "type": "p",
+        "content": "他另外觀察到貨幣政策與比特幣週期之間的相似之處。2019 年，美國聯準會（Fed）結束量化緊縮（QT）前後，比特幣在相對高檔出現週期性轉折；2025 年也出現類似的現象：比特幣在 10 月見頂，距離 Fed 在 12 月結束 QT 只差約兩個月。"
+      },
+      {
+        "type": "p",
+        "content": "這不代表每次 QT 結束都必然造成比特幣見頂，但這些歷史上的相似性，仍是觀察市場風險時值得參考的資訊。"
+      },
+      {
+        "type": "h2",
+        "content": "為什麼不要執著於買在最低點？"
+      },
+      {
+        "type": "p",
+        "content": "市場下跌時，最常聽到的問題就是：「這裡是不是底部？」Cowen 對這個問題相當謹慎。他認為，市場上有不少人信心滿滿地宣布底部已經出現，但事後往往證明判斷並不正確。"
+      },
+      {
+        "type": "p",
+        "content": "回顧比特幣歷史，更能看出預測底部有多困難。以 2018 年熊市為例，比特幣從約 6,000 美元開始下跌，過程中出現過多次反彈，幅度分別約為 9%、15%、27% 和 13%。每一次反彈，都可能讓投資人以為市場已經觸底，但最終價格仍然下跌到約 3,100 美元。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-falling-knife.jpg",
+        "alt": "一枚比特幣和一把菜刀一起落下，背景是下跌的紅色 K 線"
+      },
+      {
+        "type": "p",
+        "content": "反觀 2020 年 3 月的疫情崩盤，走勢就完全不同。比特幣幾乎直線下跌，風險指標也快速降至接近 0.1 的位置。兩次下跌型態截然不同，事前根本無法確定下一次市場會是哪一種走勢。"
+      },
+      {
+        "type": "p",
+        "content": "更值得注意的是，隨著時間推移，比特幣的公允價值模型也可能逐漸上移。因此，從風險指標的角度來看，2020 年 3 月在約 3,800 美元買進的風險位置，甚至可能比 2018 年底在約 3,100 美元買進更有吸引力。"
+      },
+      {
+        "type": "p",
+        "content": "2022 年熊市又提供了另一個例子。當時比特幣並沒有跌到 0.1 的極低風險區域。如果投資人堅持一定要等到風險指標降至 0.1 才願意買進，就可能錯過整個相對低檔的累積區間。因此，與其等待一個不確定是否會出現的數字，不如依照風險變化，逐步調整投入金額。"
+      },
+      {
+        "type": "h2",
+        "content": "低風險時增加投入，其餘時間回歸生活"
+      },
+      {
+        "type": "p",
+        "content": "談到 2026 年 12 月初這波下跌，Cowen 也說明了他眼中的市場狀態。按照他使用的風險指標，比特幣大約落在 0.3 附近，已經屬於相對低風險區域。對採用動態 DCA 的投資人來說，這代表可以開始增加投入。如果風險繼續下降，就依照原先設定提高投入倍數；如果市場反彈，風險重新回升至灰色地帶，則停止額外加碼。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-risk-history.jpg",
+        "alt": "比特幣價格與風險指標的歷史走勢圖，風險指標最新值約 0.309"
+      },
+      {
+        "type": "p",
+        "content": "他的原則很簡單：當風險低於預設門檻，就執行買進；不符合條件時，就不需要額外操作。他甚至提到，自己寧可把時間拿去下棋、打球，或陪孩子運動，也不想整天盯著市場螢幕，反覆思考價格是不是還會下跌、自己是不是錯過了最好的買進機會。"
+      },
+      {
+        "type": "p",
+        "content": "這也是整套策略最值得思考的地方。投資人往往花費大量時間追蹤新聞、分析價格、尋找市場底部，但每天盯著市場，不代表就能做出更好的決策。當策略已經設定好買進、賣出與不操作的條件，就能減少許多不必要的情緒干擾。"
+      },
+      {
+        "type": "p",
+        "content": "當然，任何風險資產都不可能因為價格下跌，就變成沒有風險的投資。比特幣即使已經大幅回檔，仍然可能繼續下跌。風險指標只是協助判斷市場狀態的工具，而不是預測未來的答案。真正重要的，不是找到一個神奇數字，讓自己每次都買在最低點、賣在最高點，而是建立一套能夠重複執行的規則。"
+      },
+      {
+        "type": "h2",
+        "content": "有策略、照著做、堅持下去"
+      },
+      {
+        "type": "p",
+        "content": "回頭看 Cowen 這些年的分享，他反覆強調的不是哪個門檻數字，而是三件事：要有自己的策略、照著策略執行、在市場最吵的時候堅持下去。他說過，有計畫總比沒有計畫好；策略定好了照著做，晚上才睡得著。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-cowen-dynamic-dca-chess.jpg",
+        "alt": "陽光下的客廳桌上擺著下到一半的西洋棋、小孩的木頭玩具車，手機蓋在一旁"
+      },
+      {
+        "type": "p",
+        "content": "至於策略本身，每個人都不一樣。他的賣出門檻、加碼倍數，是配合自己的資金、收入和能承受的風險設計的，可以參考，不需要照抄。對還在上班、每月固定領薪水的人來說，策略也許簡單得多：定期定額照常投入，市場明顯回檔時多投入一點，其他時候什麼都不用做。"
+      },
+      {
+        "type": "p",
+        "content": "規則越簡單，越容易堅持；能堅持下去，時間才會站在你這邊。省下來的盯盤時間，就像〈<a href=\"invest-less-live-more.html\">別讓投資佔據生活</a>〉說的，留給更重要的人。"
+      },
+      {
+        "type": "source",
+        "content": "Benjamin Cowen 的策略、發言與風險指標圖表出自其 YouTube 頻道 Into The Cryptoverse 的公開內容；2026 年 12 月比特幣價格參考 Bloomberg、CryptoTimes 等財經媒體報導。本文僅供教育用途，不構成投資建議。"
       }
     ]
   }
