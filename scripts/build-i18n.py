@@ -32,6 +32,7 @@ import io, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asset_static
 import page_zh_static
+import static_bake
 
 ROOT     = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETDIR = os.path.join(ROOT, 'asset')
@@ -279,6 +280,9 @@ def main():
         changed.append('chrome.js')
     if update_sitemap(names, done_roots):
         changed.append('sitemap.xml')
+
+    # 平常靠 JS 才出現的內容(頁尾、隱私政策、文章列表等)也寫進原始碼
+    static_bake.bake_all()
 
     print('[build-i18n] \u8cc7\u7522\u9801 %d \u652f\uff1a%s' % (len(names), ', '.join(names)))
     print('[build-i18n] \u66f4\u65b0\uff1a%s' % (', '.join(changed) if changed else '\u7121\u8b8a\u5316'))

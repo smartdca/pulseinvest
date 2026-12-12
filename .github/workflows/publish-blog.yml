@@ -31,11 +31,15 @@ jobs:
       - name: Generate blog pages
         run: python "generate blog.py"
 
+      # 文章頁頁尾、首頁與 Insights 的文章列表也寫進原始碼(給不執行 JS 的爬蟲讀)
+      - name: Bake static content
+        run: python3 scripts/static_bake.py && python3 scripts/check-static.py
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add blog zh/blog chrome.js sitemap.xml
+          git add blog zh/blog chrome.js sitemap.xml index.html zh/index.html insights.html zh/insights.html
           if git diff --staged --quiet; then echo "沒有新文章,不需要 commit"; exit 0; fi
           git commit -m "chore: publish blog $(date -u +'%Y-%m-%d')"
           # 推送被拒(Build assets + i18n 等流程同時推送)時,先同步最新的 main 再推,最多試三次

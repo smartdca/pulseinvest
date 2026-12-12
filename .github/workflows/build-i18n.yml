@@ -11,6 +11,8 @@ on:
       - 'scripts/asset_static.py'
       - 'scripts/asset-copy.js'
       - 'scripts/page_zh_static.py'
+      - 'scripts/static_bake.py'
+      - 'scripts/check-static.py'
       - 'scripts/page-zh-copy.js'
       - 'scripts/sync-home-static.py'
       - 'scripts/check-links.py'
@@ -73,6 +75,10 @@ jobs:
       - name: 產生中文版頁面
         run: python3 scripts/build-i18n.py
 
+      # 守門:重要頁面不執行 JS 時也要讀得到足夠的文字與連結(隱私政策、文章列表、頁尾連結…)
+      - name: 檢查靜態內容
+        run: python3 scripts/check-static.py
+
       # 推送被拒(Update Scores、Publish Blog 同時推送)時,不用 rebase 合併產物
       # (Update Scores 每天也會重產 asset/ 與 zh/,同一批檔案會衝突),改成:
       # 拿最新的 main、重新產生一次再推。產物完全由來源決定,重產就是正確的合併結果。最多試三次。
@@ -81,7 +87,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           commit() {
-            git add asset zh app logo chrome.js sitemap.xml index.html learn.html brand.html
+            git add asset zh app logo chrome.js sitemap.xml index.html trending.html insights.html privacy.html learn.html backtest.html brand.html live.html real-money.html guide.html
             if git diff --staged --quiet; then echo "沒有變化,不需要 commit"; return 1; fi
             git commit -q -m "build: 自動產生資產頁與中文版頁面"
           }
