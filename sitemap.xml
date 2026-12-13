@@ -8,13 +8,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <url>
-    <loc>https://dcacafe.com/</loc>
-    <lastmod>2026-09-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
 
   <!-- ══ 資產頁 + 雙語静態頁：下面這段由 scripts/build-i18n.py 自動維護，不要手改
        （jury.html 是 noindex 結果頁，刻意不列入） ══ -->
