@@ -554,6 +554,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
 
     <!-- Today's Brew: 隨機投資金句,獨立元件,position:fixed(跟nav同一套解法,避開overflow-x:hidden讓sticky失效的WebKit bug)。
          brew-spacer負責在文件流中佔位,實際高度由JS動態量測校正,避免下方內容被蓋住。 -->
+    <style>.brew.brew-measuring,.brew.brew-measuring *{transition:none!important}</style>
     <div class="brew" id="brew">
       <div class="brew-top" id="brewTop">
         <div class="brew-label"><span class="brew-cup" id="brewCup" role="button" aria-label="New quote"><svg viewBox="0 0 220 220" style="display:block;width:1.05em;height:1.05em;margin-top:-.14em" aria-hidden="true"><defs><radialGradient id="brewBeanG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#9a6a40"/><stop offset=".55" stop-color="#6b4526"/><stop offset="1" stop-color="#3b230f"/></radialGradient></defs><path d="M158 27 L169 34 L178 42 L184 51 L190 61 L193 72 L195 84 L195 96 L194 108 L190 121 L185 135 L178 149 L169 163 L160 174 L150 183 L140 191 L130 197 L119 201 L108 203 L96 204 L85 202 L74 199 L62 193 L51 186 L42 178 L36 169 L30 159 L27 148 L25 136 L25 124 L26 112 L30 99 L35 85 L42 71 L51 57 L60 46 L70 37 L80 29 L90 23 L101 19 L112 17 L124 16 L135 18 L146 21 L158 27Z" fill="url(#brewBeanG)"/><path d="M158 27 L159 44 L156 59 L150 72 L140 84 L129 95 L116 105 L104 115 L91 125 L80 136 L70 148 L64 161 L61 176 L62 193" fill="none" stroke="rgba(20,10,4,.85)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="brewLabelText">Today's Brew</span></div>
@@ -5374,10 +5375,11 @@ function syncBrewSpacer(){
   // 改成:佔位空格永遠保留「展開狀態」的完整高度,不再跟著收合動畫縮小——收合後底下最多留一點
   // 空白,但不會再發生內容被蓋住的狀況。量測時暫時拿掉collapsed class強制讀展開高度,量完馬上還原,
   // 因為是同一次JS執行內完成、瀏覽器不會真的畫出那個瞬間,所以視覺上不會閃爍。
+  // 量展開高度時要先關掉過場動畫,否則拿掉 collapsed 的瞬間量到的仍是收合高度。
   const wasCollapsed = brew.classList.contains('collapsed');
-  if(wasCollapsed) brew.classList.remove('collapsed');
+  if(wasCollapsed){ brew.classList.add('brew-measuring'); brew.classList.remove('collapsed'); }
   const h = brew.getBoundingClientRect().height;
-  if(wasCollapsed) brew.classList.add('collapsed');
+  if(wasCollapsed){ brew.classList.add('collapsed'); void brew.offsetHeight; brew.classList.remove('brew-measuring'); }
   // 2026-07-24修正:#brew 是 #aPanel 的子元素。人在自選清單/歷史回測/學習分頁時 aPanel 是
   // display:none,這時候量到的高度一律是 0,佔位空格會被歸零 —— 等到切回首頁(例如按左上角
   // Logo),底下的標題就會流到固定定位的金句卡片下面被蓋住。
