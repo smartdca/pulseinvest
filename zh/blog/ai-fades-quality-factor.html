@@ -107,6 +107,9 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .meta-date-label{opacity:.7;margin-right:2px;}
 .meta-tag{font-size:11px;font-weight:600;font-family:var(--font-sans);background:var(--al);color:var(--accent);padding:3px 10px;border-radius:20px;}
 .meta-read{font-size:12px;color:var(--ink3);font-family:var(--font-sans);font-variant-numeric:tabular-nums;}
+.cat-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:15px;}
+.cat-line .article-category{margin-bottom:0;}
+.cat-by{font-size:10px;letter-spacing:.5px;color:var(--ink3);font-family:var(--font-sans);}
 .lang-bar{display:flex;gap:8px;margin-bottom:30px;}
 .lang-btn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:transparent;font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:var(--font-sans);transition:all .25s cubic-bezier(.4,0,.2,1);}
 .lang-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
@@ -240,6 +243,8 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
   .article-subtitle { font-size: 19px; line-height: 1.65; margin-bottom: 30px; }
   .article-meta { padding: 18px 0; margin-bottom: 36px; }
   .meta-date, .meta-read { font-size: 13px; }
+  .cat-line { margin-bottom: 20px; }
+  .cat-by { font-size: 12px; }
   .meta-tag { font-size: 12px; padding: 4px 12px; }
   .hero-img { margin-bottom: 42px; }
   .article-body { font-size: 18px; line-height: 1.85; }
@@ -273,7 +278,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
   <article>
     <div class="article-hero">
       <a href="/zh/insights.html" class="breadcrumb" id="breadcrumb">← Insights</a>
-      <div class="article-category" id="cat">深度分析 · 投資策略</div>
+      <div class="cat-line"><div class="article-category" id="cat">深度分析 · 投資策略</div><span class="cat-by">· 作者：DCAcafé</span></div>
       <h1 class="article-title" id="ttl">AI 退潮，巴菲特式的「無聊投資」回來了：從質量因子看懂中長期選股</h1>
       <p class="article-subtitle" id="sub">可口可樂創下新高、晶片股回落。質量因子到底在看什麼？為什麼再好的公司，也可能被買在錯的價格？</p>
       <div class="article-meta">

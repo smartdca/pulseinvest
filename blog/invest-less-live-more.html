@@ -106,6 +106,9 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .meta-date-label{opacity:.7;margin-right:2px;}
 .meta-tag{font-size:11px;font-weight:600;font-family:var(--font-sans);background:var(--al);color:var(--accent);padding:3px 10px;border-radius:20px;}
 .meta-read{font-size:12px;color:var(--ink3);font-family:var(--font-sans);font-variant-numeric:tabular-nums;}
+.cat-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:15px;}
+.cat-line .article-category{margin-bottom:0;}
+.cat-by{font-size:10px;letter-spacing:.5px;color:var(--ink3);font-family:var(--font-sans);}
 .lang-bar{display:flex;gap:8px;margin-bottom:30px;}
 .lang-btn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:transparent;font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:var(--font-sans);transition:all .25s cubic-bezier(.4,0,.2,1);}
 .lang-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
@@ -239,6 +242,8 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
   .article-subtitle { font-size: 19px; line-height: 1.65; margin-bottom: 30px; }
   .article-meta { padding: 18px 0; margin-bottom: 36px; }
   .meta-date, .meta-read { font-size: 13px; }
+  .cat-line { margin-bottom: 20px; }
+  .cat-by { font-size: 12px; }
   .meta-tag { font-size: 12px; padding: 4px 12px; }
   .hero-img { margin-bottom: 42px; }
   .article-body { font-size: 18px; line-height: 1.85; }
@@ -272,7 +277,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
   <article>
     <div class="article-hero">
       <a href="/insights.html" class="breadcrumb" id="breadcrumb">← Insights</a>
-      <div class="article-category" id="cat">Deep Dive · Investing Mindset</div>
+      <div class="cat-line"><div class="article-category" id="cat">Deep Dive · Investing Mindset</div><span class="cat-by">· By DCAcafé</span></div>
       <h1 class="article-title" id="ttl">Don't Let Investing Take Over Your Life: 5 Simple Ways to Make More Time for What Matters</h1>
       <p class="article-subtitle" id="sub">Choosing stocks, timing the market, making decisions, following through and keeping your assets safe: five everyday investing risks, and simple ways to handle each one so investing doesn't eat up your life.</p>
       <div class="article-meta">
