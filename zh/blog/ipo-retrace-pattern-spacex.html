@@ -68,9 +68,14 @@
   "datePublished": "2026-06-25",
   "dateModified": "2026-06-25",
   "author": {
-    "@type": "Organization",
-    "name": "DCAcafé",
-    "url": "https://dcacafe.com/"
+    "@type": "Person",
+    "name": "Henry P.",
+    "url": "https://dcacafe.com/about.html",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "DCAcafé",
+      "url": "https://dcacafe.com/"
+    }
   },
   "publisher": {
     "@type": "Organization",
@@ -110,6 +115,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .cat-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:15px;}
 .cat-line .article-category{margin-bottom:0;}
 .cat-by{font-size:10px;letter-spacing:.5px;color:var(--ink3);font-family:var(--font-sans);}
+.cat-by a{color:inherit;text-decoration:none;}
 .lang-bar{display:flex;gap:8px;margin-bottom:30px;}
 .lang-btn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:transparent;font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:var(--font-sans);transition:all .25s cubic-bezier(.4,0,.2,1);}
 .lang-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
@@ -278,7 +284,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
   <article>
     <div class="article-hero">
       <a href="/zh/insights.html" class="breadcrumb" id="breadcrumb">← Insights</a>
-      <div class="cat-line"><div class="article-category" id="cat">深度分析 · 市場</div><span class="cat-by">· 作者：DCAcafé</span></div>
+      <div class="cat-line"><div class="article-category" id="cat">深度分析 · 市場</div><span class="cat-by"><a href="/zh/about.html" data-href="/about.html" rel="author">作者：Henry P. | DCAcafé</a></span></div>
       <h1 class="article-title" id="ttl">為什麼幾乎每一個重磅 IPO 都是先跌再漲</h1>
       <p class="article-subtitle" id="sub">SpaceX 創紀錄上市後，短短幾天就吐回近四分之一的漲幅。歷史告訴我們，這不是警訊——這幾乎是必然會發生的事。</p>
       <div class="article-meta">
