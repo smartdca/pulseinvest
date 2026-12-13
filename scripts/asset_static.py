@@ -157,6 +157,39 @@ def fill_score(h, C, lang):
                  '<p class="close-body close-p1">%s</p>' % esc(x.R(x.BK['closing']['p1'])), '結尾段 p1')
     h = sub_once(h, r'<p class="close-body close-p2">.*?</p>',
                  '<p class="close-body close-p2">%s</p>' % esc(x.R(x.BK['closing']['p2'])), '結尾段 p2')
+    return fill_numbers(h, x.A)
+
+
+def _jsnum(v):
+    """JS 的 String(+v.toFixed(2)):1.50 → '1.5'、2.00 → '2'。"""
+    t = ('%.2f' % abs(v)).rstrip('0').rstrip('.')
+    return t or '0'
+
+
+def _sign(v):
+    return ('\u2212' if round(v, 2) < 0 else '+') + _jsnum(v)
+
+
+def fill_numbers(h, A):
+    """價格、當日漲跌、圖 A／圖 B 的四組極值,從 scores.json(update_scores.py 算好)寫進靜態 HTML。
+    欄位對照 js/asset-page.js 的 applyFull 與圖 A／圖 B 的 ext 區;沒有資料的維持「—」。
+    JS 載入後會換成即時值,畫面不變。"""
+    rec = load_scores().get((A.get('query') or A.get('ticker') or '').upper())
+    if not rec:
+        return h
+    p, c, cp = rec.get('p'), rec.get('c'), rec.get('cp')
+    if isinstance(p, (int, float)) and p > 0:
+        h = sub_once(h, r'<span class="px">[^<]*</span>', '<span class="px">$%.2f</span>' % p, 'HERO 價格')
+        if isinstance(c, (int, float)) and isinstance(cp, (int, float)):
+            h = sub_once(h, r'<span class="chg[^"]*">[^<]*</span>',
+                         '<span class="chg %s">%s (%s%%)</span>' % ('down' if c < 0 else 'up', _sign(c), _sign(cp)), 'HERO 漲跌')
+    x = rec.get('x')
+    if isinstance(x, dict):
+        for id_, key in (('caHiScore', 'hv'), ('caHiSub', 'hs'), ('caLoScore', 'lv'), ('caLoSub', 'ls'),
+                         ('cbE1v', 'dv'), ('cbE1s', 'ds'), ('cbE2v', 'cv'), ('cbE2s', 'cs')):
+            if isinstance(x.get(key), str) and x[key]:
+                h = sub_once(h, r'(<div class="ext-(?:val|sub)" id="%s">)[^<]*(</div>)' % id_,
+                             lambda m, v=x[key]: m.group(1) + esc(v) + m.group(2), 'ext ' + id_)
     return h
 
 

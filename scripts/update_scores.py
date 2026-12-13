@@ -15,6 +15,10 @@
 #   m 是加碼倍數(資產頁靜態 HERO 的「可加碼至 X 倍」用它)。精簡版回應沒有倍數,
 #   所以每支另外問一次 full=1(跟資產頁 JS 同一個網址、同一個 multiplier 欄位)。
 #   full=1 失敗只是那支當天沒有 m,分數照常更新。
+#   另外每支再問一次 historical-score(10 年週序列),連同 full=1 的即時價格算出
+#   資產頁圖 A／圖 B 的極值(10 年最高／最低分數、最深／目前回撤),連同價格與當日漲跌
+#   寫進同一筆(p、c、cp、x),給資產頁靜態 HTML 用(scripts/asset_static.py 的 fill_numbers)。
+#   算法逐行對照 js/asset-page.js,JS 改了這裡要一起改。任何一步失敗,那一格維持「—」。
 #   at 是這一支最後一次成功抓到的時間(Unix 秒),頁面用它判斷太舊就不用。
 #
 # 【失敗處理】
@@ -27,7 +31,7 @@
 #   (js/score-count.js 的 dcaCountShown),排程本身不回報。
 #   不要把這支併進 push/Alpaca/Brew/Bot 那些會直接寫計數的排程。
 # ============================================================
-import json, os, re, sys, time, urllib.parse, urllib.request
+import json, math, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 ROOT      = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,8 +40,11 @@ OUT       = os.path.join(ROOT, "scores.json")
 API       = os.environ.get("SCORE_API", "https://proxy-three-mu-47.vercel.app/api/ticker-score")
 GAP_SEC   = 0.4     # 每支之間間隔,不要一次轟後端
 FULL_GAP  = 3.5     # full=1 之後多等一下:每支約 4 秒、2 次請求,合計每分鐘不到 30 次(後端上限)
+HIST_API  = os.environ.get("HIST_API", API.replace("ticker-score", "historical-score"))
 TRIES     = 3
 FULL_TRIES = 2
+WEEKS     = 520          # 與 js/asset-page.js 的 WEEKS 相同(10 年週資料)
+MS_W      = 7 * 864e5
 
 
 def read_assets():
@@ -76,20 +83,101 @@ def fetch_score(q):
     return None, None
 
 
-def fetch_multiplier(q):
-    """跟資產頁 JS 打同一個網址(?ticker=X&full=1),取 multiplier;失敗回 None。"""
-    url = API + "?ticker=" + urllib.parse.quote(q) + "&full=1"
+def _get_json(url, tries):
     req = urllib.request.Request(url, headers={"User-Agent": "dcacafe-scores-bot"})
-    for i in range(FULL_TRIES):
+    for i in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=45) as r:
-                j = json.loads(r.read().decode("utf-8"))
-            m = j.get("multiplier")
-            return round(float(m), 2) if isinstance(m, (int, float)) else None
+                return json.loads(r.read().decode("utf-8"))
         except Exception as e:
-            print(f"  {q} 倍數第 {i + 1} 次失敗:{e}")
+            print(f"  {url.split('?')[0].rsplit('/', 1)[-1]} {url.split('=')[-1]} 第 {i + 1} 次失敗:{e}")
         time.sleep(2 * (i + 1))
     return None
+
+
+def fetch_full(q):
+    """跟資產頁 JS 打同一個網址(?ticker=X&full=1):倍數、即時價格、當日漲跌。失敗回 None。"""
+    j = _get_json(API + "?ticker=" + urllib.parse.quote(q) + "&full=1", FULL_TRIES)
+    if not isinstance(j, dict):
+        return None
+    b = j.get("basic") if isinstance(j.get("basic"), dict) else {}
+    num = lambda v: float(v) if isinstance(v, (int, float)) and math.isfinite(v) else None
+    return {"m": (round(num(j.get("multiplier")), 2) if num(j.get("multiplier")) is not None else None),
+            "score": num(j.get("score")), "price": num(b.get("price")),
+            "change": num(b.get("change")), "changePct": num(b.get("changePct"))}
+
+
+def fetch_series(q):
+    """跟資產頁 JS 打同一個網址(historical-score):10 年週序列。少於 20 筆就當沒有(與 JS 相同)。"""
+    j = _get_json(HIST_API + "?ticker=" + urllib.parse.quote(q), FULL_TRIES)
+    ser = j.get("series") if isinstance(j, dict) else None
+    return ser if isinstance(ser, list) and len(ser) >= 20 else None
+
+
+# ── 資產頁圖 A / 圖 B 的極值(給靜態 HTML 用)──────────────────────
+# 逐行對照 js/asset-page.js:applyRealSeries、recomputeDerived、patchLiveTail、
+# 圖 A 的 10 年高低分數、圖 B(預設 dd 模式)的最深回撤與目前回撤。JS 的算法改了,這裡要一起改。
+def _jsr(x):            # Math.round
+    return int(math.floor(x + 0.5))
+
+
+def _f0(x):             # (x).toFixed(0)
+    n = int(math.floor(abs(x) + 0.5))
+    return ("-" if x < 0 else "") + str(n)
+
+
+def _ym(ms):            # fmtYM(用 UTC,與日期型週字串在 JS 的解讀一致)
+    d = datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
+    return "%d/%02d" % (d.year, d.month)
+
+
+def compute_extras(series, price, score, now_ms):
+    try:
+        take = series[-WEEKS:] if len(series) >= WEEKS else series
+        hist = len(take)
+        pad = WEEKS - hist
+        h0 = WEEKS - hist
+        PX, TS, SC = [], [], []
+        for i in range(WEEKS):
+            r = take[max(0, i - pad)]
+            PX.append(float(r["price"]))
+            w = r.get("week")
+            t = None
+            if isinstance(w, str):
+                t = datetime.strptime(w[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp() * 1000
+            elif isinstance(w, (int, float)) and w > 1e11:
+                t = float(w)
+            TS.append(t if t is not None else now_ms - (WEEKS - 1 - i) * MS_W)
+            SC.append(_jsr(float(r["score"])))
+        if isinstance(price, (int, float)) and price > 0:          # patchLiveTail
+            PX[WEEKS - 1] = price
+            TS[WEEKS - 1] = now_ms
+            if isinstance(score, (int, float)):
+                SC[WEEKS - 1] = _jsr(score)
+        DD = []
+        for i in range(WEEKS):
+            hi = PX[i]
+            for j in range(max(h0, i - 51), i + 1):
+                hi = max(hi, PX[j])
+            DD.append((PX[i] / hi - 1) * 100)
+        hs, ls, hi_i, lo_i = -1, 101, None, None
+        for i in range(WEEKS - hist, WEEKS):                         # 圖 A:嚴格大於／小於,取第一個
+            if SC[i] > hs:
+                hs, hi_i = SC[i], i
+            if SC[i] < ls:
+                ls, lo_i = SC[i], i
+        ext, ei = 0.0, h0
+        for i in range(h0, WEEKS):                                   # 圖 B:最深回撤
+            if DD[i] < ext:
+                ext, ei = DD[i], i
+        cur = DD[WEEKS - 1]
+        return {"hv": str(hs), "hs": "%s · $%d" % (_ym(TS[hi_i]), _jsr(PX[hi_i])),
+                "lv": str(ls), "ls": "%s · $%d" % (_ym(TS[lo_i]), _jsr(PX[lo_i])),
+                "dv": _f0(ext) + "%", "ds": "%s · $%d" % (_ym(TS[ei]), _jsr(PX[ei])),
+                "cv": _f0(cur) + "%", "cs": "$%d" % _jsr(PX[WEEKS - 1])}
+    except Exception as e:
+        print(f"  極值計算失敗:{e}")
+        return None
 
 
 def main():
@@ -103,16 +191,28 @@ def main():
     scores, ok, bad, m_bad = {}, 0, [], []
     for q in queries:
         s, m = fetch_score(q)
-        if s is not None and m is None:
+        if s is not None:
             time.sleep(GAP_SEC)
-            m = fetch_multiplier(q)
+            full = fetch_full(q)               # 倍數(plain 沒有時)、價格、當日漲跌
+            time.sleep(FULL_GAP)
+            series = fetch_series(q)           # 10 年週序列 → 圖的極值
+            time.sleep(FULL_GAP)
+            if m is None and full and full["m"] is not None:
+                m = full["m"]
             if m is None:
                 m_bad.append(q)
-            time.sleep(FULL_GAP)
-        if s is not None:
             scores[q] = {"s": s, "at": now}
             if m is not None:
                 scores[q]["m"] = m
+            if full and full["price"] is not None and full["price"] > 0:
+                scores[q]["p"] = round(full["price"], 4)
+                if full["change"] is not None and full["changePct"] is not None:
+                    scores[q]["c"] = round(full["change"], 4)
+                    scores[q]["cp"] = round(full["changePct"], 4)
+                if series:
+                    x = compute_extras(series, full["price"], full["score"], now * 1000)
+                    if x:
+                        scores[q]["x"] = x
             ok += 1
         else:
             bad.append(q)
