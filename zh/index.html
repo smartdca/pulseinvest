@@ -176,6 +176,12 @@
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
+<style>
+/* 年齡確認視窗預設不出現,訪客第一次真的要查 DCA Score 時才開(data-dm-open)。
+   已同意過的人永遠不會看到(data-dm-ack 優先)。 */
+html:not([data-dm-open="1"]) .dm-overlay{display:none !important;}
+html[data-dm-ack="1"] .dm-overlay{display:none !important;}
+</style>
 <script>
 // ⚠️ 這段必須留在 <head>、且不可改成 defer/async —— 它的唯一價值就是「在第一次繪製之前執行」。
 // 免責聲明/年齡遮罩預設是蓋著的(見 .dm-overlay 的 CSS),這裡在畫面出現前就判斷
@@ -236,9 +242,9 @@
 <!-- System font stack: no external font loading needed -->
 <!-- 樣式已搬至 css/main.css(2026-07-24 瘦身①)。此 <link> 必須留在原位:
      head 內、</head> 之前。改用 defer/往下移都會造成遮罩閃動。 -->
-<link rel="stylesheet" href="/css/main.css?v=86">
+<link rel="stylesheet" href="/css/main.css?v=87">
 <!-- 桌機響應式排版(≥960px 生效;手機切「電腦版網站」也能觸發),手機不受影響。必須排在 main.css 之後以覆蓋。 -->
-<link rel="stylesheet" href="/css/web.css?v=86">
+<link rel="stylesheet" href="/css/web.css?v=87">
 <!-- 回測圖表 hover/觸控準星(2026-08-25新增):手機(觸控拖曳)、桌機(滑鼠移過)都要用,
      不屬於 main.css(手機基準)也不屬於 web.css(嚴格桌機限定,見該檔案開頭宣告的契約),
      獨立寫一段全域樣式,兩邊裝置共用同一套視覺/定位機制,只有JS觸發條件不同。 -->
@@ -270,9 +276,9 @@
 #btBoot.off{opacity:0;transition:opacity .28s ease;pointer-events:none;}
 #btBoot .btboot-msg{font-size:14px;color:#a5a29a;font-weight:600;letter-spacing:.3px;}
 </style>
-<script src="/js/score-count.js?v=86"></script>
-<script src="/js/tutorial-bean.js?v=86" defer></script>
-<script src="/js/install-modal.js?v=86"></script>
+<script src="/js/score-count.js?v=87"></script>
+<script src="/js/tutorial-bean.js?v=87" defer></script>
+<script src="/js/install-modal.js?v=87"></script>
 </head>
 <body>
 <!-- ══ 載入罩:網址形如 /?ticker=AAPL#backtest 時鋪上 ══
@@ -340,7 +346,7 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
     <path d="M21 3v5h-5"/>
   </svg>
 </div>
-<div class="dm-overlay" id="dmOverlay">
+<div class="dm-overlay" id="dmOverlay" onclick="if(event.target===this)dmCancel()">
   <div class="dm-box">
     <p style="font-size:13px;color:var(--accent);font-weight:600;margin-bottom:10px;" id="dmGreeting">Welcome to DCAcafé! ☕</p>
     <div class="dm-title" id="dmTitle">Before You Begin</div>
@@ -1383,16 +1389,16 @@ setTimeout(function(){ if(window.hideBootCover) window.hideBootCover(); }, 8000)
      樣式仍沿用 css/main.css 既有的 .qs-* 規則。移除這一行就等於這一頁沒有這個功能。 -->
 <!-- 首頁金句池(本日精選 / Today's Brew)。必須排在下方所有內嵌 script 之前載入;
      載入失敗時首頁會自動退回內建備用句,不會壞掉。 -->
-<script src="/js/brew-quotes.js?v=86"></script>
+<script src="/js/brew-quotes.js?v=87"></script>
 <!-- 說明文字句庫(計算機結果 + 本週精選共用)。載入失敗時兩邊都有備援文字,不會壞掉。 -->
-<script src="/js/explanations.js?v=86"></script>
+<script src="/js/explanations.js?v=87"></script>
 
-<script src="/js/quick-score.js?v=86"></script>
+<script src="/js/quick-score.js?v=87"></script>
 
 <!-- 網域對照表已移除。logo 網址改由 js/logo.js 依代號直接產生,
      不再需要「代號 → 公司網域」這張手寫表(ETF 與加密貨幣實測都查得到)。 -->
-<script src="/js/logo.js?v=86"></script>
-<script src="/assets.js?v=86"></script>
+<script src="/js/logo.js?v=87"></script>
+<script src="/assets.js?v=87"></script>
 <script>
 const PROXY = 'https://proxy-three-mu-47.vercel.app/api/proxy';
 
@@ -1952,7 +1958,7 @@ document.addEventListener('click', e => {
 });
 
 </script>
-<script src="/js/ui-widgets.js?v=86"></script>
+<script src="/js/ui-widgets.js?v=87"></script>
 <script>
 
 // 各池輪播:picks.json 的 pool_top 是每池前幾名,依「台北時間每 4 小時一格」挑其中一檔,
@@ -3046,7 +3052,7 @@ function calcBaselineWeights(assets, ageBand) {
 }
 
 </script>
-<script src="/js/paper-allocation.js?v=86"></script>
+<script src="/js/paper-allocation.js?v=87"></script>
 <script>
 function checkDisclaimer() {
   // 2026-07-23:語意反轉——遮罩預設是「蓋著」的(見 .dm-overlay 的 CSS 註解),
@@ -3071,6 +3077,31 @@ function checkDisclaimer() {
   }
 }
 
+// 年齡確認改成「第一次真的要查分數」才出現:四個入口(首頁查看 DCA Score、策略試算、
+// 精選晶片、浮動快速查詢)在開始計算前先問這個。回傳 true = 已經擋下並開了視窗,
+// 呼叫端要 return;選完年齡後會自動把剛剛的動作再執行一次。已同意過一律回傳 false。
+let dmPending = null;
+function dmGate(cb) {
+  const root = document.documentElement;
+  if (root.getAttribute('data-dm-ack') === '1') return false;
+  dmPending = cb || null;
+  applyDisclaimerLang(currentLang);
+  const sel = $('dmAgeSelect');
+  dmSetEntryEnabled(!!(sel && sel.value));
+  root.setAttribute('data-dm-open', '1');
+  return true;
+}
+window.dcaBeforeScore = dmGate;   // js/quick-score.js 查詢前會問這個
+
+function dmClose() { document.documentElement.removeAttribute('data-dm-open'); }
+
+// 點視窗外的灰底 = 先不查了:關掉、放棄剛剛的動作。
+function dmCancel() {
+  dmPending = null;
+  dmClose();
+  checkDisclaimer();   // 從設定重新開啟過的人,關掉後依儲存的紀錄恢復狀態
+}
+
 function dmSetEntryEnabled(on) {
   if($('dmBtnEn')) $('dmBtnEn').disabled = !on;
   if($('dmBtnZh')) $('dmBtnZh').disabled = !on;
@@ -3092,7 +3123,13 @@ function dmEnter(l) {
   // 欄位跟 setLang() 共用同一個,誰後選誰算數。
   try { localStorage.setItem('dcacafe_lang', l); } catch(e) {}
   const wantZh = (l === 'zh');
-  if (wantZh === (currentLang === 'zh')) return;
+  if (wantZh === (currentLang === 'zh')) {
+    // 語言沒變:關掉視窗,接著做剛剛想做的事(查分數)。
+    const next = dmPending; dmPending = null;
+    dmClose();
+    if (typeof next === 'function') setTimeout(next, 0);
+    return;
+  }
   const tail = (location.search || '') + (location.hash || '');
   location.href = (wantZh ? '/zh/' : '/') + tail;   // lang-ok:語言切換本身
 }
@@ -3110,7 +3147,8 @@ function dmAccept() {
     localStorage.setItem('dcacafe_disclaimer_ack', JSON.stringify({ version: DM_VERSION, ageBand, ts: Date.now() }));
   } catch(e) {}
   document.documentElement.setAttribute('data-dm-ack', '1');
-  if (isBrandNewVisitor && typeof showCalcGuideIfFirstTime === 'function') showCalcGuideIfFirstTime();
+  // 有「剛剛想做的事」在等的訪客已經在用計算機了,不用再跳計算機引導。
+  if (isBrandNewVisitor && !dmPending && typeof showCalcGuideIfFirstTime === 'function') showCalcGuideIfFirstTime();
 }
 
 function reopenDisclaimer() {
@@ -3119,6 +3157,8 @@ function reopenDisclaimer() {
   dmSetEntryEnabled(true);
   applyDisclaimerLang(currentLang);
   document.documentElement.removeAttribute('data-dm-ack'); // 從設定重新開啟時要蓋回來
+  dmPending = null;
+  document.documentElement.setAttribute('data-dm-open', '1');
 }
 
 
@@ -3819,6 +3859,7 @@ async function calculate() {
   $('warnBox').classList.remove('show');
 
   if(!ticker) { $('errBox').textContent = zh?'請輸入股票代號':'Please enter a ticker'; $('errBox').classList.add('show'); return; }
+  if (dmGate(calculate)) return;   // 還沒確認年齡:先開視窗,選完會自動接著算
 
   // round46調整:計算機搬到最上面後,不再永久隱藏本週精選資產——
   // 保留讓使用者算完主要結果後,還能繼續往下逛精選卡片(延伸引導)
@@ -3944,8 +3985,8 @@ function buildExplanation(state, prsi, drawdown, vix, rsi, mult, zh) {
 }
 
 </script>
-<script src="/js/watchlist.js?v=86"></script>
-<script src="/js/expand-report.js?v=86"></script>
+<script src="/js/watchlist.js?v=87"></script>
+<script src="/js/expand-report.js?v=87"></script>
 <script>
 function renderSparkline(closes, embedded, dates) {
   const wrap = $('priceSparkWrap');
@@ -5082,7 +5123,7 @@ function downsampleHistory(closes, n) {
 }
 
 </script>
-<script src="/js/jury-nav.js?v=86"></script>
+<script src="/js/jury-nav.js?v=87"></script>
 <script>
 // (watchlist.js 已涵蓋: saveToWatchlist ~ renderWatchlist)// High-contrast color palette for donut
 const PA_COLORS = ['#E63946','#2196F3','#4CAF50','#FF9800','#9C27B0','#00BCD4','#FF5722','#8BC34A','#E91E63','#607D8B'];
@@ -5123,12 +5164,12 @@ function miniArcGauge(frac, bandColors, size, onDark){
 
 // (paper-allocation.js 已涵蓋: paBaselineSumState ~ paRenderAllocation)
 </script>
-<script src="/js/portfolio-carousel.js?v=86"></script>
+<script src="/js/portfolio-carousel.js?v=87"></script>
 <!-- 虛擬帳戶 + 推播通知已搬至外部檔(2026-07-24 瘦身②)。
      兩行必須維持此位置與此順序:paper-account 在前,push-notify 在後。 -->
-<script src="/js/paper-account.js?v=86"></script>
-<script src="/js/push-notify.js?v=86"></script>
-<script src="/js/baseline-plan.js?v=86"></script>
+<script src="/js/paper-account.js?v=87"></script>
+<script src="/js/push-notify.js?v=87"></script>
+<script src="/js/baseline-plan.js?v=87"></script>
 <script>
 </script>
 <!-- 2026-09-04:回測分頁已抽出成 /backtest.html,首頁不再有 #btPanel。
@@ -5138,7 +5179,7 @@ function miniArcGauge(frac, bandColors, size, onDark){
        · calcBaseMultiplier / toggleBTDetails 等函式也定義在裡面,萬一還有哪個
          角落在用,函式還在。
      多一行 script 標籤沒有成本,漏刪造成的損失遠大於它。 -->
-<script src="/js/backtest.js?v=86"></script>
+<script src="/js/backtest.js?v=87"></script>
 <script>
 
 function copyResult() {
@@ -5846,8 +5887,8 @@ function dismissToast(){
   </div>
 </div>
 
-<script src="/js/waitlist-upgrade.js?v=86"></script>
-<script src="/js/member.js?v=86"></script>
+<script src="/js/waitlist-upgrade.js?v=87"></script>
+<script src="/js/member.js?v=87"></script>
 <!-- 桌機:金句 →(捲動 or 點擊)→ 變 DCA Score 搜尋框,latch。手機(<960)完全不觸發。 -->
 <script>
 (function(){
@@ -5910,6 +5951,7 @@ async function runBrewScore(){
   var ticker = inp.value.trim();
   var zh = (typeof currentLang !== 'undefined' && currentLang === 'zh');
   if(!ticker) return;
+  if (typeof dmGate === 'function' && dmGate(runBrewScore)) return;
   var go = document.getElementById('brewQsGo');
   var goText = document.getElementById('brewQsGoText');
   if(go) go.disabled = true;
@@ -6050,7 +6092,7 @@ function syncLstackTop(){
    這裡量四張卡各段的最大高度,寫成 CSS 變數統一撐開。
    只有桌機橫排時需要(手機是直向堆疊,本來就不會有對齊問題)。 */
 </script>
-<script src="/chrome.js?v=86"></script>
+<script src="/chrome.js?v=87"></script>
 <!-- chrome.js 載入後才有 window.dcaHref。開機時的 setLang 跑得比它早,
      那時選單連結還沒帶語言前綴,所以這裡補刷一次。 -->
 <script>if (typeof syncNavHrefs === 'function') syncNavHrefs();</script>
