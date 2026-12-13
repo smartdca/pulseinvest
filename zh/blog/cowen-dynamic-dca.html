@@ -123,6 +123,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
 .inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-posts{margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-head{font-family:var(--font-sans);font-size:15px;font-weight:650;margin:0 0 10px;color:var(--ink);}
+.related-item{display:block;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;}
+.related-title{display:block;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);}
+.related-sub{display:block;font-size:13px;line-height:1.5;color:var(--ink3);margin-top:3px;}
+.related-item:hover .related-title{color:var(--accent);}
 .source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
@@ -338,6 +344,11 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 <p class="source-note">Benjamin Cowen 的策略、發言與風險指標圖表出自其 YouTube 頻道 <a href="https://www.youtube.com/channel/UCRvqjQPSeaWn-uEx-w0XOIg" target="_blank" rel="noopener">Into The Cryptoverse</a> 的公開內容；2026 年 12 月比特幣價格參考 Bloomberg、CryptoTimes 等財經媒體報導。本文僅供教育用途，不構成投資建議。</p>
 
     </div>
+    <div class="related-posts" role="region" aria-label="延伸閱讀"><h2 class="related-head">延伸閱讀</h2>
+<a class="related-item" href="/zh/blog/cowen-five-day-window.html" data-href="/blog/cowen-five-day-window.html"><span class="related-title">「我錯了」之後：一位比特幣分析師錯過的五天</span><span class="related-sub">連動態定投的設計者，也會讓「應該還會更低」拖慢自己的手。預測會錯，但計畫不必依賴預測。</span></a>
+<a class="related-item" href="/zh/blog/btc-dynamic-dca-benjamin-cowen.html" data-href="/blog/btc-dynamic-dca-benjamin-cowen.html"><span class="related-title">動態定投：Benjamin Cowen 如何操作比特幣</span><span class="related-sub">這位加密貨幣分析師在三個比特幣週期中應用了風險分層買入系統。他的結論：數據勝過情緒，永遠不要停止投資。</span></a>
+<a class="related-item" href="/zh/blog/gta6-sell-the-news.html" data-href="/blog/gta6-sell-the-news.html"><span class="related-title">GTA 6 終於上市了，為什麼股價反而跌？認識 Sell the News</span><span class="related-sub">銷售破紀錄，股價卻下跌。從比特幣 ETF、癌症疫苗，到 Tesla Robotaxi 和史上最大的 IPO，好消息不一定讓股價上漲。</span></a>
+</div>
     <div class="ticker-row-wrap"><div class="ticker-row-label">DCA Score <span class="tooltip-wrap" onclick="toggleTooltip(this,event);event.stopPropagation();"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;">?</span><span class="tooltip-bubble score-info-bubble" style="width:220px;text-transform:none;letter-spacing:normal;font-weight:400;"></span></span></div><div class="ticker-row"><a href="https://dcacafe.com/?ticker=BTC-USD" class="dca-chip" data-ticker="BTC-USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'BTC-USD'});}">BTC <span class="dca-chip-score">--</span></a></div></div>
     <div class="article-footer">
       <p class="disclaimer" id="articleDisclaimer">This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · </p>

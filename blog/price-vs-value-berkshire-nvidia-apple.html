@@ -122,6 +122,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
 .inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-posts{margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-head{font-family:var(--font-sans);font-size:15px;font-weight:650;margin:0 0 10px;color:var(--ink);}
+.related-item{display:block;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;}
+.related-title{display:block;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);}
+.related-sub{display:block;font-size:13px;line-height:1.5;color:var(--ink3);margin-top:3px;}
+.related-item:hover .related-title{color:var(--accent);}
 .source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
@@ -315,6 +321,11 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
     <div class="zh-content article-body">
 
     </div>
+    <div class="related-posts" role="region" aria-label="Keep reading"><h2 class="related-head">Keep reading</h2>
+<a class="related-item" href="/blog/amd-comeback.html" data-href="/blog/amd-comeback.html"><span class="related-title">From $1.61 to $600: AMD's Comeback Story</span><span class="related-sub">How did a chipmaker the market had written off regain its edge? AMD's turnaround is a lesson in company value, investor patience and what long-term holding really tests.</span></a>
+<a class="related-item" href="/blog/contrarian-or-trend-follower.html" data-href="/blog/contrarian-or-trend-follower.html"><span class="related-title">Does Your Personality Shape How You Invest? Bottom-Fisher or Trend-Follower</span><span class="related-sub">Buffett bought early in the 2008 crisis. Druckenmiller caught the AI wave but sold too soon. Each approach carries its own kind of pressure. Which one fits you?</span></a>
+<a class="related-item" href="/blog/rereading-the-intelligent-investor.html" data-href="/blog/rereading-the-intelligent-investor.html"><span class="related-title">Buffett's Favorite Investing Book Is Getting Proven Right All Over Again by the 2026 AI Frenzy</span><span class="related-sub">A 1949 book on the margin of safety, Mr. Market, and discipline. Seventy-odd years later, the AI frenzy is testing every one of its principles again.</span></a>
+</div>
     <div class="ticker-row-wrap"><div class="ticker-row-label">DCA Score <span class="tooltip-wrap" onclick="toggleTooltip(this,event);event.stopPropagation();"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;">?</span><span class="tooltip-bubble score-info-bubble" style="width:220px;text-transform:none;letter-spacing:normal;font-weight:400;"></span></span></div><div class="ticker-row"><a href="https://dcacafe.com/?ticker=NVDA" class="dca-chip" data-ticker="NVDA" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'NVDA'});}">NVDA <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=AAPL" class="dca-chip" data-ticker="AAPL" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'AAPL'});}">AAPL <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=BRK-A" class="dca-chip" data-ticker="BRK-A" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'BRK-A'});}">BRK-A <span class="dca-chip-score">--</span></a></div></div>
     <div class="article-footer">
       <p class="disclaimer" id="articleDisclaimer">This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · </p>

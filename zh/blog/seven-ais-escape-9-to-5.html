@@ -123,6 +123,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
 .inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-posts{margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-head{font-family:var(--font-sans);font-size:15px;font-weight:650;margin:0 0 10px;color:var(--ink);}
+.related-item{display:block;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;}
+.related-title{display:block;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);}
+.related-sub{display:block;font-size:13px;line-height:1.5;color:var(--ink3);margin-top:3px;}
+.related-item:hover .related-title{color:var(--accent);}
 .source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
@@ -341,9 +347,14 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 <p id="zh-45" class="listen-block">這條路可能要走好幾年，中間也可能失敗、轉彎。它不是要每個人都去當老闆，更不是說當上班族就不好。真正的差別在於：你的生活是不是永遠只有一個收入來源？是不是每個月都得等下一份薪水，才能過現在的日子？</p>
 <p id="zh-46" class="listen-block">財務獨立和累積財富，也不完全是同一件事。投資可以幫你累積本錢；而一門生意、一套軟體、一份作品，或其他能持續產生收入的系統，則能給你不同的選擇。兩者可以互相搭配，不必二選一。</p>
 <p id="zh-47" class="listen-block">七個 AI 給的答案，最後都回到同一個方向：不必急著逃離現在的生活，而是從現在的位置開始，一步步建立另一種可能。目標不是單純不用上班，而是不再只能靠出賣自己的時間過日子。</p>
-<p class="source-note">本文整理自一位創作者向 ChatGPT、Claude、Gemini、Grok、Perplexity、DeepSeek 與 Copilot 七個 AI 提出相同問題的實驗；文中財務獨立年數、收入門檻等數字為各 AI 在特定假設下的估算，並非保證結果。本文僅供教育用途，不構成投資建議。</p>
+<p class="source-note">本文整理自創作者 Tom Scryleus 在影片<a href="https://www.youtube.com/watch?v=w-Mo1Ldg-qs" target="_blank" rel="noopener">〈I Asked the Most Advanced AI How to Escape the 9–5…〉</a>中向 ChatGPT、Claude、Gemini、Grok、Perplexity、DeepSeek 與 Copilot 七個 AI 提出相同問題的實驗；文中財務獨立年數、收入門檻等數字為各 AI 在特定假設下的估算，並非保證結果。本文僅供教育用途，不構成投資建議。</p>
 
     </div>
+    <div class="related-posts" role="region" aria-label="延伸閱讀"><h2 class="related-head">延伸閱讀</h2>
+<a class="related-item" href="/zh/blog/amd-comeback.html" data-href="/blog/amd-comeback.html"><span class="related-title">從 1.61 美元到 600 美元：AMD 的翻身故事</span><span class="related-sub">一家曾經被市場看衰的晶片公司，如何重新找回競爭力？從 AMD 的轉型，看懂企業價值、投資耐心，以及長期持有真正考驗的是什麼。</span></a>
+<a class="related-item" href="/zh/blog/gta6-sell-the-news.html" data-href="/blog/gta6-sell-the-news.html"><span class="related-title">GTA 6 終於上市了，為什麼股價反而跌？認識 Sell the News</span><span class="related-sub">銷售破紀錄，股價卻下跌。從比特幣 ETF、癌症疫苗，到 Tesla Robotaxi 和史上最大的 IPO，好消息不一定讓股價上漲。</span></a>
+<a class="related-item" href="/zh/blog/capturing-luck-with-dca.html" data-href="/blog/capturing-luck-with-dca.html"><span class="related-title">聰明人不賭運氣，專門收割好運</span><span class="related-sub">連比爾·蓋茲、巴菲特都承認運氣是主角。與其苦等完美進場，不如用定期定額，把市場的運氣一次次「取樣」下來。</span></a>
+</div>
     <div class="ticker-row-wrap"><div class="ticker-row-label">DCA Score <span class="tooltip-wrap" onclick="toggleTooltip(this,event);event.stopPropagation();"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;">?</span><span class="tooltip-bubble score-info-bubble" style="width:220px;text-transform:none;letter-spacing:normal;font-weight:400;"></span></span></div><div class="ticker-row"><a href="https://dcacafe.com/?ticker=GOOG" class="dca-chip" data-ticker="GOOG" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'GOOG'});}">GOOG <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=MSFT" class="dca-chip" data-ticker="MSFT" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'MSFT'});}">MSFT <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=SPCX" class="dca-chip" data-ticker="SPCX" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'SPCX'});}">SPCX <span class="dca-chip-score">--</span></a></div></div>
     <div class="article-footer">
       <p class="disclaimer" id="articleDisclaimer">This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · </p>

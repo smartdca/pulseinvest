@@ -122,6 +122,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
 .inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-posts{margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-head{font-family:var(--font-sans);font-size:15px;font-weight:650;margin:0 0 10px;color:var(--ink);}
+.related-item{display:block;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;}
+.related-title{display:block;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);}
+.related-sub{display:block;font-size:13px;line-height:1.5;color:var(--ink3);margin-top:3px;}
+.related-item:hover .related-title{color:var(--accent);}
 .source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
@@ -338,6 +344,11 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
     <div class="zh-content article-body">
 
     </div>
+    <div class="related-posts" role="region" aria-label="Keep reading"><h2 class="related-head">Keep reading</h2>
+<a class="related-item" href="/blog/your-money-is-a-liability.html" data-href="/blog/your-money-is-a-liability.html"><span class="related-title">What Is Money, Really? Why Your Asset Is Someone Else's Liability</span><span class="related-sub">Modern Monetary Theory takes apart the most familiar thing in your wallet — and finds an IOU where you expected wealth.</span></a>
+<a class="related-item" href="/blog/the-invisible-bill.html" data-href="/blog/the-invisible-bill.html"><span class="related-title">The Invisible Bill</span><span class="related-sub">Money can be typed into existence from nothing — so what about the cost? How a broke government plays lender, the Treasuries being dumped, and the bill you never see but pay every day. Part two of The Cost of Money.</span></a>
+<a class="related-item" href="/blog/the-money-machine.html" data-href="/blog/the-money-machine.html"><span class="related-title">The Money Machine</span><span class="related-sub">The US government lives on borrowed money, yet still lends to other nations — because a large part of that money is simply typed into existence. The Cost of Money series begins with the quiet machine.</span></a>
+</div>
     <div class="ticker-row-wrap"><div class="ticker-row-label">DCA Score <span class="tooltip-wrap" onclick="toggleTooltip(this,event);event.stopPropagation();"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;">?</span><span class="tooltip-bubble score-info-bubble" style="width:220px;text-transform:none;letter-spacing:normal;font-weight:400;"></span></span></div><div class="ticker-row"><a href="https://dcacafe.com/?ticker=SPY" class="dca-chip" data-ticker="SPY" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'SPY'});}">SPY <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=GLD" class="dca-chip" data-ticker="GLD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'GLD'});}">GLD <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=TLT" class="dca-chip" data-ticker="TLT" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'TLT'});}">TLT <span class="dca-chip-score">--</span></a></div></div>
     <div class="article-footer">
       <p class="disclaimer" id="articleDisclaimer">This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · </p>

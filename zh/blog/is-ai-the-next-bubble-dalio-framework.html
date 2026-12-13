@@ -123,6 +123,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
 .inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-posts{margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-head{font-family:var(--font-sans);font-size:15px;font-weight:650;margin:0 0 10px;color:var(--ink);}
+.related-item{display:block;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;}
+.related-title{display:block;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);}
+.related-sub{display:block;font-size:13px;line-height:1.5;color:var(--ink3);margin-top:3px;}
+.related-item:hover .related-title{color:var(--accent);}
 .source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
@@ -326,6 +332,11 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 <p class="source-note">數據整理自公開市場資料、公司財報，以及 Chamath Palihapitiya 與 Alex Karp 的公開評論。</p>
 
     </div>
+    <div class="related-posts" role="region" aria-label="延伸閱讀"><h2 class="related-head">延伸閱讀</h2>
+<a class="related-item" href="/zh/blog/ipo-retrace-pattern-spacex.html" data-href="/blog/ipo-retrace-pattern-spacex.html"><span class="related-title">為什麼幾乎每一個重磅 IPO 都是先跌再漲</span><span class="related-sub">SpaceX 創紀錄上市後，短短幾天就吐回近四分之一的漲幅。歷史告訴我們，這不是警訊——這幾乎是必然會發生的事。</span></a>
+<a class="related-item" href="/zh/blog/amd-comeback.html" data-href="/blog/amd-comeback.html"><span class="related-title">從 1.61 美元到 600 美元：AMD 的翻身故事</span><span class="related-sub">一家曾經被市場看衰的晶片公司，如何重新找回競爭力？從 AMD 的轉型，看懂企業價值、投資耐心，以及長期持有真正考驗的是什麼。</span></a>
+<a class="related-item" href="/zh/blog/contrarian-or-trend-follower.html" data-href="/blog/contrarian-or-trend-follower.html"><span class="related-title">投資也看個性？你是左側抄底派，還是右側趨勢派？</span><span class="related-sub">巴菲特在金融海嘯中提早進場，崔克米勒抓到 AI 趨勢卻太早下車。兩種方法各有要承受的壓力，適合你的是哪一種？</span></a>
+</div>
     <div class="ticker-row-wrap"><div class="ticker-row-label">DCA Score <span class="tooltip-wrap" onclick="toggleTooltip(this,event);event.stopPropagation();"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;">?</span><span class="tooltip-bubble score-info-bubble" style="width:220px;text-transform:none;letter-spacing:normal;font-weight:400;"></span></span></div><div class="ticker-row"><a href="https://dcacafe.com/?ticker=NVDA" class="dca-chip" data-ticker="NVDA" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'NVDA'});}">NVDA <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=TSM" class="dca-chip" data-ticker="TSM" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'TSM'});}">TSM <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=PLTR" class="dca-chip" data-ticker="PLTR" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'PLTR'});}">PLTR <span class="dca-chip-score">--</span></a></div></div>
     <div class="article-footer">
       <p class="disclaimer" id="articleDisclaimer">This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · </p>

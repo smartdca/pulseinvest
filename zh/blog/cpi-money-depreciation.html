@@ -123,6 +123,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
 .inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-posts{margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-head{font-family:var(--font-sans);font-size:15px;font-weight:650;margin:0 0 10px;color:var(--ink);}
+.related-item{display:block;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;}
+.related-title{display:block;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);}
+.related-sub{display:block;font-size:13px;line-height:1.5;color:var(--ink3);margin-top:3px;}
+.related-item:hover .related-title{color:var(--accent);}
 .source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
@@ -339,6 +345,11 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 <p class="source-note">本文為〈錢的代價〉系列文章。CPI 數據、八大支出分類與計算方式參考<a href="https://www.bls.gov/cpi/questions-and-answers.htm" target="_blank" rel="noopener">美國勞工統計局（BLS）公布資料</a>；2026 年 10 月 CPI 未公布年增率的原因，參考 BLS 與財經媒體報導；聯準會通膨目標參考<a href="https://www.federalreserve.gov/faqs/economy_14400.htm" target="_blank" rel="noopener">聯準會公開說明</a>；文中薪資、存款、房貸與購買力減半年數為依假設條件計算的示意數字。本文為教育性內容，不構成投資建議。</p>
 
     </div>
+    <div class="related-posts" role="region" aria-label="延伸閱讀"><h2 class="related-head">延伸閱讀</h2>
+<a class="related-item" href="/zh/blog/your-money-is-a-liability.html" data-href="/blog/your-money-is-a-liability.html"><span class="related-title">錢到底是什麼？你的資產，為什麼會是別人的負債？</span><span class="related-sub">現代貨幣理論把我們最熟悉的那張鈔票拆開來看，結果發現：你以為的財富，其實是一張借條。</span></a>
+<a class="related-item" href="/zh/blog/the-invisible-bill.html" data-href="/blog/the-invisible-bill.html"><span class="related-title">隱形的帳單</span><span class="related-sub">錢可以敲鍵盤憑空生出來——那代價呢？破產的政府怎麼當債主、被迫拋售的美債，還有那張你看不見、卻天天在付的帳單。〈錢的代價〉系列下集。</span></a>
+<a class="related-item" href="/zh/blog/the-money-machine.html" data-href="/blog/the-money-machine.html"><span class="related-title">那台印鈔機</span><span class="related-sub">美國政府靠借錢過活，卻還借得起錢給別國——因為那些錢，很大一部分是敲鍵盤敲出來的。〈錢的代價〉系列，從這台安靜運轉的機器說起。</span></a>
+</div>
     <div class="ticker-row-wrap"><div class="ticker-row-label">DCA Score <span class="tooltip-wrap" onclick="toggleTooltip(this,event);event.stopPropagation();"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--al);border:1px solid var(--accent);font-size:9px;font-weight:700;color:var(--accent);cursor:pointer;">?</span><span class="tooltip-bubble score-info-bubble" style="width:220px;text-transform:none;letter-spacing:normal;font-weight:400;"></span></span></div><div class="ticker-row"><a href="https://dcacafe.com/?ticker=SPY" class="dca-chip" data-ticker="SPY" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'SPY'});}">SPY <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=GLD" class="dca-chip" data-ticker="GLD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'GLD'});}">GLD <span class="dca-chip-score">--</span></a><a href="https://dcacafe.com/?ticker=TLT" class="dca-chip" data-ticker="TLT" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','dca_score_chip_click',{article_slug:POST_SLUG,ticker:'TLT'});}">TLT <span class="dca-chip-score">--</span></a></div></div>
     <div class="article-footer">
       <p class="disclaimer" id="articleDisclaimer">This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · </p>
