@@ -265,6 +265,10 @@
       return;
     }
 
+    // 頁面若要在查分數前先做事(例如首頁的年齡確認),掛 window.dcaBeforeScore:
+    // 它回傳 true 代表頁面接手了,選完會自己再呼叫一次 runQuickScore;沒掛就照常查。
+    if (typeof window.dcaBeforeScore === 'function' && window.dcaBeforeScore(runQuickScore)) return;
+
     el('qsResult').classList.remove('show');
     el('qsLoading').classList.add('show');
     el('qsGoBtn').disabled = true;
