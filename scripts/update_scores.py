@@ -67,7 +67,7 @@ def read_assets():
 
 def fetch_score(q):
     url = API + "?ticker=" + urllib.parse.quote(q)
-    req = urllib.request.Request(url, headers={"User-Agent": "dcacafe-scores-bot"})
+    req = urllib.request.Request(url, headers={"User-Agent": "dcacafe-scores-bot", "Accept": "application/json, application/x-dcacafe"})
     for i in range(TRIES):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -84,7 +84,7 @@ def fetch_score(q):
 
 
 def _get_json(url, tries):
-    req = urllib.request.Request(url, headers={"User-Agent": "dcacafe-scores-bot"})
+    req = urllib.request.Request(url, headers={"User-Agent": "dcacafe-scores-bot", "Accept": "application/json, application/x-dcacafe"})
     for i in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=45) as r:

@@ -21,6 +21,29 @@
  *
  * 後端網址與欄位說明見 Proxy 的 api/sheets.js 中段註解。
  */
+// ── 查分通行標記(Proxy 的 api/_access.js)──
+// 放在計數器之前:之後所有查分的 fetch(含下面的 __dcaOrigFetch)都會帶上。
+(function () {
+  'use strict';
+  if (window.__dcaPassInit) return;
+  window.__dcaPassInit = true;
+  var f = window.fetch;
+  if (typeof f !== 'function') return;
+  window.fetch = function (input, init) {
+    try {
+      if (typeof input === 'string' && /\/api\/(ticker-score|historical-score)\b/.test(input)) {
+        var o = {};
+        for (var k in init) o[k] = init[k];
+        var h = new Headers(o.headers || {});
+        h.set('Accept', 'application/json, application/x-dcacafe');
+        o.headers = h;
+        return f.call(this, input, o);
+      }
+    } catch (e) { /* 失敗就照原樣送 */ }
+    return f.apply(this, arguments);
+  };
+})();
+
 (function () {
   'use strict';
   if (window.__dcaCountInit) return;

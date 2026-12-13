@@ -265,12 +265,12 @@ def compute_indicators(closes, vix_closes, crypto=False):
 def fetch_screen_score(ticker):
     """初篩分數:ticker-score 的初篩模式(screen=1),只送代號、不碰 P/FCF(不耗 FMP 額度)。"""
     url = f"{TICKER_SCORE_URL}?ticker={urllib.parse.quote(ticker)}&screen=1"
-    return json.loads(http_get(url, timeout=40, headers={"Accept": "application/json"}))
+    return json.loads(http_get(url, timeout=40, headers={"Accept": "application/json, application/x-dcacafe"}))
 
 def fetch_official(ticker, full=False):
     """正式 DCA Score(跟計算機、部落格 chip 同一支 API)。"""
     url = f"{TICKER_SCORE_URL}?ticker={urllib.parse.quote(ticker)}" + ("&full=1" if full else "")
-    return json.loads(http_get(url, timeout=40, headers={"Accept": "application/json"}))
+    return json.loads(http_get(url, timeout=40, headers={"Accept": "application/json, application/x-dcacafe"}))
 
 # ════════════════════════════════════════════════════════════════
 # SECTION 3 — 單檔初篩
