@@ -1,75 +1,93 @@
 {
- "updated": "2026-12-12T15:32:06Z",
+ "updated": "2026-12-13T02:32:21Z",
  "items": {
-  "ADA-USD": {
-   "en": "Bitcoin rebounded toward $48,000 as it approached ending a nine-week losing streak, with the broader cryptocurrency market stabilizing after weeks of declines driven by quantum-computing and AI concerns.",
-   "zh": "Bitcoin 反彈至接近 48,000 美元，接近終結九週的下跌趨勢，加密貨幣市場在經歷數週因量子運算和 AI 疑慮引發的下跌後趨於穩定。",
-   "date": "2026-12-12",
-   "kind": "market"
+  "TMUS": {
+   "en": "T-Mobile and Serve Robotics announced a multi-year partnership to connect 1,700 autonomous delivery robots to T-Mobile's 5G-Advanced network, advancing physical AI capabilities for last-mile delivery.",
+   "zh": "T-Mobile 與 Serve Robotics 宣布多年合作協議，將 1,700 台自主配送機器人連接到 T-Mobile 的 5G-Advanced 網路，以推進物理 AI 技術發展。",
+   "date": "2026-12-11",
+   "kind": "company"
   },
   "VUG": {
-   "en": "The Nasdaq and S&P 500 rose as technology selling paused and oil prices declined, according to Reuters.",
-   "zh": "根據路透社報導，隨著科技股拋售暫停及油價下跌，Nasdaq 與 S&P 500 指數上漲。",
-   "date": "2026-12-11",
-   "kind": "market"
-  },
-  "TMUS": {
-   "en": "T-Mobile and Serve Robotics formed a multi-year partnership to connect 1,700 autonomous delivery robots to T-Mobile's 5G-Advanced network, supporting last-mile deliveries for DoorDash, Uber Eats, and Grubhub.",
-   "zh": "T-Mobile 與 Serve Robotics 簽訂多年合作協議，將 1,700 台自主配送機器人接入 T-Mobile 的 5G-Advanced 網路，支援 DoorDash、Uber Eats 和 Grubhub 的末端配送服務。",
-   "date": "2026-12-11",
-   "kind": "company"
-  },
-  "FICO": {
-   "en": "Fair Isaac stock fell 61% in 2026 as a shift in how mortgage lenders evaluate borrowers erodes the company's historical dominance, despite solid earnings and a cautious outlook that left Wall Street uncertain.",
-   "zh": "Fair Isaac 股價在 2026 年下跌 61%，原因是抵押貸款人評估借款人的方式悄然轉變，侵蝕了該公司過去在業務中的主導地位，儘管財報表現穩健但前景指引令華爾街感到困惑。",
-   "date": "2026-12-08",
-   "kind": "company"
-  },
-  "XRP-USD": {
-   "en": "Japan's SBI reported a $100 million paper loss on its XRP treasury position held through Evernorth, a cryptocurrency firm, amid broader crypto market weakness.",
-   "zh": "日本 SBI 透過加密貨幣公司 Evernorth 持有的 XRP 庫存出現約 1 億美元帳面虧損，反映更廣泛的加密貨幣市場疲弱。",
-   "date": "2026-12-11",
-   "kind": "market"
-  },
-  "QQQ": {
    "en": "The Nasdaq and S&P 500 closed higher as technology selling paused and oil prices declined, according to Reuters.",
-   "zh": "根據路透社報導，科技股拋售暫停、油價下跌之際，Nasdaq 和 S&P 500 收盤上漲。",
-   "date": "2026-12-11",
-   "kind": "market"
-  },
-  "VOO": {
-   "en": "The Nasdaq and S&P 500 ended higher as a pause in technology selling and a decline in oil prices provided support, according to Reuters.",
-   "zh": "根據 Reuters，科技股拋售暫停且油價下跌提供支撐，Nasdaq 和 S&P 500 收盤上漲。",
+   "zh": "美國 Nasdaq 和 S&P 500 指數收高，受科技股賣壓暫停和油價下跌推動，據路透社報導。",
    "date": "2026-12-11",
    "kind": "market"
   },
   "CRM": {
-   "en": "Salesforce fell to the cheapest valuation in its peer group after a 21% selloff, posting 13% Q3 revenue growth but issuing softer Q4 guidance.",
-   "zh": "Salesforce 在股價下跌 21% 後成為同業中估值最便宜的股票，第三季營收成長 13%，但第四季指引較疲弱。",
+   "en": "Salesforce fell to its cheapest valuation among peers after sinking on weaker fourth-quarter guidance despite 13% third-quarter revenue growth, with analysts tracking its multiples, dividend expansion, and 2027 expectations.",
+   "zh": "Salesforce 因第四季度指引疲軟而下跌，儘管第三季度營收成長 13%，但成為同業中估值最便宜的股票，分析師追蹤其本益比、股息擴張和 2027 年預期。",
    "date": "2026-12-11",
    "kind": "company"
   },
+  "URA": {
+   "en": "The U.S. said it will not finalize a nuclear power deal with Saudi Arabia unless Riyadh recognizes Israel, linking civilian nuclear energy development to Middle East geopolitics and potentially affecting uranium demand from a major potential buyer.",
+   "zh": "美國表示除非沙烏地阿拉伯承認以色列，否則不會最終敲定與其核電協議，將民用核能發展與中東地緣政治掛鉤，可能影響這個潛在大型買家對鈾的需求。",
+   "date": "2026-12-12",
+   "kind": "market"
+  },
+  "XRP-USD": {
+   "en": "Japan's SBI reported a $100 million paper loss on its stake in XRP treasury firm Evernorth, according to reports.",
+   "zh": "日本 SBI 在 XRP 資金庫公司 Evernorth 的持股上錄得 1 億美元帳面虧損。",
+   "date": "2026-12-11",
+   "kind": "market"
+  },
+  "QQQ": {
+   "en": "Nasdaq and S&P 500 rose as technology selling paused and oil prices fell, according to closing data.",
+   "zh": "那斯達克和標普 500 指數上揚，因科技股拋售暫停且油價下跌。",
+   "date": "2026-12-11",
+   "kind": "market"
+  },
+  "VOO": {
+   "en": "The Nasdaq and S&P 500 closed higher on a pause in technology selling and a decline in oil prices, according to Reuters.",
+   "zh": "根據路透報導，納斯達克和標普 500 指數因科技股拋售暫停及油價下跌而收高。",
+   "date": "2026-12-11",
+   "kind": "market"
+  },
   "PEP": {
-   "en": "PepsiCo halted a major supply-chain integration project linking its North American food and beverage operations and reshuffled its North American leadership, citing operational complexity and resource strain as the company works to stabilize its domestic business.",
-   "zh": "PepsiCo 叫停整合北美食品飲料供應鏈的重大計畫，並改組北美區領導層，理由是統整的複雜性和資源負擔超過收益，同時公司致力穩定國內事業。",
-   "date": "2026-12-09",
+   "en": "PepsiCo's board is considering replacing CEO Ramon Laguarta and pursuing broader strategic changes amid disappointing stock performance and weak U.S. sales, the Wall Street Journal reported.",
+   "zh": "據華爾街日報報導，PepsiCo 董事會正考慮更換執行長 Ramon Laguarta，並因股價表現不佳和美國銷售疲軟而推動更廣泛的策略調整。",
+   "date": "2026-12-12",
+   "kind": "company"
+  },
+  "ORCL": {
+   "en": "Oracle canceled a $7 billion AI-chip leasing agreement with Tencent, reportedly due to uncertainty over Chinese firms' use of its GPUs, while analysts project negative free cash flow of $37.7 billion in fiscal 2027.",
+   "zh": "Oracle 據報取消與騰訊的 70 億美元 AI 晶片租賃協議，原因是對中國公司使用其 GPU 的不確定性，同時分析師預計該公司財年 2027 年自由現金流將為負 377 億美元。",
+   "date": "2026-12-12",
+   "kind": "company"
+  },
+  "FICO": {
+   "en": "Fair Isaac stock fell 61% despite posting solid earnings, as a quiet shift in how mortgage lenders judge borrowers has weakened the company's grip on a business it once dominated, leaving Wall Street uncertain about its outlook.",
+   "zh": "Fair Isaac 股價下跌 61%，儘管財報表現良好，但抵押貸款人評估借款人方式的悄然轉變削弱了該公司對曾主導業務的控制力，令華爾街對其前景感到困惑。",
+   "date": "2026-12-08",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow's artificial-intelligence product consumption surged 13-fold year-to-date through the third quarter, with CFO Gina Mastantuono backing a $30 billion revenue target as adoption outpaces expectations.",
-   "zh": "ServiceNow 人工智慧產品的生產消費在第三季度止年初至今攀升 13 倍，首席財務官 Gina Mastantuono 支持 300 億美元的營收目標，採用速度超越預期。",
+   "en": "ServiceNow reported artificial intelligence product adoption surged 13-fold year to date through Q3, with CFO Gina Mastantuono backing a $30 billion revenue goal, signaling accelerating AI-driven growth momentum.",
+   "zh": "ServiceNow 報告截至第三季止，人工智慧產品採用率年成長 13 倍，財務長 Gina Mastantuono 支持 300 億美元營收目標，顯示 AI 驅動成長加速。",
    "date": "2026-12-11",
    "kind": "company"
   },
   "MSTR": {
-   "en": "Strategy fell 6% as bitcoin slid following the Federal Reserve's rate hike, with the stock pressured by its 12% annual preferred-stock payout becoming riskier in a higher-rate environment.",
-   "zh": "Strategy 因比特幣在聯準會升息後下滑而下跌 6%，該公司年度 12% 優先股派息在升息環境下風險加大。",
-   "date": "2026-12-11",
+   "en": "Strategy Inc's 853,000 bitcoins are worth 37% less than their purchase price, with the company using shareholder funds to buy back its preferred stock rather than add to its bitcoin holdings.",
+   "zh": "Strategy Inc 持有的 853,000 枚比特幣價值較購買價格下跌 37%，該公司正用股東資金回購優先股而非增加比特幣部位。",
+   "date": "2026-12-12",
    "kind": "company"
   },
-  "DOGE-USD": {
-   "en": "Bitcoin rebounded toward $48,000 as it closed in on snapping a nine-week slide, with the cryptocurrency recovering from earlier losses amid broader market swings.",
-   "zh": "Bitcoin 反彈至接近 48,000 美元，即將終結九週跌勢，該加密貨幣在更廣泛的市場波動中從早期虧損中恢復。",
+  "SLV": {
+   "en": "A potential U.S. naval blockade against Iran could trigger Middle East military escalation and erase oil supply forecasts that have pushed crude prices lower, according to analysts.",
+   "zh": "分析師警告，美國對伊朗的海軍封鎖可能引發中東軍事升級，抵消推低原油價格的石油供應預測。",
+   "date": "2026-12-11",
+   "kind": "market"
+  },
+  "ADA-USD": {
+   "en": "Bitcoin rebounded toward $48,000 as it closes in on ending a nine-week losing streak, amid broader crypto market volatility affecting assets like Cardano.",
+   "zh": "Bitcoin 反彈至 48,000 美元附近，接近結束九週跌勢，影響 Cardano 等更廣泛的加密資產市場。",
+   "date": "2026-12-12",
+   "kind": "market"
+  },
+  "BNB-USD": {
+   "en": "Bitcoin rebounded toward $48,000 as it works to end a nine-week losing streak amid broader cryptocurrency market volatility.",
+   "zh": "Bitcoin 反彈至 48,000 美元附近，努力終結為期九週的下跌趨勢，加密貨幣市場波動加劇。",
    "date": "2026-12-12",
    "kind": "market"
   }
