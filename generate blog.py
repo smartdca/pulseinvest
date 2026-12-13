@@ -105,6 +105,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .cat-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:15px;}
 .cat-line .article-category{margin-bottom:0;}
 .cat-by{font-size:10px;letter-spacing:.5px;color:var(--ink3);font-family:var(--font-sans);}
+.cat-by a{color:inherit;text-decoration:none;}
 .lang-bar{display:flex;gap:8px;margin-bottom:30px;}
 .lang-btn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:transparent;font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:var(--font-sans);transition:all .25s cubic-bezier(.4,0,.2,1);}
 .lang-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
@@ -419,9 +420,14 @@ for post in posts:
   "datePublished": "{date_str}",
   "dateModified": "{date_str}",
   "author": {{
-    "@type": "Organization",
-    "name": "DCAcafé",
-    "url": "https://dcacafe.com/"
+    "@type": "Person",
+    "name": "Henry P.",
+    "url": "https://dcacafe.com/about.html",
+    "worksFor": {{
+      "@type": "Organization",
+      "name": "DCAcafé",
+      "url": "https://dcacafe.com/"
+    }}
   }},
   "publisher": {{
     "@type": "Organization",
@@ -449,7 +455,7 @@ for post in posts:
   <article>
     <div class="article-hero">
       <a href="{'/zh' if lang == 'zh' else ''}/insights.html" class="breadcrumb" id="breadcrumb">← Insights</a>
-      <div class="cat-line"><div class="article-category" id="cat">{L_cat}</div><span class="cat-by">· {'作者：DCAcafé' if lang == 'zh' else 'By DCAcafé'}</span></div>
+      <div class="cat-line"><div class="article-category" id="cat">{L_cat}</div><span class="cat-by"><a href="{'/zh' if lang == 'zh' else ''}/about.html" data-href="/about.html" rel="author">{'作者：Henry P. | DCAcafé' if lang == 'zh' else 'By Henry P. | DCAcafé'}</a></span></div>
       <h1 class="article-title" id="ttl">{L_title}</h1>
       <p class="article-subtitle" id="sub">{L_sub}</p>
       <div class="article-meta">
