@@ -118,6 +118,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .inline-img{width:100%;border-radius:14px;overflow:hidden;margin:30px 0;aspect-ratio:16/9;}
 .inline-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .source-note{font-size:11px;color:var(--ink3);font-family:var(--font-sans);margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-posts{margin-top:34px;padding-top:21px;border-top:1px solid var(--border);}
+.related-head{font-family:var(--font-sans);font-size:15px;font-weight:650;margin:0 0 10px;color:var(--ink);}
+.related-item{display:block;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;}
+.related-title{display:block;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);}
+.related-sub{display:block;font-size:13px;line-height:1.5;color:var(--ink3);margin-top:3px;}
+.related-item:hover .related-title{color:var(--accent);}
 .source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
@@ -277,6 +283,27 @@ def render_blocks(blocks, prefix):
         elif t == "source":
             html += f'<p class="source-note">{b["content"]}</p>\n'
     return html
+
+# ── Related articles (3 per article: same tag first, then shared tickers, then newest) ──
+def related_posts(post, n=3):
+    mine = set(post.get("tickers", []))
+    def score(q):
+        return (2 if q["tag_en"] == post["tag_en"] else 0) + len(mine & set(q.get("tickers", [])))
+    others = [q for q in posts if q["slug"] != post["slug"]]
+    others.sort(key=lambda q: (score(q), q["date"]), reverse=True)
+    return others[:n]
+
+def related_html(post, lang):
+    items = ""
+    for q in related_posts(post):
+        path = "/blog/%s.html" % q["slug"]
+        href = ("/zh" + path) if lang == "zh" else path
+        title = q["title_zh"] if lang == "zh" else q["title_en"]
+        tease = q["subtitle_zh"] if lang == "zh" else q["subtitle_en"]
+        items += ('<a class="related-item" href="%s" data-href="%s"><span class="related-title">%s</span>'
+                  '<span class="related-sub">%s</span></a>\n' % (href, path, title, tease))
+    head = "延伸閱讀" if lang == "zh" else "Keep reading"
+    return '<div class="related-posts" role="region" aria-label="%s"><h2 class="related-head">%s</h2>\n%s</div>' % (head, head, items)
 
 # ── Generate article pages ─────────────────────────────────────────────────
 for post in posts:
@@ -440,6 +467,7 @@ for post in posts:
     <div class="zh-content article-body">
 {body_zh if lang == 'zh' else ''}
     </div>
+    {related_html(post, lang)}
     {ticker_row_html}
     <div class="article-footer">
       <p class="disclaimer" id="articleDisclaimer">This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · {post['hero_image_credit']}</p>
