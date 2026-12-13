@@ -10,6 +10,8 @@
   · privacy.html:整份隱私權政策(來源是頁內 T,同一份)
   · insights.html:文章列表(來源 posts.json)
   · index.html:Insights 文章區、人氣熱搜資產卡(來源 posts.json、assets.js)
+  · learn.html:FAQ 全部問答(來源頁內 const FAQ)
+  · trending.html:全部資產清單(來源 assets.js,畫面上看不到)
 
 用法:python3 scripts/static_bake.py   (build-i18n、Publish Blog 都會呼叫 bake_all)
 ────────────────────────────────────────────────────────────────
@@ -113,6 +115,21 @@ def home_assets_html(lang):
     return ''.join(out)
 
 
+# ── 人氣頁:全部資產清單(泡泡靠 JS 才出現,這份給不跑 JS 的讀者)──
+def trending_assets_html(lang):
+    zr = _zh_ready()
+    src = _read(os.path.join(ROOT, 'assets.js'))
+    items = []
+    q = r"((?:[^'\\]|\\.)*)"
+    for m in re.finditer(r"\{\s*ticker:'([^']+)'(?:(?!ticker:').)*?name:\s*\{\s*zh:'" + q + r"',\s*en:'" + q + "'", src, re.S):
+        t, zh, en = m.group(1), m.group(2).replace("\\'", "'"), m.group(3).replace("\\'", "'")
+        path = '/asset/%s.html' % t.lower()
+        name = zh if lang == 'zh' else en
+        items.append('<li><a %s>%s %s</a></li>' % (_link(path, lang, zr), html.escape(t), html.escape(name)))
+    head = 'DCAcafé 收錄的全部資產與 DCA Score' if lang == 'zh' else 'All assets on DCAcafé with their DCA Score'
+    return '<h2>%s</h2><ul>%s</ul>' % (head, ''.join(items))
+
+
 # ── 隱私權政策 ──
 def privacy_html(src, lang):
     m = re.search(r'const T = (\{.*?\n\});\n', src, re.S)
@@ -130,6 +147,29 @@ def privacy_html(src, lang):
     return h
 
 
+# ── 學習空間 FAQ(來源是頁內 const FAQ,跟 renderFAQ 同一份、同一個結構)──
+def learn_faq_html(src, lang):
+    m = re.search(r'const FAQ = (\{.*?\n\});\n', src, re.S)
+    if not m:
+        raise RuntimeError('learn.html:找不到 const FAQ')
+    js = 'const FAQ=%s;process.stdout.write(JSON.stringify(FAQ))' % m.group(1)
+    out = subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout
+    items = json.loads(out)[lang]
+    zr = _zh_ready()
+    # 答案裡的站內連結照頁尾的寫法:href 是該語言網址,data-href 是英文原路徑
+    def _fix_href(m):
+        path, rest = m.group(1), m.group(2)
+        h = '/zh' + path if lang == 'zh' and path in zr else path
+        return 'href="%s%s" data-href="%s"' % (h, rest, path)
+    fix = lambda a: re.sub(r'href="(/[^"#?]*)([^"]*)"', _fix_href, a)
+    h = ''
+    for i, it in enumerate(items):
+        ida = ' id="faq-%s"' % it['id'] if it.get('id') else ''
+        h += ('<div class="faq-item"%s onclick="toggleFAQ(%d)"><div class="faq-q"><span>%s</span><span class="faq-arrow">▾</span></div>'
+              '<div class="faq-a"><div class="faq-a-in">%s</div></div></div>' % (ida, i, it['q'], fix(it['a'])))
+    return h
+
+
 # ── 每一頁 ──
 def bake_page(path, rel, en_src=None):
     """rel:相對站根的路徑,例如 index.html、zh/index.html、asset/nvda.html"""
@@ -143,6 +183,10 @@ def bake_page(path, rel, en_src=None):
     if in_root and name in ('privacy.html', 'about.html'):
         src = en_src if en_src is not None else page
         new = put_block(new, r'<div class="wrap" id="content">', 'PRIVACY', privacy_html(src, lang))
+    if in_root and name == 'trending.html':
+        new = put_block(new, r'<div class="sr-assets" id="srAssets"[^>]*>', 'TRENDING', trending_assets_html(lang))
+    if in_root and name == 'learn.html':
+        new = put_block(new, r'<div id="faqList">', 'FAQ', learn_faq_html(page, lang))
     if in_root and name == 'insights.html':
         new = put_block(new, r'<div class="posts-list" id="postsList">', 'POSTS', post_list_html(lang))
     if in_root and name == 'index.html':
