@@ -41,20 +41,36 @@ jobs:
         if: ${{ inputs.force_refresh != true }}
         run: python scripts/update_picks.py
 
+      # 首頁的對決卡主角與本日精選也寫進原始碼(給不執行 JS 的爬蟲讀到當下的內容;畫面由 JS 照舊渲染)。
+      # 精選每天變,所以跟 picks.json 一起在這裡重新寫入、一起提交。
+      - name: Bake homepage static content
+        if: ${{ always() }}
+        run: python3 scripts/static_bake.py
+
       # always():候選池重建若有來源失敗,腳本會在寫完 picks.json 之後以非零代碼結束
       # (讓 Actions 顯示紅叉提醒),這一步仍然要執行,本週精選才會照常更新。
       # 全部抓取失敗時 picks.json 不會被改動,git diff 沒有變化,也就不會 commit。
+      # 推送被拒(其他流程同時推送)時,不 rebase 合併產物:拿最新的 main、放回這次的 picks.json、
+      # 重新寫入一次再推(產物完全由來源決定,重產就是正確的合併結果)。最多試三次。
       - name: Commit and push changes
         if: ${{ always() }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add picks.json || true
-          git add tickers.json || true
-          git diff --staged --quiet || git commit -m "chore: update picks $(date -u +'%Y-%m-%d')"
-          # 推送被拒(其他流程同時推送)時,先同步最新的 main 再推,最多試三次
+          commit() {
+            git add picks.json tickers.json index.html zh/index.html || true
+            if git diff --staged --quiet; then echo "沒有變化,不需要 commit"; return 1; fi
+            git commit -q -m "chore: update picks $(date -u +'%Y-%m-%d')"
+          }
+          commit || exit 0
           for i in 1 2 3; do
             git push && exit 0
-            git pull --rebase origin main || { git rebase --abort; exit 1; }
+            cp picks.json /tmp/picks.json
+            [ -f tickers.json ] && cp tickers.json /tmp/tickers.json
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/picks.json picks.json
+            [ -f /tmp/tickers.json ] && cp /tmp/tickers.json tickers.json
+            python3 scripts/static_bake.py || exit 1
+            commit || exit 0
           done
           exit 1

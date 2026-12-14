@@ -17,6 +17,7 @@ on:
       - 'scripts/sync-home-static.py'
       - 'scripts/check-links.py'
       - 'chrome.js'
+      - 'assets.js'
       - 'index.html'
       - 'trending.html'
       - 'insights.html'

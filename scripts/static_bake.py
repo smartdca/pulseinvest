@@ -170,6 +170,100 @@ def learn_faq_html(src, lang):
     return h
 
 
+
+# ── 首頁每週／每天會變的內容(對決卡主角、本日精選):建置時直接寫進原始碼 ──
+# 給不執行 JS 的爬蟲(Bing／ChatGPT)讀到「當下」的內容;瀏覽器載入後 JS 會照原本邏輯整塊換掉,畫面不變。
+# 資料來源:對決卡=assets.js 標 duel 的那筆;精選=picks.json(Update Picks 每天更新)。
+def put_el(page, eid, key, inner):
+    """把 id=eid 的元素內文換成 inner(包註記)。元素內只能是空白、純文字佔位(例如 —)或上一次的註記區塊。找不到就原樣回傳。"""
+    a, b = _marks(key)
+    pat = re.compile(r'(<div[^>]*\bid="%s"[^>]*>)(?:\s*%s.*?%s|[^<]*)(\s*</div>)' % (re.escape(eid), re.escape(a), re.escape(b)), re.S)
+    m = pat.search(page)
+    if not m:
+        return page
+    return page[:m.start()] + m.group(1) + a + inner + b + m.group(2) + page[m.end():]
+
+
+def _abs(u):
+    return u if re.match(r'(https?:|/|data:)', u) else '/' + re.sub(r'^\.?/', '', u)
+
+
+def duel_asset():
+    src = _read(os.path.join(ROOT, 'assets.js'))
+    parts = re.split(r"(?=\{\s*ticker:')", src)
+    blocks = [b for b in parts if re.match(r"\{\s*ticker:'", b)]
+    pick = next((b for b in blocks if re.search(r'\bduel:\s*true', b)), blocks[0])
+    g = lambda k: (re.search(k + r":\s*'([^']*)'", pick) or [None, None])[1]
+    t = re.match(r"\{\s*ticker:'([^']+)'", pick).group(1)
+    nm = re.search(r"name:\s*\{\s*zh:'((?:[^'\\]|\\.)*)',\s*en:'((?:[^'\\]|\\.)*)'", pick, re.S)
+    logo = g('duelLogo')
+    if not logo:
+        m = re.search(r"DCA_LOGO_IMG\s*=\s*\{[^}]*?\b%s:\s*'([^']+)'" % re.escape(t), src, re.S)
+        logo = m.group(1) if m else None
+    return dict(ticker=t, vs=g('duelVs'), logo=logo, wm=g('duelWordmark'),
+                zh=nm.group(1).replace("\\'", "'") if nm else t, en=nm.group(2).replace("\\'", "'") if nm else t)
+
+
+def bake_duel(page, lang):
+    a = duel_asset()
+    name = a['zh'] if lang == 'zh' else a['en']
+    alt = html.escape('%s (%s)' % (name, a['ticker']))
+    if a['logo']:
+        page = put_el(page, 'duelLogoAsset', 'DUELLOGO',
+                      '<img src="%s" alt="%s" style="width:100%%;height:100%%;object-fit:cover;display:block;">' % (html.escape(_abs(a['logo'])), alt))
+    if a['wm']:
+        page = put_el(page, 'duelWordmarkAsset', 'DUELWM', '<img src="%s" alt="%s">' % (html.escape(_abs(a['wm'])), alt))
+    page = put_el(page, 'duelTkAsset', 'DUELTK', html.escape(a['ticker']))
+    if a['vs']:
+        page = re.sub(r'(<img class="duel-vs-asset" id="duelVsAsset" src=")[^"]*(" alt=")[^"]*(")',
+                      lambda m: m.group(1) + html.escape(_abs(a['vs'])) + m.group(2) + html.escape('%s vs SPY' % a['ticker']) + m.group(3), page, count=1)
+    return page
+
+
+def _picks():
+    p = os.path.join(ROOT, 'picks.json')
+    return json.loads(_read(p)) if os.path.exists(p) else None
+
+
+def _pp(p):
+    try:
+        return '%s %s' % (('%.2f' % float(p['price'])) if float(p['price']) >= 1 else p['price'], p.get('currency') or 'USD')
+    except Exception:
+        return '%s %s' % (p.get('price', ''), p.get('currency') or 'USD')
+
+
+def bake_featured(page, lang):
+    d = _picks()
+    if not d or not d.get('featured'):
+        return page
+    zh = lang == 'zh'
+    f = d['featured']
+    e = html.escape
+    page = put_el(page, 'featName', 'FEATNAME', e(f['ticker']))
+    page = put_el(page, 'featBadge', 'FEATBADGE', e(f['label_zh'] if zh else f['label_en']))
+    page = put_el(page, 'featSub', 'FEATSUB', e('%s · %s' % (f.get('companyName') or f['ticker'], _pp(f))))
+    page = put_el(page, 'featScoreStrip', 'FEATSCORE',
+                  '<div class="pk-score-strip"><div class="pk-score-strip-col"><div class="pk-score-strip-label">DCA SCORE</div>'
+                  '<div class="pk-score-strip-num">%.1f</div></div></div>' % float(f['score']))
+    page = put_el(page, 'featSignals', 'FEATSIG',
+                  '<div class="pk-chip-row"><div class="pk-chip"><div class="pk-chip-label">%s</div><div class="pk-chip-val">%s%%</div></div>'
+                  '<div class="pk-chip"><div class="pk-chip-label">%s</div><div class="pk-chip-val">%s</div></div>'
+                  '<div class="pk-chip"><div class="pk-chip-label">RSI</div><div class="pk-chip-val">%s</div></div></div>'
+                  % ('回撤幅度' if zh else 'Drawdown', e(str(f['drawdown'])), 'RSI 百分位' if zh else 'RSI %ile', e(str(f['prsi_pct'])), e(str(f['rsi']))))
+    lead = ('本期所有篩選資產中，%s 的 DCA Score 最高。' % f['ticker']) if zh else ('Among all screened assets, %s has the highest DCA Score this period. ' % f['ticker'])
+    blurb = (f.get('blurb') or {}).get('zh' if zh else 'en', '')
+    page = put_el(page, 'featBlurb', 'FEATBLURB', '<span class="pk-blurb-text">%s</span>' % e(lead + blurb))
+    cards = list(d.get('picks') or [])
+    if zh and d.get('tw') and d['tw'].get('ticker'):
+        cards.append(d['tw'])
+    items = ''.join('<div class="pick-card"><div class="pick-card-name">%s</div><div class="pick-card-name" style="font-size:11px;font-weight:500;">%s</div>'
+                    '<div class="pick-card-price">%s · DCA Score %.1f · %s</div></div>'
+                    % (e(c['ticker']), e(c.get('companyName') or c['ticker']), e(_pp(c)), float(c['score']), e(c['label_zh'] if zh else c['label_en']))
+                    for c in cards)
+    page = put_el(page, 'pickCards', 'PICKCARDS', items)
+    return page
+
+
 # ── 每一頁 ──
 def bake_page(path, rel, en_src=None):
     """rel:相對站根的路徑,例如 index.html、zh/index.html、asset/nvda.html"""
@@ -192,6 +286,8 @@ def bake_page(path, rel, en_src=None):
     if in_root and name == 'index.html':
         new = put_block(new, r'<div class="insights-scroll blog-scroll" id="insightsList">', 'HOMEPOSTS', home_posts_html(lang))
         new = put_block(new, r'<div class="insights-scroll" id="hotAssetsList">', 'HOMEASSETS', home_assets_html(lang))
+        new = bake_duel(new, lang)
+        new = bake_featured(new, lang)
     return _write(path, new)
 
 

@@ -5,6 +5,9 @@
 """
 import glob, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import static_bake  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (檔案或萬用字元, 最少文字數, 最少站內連結數)
 RULES = [
@@ -45,8 +48,17 @@ def main():
             mt = 1200 if os.path.relpath(f, ROOT) in GRANDFATHERED else mt0
             if t < mt or l < ml:
                 bad.append('  %s  文字 %d(至少 %d)、站內連結 %d(至少 %d)' % (os.path.relpath(f, ROOT), t, mt, l, ml))
+    # 首頁會變的內容:原始碼裡的對決卡主角、本日精選要跟 assets.js、picks.json 現在的一致(建置時寫入)
+    duel_t = static_bake.duel_asset()['ticker']
+    pk = static_bake._picks()
+    for rel in ('index.html', 'zh/index.html'):
+        src = open(os.path.join(ROOT, rel), encoding='utf-8').read()
+        if '<!-- STATIC-DUELTK -->%s<' % duel_t not in src:
+            bad.append('  %s  原始碼裡的對決卡主角不是 %s(static_bake 沒有寫入)' % (rel, duel_t))
+        if pk and pk.get('featured') and '<!-- STATIC-FEATNAME -->%s<' % static_bake.html.escape(pk['featured']['ticker']) not in src:
+            bad.append('  %s  原始碼裡的本日精選不是 %s(static_bake 沒有寫入)' % (rel, pk['featured']['ticker']))
     if bad:
-        print('[check-static] ✗ 這些頁面不執行 JS 時內容太少:')
+        print('[check-static] ✗ 這些頁面不執行 JS 時內容太少、或首頁會變的內容沒寫進原始碼:')
         print('\n'.join(bad))
         sys.exit(1)
     print('[check-static] ✓ %d 頁不執行 JS 也讀得到足夠的文字與連結' % n)
