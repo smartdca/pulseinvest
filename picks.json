@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T01:49:23Z",
+  "updated": "2026-12-14T02:15:20Z",
   "updated_display": "Dec 14, 2026",
   "vix": 23.25,
   "featured": {
@@ -159,12 +159,12 @@
       "label_zh": "加密貨幣",
       "ticker": "XRP-USD",
       "companyName": "XRP USD",
-      "price": "0.7856",
+      "price": "0.7811",
       "currency": "USD",
-      "rsi": 28.3,
-      "prsi": 0.118,
-      "prsi_pct": 12,
-      "drawdown": -66.6,
+      "rsi": 27.4,
+      "prsi": 0.106,
+      "prsi_pct": 11,
+      "drawdown": -66.7,
       "score": 86.5,
       "score_source": "official",
       "lights": {
@@ -179,8 +179,8 @@
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "XRP-USD is 66.6% below its 52-week high, with RSI at the 12th percentile. DCA Score: 86.5.",
-        "zh": "XRP-USD 距 52 週高點 66.6%，RSI 百分位 12%。DCA Score：86.5。"
+        "en": "XRP-USD is 66.7% below its 52-week high, with RSI at the 11th percentile. DCA Score: 86.5.",
+        "zh": "XRP-USD 距 52 週高點 66.7%，RSI 百分位 11%。DCA Score：86.5。"
       }
     }
   ],
@@ -560,12 +560,12 @@
         "label_zh": "加密貨幣",
         "ticker": "XRP-USD",
         "companyName": "XRP USD",
-        "price": "0.7856",
+        "price": "0.7811",
         "currency": "USD",
-        "rsi": 28.3,
-        "prsi": 0.118,
-        "prsi_pct": 12,
-        "drawdown": -66.6,
+        "rsi": 27.4,
+        "prsi": 0.106,
+        "prsi_pct": 11,
+        "drawdown": -66.7,
         "score": 86.5,
         "score_source": "official",
         "lights": {
@@ -580,8 +580,8 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "XRP-USD is 66.6% below its 52-week high, with RSI at the 12th percentile. DCA Score: 86.5.",
-          "zh": "XRP-USD 距 52 週高點 66.6%，RSI 百分位 12%。DCA Score：86.5。"
+          "en": "XRP-USD is 66.7% below its 52-week high, with RSI at the 11th percentile. DCA Score: 86.5.",
+          "zh": "XRP-USD 距 52 週高點 66.7%，RSI 百分位 11%。DCA Score：86.5。"
         }
       },
       {
@@ -590,12 +590,12 @@
         "label_zh": "加密貨幣",
         "ticker": "BNB-USD",
         "companyName": "BNB USD",
-        "price": "449.01",
+        "price": "446.52",
         "currency": "USD",
-        "rsi": 27.9,
-        "prsi": 0.086,
-        "prsi_pct": 9,
-        "drawdown": -52.7,
+        "rsi": 27.6,
+        "prsi": 0.084,
+        "prsi_pct": 8,
+        "drawdown": -53.0,
         "score": 86.3,
         "score_source": "official",
         "lights": {
@@ -610,8 +610,8 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "BNB-USD is 52.7% below its 52-week high, with RSI at the 9th percentile. DCA Score: 86.3.",
-          "zh": "BNB-USD 距 52 週高點 52.7%，RSI 百分位 9%。DCA Score：86.3。"
+          "en": "BNB-USD is 53.0% below its 52-week high, with RSI at the 8th percentile. DCA Score: 86.3.",
+          "zh": "BNB-USD 距 52 週高點 53.0%，RSI 百分位 8%。DCA Score：86.3。"
         }
       },
       {
@@ -620,12 +620,12 @@
         "label_zh": "加密貨幣",
         "ticker": "DOGE-USD",
         "companyName": "Dogecoin USD",
-        "price": "0.0480",
+        "price": "0.0477",
         "currency": "USD",
-        "rsi": 32.0,
-        "prsi": 0.192,
-        "prsi_pct": 19,
-        "drawdown": -68.4,
+        "rsi": 31.3,
+        "prsi": 0.18,
+        "prsi_pct": 18,
+        "drawdown": -68.6,
         "score": 85.6,
         "score_source": "official",
         "lights": {
@@ -640,8 +640,8 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "DOGE-USD is 68.4% below its 52-week high, with RSI at the 19th percentile. DCA Score: 85.6.",
-          "zh": "DOGE-USD 距 52 週高點 68.4%，RSI 百分位 19%。DCA Score：85.6。"
+          "en": "DOGE-USD is 68.6% below its 52-week high, with RSI at the 18th percentile. DCA Score: 85.6.",
+          "zh": "DOGE-USD 距 52 週高點 68.6%，RSI 百分位 18%。DCA Score：85.6。"
         }
       }
     ]
@@ -686,12 +686,12 @@
     "label_zh": "台股",
     "ticker": "00939.TW",
     "companyName": "統一台灣高息動能",
-    "price": "20.43",
+    "price": "20.47",
     "currency": "TWD",
-    "rsi": 29.7,
+    "rsi": 30.2,
     "prsi": 0.055,
     "prsi_pct": 6,
-    "drawdown": -19.3,
+    "drawdown": -19.2,
     "score": 89.2,
     "score_source": "official",
     "lights": {
@@ -706,11 +706,12 @@
     "has_ma": false,
     "has_pfcf": false,
     "blurb": {
-      "en": "00939.TW is 19.3% below its 52-week high, with RSI at the 6th percentile. DCA Score: 89.2.",
-      "zh": "00939.TW 距 52 週高點 19.3%，RSI 百分位 6%。DCA Score：89.2。"
+      "en": "00939.TW is 19.2% below its 52-week high, with RSI at the 6th percentile. DCA Score: 89.2.",
+      "zh": "00939.TW 距 52 週高點 19.2%，RSI 百分位 6%。DCA Score：89.2。"
     }
   },
   "tw_recent": [
+    "00939.TW",
     "00939.TW",
     "7769.TW",
     "7769.TW",
@@ -720,7 +721,6 @@
     "2368.TW",
     "2368.TW",
     "00919.TW",
-    "00919.TW",
-    "7769.TW"
+    "00919.TW"
   ]
 }
