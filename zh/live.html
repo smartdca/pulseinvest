@@ -98,6 +98,10 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
 #adQr img{width:168px;height:168px;border-radius:10px;display:block}
 #adQr span{position:absolute;right:0;top:-22px;font:600 14px var(--body);letter-spacing:.14em;color:#9aa6b2}
 .sEL #adQr span{color:#666}
+/* board only (?board): the same platform picture with the billboard centred; no trains, no floor strip, no sound */
+.bd #stage{width:2048px;height:1152px}.bd #bg{left:0!important;top:0!important;width:2048px!important;height:1152px!important}.bd #hi{display:none!important}
+.bd #floorAd,.bd #flick,.bd #pillar,.bd #train,.bd #fxf,.bd #adHit,.bd #sndBtn,.bd #miniBtn,.bd .opt.snd,.bd #next{display:none!important}
+#bdRot{position:fixed;left:0;right:0;top:3vh;text-align:center;font:600 15px var(--body);color:#fff;text-shadow:0 1px 4px #000;z-index:6;pointer-events:none}#bdRot small{font-weight:500;opacity:.85}
 #flick{position:absolute;left:0;top:0;width:2160px;height:3840px;background:#000;opacity:0;pointer-events:none;transition:opacity .22s ease}
 #panel{position:absolute;left:0;top:0;width:1000px;height:385px;transform-origin:0 0;box-sizing:border-box;overflow:hidden;
   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;padding:24px 44px 26px;gap:0 30px}
@@ -371,6 +375,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
 <div id="view">
   <div id="stage">
     <img id="bg" src="/media/live/platform_w.webp?p=6" width="2600" height="3840" alt="Empty subway platform with a large wall billboard">
+    <script>if(new URLSearchParams(location.search).has("board")){var _b=document.getElementById("bg");_b.src=_b.getAttribute("src").replace(/platform_w/,"board_front")}</script>
     <img id="hi" alt="">
     <canvas id="floorAd"></canvas>
     <div id="flick"></div>
@@ -392,6 +397,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
   <canvas id="fxf"></canvas>
 </div>
 
+<div id="bdRot" hidden>請把手機轉成橫向<br><small>Rotate your phone to landscape</small></div>
 <canvas id="grain" width="240" height="240" aria-hidden="true"></canvas>
 <div id="vig" aria-hidden="true"></div>
 <button id="miniBtn" class="fbtn glass" type="button" hidden data-i18n-aria="mini">
@@ -516,6 +522,7 @@ const BOARD_ADS=['tv','kraken','gemini','robinhood','alpaca'];        // sponsor
 const FLOOR={ad:null,base:'_fw'};       // the floor strip: sponsor (null = the plain yellow tactile strip, no ad); base = tiles for a sponsor without its own floor
 /* weighted random pick: {a:2,b:1} -> a two times in three; only keys in ok */
 function wPick(w,ok){const e=Object.entries(w||{}).filter(([k,n])=>ok[k]&&n>0),T=e.reduce((t,[,n])=>t+n,0);let r=Math.random()*T;for(const [k,n] of e){if((r-=n)<0)return k}return null}
+const BOARDMODE=new URLSearchParams(location.search).has('board');if(BOARDMODE)document.documentElement.classList.add("bd");
 const SITE_AD=FORCE_AD||wPick(Object.fromEntries(BOARD_ADS.map(k=>[k,1])),ADS);   // sponsor of this visit: loading screen, settings banner and the info page, picked once per open
 /* bump when any platform, train or sponsor picture is remade, so phones fetch the new one instead of a cached copy */
 const PIC_V='?p=6';
@@ -542,7 +549,13 @@ const LAND_FY=+(new URLSearchParams(location.search).get('fy')||0.36);   // land
 /* the platform picture is 2600 wide: the original 2160-wide scene plus 220 extra on each side (EX). On long
    landscape screens the scene zooms out until the floor strip down to BOT shows, filling the sides with the extra */
 const EX=220,TOP=1440,BOT=2560;
+function clampT(t,v,sz){return sz>=v?Math.min(0,Math.max(v-sz,t)):(v-sz)/2}
+const ZM={k:1,px:0,py:0};   // board mode: the visitor's own zoom (k) and pan on top of the default view
 function lay(vw,vh){
+  if(BOARDMODE){   // board only: front-on picture 2048x1152. The default view always holds the station sign, the board
+    // (centred), a strip of tile wall under it and the camera + emergency sign on the right (partly is fine)
+    const IW=2048,IH=1152,CX=1026,CY=598;let s=Math.min(vw/1640,vh/816);s=Math.max(s,vw/IW,vh/IH);if(vh>vw*1.1)s=0.96*vw/1150;
+    return {s,tx:clampT(vw/2-CX*s,vw,IW*s),ty:clampT(vh/2-CY*s,vh,IH*s)}}
   const cover=Math.max(vw/W,vh/H);let s=cover,fy=LAND_FY;
   if(vh>vw){s=Math.max(cover,0.9*vw/BOW);fy=0.47}           // portrait: billboard fills 90% of the width
   let tx=Math.min(0,Math.max(vw-W*s,vw/2-BCX*s)),ty=Math.min(0,Math.max(vh-H*s,vh*fy-BCY*s));
@@ -550,12 +563,29 @@ function lay(vw,vh){
     if(need<s){s=Math.max(need,vw/(W+2*EX));tx=Math.min(EX*s,Math.max(vw-(W+EX)*s,vw/2-BCX*s));ty=Math.max(vh-BOT*s,-TOP*s)}}
   return {s,tx,ty}}
 function fit(){
-  const vw=view.clientWidth,vh=view.clientHeight,{s,tx,ty}=lay(vw,vh);
+  const vw=view.clientWidth,vh=view.clientHeight;let {s,tx,ty}=lay(vw,vh);
+  if(BOARDMODE&&ZM.k>1){const k=ZM.k,s2=s*k;let x=vw/2+k*(tx-vw/2)+ZM.px,y=vh/2+k*(ty-vh/2)+ZM.py;
+    x=clampT(x,vw,2048*s2);y=clampT(y,vh,1152*s2);ZM.px+=x-(vw/2+k*(tx-vw/2)+ZM.px);ZM.py+=y-(vh/2+k*(ty-vh/2)+ZM.py);s=s2;tx=x;ty=y}
+  document.getElementById('bdRot').hidden=!(BOARDMODE&&vh>vw*1.1);
   const tf=`translate(${tx}px,${ty}px) scale(${s})`;
   if(stage.style.transform!==tf)stage.style.transform=tf;
   VIEW.s=s;VIEW.tx=tx;VIEW.ty=ty;window.__onFit&&window.__onFit();if(vMode==='inline')window.__floorLayout&&window.__floorLayout(vw,vh,VIEW);
   if(!hiWanted&&innerWidth>=1200&&s*(window.devicePixelRatio||1)>1.15){hiWanted=true;const hi=document.getElementById('hi');hi.onload=()=>hi.classList.add('on');hi.src='/media/live/platform_w_band4k'+(FLOOR?flBase():'')+'.webp'+PIC_V}
 }
+/* board only: pinch / wheel to zoom, drag to move, double tap or double click to go back to the default view */
+if(BOARDMODE){(function(){const KMAX=3,P=new Map();let d0=0,k0=1,last=0;
+  function zoomAt(nk,cx,cy){nk=Math.min(KMAX,Math.max(1,nk));if(nk===ZM.k)return;const r=nk/ZM.k,vw=view.clientWidth,vh=view.clientHeight;
+    // keep the point under the finger fixed: screen = c + r*(screen-c) + pan change
+    ZM.px=(cx-vw/2)*(1-r)+ZM.px*r;ZM.py=(cy-vh/2)*(1-r)+ZM.py*r;ZM.k=nk;if(nk===1){ZM.px=0;ZM.py=0}fit()}
+  view.addEventListener('wheel',e=>{e.preventDefault();zoomAt(ZM.k*Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0016)),e.clientX,e.clientY)},{passive:false});
+  view.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button,a,input'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{view.setPointerCapture(e.pointerId)}catch(_){}
+    if(P.size===2){const [a,b]=[...P.values()];d0=Math.hypot(a.x-b.x,a.y-b.y)||1;k0=ZM.k}
+    else if(P.size===1){const t=Date.now();if(t-last<320){ZM.k=1;ZM.px=0;ZM.py=0;fit()}last=t}});
+  view.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const n={x:e.clientX,y:e.clientY};
+    if(P.size===2){P.set(e.pointerId,n);const [a,b]=[...P.values()];zoomAt(k0*Math.hypot(a.x-b.x,a.y-b.y)/d0,(a.x+b.x)/2,(a.y+b.y)/2)}
+    else if(ZM.k>1){ZM.px+=n.x-o.x;ZM.py+=n.y-o.y;P.set(e.pointerId,n);fit()}else P.set(e.pointerId,n)});
+  const up=e=>{P.delete(e.pointerId)};view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
+})()}
 /* a rotation reports sizes in steps (new width with the old height first), so fit again a few times as it settles */
 let refitT=[];function refit(){fit();refitT.forEach(clearTimeout);refitT=[80,250,600,1200].map(d=>setTimeout(fit,d))}
 addEventListener('resize',refit);addEventListener('orientationchange',refit);try{screen.orientation&&screen.orientation.addEventListener('change',refit)}catch(e){}
@@ -571,7 +601,7 @@ function homography(w,h,q){
   // map unit square, then scale by 1/w,1/h
   return [a/w,d/w,0,g/w, b/h,e/h,0,hh/h, 0,0,1,0, c,f,0,1];
 }
-const quad=[[587,1637],[1710,1522],[1710,2026],[587,1995]];   // inner edge of the steel frame (left side was 7-13 px inside it)
+const quad=BOARDMODE?[[496,394],[1555,394],[1555,802],[496,802]]:[[587,1637],[1710,1522],[1710,2026],[587,1995]];   // inner edge of the steel frame (left side was 7-13 px inside it)
 document.getElementById('panel').style.transform=`matrix3d(${homography(1000,385,quad).join(',')})`;
 
 /* ---------- live data ---------- */
@@ -664,7 +694,7 @@ function setNight(on){prefs.night=!!on;boardAd(false);if(on)left=Math.min(left,n
   savePrefs()}
 function setTone(v){prefs.tone=v;document.body.className='tone-'+v+(prefs.night?' night':'');
   const sfx=(prefs.night?'_night':'')+TONE_SRC(v),bg=document.getElementById('bg'),pl=document.getElementById('pillar');
-  const fb=FLOOR?flBase():'',want='/media/live/platform_w'+sfx+fb+'.webp'+PIC_V;if(!bg.src.endsWith(want))bg.src=want;
+  const fb=FLOOR?flBase():'',want='/media/live/platform_w'+sfx+fb+'.webp'+PIC_V;if(!BOARDMODE&&!bg.src.endsWith(want))bg.src=want;
   if(!pl.src.endsWith('pillar'+sfx+'.webp'))pl.src='/media/live/pillar'+sfx+'.webp';
   window.__retoneTrain&&window.__retoneTrain();savePrefs();syncSeg()}
 /* the same colour matrices as the baked images, for canvases (train pieces, video board) */
@@ -1149,7 +1179,7 @@ function tick(now){
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 let adOffAt=0;
 every(()=>{
-  if(prefs.night){if(userPaused||phase!=='wait')return;
+  if(prefs.night||BOARDMODE){if(userPaused||phase!=='wait')return;
     if(boardAdOn){if(performance.now()>adOffAt){boardAd(false);left=nextGap()}return}
     if(document.getElementById('sheet').hidden)left--;
     if(left<=0){boardAd(true);adOffAt=performance.now()+(CYC_STOP+cfg.stop+cfg.tout)*1000}return}

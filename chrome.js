@@ -78,6 +78,7 @@
     '/asset/tsla.html',
     '/asset/uber.html',
     '/asset/xle.html',
+    '/board.html',
     '/index.html',
     '/trending.html',
     '/insights.html',

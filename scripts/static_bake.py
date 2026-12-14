@@ -29,7 +29,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import page_zh_static as pz  # noqa: E402
 
-ROOT_PAGES = ['index.html', 'trending.html', 'insights.html', 'privacy.html', 'about.html', 'learn.html',
+ROOT_PAGES = ['board.html', 'index.html', 'trending.html', 'insights.html', 'privacy.html', 'about.html', 'learn.html',
               'backtest.html', 'brand.html', 'live.html', 'real-money.html', 'guide.html']
 
 

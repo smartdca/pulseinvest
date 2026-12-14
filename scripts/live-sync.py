@@ -48,6 +48,22 @@ if left:
 
 open(os.path.join(ROOT, 'live.html'), 'w', encoding='utf-8').write(out)
 
+# ---- board.html: the same page with board mode forced on and its own head (title, description, canonical) ----
+brd = open(os.path.join(ROOT, 'board.html'), encoding='utf-8').read()
+b_out = brd[:brd.index('<style>')] + out[out.index('<style>'):]
+def brep(a, b, n=1):
+    global b_out
+    c = b_out.count(a)
+    if c != n:
+        sys.exit(f'live-sync (board): expected {n} of {a!r}, found {c}; nothing written')
+    b_out = b_out.replace(a, b)
+brep("const BOARDMODE=new URLSearchParams(location.search).has('board');", "const BOARDMODE=true;")
+brep('if(new URLSearchParams(location.search).has("board")){', 'if(true){')
+# the "i" text: what the page is, in plain words (also read by search engines). Chinese lives in data-zh and is baked in by build-i18n.
+SEO = open(os.path.join(TEST, 'board-info.html'), encoding='utf-8').read().strip()
+brep('<p data-i18n="info1"></p><p data-i18n="info2"></p>', SEO)
+open(os.path.join(ROOT, 'board.html'), 'w', encoding='utf-8').write(b_out)
+
 # pictures Live needs: train designs and the floor tile pictures
 dst = os.path.join(MEDIA, 'trains')
 if os.path.isdir(dst):
@@ -56,4 +72,5 @@ shutil.copytree(os.path.join(TEST, 'trains'), dst)
 for f in os.listdir(TEST):
     if re.fullmatch(r'platform_w.*_f[a-z]+\.webp', f):
         shutil.copy2(os.path.join(TEST, f), os.path.join(MEDIA, f))
+shutil.copy2(os.path.join(TEST, 'board_front.webp'), os.path.join(MEDIA, 'board_front.webp'))
 print('live.html written; trains and floor pictures copied to media/live/')

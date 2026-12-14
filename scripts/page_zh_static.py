@@ -18,7 +18,7 @@ import tempfile
 from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = ('index.html', 'learn.html', 'brand.html', 'guide.html', 'real-money.html')
+PAGES = ('board.html', 'index.html', 'learn.html', 'brand.html', 'guide.html', 'real-money.html')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
         'meta', 'source', 'track', 'wbr'}
 
@@ -215,7 +215,7 @@ def apply(name, zh_html, en_src):
     zh_html = zh_nav_links(zh_html)
     head, body = _body_split(zh_html)
 
-    if name == 'guide.html':
+    if name in ('guide.html', 'board.html'):
         p = _Finder(body, want_attr='data-zh')
         p.feed(body)
         p.close()
