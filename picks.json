@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-13T15:29:33Z",
-  "updated_display": "Dec 13, 2026",
+  "updated": "2026-12-14T01:49:23Z",
+  "updated_display": "Dec 14, 2026",
   "vix": 23.25,
   "featured": {
     "pool": "bluechip",
     "label_en": "Blue Chip",
     "label_zh": "藍籌股",
-    "ticker": "TMUS",
-    "companyName": "T-Mobile US, Inc.",
-    "price": "158.27",
+    "ticker": "CRM",
+    "companyName": "Salesforce, Inc.",
+    "price": "164.55",
     "currency": "USD",
-    "rsi": 37.4,
-    "prsi": 0.174,
-    "prsi_pct": 17,
-    "drawdown": -28.7,
+    "rsi": 36.5,
+    "prsi": 0.187,
+    "prsi_pct": 19,
+    "drawdown": -38.2,
     "score": 85.9,
     "score_source": "official",
     "lights": {
@@ -28,8 +28,8 @@
     "has_ma": true,
     "has_pfcf": true,
     "blurb": {
-      "en": "TMUS is 28.7% below its 52-week high, with RSI at the 17th percentile. DCA Score: 85.9.",
-      "zh": "TMUS 距 52 週高點 28.7%，RSI 百分位 17%。DCA Score：85.9。"
+      "en": "CRM is 38.2% below its 52-week high, with RSI at the 19th percentile. DCA Score: 85.9.",
+      "zh": "CRM 距 52 週高點 38.2%，RSI 百分位 19%。DCA Score：85.9。"
     }
   },
   "picks": [
@@ -67,14 +67,14 @@
       "pool": "bluechip",
       "label_en": "Blue Chip",
       "label_zh": "藍籌股",
-      "ticker": "CRM",
-      "companyName": "Salesforce, Inc.",
-      "price": "164.55",
+      "ticker": "TMUS",
+      "companyName": "T-Mobile US, Inc.",
+      "price": "158.27",
       "currency": "USD",
-      "rsi": 36.5,
-      "prsi": 0.187,
-      "prsi_pct": 19,
-      "drawdown": -38.2,
+      "rsi": 37.4,
+      "prsi": 0.174,
+      "prsi_pct": 17,
+      "drawdown": -28.7,
       "score": 85.9,
       "score_source": "official",
       "lights": {
@@ -89,8 +89,8 @@
       "has_ma": true,
       "has_pfcf": true,
       "blurb": {
-        "en": "CRM is 38.2% below its 52-week high, with RSI at the 19th percentile. DCA Score: 85.9.",
-        "zh": "CRM 距 52 週高點 38.2%，RSI 百分位 19%。DCA Score：85.9。"
+        "en": "TMUS is 28.7% below its 52-week high, with RSI at the 17th percentile. DCA Score: 85.9.",
+        "zh": "TMUS 距 52 週高點 28.7%，RSI 百分位 17%。DCA Score：85.9。"
       }
     },
     {
@@ -159,13 +159,13 @@
       "label_zh": "加密貨幣",
       "ticker": "XRP-USD",
       "companyName": "XRP USD",
-      "price": "0.7824",
+      "price": "0.7856",
       "currency": "USD",
-      "rsi": 27.6,
-      "prsi": 0.108,
-      "prsi_pct": 11,
-      "drawdown": -66.7,
-      "score": 86.7,
+      "rsi": 28.3,
+      "prsi": 0.118,
+      "prsi_pct": 12,
+      "drawdown": -66.6,
+      "score": 86.5,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
@@ -179,8 +179,8 @@
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "XRP-USD is 66.7% below its 52-week high, with RSI at the 11th percentile. DCA Score: 86.7.",
-        "zh": "XRP-USD 距 52 週高點 66.7%，RSI 百分位 11%。DCA Score：86.7。"
+        "en": "XRP-USD is 66.6% below its 52-week high, with RSI at the 12th percentile. DCA Score: 86.5.",
+        "zh": "XRP-USD 距 52 週高點 66.6%，RSI 百分位 12%。DCA Score：86.5。"
       }
     }
   ],
@@ -282,14 +282,14 @@
         "pool": "bluechip",
         "label_en": "Blue Chip",
         "label_zh": "藍籌股",
-        "ticker": "CRM",
-        "companyName": "Salesforce, Inc.",
-        "price": "164.55",
+        "ticker": "TMUS",
+        "companyName": "T-Mobile US, Inc.",
+        "price": "158.27",
         "currency": "USD",
-        "rsi": 36.5,
-        "prsi": 0.187,
-        "prsi_pct": 19,
-        "drawdown": -38.2,
+        "rsi": 37.4,
+        "prsi": 0.174,
+        "prsi_pct": 17,
+        "drawdown": -28.7,
         "score": 85.9,
         "score_source": "official",
         "lights": {
@@ -304,8 +304,8 @@
         "has_ma": true,
         "has_pfcf": true,
         "blurb": {
-          "en": "CRM is 38.2% below its 52-week high, with RSI at the 19th percentile. DCA Score: 85.9.",
-          "zh": "CRM 距 52 週高點 38.2%，RSI 百分位 19%。DCA Score：85.9。"
+          "en": "TMUS is 28.7% below its 52-week high, with RSI at the 17th percentile. DCA Score: 85.9.",
+          "zh": "TMUS 距 52 週高點 28.7%，RSI 百分位 17%。DCA Score：85.9。"
         }
       },
       {
@@ -560,13 +560,13 @@
         "label_zh": "加密貨幣",
         "ticker": "XRP-USD",
         "companyName": "XRP USD",
-        "price": "0.7824",
+        "price": "0.7856",
         "currency": "USD",
-        "rsi": 27.6,
-        "prsi": 0.108,
-        "prsi_pct": 11,
-        "drawdown": -66.7,
-        "score": 86.7,
+        "rsi": 28.3,
+        "prsi": 0.118,
+        "prsi_pct": 12,
+        "drawdown": -66.6,
+        "score": 86.5,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -580,8 +580,8 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "XRP-USD is 66.7% below its 52-week high, with RSI at the 11th percentile. DCA Score: 86.7.",
-          "zh": "XRP-USD 距 52 週高點 66.7%，RSI 百分位 11%。DCA Score：86.7。"
+          "en": "XRP-USD is 66.6% below its 52-week high, with RSI at the 12th percentile. DCA Score: 86.5.",
+          "zh": "XRP-USD 距 52 週高點 66.6%，RSI 百分位 12%。DCA Score：86.5。"
         }
       },
       {
@@ -590,13 +590,13 @@
         "label_zh": "加密貨幣",
         "ticker": "BNB-USD",
         "companyName": "BNB USD",
-        "price": "451.24",
+        "price": "449.01",
         "currency": "USD",
-        "rsi": 28.5,
-        "prsi": 0.093,
+        "rsi": 27.9,
+        "prsi": 0.086,
         "prsi_pct": 9,
-        "drawdown": -52.5,
-        "score": 86.0,
+        "drawdown": -52.7,
+        "score": 86.3,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -605,28 +605,28 @@
           "vix": "green",
           "pfcf": null
         },
-        "multiplier": 1.52,
+        "multiplier": 1.53,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "BNB-USD is 52.5% below its 52-week high, with RSI at the 9th percentile. DCA Score: 86.0.",
-          "zh": "BNB-USD 距 52 週高點 52.5%，RSI 百分位 9%。DCA Score：86.0。"
+          "en": "BNB-USD is 52.7% below its 52-week high, with RSI at the 9th percentile. DCA Score: 86.3.",
+          "zh": "BNB-USD 距 52 週高點 52.7%，RSI 百分位 9%。DCA Score：86.3。"
         }
       },
       {
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "ADA-USD",
-        "companyName": "Cardano USD",
-        "price": "0.1239",
+        "ticker": "DOGE-USD",
+        "companyName": "Dogecoin USD",
+        "price": "0.0480",
         "currency": "USD",
-        "rsi": 31.4,
-        "prsi": 0.183,
-        "prsi_pct": 18,
-        "drawdown": -70.6,
-        "score": 85.5,
+        "rsi": 32.0,
+        "prsi": 0.192,
+        "prsi_pct": 19,
+        "drawdown": -68.4,
+        "score": 85.6,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -640,13 +640,17 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "ADA-USD is 70.6% below its 52-week high, with RSI at the 18th percentile. DCA Score: 85.5.",
-          "zh": "ADA-USD 距 52 週高點 70.6%，RSI 百分位 18%。DCA Score：85.5。"
+          "en": "DOGE-USD is 68.4% below its 52-week high, with RSI at the 19th percentile. DCA Score: 85.6.",
+          "zh": "DOGE-USD 距 52 週高點 68.4%，RSI 百分位 19%。DCA Score：85.6。"
         }
       }
     ]
   },
   "featured_history": [
+    {
+      "t": "CRM",
+      "d": "2026-12-14"
+    },
     {
       "t": "TMUS",
       "d": "2026-12-13"
@@ -680,33 +684,34 @@
     "pool": "tw",
     "label_en": "Taiwan",
     "label_zh": "台股",
-    "ticker": "7769.TW",
-    "companyName": "鴻勁",
-    "price": "2750.00",
+    "ticker": "00939.TW",
+    "companyName": "統一台灣高息動能",
+    "price": "20.43",
     "currency": "TWD",
-    "rsi": 46.8,
-    "prsi": 0.361,
-    "prsi_pct": 36,
-    "drawdown": -66.7,
-    "score": 80.0,
+    "rsi": 29.7,
+    "prsi": 0.055,
+    "prsi_pct": 6,
+    "drawdown": -19.3,
+    "score": 89.2,
     "score_source": "official",
     "lights": {
       "ma200w": null,
-      "rsi": "yellow",
+      "rsi": "green",
       "dd": "green",
       "vix": "green",
       "pfcf": null
     },
-    "multiplier": 1.4,
+    "multiplier": 1.58,
     "blackSwan": false,
     "has_ma": false,
     "has_pfcf": false,
     "blurb": {
-      "en": "7769.TW is 66.7% below its 52-week high, with RSI at the 36th percentile. DCA Score: 80.0.",
-      "zh": "7769.TW 距 52 週高點 66.7%，RSI 百分位 36%。DCA Score：80.0。"
+      "en": "00939.TW is 19.3% below its 52-week high, with RSI at the 6th percentile. DCA Score: 89.2.",
+      "zh": "00939.TW 距 52 週高點 19.3%，RSI 百分位 6%。DCA Score：89.2。"
     }
   },
   "tw_recent": [
+    "00939.TW",
     "7769.TW",
     "7769.TW",
     "7769.TW",
@@ -716,7 +721,6 @@
     "2368.TW",
     "00919.TW",
     "00919.TW",
-    "7769.TW",
     "7769.TW"
   ]
 }
