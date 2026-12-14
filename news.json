@@ -1,76 +1,82 @@
 {
- "updated": "2026-12-14T05:03:00Z",
+ "updated": "2026-12-14T11:02:36Z",
  "items": {
   "CRM": {
-   "en": "Salesforce executives said platform usage by humans remained stable while AI agent usage jumped sixfold in the second consecutive quarter, potentially challenging a revenue model historically based on per-seat pricing.",
-   "zh": "Salesforce 高管表示，平台上人類使用者的用量保持穩定，但 AI 代理的使用量連續第二季成長六倍，可能衝擊公司過去以按座位計費的收入模式。",
+   "en": "Salesforce's Chief Operating and Financial Officer said human usage of the platform remained stable while AI agents using it grew sixfold for a second consecutive quarter, potentially pressuring the company's traditional seat-based revenue model.",
+   "zh": "Salesforce 營運財務長表示平台的人類使用者數穩定，但 AI 代理連續第二季成長六倍，可能衝擊公司傳統座位數營收模式。",
    "date": "2026-12-13",
    "kind": "company"
   },
   "VUG": {
-   "en": "Asian stocks rose as traders awaited major central bank decisions and focused on Nvidia amid broader market expectations.",
-   "zh": "亞洲股市上漲,交易員等待主要央行決議並關注 Nvidia 動向。",
-   "date": "2026-12-13",
+   "en": "Central banks' policy decisions are creating headwinds for Nvidia and other large tech stocks that drive growth-focused portfolios, with traders closely watching major rate and monetary policy announcements.",
+   "zh": "各國央行的政策決定對 Nvidia 等大型科技股造成壓力，這些股票是成長型投資組合的主要推動力，交易員密切關注各大央行的利率和貨幣政策公告。",
+   "date": "2026-12-14",
    "kind": "market"
   },
   "TMUS": {
-   "en": "T-Mobile and Serve Robotics announced a multi-year partnership to connect 1,700 autonomous delivery robots to T-Mobile's 5G-Advanced network.",
-   "zh": "T-Mobile 與 Serve Robotics 宣布多年合作協議，將 1,700 台自主配送機器人連接到 T-Mobile 的 5G-Advanced 網路。",
+   "en": "T-Mobile and Serve Robotics launched a multi-year partnership to connect 1,700 autonomous delivery robots to T-Mobile's 5G-Advanced network, advancing physical AI capabilities.",
+   "zh": "T-Mobile 與 Serve Robotics 宣布多年策略夥伴關係，將 1,700 台自主配送機器人連接到 T-Mobile 的 5G-Advanced 網路，推進實體 AI 發展。",
    "date": "2026-12-11",
    "kind": "company"
   },
+  "FICO": {
+   "en": "Fair Isaac stock fell 61% in 2026 despite solid earnings, as mortgage lenders quietly shift away from FICO scores, shaking the company's historical dominance in credit scoring.",
+   "zh": "Fair Isaac 股價在 2026 年下跌 61%，儘管財報表現良好，但抵押貸款機構悄悄轉向其他評分方式，撼動該公司在信用評分領域的歷史地位。",
+   "date": "2026-12-08",
+   "kind": "company"
+  },
   "XRP-USD": {
-   "en": "Japan's SBI reported a $100 million paper loss on its XRP treasury firm Evernorth, according to reports.",
-   "zh": "日本 SBI 據報在 XRP 資金庫公司 Evernorth 上錄得 1 億美元帳面虧損。",
-   "date": "2026-12-11",
+   "en": "Bitcoin snapped a nine-week losing streak with a nearly 3% gain, marking only the second time the cryptocurrency recorded such a prolonged decline since 2022, when it subsequently fell another 40% in less than two weeks.",
+   "zh": "比特幣結束 9 週連跌，漲幅近 3%，這是自 2022 年以來第二次出現如此長的連續下跌週期。",
+   "date": "2026-12-13",
    "kind": "market"
   },
   "QQQ": {
-   "en": "Asia stocks rose as traders awaited major central bank decisions, with Nvidia in focus.",
-   "zh": "亞洲股市上漲，交易商關注各央行重大決定，Nvidia 成焦點。",
-   "date": "2026-12-13",
+   "en": "Central banks' policy decisions and Nvidia's valuation are facing off, with traders watching how global rate moves affect the technology-heavy market.",
+   "zh": "全球央行政策決定與 Nvidia 估值對峙，交易者觀察各國升息如何影響科技股為主的市場。",
+   "date": "2026-12-14",
    "kind": "market"
   },
   "VOO": {
-   "en": "Asian stock markets rebounded with investors focused on central bank policy decisions and Nvidia earnings, factors that significantly influence US-listed technology stocks in the S&P 500.",
-   "zh": "亞洲股市反彈，投資人關注央行決策和 Nvidia 財報表現，這些因素對標普 500 指數中的美國科技股具有重大影響。",
-   "date": "2026-12-13",
+   "en": "The dollar gained as traders awaited decisions from multiple central banks expected to influence US equity markets.",
+   "zh": "美元升值，交易員等待多家央行的決策，這些決策將影響美國股市。",
+   "date": "2026-12-14",
    "kind": "market"
   },
   "PEP": {
-   "en": "PepsiCo's board is considering replacements for CEO Ramon Laguarta and weighing strategic changes amid dissatisfaction with the company's financial performance and lagging stock and U.S. sales, the Wall Street Journal reported.",
-   "zh": "據華爾街日報報導，PepsiCo 董事會正在考慮更換執行長拉古塔，並因對公司財務表現、股價和美國銷售表現不滿而評估更廣泛的策略調整。",
+   "en": "PepsiCo's board is considering replacements for CEO Ramon Laguarta and weighing strategic changes amid investor dissatisfaction with the company's financial performance and lagging U.S. sales, according to the Wall Street Journal.",
+   "zh": "據華爾街日報報導，PepsiCo 董事會正在考慮替換執行長 Ramon Laguarta，並評估更廣泛的策略調整，原因是投資人對公司財務表現和美國銷售滯後感到不滿。",
    "date": "2026-12-12",
    "kind": "company"
   },
   "ORCL": {
-   "en": "Oracle Chair Larry Ellison testified before Congress on the company's troubled $27 billion VA electronic health records contract, with lawmakers questioning reported system outages, care delays, patient safety incidents, and rising project costs during the rollout.",
-   "zh": "Oracle 董事長 Larry Ellison 在國會就公司問題重重的 27 億美元退役軍人事務部電子病歷合約作證，議員質詢相關系統故障、就診延誤、患者安全事故及專案成本上升等議題。",
+   "en": "Oracle chair Larry Ellison testified before Congress on the company's troubled $27 billion VA electronic health records contract, facing questions from lawmakers about system outages, care delays, patient safety incidents, rising costs, and project timelines.",
+   "zh": "Oracle 董事長 Larry Ellison 在國會為公司問題重重的 27 億美元退役軍人事務部電子病歷合約作證，立法者質詢系統中斷、醫療延遲、患者安全事件以及成本上升和進度問題。",
    "date": "2026-12-13",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow reported a 13-fold surge in AI production consumption through Q3, with CFO Gina Mastantuono backing the company's $30 billion revenue goal at a company news event.",
-   "zh": "ServiceNow 在第三季度報告人工智慧生產消費量激增 13 倍，財務長 Gina Mastantuono 在公司活動中支持該公司 300 億美元的營收目標。",
+   "en": "ServiceNow's AI product adoption surged 13-fold year to date through Q3, faster than expected, and the CFO publicly backed a $30 billion revenue goal, signaling confidence in the company's AI-driven growth trajectory.",
+   "zh": "ServiceNow 第三季度的 AI 產品採用量同比激增 13 倍，超出預期，首席財務官公開支持 30 億美元的營收目標，表明對公司 AI 驅動增長軌跡的信心。",
    "date": "2026-12-11",
    "kind": "company"
   },
-  "MSTR": {
-   "en": "Strategy Inc's 853,000 bitcoins are worth 37% less than the company paid for them, as the bitcoin treasury pioneer appears to be using shareholder money to support its preferred stock.",
-   "zh": "Strategy Inc 持有的 853,000 枚比特幣價值較其購入成本下跌 37%，這家比特幣金庫先驅似乎正在動用股東資金來支撐其優先股。",
-   "date": "2026-12-12",
-   "kind": "company"
+  "SLV": {
+   "en": "Gold fell as traders grew concerned about potential Federal Reserve rate increases, with inflation data expected to influence precious metals prices.",
+   "zh": "黃金下跌，交易者擔心美國聯準會可能升息，通膨數據預期將左右貴金屬價格走向。",
+   "date": "2026-12-13",
+   "kind": "market"
   },
   "BNB-USD": {
-   "en": "Bitcoin snapped a nine-week losing streak with nearly a 3% gain, the first time such a streak ended without further major losses since 2022, when it dropped another 40% in under two weeks.",
-   "zh": "Bitcoin 終結九週連跌，漲幅近 3%，這是自 2022 年以來首次在連跌後未持續大幅下滑，當時曾在兩週內再跌 40%。",
+   "en": "Bitcoin ended a nine-week losing streak with a gain of nearly 3%, a rarity that historically preceded further sharp declines, as the cryptocurrency faces headwinds from Fed rate-hike signals and quantum-computing concerns.",
+   "zh": "Bitcoin 結束 9 週連跌，漲幅近 3%，這種罕見現象過去曾先行預示更大跌幅，而該資產正面臨聯準會升息預期和量子運算威脅的壓力。",
    "date": "2026-12-13",
    "kind": "market"
   },
   "DOGE-USD": {
-   "en": "Bitcoin snapped a nine-week losing streak with a nearly 3% gain on December 14, the first time it has halted such a streak since 2022, when it went on to drop another 40% in less than two weeks.",
-   "zh": "Bitcoin 於 12 月 14 日終結九週連跌，漲幅近 3%，這是自 2022 年以來首度打破此紀錄；當時 Bitcoin 隨後在不到兩週內又跌了 40%。",
-   "date": "2026-12-13",
+   "en": "Bitcoin's recovery stalled as the Federal Reserve signaled two rate hikes in 2027 and indicated financial conditions are not yet restrictive enough, limiting upside for the broader crypto market.",
+   "zh": "美國聯邦準備理事會暗示 2027 年將升息兩次，且認為金融條件尚未充分緊縮，導致比特幣反彈停滯，限制加密資產市場上漲空間。",
+   "date": "2026-12-14",
    "kind": "market"
   }
  }
