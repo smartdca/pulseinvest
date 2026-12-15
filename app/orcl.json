@@ -1,0 +1,23 @@
+{
+  "id": "/asset/orcl.html",
+  "name": "ORCL",
+  "short_name": "ORCL",
+  "lang": "en",
+  "start_url": "/asset/orcl.html",
+  "scope": "/asset/orcl.html",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#c8813a",
+  "icons": [
+    {
+      "src": "/app/orcl.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/orcl-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
