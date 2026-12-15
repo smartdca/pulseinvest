@@ -58,12 +58,13 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
 .sEL #adQr span{color:#666}
 /* board only (?board): the same platform picture with the billboard centred; no trains, no floor strip, no sound */
 .bd #stage{width:2048px;height:1152px}.bd #bg{left:0!important;top:0!important;width:2048px!important;height:1152px!important}.bd #hi{display:none!important}
-.bd #floorAd,.bd #flick,.bd #pillar,.bd #train,.bd #fxf,.bd #adHit,.bd #sndBtn,.bd #miniBtn,.bd .opt.snd,.bd #next{display:none!important}
-.bd .opt.nt,.bd #go{display:none!important}
+.bd #floorAd,.bd #flick,.bd #pillar,.bd #train,.bd #fxf,.bd #adHit,.bd #next{display:none!important}
+.bdp #sndBtn,.bdp #miniBtn,.bdp .opt.snd,.bdp #vwBtn{display:none!important}
+.bdp .opt.nt,.bdp #go{display:none!important}
 /* the picture's screen window is 2.29:1, the board content 2.6:1: in board mode the panel is as tall as the window and the content keeps its place in the middle */
 .bd #panel{height:437px;padding:50px 44px 52px}.bd #adPanel{top:48px;bottom:50px}.bd #adQr{bottom:50px}
 #bdBack,#bdFs{display:none;top:calc(14px + env(safe-area-inset-top,0px));bottom:auto}
-.bd #bdBack,.bd #bdFs{display:grid}
+.bdp #bdBack,.bdp #bdFs{display:grid}
 #bdBack{left:max(14px,env(safe-area-inset-left,0px));width:auto;padding:0 16px;border-radius:23px;font:600 14px var(--ui);text-decoration:none;white-space:nowrap}
 #bdFs{right:max(14px,env(safe-area-inset-right,0px))}
 #bdFs .x{display:none}#bdFs[aria-pressed="true"] .e{display:none}#bdFs[aria-pressed="true"] .x{display:inline}
@@ -197,8 +198,10 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
   display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .5s}
 #menuBtn{right:max(14px,env(safe-area-inset-right,0px))}
 #sndBtn{right:calc(max(14px,env(safe-area-inset-right,0px)) + 56px)}
-#miniBtn{right:calc(max(14px,env(safe-area-inset-right,0px)) + 112px)}
-#miniBtn[hidden],#menuBtn[hidden],#sndBtn[hidden]{display:none}
+#vwBtn{right:calc(max(14px,env(safe-area-inset-right,0px)) + 112px)}
+#vwBtn[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#111;border-color:rgba(255,255,255,.9)}
+#miniBtn{right:calc(max(14px,env(safe-area-inset-right,0px)) + 168px)}
+#miniBtn[hidden],#menuBtn[hidden],#sndBtn[hidden],#vwBtn[hidden]{display:none}
 #sndBtn .on{display:none}#sndBtn[aria-pressed="true"] .on{display:inline}#sndBtn[aria-pressed="true"] .off{display:none}
 .fbtn.idle{opacity:0;pointer-events:none}
 .fbtn svg{width:22px;height:22px}
@@ -377,6 +380,9 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
 <button id="bdFs" class="fbtn glass" type="button" aria-pressed="false" data-i18n-aria="fsAria">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="e" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="x" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
 </button>
+<button id="vwBtn" class="fbtn glass" type="button" hidden aria-pressed="false" data-i18n-aria="vwOff">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/></svg>
+</button>
 <button id="menuBtn" class="fbtn glass" type="button" aria-expanded="true" aria-controls="sheet" hidden data-i18n-aria="settings">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
 </button>
@@ -437,14 +443,14 @@ const TX={
  zh:{settings:'月台設定',search:'搜尋代碼或名稱',infoT:'說明與免責',
    info1:'看板顯示即時價格、24 小時漲跌、7 日走勢與 DCA Score。列車每 2–5 分鐘隨機進站。按「開始」進入全螢幕，縮小即變成子母畫面。',
    info2:'價格與 DCA Score 僅供參考，非投資意見；美股、台股報價可能延遲。',
-   home:'看板由 DCAcafé 提供 · 了解 DCA Score →',back:'← DCAcafé',fsAria:'全螢幕',fsHint:'加入主畫面，就能隱藏網址列',restOn:'已在 Safari 播放',restBack:'點一下回到這裡播放',saLink:'要用子母畫面？在 Safari 開啟 →',pipOn:'正在子母畫面播放',tabFull:'這個瀏覽器已經有 3 個看板在播放',tabBack:'關掉其中一個，這裡就會自動繼續',pipBack:'點一下回到這裡播放',quick:'常用資產',board:'看板色調',dark:'深色',light:'淺色',tone:'色調',tColor:'原色',tGray:'灰階',tKeep:'灰階＋彩色看板',tRetro:'復古',sound:'月台聲音',night:'省電模式',
+   home:'看板由 DCAcafé 提供 · 了解 DCA Score →',back:'← DCAcafé',fsAria:'全螢幕',vwOff:'切換成看板',vwOn:'回到月台',fsHint:'加入主畫面，就能隱藏網址列',restOn:'已在 Safari 播放',restBack:'點一下回到這裡播放',saLink:'要用子母畫面？在 Safari 開啟 →',pipOn:'正在子母畫面播放',tabFull:'這個瀏覽器已經有 3 個看板在播放',tabBack:'關掉其中一個，這裡就會自動繼續',pipBack:'點一下回到這裡播放',quick:'常用資產',board:'看板色調',dark:'深色',light:'淺色',tone:'色調',tColor:'原色',tGray:'灰階',tKeep:'灰階＋彩色看板',tRetro:'復古',sound:'月台聲音',night:'省電模式',
    again:'畫面重新準備好了，請再按一次開始',brewA:'今日影片 Today\'s Brew',brewSub:'訂閱 YouTube 頻道',brewLeft:'剩 ',brewLeft2:'',start:'▶ 開始',done:'完成',mini:'縮小成子母畫面',
    s24:'24 小時交易',sOpen:'盤中',sPre:'盤前',sPost:'盤後',sClosed:'休市',sClose:' · 收盤價',sLoad:'載入中…',
    presented:'presented by',sponsor:'本月台贊助',affNote:'此為聯盟連結，透過連結訂閱時 DCAcafé 可能獲得佣金，不影響你的價格。',adLbl:'廣告',searching:'搜尋中…',verify:'請先完成上方驗證',sFail:'搜尋失敗',noMatch:'找不到符合的代碼',noQuote:'找不到這個代碼的報價：',loadFail:'資料載入失敗，稍後再試',err:'錯誤：'},
  en:{settings:'Platform settings',search:'Search ticker or name',infoT:'About & disclaimer',
    info1:'The board shows the live price, 24-hour change, 7-day trend and DCA Score. Trains arrive at random every 2–5 minutes. Tap Start for full screen; minimize it to keep watching in picture-in-picture.',
    info2:'Prices and DCA Score are for reference only and are not investment advice. US and Taiwan stock quotes may be delayed.',
-   home:'Board by DCAcafé · Learn about DCA Score →',back:'← DCAcafé',fsAria:'Full screen',fsHint:'Add to Home Screen to hide the address bar',restOn:'Playing in Safari',restBack:'Tap to play here instead',saLink:'Want picture-in-picture? Open in Safari →',pipOn:'Playing in picture-in-picture',tabFull:'Three boards are already playing in this browser',tabBack:'Close one and this board continues on its own',pipBack:'Tap to play here instead',quick:'Popular assets',board:'Board tone',dark:'Dark',light:'Light',tone:'Tone',tColor:'Color',tGray:'Grayscale',tKeep:'Grayscale + color board',tRetro:'Retro',sound:'Platform sound',night:'Power saving',
+   home:'Board by DCAcafé · Learn about DCA Score →',back:'← DCAcafé',fsAria:'Full screen',vwOff:'Switch to board view',vwOn:'Back to platform view',fsHint:'Add to Home Screen to hide the address bar',restOn:'Playing in Safari',restBack:'Tap to play here instead',saLink:'Want picture-in-picture? Open in Safari →',pipOn:'Playing in picture-in-picture',tabFull:'Three boards are already playing in this browser',tabBack:'Close one and this board continues on its own',pipBack:'Tap to play here instead',quick:'Popular assets',board:'Board tone',dark:'Dark',light:'Light',tone:'Tone',tColor:'Color',tGray:'Grayscale',tKeep:'Grayscale + color board',tRetro:'Retro',sound:'Platform sound',night:'Power saving',
    again:'The picture is ready again, tap Start once more',brewA:'Today\'s Brew video',brewSub:'Subscribe on YouTube',brewLeft:'',brewLeft2:' left',start:'▶ Start',done:'Done',mini:'Minimize to picture-in-picture',
    s24:'24H TRADING',sOpen:'MARKET OPEN',sPre:'PRE-MARKET',sPost:'AFTER HOURS',sClosed:'CLOSED',sClose:' · CLOSE',sLoad:'LOADING…',
    presented:'presented by',sponsor:'Station sponsor',affNote:'This is an affiliate link: DCAcafé may earn a commission if you subscribe through it, at no extra cost to you.',adLbl:'Ad',searching:'Searching…',verify:'Please complete the check above',sFail:'Search failed',noMatch:'No matching ticker',noQuote:'No quote found for ',loadFail:'Could not load data, try again later',err:'Error: '}};
@@ -493,7 +499,8 @@ const BOARD_ADS=['tv','kraken','gemini','robinhood','alpaca'];        // sponsor
 const FLOOR={ad:null,base:'_fw'};       // the floor strip: sponsor (null = the plain yellow tactile strip, no ad); base = tiles for a sponsor without its own floor
 /* weighted random pick: {a:2,b:1} -> a two times in three; only keys in ok */
 function wPick(w,ok){const e=Object.entries(w||{}).filter(([k,n])=>ok[k]&&n>0),T=e.reduce((t,[,n])=>t+n,0);let r=Math.random()*T;for(const [k,n] of e){if((r-=n)<0)return k}return null}
-const BOARDMODE=new URLSearchParams(location.search).has('board');if(BOARDMODE)document.documentElement.classList.add("bd");
+const BDPAGE=new URLSearchParams(location.search).has('board');let BOARDMODE=BDPAGE;   // BDPAGE: this page is only the board; BOARDMODE: the board view is on now (Live can switch it)
+if(BDPAGE)document.documentElement.classList.add("bd","bdp");
 const SITE_AD=FORCE_AD||wPick(Object.fromEntries(BOARD_ADS.map(k=>[k,1])),ADS);   // sponsor of this visit: loading screen, settings banner and the info page, picked once per open
 /* bump when any platform, train or sponsor picture is remade, so phones fetch the new one instead of a cached copy */
 const PIC_V='?p=6';
@@ -544,19 +551,19 @@ function fit(){
   if(!hiWanted&&innerWidth>=1200&&s*(window.devicePixelRatio||1)>1.15){hiWanted=true;const hi=document.getElementById('hi');hi.onload=()=>hi.classList.add('on');hi.src='platform_w_band4k'+(FLOOR?flBase():'')+'.webp'+PIC_V}
 }
 /* board only: pinch / wheel to zoom, drag to move, double tap or double click to go back to the default view */
-if(BOARDMODE){(function(){const KMAX=3,P=new Map();let d0=0,k0=1,last=0;
+(function(){const KMAX=3,P=new Map();let d0=0,k0=1,last=0;
   function zoomAt(nk,cx,cy){nk=Math.min(KMAX,Math.max(1,nk));if(nk===ZM.k)return;const r=nk/ZM.k,vw=view.clientWidth,vh=view.clientHeight;
     // keep the point under the finger fixed: screen = c + r*(screen-c) + pan change
     ZM.px=(cx-vw/2)*(1-r)+ZM.px*r;ZM.py=(cy-vh/2)*(1-r)+ZM.py*r;ZM.k=nk;if(nk===1){ZM.px=0;ZM.py=0}fit()}
-  view.addEventListener('wheel',e=>{e.preventDefault();zoomAt(ZM.k*Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0016)),e.clientX,e.clientY)},{passive:false});
-  view.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button,a,input'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{view.setPointerCapture(e.pointerId)}catch(_){}
+  view.addEventListener('wheel',e=>{if(!BOARDMODE)return;e.preventDefault();zoomAt(ZM.k*Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0016)),e.clientX,e.clientY)},{passive:false});
+  view.addEventListener('pointerdown',e=>{if(!BOARDMODE)return;if(e.target.closest&&e.target.closest('button,a,input'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{view.setPointerCapture(e.pointerId)}catch(_){}
     if(P.size===2){const [a,b]=[...P.values()];d0=Math.hypot(a.x-b.x,a.y-b.y)||1;k0=ZM.k}
     else if(P.size===1){const t=Date.now();if(t-last<320){ZM.k=1;ZM.px=0;ZM.py=0;fit()}last=t}});
-  view.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const n={x:e.clientX,y:e.clientY};
+  view.addEventListener('pointermove',e=>{if(!BOARDMODE)return;const o=P.get(e.pointerId);if(!o)return;const n={x:e.clientX,y:e.clientY};
     if(P.size===2){P.set(e.pointerId,n);const [a,b]=[...P.values()];zoomAt(k0*Math.hypot(a.x-b.x,a.y-b.y)/d0,(a.x+b.x)/2,(a.y+b.y)/2)}
     else if(ZM.k>1){ZM.px+=n.x-o.x;ZM.py+=n.y-o.y;P.set(e.pointerId,n);fit()}else P.set(e.pointerId,n)});
   const up=e=>{P.delete(e.pointerId)};view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
-})()}
+})()
 /* a rotation reports sizes in steps (new width with the old height first), so fit again a few times as it settles */
 let refitT=[];function refit(){fit();refitT.forEach(clearTimeout);refitT=[80,250,600,1200].map(d=>setTimeout(fit,d))}
 addEventListener('resize',refit);addEventListener('orientationchange',refit);try{screen.orientation&&screen.orientation.addEventListener('change',refit)}catch(e){}
@@ -572,8 +579,8 @@ function homography(w,h,q){
   // map unit square, then scale by 1/w,1/h
   return [a/w,d/w,0,g/w, b/h,e/h,0,hh/h, 0,0,1,0, c,f,0,1];
 }
-const PH=BOARDMODE?437:385,DY=BOARDMODE?26:0;   // panel height; where the 385 high content starts inside it
-const quad=BOARDMODE?[[496,366],[1555,366],[1555,829],[496,829]]:[[587,1637],[1710,1522],[1710,2026],[587,1995]];   // inner edge of the steel frame (left side was 7-13 px inside it)
+let PH=BOARDMODE?437:385,DY=BOARDMODE?26:0;   // panel height; where the 385 high content starts inside it
+const QUAD_B=[[496,366],[1555,366],[1555,829],[496,829]],QUAD_P=[[587,1637],[1710,1522],[1710,2026],[587,1995]];let quad=BOARDMODE?QUAD_B:QUAD_P;   // inner edge of the steel frame (left side was 7-13 px inside it)
 document.getElementById('panel').style.transform=`matrix3d(${homography(1000,PH,quad).join(',')})`;
 
 /* ---------- live data ---------- */
@@ -650,13 +657,13 @@ function draw(){
     `<line x1="0" x2="520" y1="${Y(bse).toFixed(1)}" y2="${Y(bse).toFixed(1)}" stroke="${col}" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/>`;
 }
 const prefs={sty:'sL',tone:'color',night:false};
-try{const p=JSON.parse(localStorage.getItem('l5prefs')||'{}');if(/^s(L|EL)$/.test(p.sty))prefs.sty=p.sty;prefs.night=!BOARDMODE&&p.night===true}catch(e){}
+try{const p=JSON.parse(localStorage.getItem('l5prefs')||'{}');if(/^s(L|EL)$/.test(p.sty))prefs.sty=p.sty;prefs.night=!BDPAGE&&p.night===true}catch(e){}
 /* screens left on for hours can keep a ghost of a still image (OLED phones and TVs): the board's contents move a few pixels every five minutes */
 const JIT=[0,0];
 function jitter(){const P=[[0,0],[3,1],[4,-1],[2,-3],[-1,-3],[-4,-1],[-3,2],[0,3]][Math.floor(Date.now()/300000)%8];
   if(P[0]===JIT[0]&&P[1]===JIT[1])return;JIT[0]=P[0];JIT[1]=P[1];const pn=document.getElementById('panel');pn.style.setProperty('--jx',P[0]+'px');pn.style.setProperty('--jy',P[1]+'px');window.__drawTexT&&window.__drawTexT()}
 setInterval(jitter,30000);setInterval(()=>{if(cur.tk)draw()},15000);setTimeout(jitter,0);
-function savePrefs(){try{let o=prefs;if(BOARDMODE){let n=false;try{n=JSON.parse(localStorage.getItem('l5prefs')||'{}').night===true}catch(e){}o={...prefs,night:n}}   // the board never uses power saving and leaves the Live setting alone
+function savePrefs(){try{let o=prefs;if(BDPAGE){let n=false;try{n=JSON.parse(localStorage.getItem('l5prefs')||'{}').night===true}catch(e){}o={...prefs,night:n}}   // the board never uses power saving and leaves the Live setting alone
   localStorage.setItem('l5prefs',JSON.stringify(o))}catch(e){}}
 function setStyle(v){prefs.sty=v;document.documentElement.dataset.sty=v;const p=document.getElementById('panel');p.className=v;p.querySelector('#price').innerHTML='';draw();savePrefs();syncSeg()}
 const TONE_SRC=t=>t==='color'?'':t==='retro'?'_retro':'_gray';
@@ -668,7 +675,7 @@ function setNight(on){prefs.night=!!on;const adWas=boardAdOn;boardAd(false);if(a
   savePrefs()}
 function setTone(v){prefs.tone=v;document.body.className='tone-'+v+(prefs.night?' night':'');
   const sfx=(prefs.night?'_night':'')+TONE_SRC(v),bg=document.getElementById('bg'),pl=document.getElementById('pillar');
-  const fb=FLOOR?flBase():'',want='platform_w'+sfx+fb+'.webp'+PIC_V;if(!BOARDMODE&&!bg.src.endsWith(want))bg.src=want;
+  const fb=FLOOR?flBase():'',want='platform_w'+sfx+fb+'.webp'+PIC_V;window.__pw=want;if(!BOARDMODE&&!bg.src.endsWith(want))bg.src=want;
   if(!pl.src.endsWith('pillar'+sfx+'.webp'))pl.src='pillar'+sfx+'.webp';
   window.__retoneTrain&&window.__retoneTrain();savePrefs();syncSeg()}
 /* the same colour matrices as the baked images, for canvases (train pieces, video board) */
@@ -1181,13 +1188,13 @@ $('call').onclick=()=>{
   const w=Math.round(Math.max(0,CYC_STOP-(cfg.tc+cfg.tbe)));toast(tAmb.checked?`進站廣播中，列車約 ${w} 秒後進站`:`列車約 ${w} 秒後進站（環境音未開）`)};
 const openTune=o=>{$('tune').hidden=!o;$('tg').setAttribute('aria-expanded',o)};
 $('tg').onclick=()=>openTune($('tune').hidden);$('tclose').onclick=()=>openTune(false);
-var sheet=$('sheet'),mb=$('menuBtn'),mini=$('miniBtn'),go=$('go'),sb=$('sndBtn'),bdb=$('bdBack'),bdf=$('bdFs');
+var sheet=$('sheet'),mb=$('menuBtn'),mini=$('miniBtn'),go=$('go'),sb=$('sndBtn'),bdb=$('bdBack'),bdf=$('bdFs'),vb=$('vwBtn');
 function syncSnd2(){sb.setAttribute('aria-pressed',tAmb.checked)}window.__syncSnd2=syncSnd2;
 sb.onclick=()=>{tAmb.checked=!tAmb.checked;tAmb.onchange();syncSnd2()};tAmb.addEventListener('change',syncSnd2);
 const isIPhone=/iPhone|iPod/.test(navigator.userAgent);
 const inFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function syncGo(){go.textContent=inFS()?TT('done'):TT('start')}
-function openSheet(o){sheet.hidden=!o;mb.setAttribute('aria-expanded',o);mb.hidden=o;sb.hidden=o;syncSnd2();syncGo();if(!o){sheet.classList.remove('searching');qin.value='';$('info').hidden=true;$('infoBtn').setAttribute('aria-expanded','false');qdrop.innerHTML='';wake()}}
+function openSheet(o){sheet.hidden=!o;mb.setAttribute('aria-expanded',o);mb.hidden=o;sb.hidden=o;vb.hidden=o;syncSnd2();syncGo();if(!o){sheet.classList.remove('searching');qin.value='';$('info').hidden=true;$('infoBtn').setAttribute('aria-expanded','false');qdrop.innerHTML='';wake()}}
 mb.onclick=()=>openSheet(true);
 $('infoBtn').onclick=()=>{const i=$('info');i.hidden=!i.hidden;$('infoBtn').setAttribute('aria-expanded',!i.hidden)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden&&!inFS())openSheet(false)});
@@ -1201,7 +1208,7 @@ go.onclick=()=>{setVideoMuted(!tAmb.checked);if(tAmb.checked&&!unlocked)unlock()
 syncGo();
 /* board: the corner full screen button. Where the browser has full screen (desktop, iPad, Android) it is real full screen;
    on iPhone in the browser it is the native video player (what the stream shows follows the page's zoom); from the Home Screen it hides the buttons until a tap */
-if(BOARDMODE){const de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen,real=!isIPhone&&!!rq;
+if(BDPAGE){const de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen,real=!isIPhone&&!!rq;
   const sync=()=>bdf.setAttribute('aria-pressed',real?inFS():de.classList.contains('clean'));
   bdf.onclick=e=>{e.stopPropagation();
     if(real){if(inFS()){const ex=document.exitFullscreen||document.webkitExitFullscreen;try{ex.call(document)}catch(_){}}else{try{const r=rq.call(de);r&&r.catch&&r.catch(()=>{})}catch(_){}}}
@@ -1209,6 +1216,18 @@ if(BOARDMODE){const de=document.documentElement,rq=de.requestFullscreen||de.webk
     else{setVideoMuted(!tAmb.checked);goFull()}};   // iPhone in the browser: the video stream in the native player, with the zoom the page has now
   $('view').addEventListener('click',()=>{if(de.classList.contains('clean')){de.classList.remove('clean');sync()}});
   ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{sync();setTimeout(fit,60)}))}
+
+/* Live: the switch between the platform view and the board view. Nothing is reloaded, so the music keeps playing.
+   The new picture is loaded first and everything changes in one go. */
+let switching=false;
+function setView(on){if(on===BOARDMODE||switching)return;switching=true;
+  const bgEl=document.getElementById('bg'),url=on?bgEl.src.replace(/platform_w[^\/]*$/,'board_front'+'.webp'+PIC_V):window.__pw;
+  const apply=()=>{if(url)bgEl.src=url;BOARDMODE=on;document.documentElement.classList.toggle('bd',on);ZM.k=1;ZM.px=0;ZM.py=0;applyGeom();
+    boardAd(false);if(on)left=Math.min(left,30);
+    vb.setAttribute('aria-pressed',on);vb.setAttribute('aria-label',TT(on?'vwOn':'vwOff'));
+    fit();draw();window.__drawTexT&&window.__drawTexT();switching=false};
+  if(!url){apply();return}const im=new Image();im.onload=apply;im.onerror=()=>{switching=false};im.src=url}
+vb.onclick=()=>setView(!BOARDMODE);window.__setView=setView;
 /* desktop full screen: a minimize button turns it into picture-in-picture (the button press is the gesture PiP needs) */
 function syncMini(){mini.hidden=!(inFS()&&document.pictureInPictureEnabled);syncGo();setTimeout(fit,60)}
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,syncMini));
@@ -1217,14 +1236,14 @@ mini.onclick=()=>{window.__pip&&window.__pip();const ex=document.exitFullscreen|
 
 /* hide controls when idle */
 let idle;
-function wake(){[mb,mini,sb,bdb,bdf].forEach(b=>b.classList.remove('idle'));clearTimeout(idle);idle=setTimeout(()=>{if(sheet.hidden)[mb,mini,sb,bdb,bdf].forEach(b=>b.classList.add('idle'))},3000)}
+function wake(){[mb,mini,sb,bdb,bdf,vb].forEach(b=>b.classList.remove('idle'));clearTimeout(idle);idle=setTimeout(()=>{if(sheet.hidden)[mb,mini,sb,bdb,bdf,vb].forEach(b=>b.classList.add('idle'))},3000)}
 ['mousemove','pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,wake,{passive:true}));wake();
 try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}
 
 /* ---- video-stream test: the whole scene is redrawn onto one canvas, streamed into a <video>, so phones treat it as a video (native fullscreen, picture-in-picture) ---- */
 let comp=document.createElement('canvas'),cx2=comp.getContext('2d');
 const bgImg=document.getElementById('bg'),pillarImg=document.getElementById('pillar');
-const bc=document.createElement('canvas');bc.width=1130;bc.height=520;const bcx=bc.getContext('2d');const BX0=BOARDMODE?480:588,BY0=BOARDMODE?360:1514,BGX=BOARDMODE?0:EX;   // where the billboard canvas starts in the picture; the picture's left offset
+const bc=document.createElement('canvas');bc.width=1130;bc.height=520;const bcx=bc.getContext('2d');let BX0=BOARDMODE?480:588,BY0=BOARDMODE?360:1514,BGX=BOARDMODE?0:EX;   // where the billboard canvas starts in the picture; the picture's left offset
 const tex=document.createElement('canvas');tex.width=1000;tex.height=PH;const tg=tex.getContext('2d');window.__tex=tex;
 function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 // board texture for the video stream: same layout and style as the live board
@@ -1291,7 +1310,10 @@ function sq2quad(q){const [x0,y0]=q[0],[x1,y1]=q[1],[x2,y2]=q[2],[x3,y3]=q[3];
   const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/den,h=(dx1*dy3-dx3*dy1)/den;
   const a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3;
   return (u,v)=>{const w=g*u+h*v+1;return [(a*u+b*v+x0)/w,(d*u+e*v+y0)/w]}}
-const HQ=sq2quad(quad);
+let HQ=sq2quad(quad);
+/* the board view and the platform view put the panel in different places: this moves the panel, the texture and the stream's board canvas */
+function applyGeom(){PH=BOARDMODE?437:385;DY=BOARDMODE?26:0;quad=BOARDMODE?QUAD_B:QUAD_P;HQ=sq2quad(quad);BX0=BOARDMODE?480:588;BY0=BOARDMODE?360:1514;BGX=BOARDMODE?0:EX;
+  document.getElementById('panel').style.transform=`matrix3d(${homography(1000,PH,quad).join(',')})`;if(tex.height!==PH)tex.height=PH;flKey=''}
 function tri(img,s0,s1,s2,d0,d1,d2){triTo(bcx,img,s0,s1,s2,d0,d1,d2)}
 function triTo(G,img,s0,s1,s2,d0,d1,d2){
   const [u0,v0]=s0,[u1,v1]=s1,[u2,v2]=s2,[x0,y0]=d0,[x1,y1]=d1,[x2,y2]=d2;
@@ -1367,17 +1389,17 @@ function drawBg(cw,ch,s,tx,ty){const iw=bgImg.naturalWidth||2048,ih=bgImg.natura
   cx2.fillStyle='#000';cx2.fillRect(0,0,cw,ch);
   if(sw>0&&sh>0)cx2.drawImage(bgImg,sx,sy,sw,sh,dx,dy,dw,dh)}
 /* idle keep-alive frame for the stream: background and board only, cheap */
-function composeIdle(){const cw=comp.width,ch=comp.height,{s,tx,ty}=view2(cw,ch);cx2.setTransform(1,0,0,1,0,0);drawBg(cw,ch,s,tx,ty);floorLayout(cw,ch,{s,tx,ty});drawFloor(cx2,s,tx,ty);cx2.drawImage(bc,tx+BX0*s,ty+BY0*s,bc.width*s,bc.height*s)}
+function composeIdle(){const cw=comp.width,ch=comp.height,{s,tx,ty}=view2(cw,ch);cx2.setTransform(1,0,0,1,0,0);drawBg(cw,ch,s,tx,ty);if(!BOARDMODE){floorLayout(cw,ch,{s,tx,ty});drawFloor(cx2,s,tx,ty)}cx2.drawImage(bc,tx+BX0*s,ty+BY0*s,bc.width*s,bc.height*s)}
 function compose(){
   const cw=comp.width,ch=comp.height,{s,tx,ty}=view2(cw,ch);
   cx2.setTransform(1,0,0,1,0,0);drawBg(cw,ch,s,tx,ty);
-  if(vMode!=='inline')floorLayout(cw,ch,{s,tx,ty});drawFloor(cx2,s,tx,ty);
+  if(!BOARDMODE){if(vMode!=='inline')floorLayout(cw,ch,{s,tx,ty});drawFloor(cx2,s,tx,ty)}
   cx2.drawImage(bc,tx+BX0*s,ty+BY0*s,bc.width*s,bc.height*s);
   const SS={s,tx,ty,r:1};
-  if(FX.flick){cx2.fillStyle=`rgba(0,0,0,${FX.flick})`;cx2.fillRect(0,0,cw,ch)}
+  if(FX.flick&&!BOARDMODE){cx2.fillStyle=`rgba(0,0,0,${FX.flick})`;cx2.fillRect(0,0,cw,ch)}
 
-  if(phase!=='wait')drawTrainTo(cx2,SS,lastU,lastB,cw,ch,false);
-  if(!prefs.night)drawFxFront(cx2,SS,cw,ch);
+  if(phase!=='wait'&&!BOARDMODE)drawTrainTo(cx2,SS,lastU,lastB,cw,ch,false);
+  if(!prefs.night&&!BOARDMODE)drawFxFront(cx2,SS,cw,ch);
   cx2.setTransform(1,0,0,1,0,0);
   if(prefs.tone!=='color'){
     const vg=cx2.createRadialGradient(cw/2,ch*.46,Math.min(cw,ch)*.36,cw/2,ch*.46,Math.max(cw,ch)*.75);vg.addColorStop(0,'rgba(10,8,5,0)');vg.addColorStop(1,'rgba(10,8,5,.5)');

@@ -57,7 +57,7 @@ def brep(a, b, n=1):
     if c != n:
         sys.exit(f'live-sync (board): expected {n} of {a!r}, found {c}; nothing written')
     b_out = b_out.replace(a, b)
-brep("const BOARDMODE=new URLSearchParams(location.search).has('board');", "const BOARDMODE=true;")
+brep("const BDPAGE=new URLSearchParams(location.search).has('board');", "const BDPAGE=true;")
 brep('if(new URLSearchParams(location.search).has("board")){', 'if(true){')
 # the "i" text: what the page is, in plain words (also read by search engines). Chinese lives in data-zh and is baked in by build-i18n.
 SEO = open(os.path.join(TEST, 'board-info.html'), encoding='utf-8').read().strip()
