@@ -1,76 +1,64 @@
 {
- "updated": "2026-12-15T05:02:39Z",
+ "updated": "2026-12-15T11:02:16Z",
  "items": {
-  "NOW": {
-   "en": "ServiceNow faces a securities class action alleging it misled investors by not fully disclosing how early customer contract renewals shifted business from the fourth quarter into the third quarter.",
-   "zh": "ServiceNow 遭控證券集體訴訟，指控公司未充分揭露客戶提前續約如何將業務從第四季轉移至第三季的影響。",
-   "date": "2026-12-14",
-   "kind": "company"
-  },
   "NVDA": {
-   "en": "Nvidia stock has fallen 46% amid negative headlines, with investors debating whether the $127 price represents a buying opportunity or a value trap.",
-   "zh": "Nvidia 股價下跌 46%，在一波負面新聞衝擊下，投資人正在評估 127 美元的價格是便宜貨還是價值陷阱。",
-   "date": "2026-12-14",
+   "en": "Nvidia halted shipments of AI chips to Chinese customers that comply with U.S. export restrictions, Reuters reported, disrupting the country's cloud and AI infrastructure buildout.",
+   "zh": "據路透社報導，Nvidia 停止向中國客戶出貨符合美國出口限制的 AI 晶片，打亂中國雲端和 AI 基礎設施建設。",
+   "date": "2026-12-15",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac stock fell about 61% through early December, the S&P 500's worst performer, amid concerns that mortgage lenders are shifting away from FICO scores despite the company posting solid earnings and providing no fiscal 2027 guidance.",
-   "zh": "Fair Isaac 股價在 12 月初跌幅約 61%，成為標普 500 表現最差個股，原因是抵押貸款機構轉向其他評分方式，儘管該公司業績穩健但未提供 2027 財年指引。",
+   "en": "Fair Isaac stock fell 61% to become the S&P 500's worst performer in 2026, despite posting solid earnings, as mortgage lenders quietly shift to alternative credit-scoring methods, shaking the company's traditional market dominance.",
+   "zh": "Fair Isaac 股價下跌 61%，成為 S&P 500 表現最差的股票，儘管公司業績穩健，但抵押貸款人悄然轉向替代信用評分方法，動搖了該公司的傳統市場地位。",
    "date": "2026-12-08",
    "kind": "company"
   },
-  "DOGE-USD": {
-   "en": "Bitcoin fell 1.4% to below $47,000 as US stocks rose ahead of Trump-Xi talks, with crypto liquidations topping $177 million.",
-   "zh": "比特幣跌至 47,000 美元以下，跌幅 1.4%，同時美股在川習會談前上揚，加密貨幣清算超過 1.77 億美元。",
+  "SLV": {
+   "en": "Gold fell as dollar strength and higher energy prices raised expectations for more Federal Reserve rate hikes, pressuring precious metals broadly.",
+   "zh": "美元走強和能源價格上升引發對聯邦準備委員會進一步升息的預期增加，金價下跌並打壓貴金屬市場。",
    "date": "2026-12-14",
    "kind": "market"
   },
-  "VOO": {
-   "en": "St. Louis Federal Reserve President Musalem signaled the central bank may implement a few additional rate increases to address inflation, indicating a hawkish policy stance on monetary conditions affecting stock valuations.",
-   "zh": "聖路易斯聯邦準備銀行總裁 Musalem 表示，美聯儲可能再升息數次以控制通膨，顯示對股票估值有影響的鷹派政策立場。",
-   "date": "2026-12-14",
+  "DOGE-USD": {
+   "en": "Bitcoin fell below $45,000 as a tech sell-off spread to Asia, with concerns over AI financing rattling global markets and analysts identifying $40,000 as potential support.",
+   "zh": "Bitcoin 跌破 45,000 美元，科技股拋售蔓延至亞洲，AI 融資疑慮衝擊全球市場，分析師認為 40,000 美元為潛在支撐位。",
+   "date": "2026-12-15",
    "kind": "market"
   },
   "ORCL": {
-   "en": "Oracle beat Wall Street expectations on adjusted earnings and revenue for fiscal Q2, with cloud infrastructure revenue surging 80%, sending shares up 3.75% after reporting results Monday.",
-   "zh": "Oracle 財務報告超越華爾街預期，調整後每股盈餘與營收雙雙超標，雲端基礎設施營收年增 80%，股價盤後上漲 3.75%。",
+   "en": "Oracle shares jumped 1.5% after reporting better-than-expected earnings with cloud revenue surging 80% and forecasting a return to positive free cash flow, though the company spent roughly $31 billion on capital expenditures in the quarter.",
+   "zh": "Oracle 股價漲 1.5%，該公司報告超越預期的盈利，雲端收入激增 80%，並預測將恢復正現金流，但該季資本支出約 310 億美元。",
    "date": "2026-12-14",
    "kind": "company"
   },
   "GEV": {
    "en": "Vietnam National Industry-Energy Group signed a commercial agreement with GE Vernova International as part of a broader exchange of contracts between U.S. and Vietnamese companies.",
-   "zh": "越南國家工業能源集團與 GE Vernova International 簽署商業協議，作為美越兩國更廣泛合約交換的一部分。",
+   "zh": "越南國家工業-能源集團與 GE Vernova International 簽署商業協議，作為美越兩國更廣泛合約交換的一部分。",
    "date": "2026-12-14",
    "kind": "company"
   },
   "ARM": {
-   "en": "SoftBank has pledged 769 million Arm Holdings shares, representing 72% of the company, as collateral for a margin loan that reached $25 billion in September, according to reporting on the company's financial arrangements.",
-   "zh": "根據報導，SoftBank 已將 7.69 億股 Arm Holdings 股份（佔公司 72%）作為抵押品，用於一筆在 9 月增長至 250 億美元的保證金貸款。",
+   "en": "SoftBank has pledged 769 million Arm Holdings shares—72% of the company—as collateral for a margin loan that reached $25 billion in September, according to reporting on the company's financial structure.",
+   "zh": "SoftBank 已將 7.69 億股 Arm Holdings 股份（占公司 72%）作為抵押品，以支持一筆在 9 月增至 250 億美元的保證金貸款。",
    "date": "2026-12-11",
    "kind": "company"
   },
   "MSTR": {
-   "en": "Strategy Inc raised its share buyback authorization cap to $5 billion, its fourth $1 billion increase since September, with approximately $1.29 billion remaining under the new program as of the announcement.",
-   "zh": "Strategy Inc 將股票回購授權上限提高至 50 億美元，這是自 9 月以來第四次增加 10 億美元，宣布時約有 12.9 億美元的額度尚未動用。",
+   "en": "Strategy Inc raised its share buyback authorization cap to $5 billion, its fourth $1 billion increase since September, with approximately $1.29 billion remaining under the new authorization.",
+   "zh": "Strategy Inc 將股票回購授權上限提高至 50 億美元，這是自 9 月以來第四次增加 10 億美元，新授權下約有 12.9 億美元的額度剩餘。",
    "date": "2026-12-14",
    "kind": "company"
   },
-  "SLV": {
-   "en": "Gold fell as a stronger dollar and higher energy costs increased bets on a more hawkish Federal Reserve stance, according to Reuters market reporting.",
-   "zh": "強勢美元與能源價格上漲導致黃金下跌，交易者增加對聯準會採取更鷹派立場的預期。",
-   "date": "2026-12-14",
-   "kind": "market"
-  },
-  "PPLT": {
-   "en": "Gold fell as the dollar strengthened and higher energy prices fueled expectations of additional Federal Reserve rate increases, pressuring precious metals.",
-   "zh": "美元走強與能源價格上升引發聯準會可能進一步升息的預期，金價下跌，貴金屬受壓。",
-   "date": "2026-12-14",
+  "ADA-USD": {
+   "en": "Bitcoin fell below $45,000 as a broader tech selloff spread to Asian markets, with concerns over artificial-intelligence financing weighing on crypto assets globally.",
+   "zh": "比特幣跌破 45,000 美元，科技類股拋售擴及亞洲市場，AI 融資疑慮拖累全球加密資產表現。",
+   "date": "2026-12-15",
    "kind": "market"
   },
   "XRP-USD": {
-   "en": "Bitcoin snapped a nine-week losing streak with a nearly 3% gain on Monday, marking only the second time in its history that it recorded nine consecutive weeks of losses.",
-   "zh": "Bitcoin 以近 3% 漲幅打破九週連跌紀錄，這是歷史上第二次出現九週連續下跌的情況。",
-   "date": "2026-12-13",
+   "en": "Bitcoin fell below $45,000 as a tech sell-off spread to Asian markets, with concerns over AI financing rattling global markets and analysts identifying $40,000 as a potential support level.",
+   "zh": "Bitcoin 跌破 45,000 美元，科技股拋售蔓延至亞洲市場，AI 融資疑慮衝擊全球市場，分析師認為 40,000 美元為潛在支撐位。",
+   "date": "2026-12-15",
    "kind": "market"
   }
  }
