@@ -64,7 +64,7 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
 /* the picture's screen window is 2.29:1, the board content 2.6:1: in board mode the panel is as tall as the window and the content keeps its place in the middle */
 .bd #panel{height:437px;padding:50px 44px 52px}.bd #adPanel{top:48px;bottom:50px}.bd #adQr{bottom:50px}
 #bdBack,#bdFs{display:none;top:calc(14px + env(safe-area-inset-top,0px));bottom:auto}
-.bdp #bdBack,.bdp #bdFs{display:grid}
+.bdp #bdFs{display:grid}   /* the board page is the product's own page now: no top-left back button, the panel has one */
 #bdBack{left:max(14px,env(safe-area-inset-left,0px));width:auto;padding:0 16px;border-radius:23px;font:600 14px var(--ui);text-decoration:none;white-space:nowrap}
 #bdFs{right:max(14px,env(safe-area-inset-right,0px))}
 #bdFs .x{display:none}#bdFs[aria-pressed="true"] .e{display:none}#bdFs[aria-pressed="true"] .x{display:inline}
@@ -252,8 +252,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #afBack[hidden]{display:none}
 #afBack .t{display:flex;flex-direction:column;gap:6px;min-width:0}#afBack img{height:22px;width:auto;align-self:flex-start}#afBack small{font:500 12px/1.2 var(--ui);color:rgba(255,255,255,.85);white-space:nowrap}
 #afBack .e{font-size:34px;line-height:1;flex:none}
-#afNote{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:28;box-sizing:border-box;width:min(560px,calc(100vw - 20px));padding:10px 14px;border-radius:14px;
-  background:rgba(14,16,20,.82);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.9);font:400 12.5px/1.45 var(--ui);pointer-events:none}
+#afNote{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 62px);transform:translateX(-50%);z-index:28;box-sizing:border-box;width:min(560px,calc(100vw - 20px));padding:10px 14px;border-radius:14px;   /* below the back and full-screen buttons, never over them */
+  background:rgba(14,16,20,.94);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.9);font:400 12.5px/1.45 var(--ui);pointer-events:none}
+#afNote{transition:opacity .6s ease}#afNote.off{opacity:0}
 #afNote b{display:block;font-weight:600;font-size:13px;margin-bottom:2px}#afNote[hidden]{display:none}
 #presented.own img{height:auto;width:min(64vw,440px);max-width:80vw}   /* our own wordmark (ad-free): much wider than a sponsor logo, so it can be larger */
 #presented.off{opacity:0}#presented[hidden]{display:none}
@@ -417,7 +418,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
   </div>
   <div id="info" hidden><b data-i18n="infoT"></b><p data-i18n="info1"></p><p data-i18n="info2"></p><p class="sa-only"><a id="inSafari" data-i18n="saLink"></a></p><p><a id="homeLink" target="_blank" rel="noopener" data-i18n="home"></a></p>
     <div id="infoAd"><b data-i18n="sponsor"></b><img alt="" class="lg"><p class="d1"></p><p class="d2"></p><a class="go" target="_blank" rel="sponsored noopener"></a><p class="note" data-i18n="affNote"></p></div>
-    <p id="sponsorUs"><a id="sponsorUsA" href="mailto:help@dcacafe.com?subject=Sponsor%20this%20train">Sponsor this train → help@dcacafe.com</a></p></div>
+    <p id="sponsorUs"><a id="sponsorUsA" target="_blank" rel="noopener" href="mailto:help@dcacafe.com?subject=Sponsor%20this%20train">Sponsor this train → help@dcacafe.com</a></p></div>
   <div id="qdrop" role="listbox"></div>
   <div id="tsBox"></div>
   <div id="qchips" data-i18n-aria="quick"></div>
@@ -427,7 +428,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
   <div class="opt nt"><span data-i18n="night"></span><label class="tg"><input type="checkbox" id="tNight" data-i18n-aria="night"></label></div>
   <span id="sndStat"></span>
   <a id="adBanner" target="_blank" rel="sponsored noopener"><img alt="" class="tg"><b class="of"><span></span><small></small></b><i data-i18n="adLbl"></i></a>
-  <div class="actions"><a id="afBack" hidden aria-label="DCAcafé"><span class="t"><img src="/img/brand/dcacafe-wordmark-white.svg" alt="DCAcafé"><small>One last look before you buy</small></span><span class="e" aria-hidden="true">👀</span></a><a id="backSite" data-i18n="back"></a><button id="brewBtn" type="button" hidden data-i18n-aria="brewA"><i></i><b></b></button><button id="go" type="button"></button></div>
+  <div class="actions"><a id="afBack" hidden target="_blank" rel="noopener" aria-label="DCAcafé"><span class="t"><img src="/img/brand/dcacafe-wordmark-white.svg" alt="DCAcafé"><small>One last look before you buy</small></span><span class="e" aria-hidden="true">👀</span></a><a id="backSite" target="_blank" rel="noopener" data-i18n="back"></a><button id="brewBtn" type="button" hidden data-i18n-aria="brewA"><i></i><b></b></button><button id="go" type="button"></button></div>
   <details id="tools" hidden><summary>測試工具</summary><div class="row2" style="margin-top:8px"><button class="btn" id="call" type="button">叫一班車</button><button class="btn" id="tg" type="button" aria-expanded="false">時間設定</button><span id="next"></span></div><div id="feed" style="margin-top:6px"></div></details>
 </div>
 
@@ -1513,7 +1514,9 @@ let spTimed=false;
 function spTry(){if(spTimed||!SP.bgOk||!SP.setOk)return;spTimed=true;setTimeout(spEnd,Math.max(0,3000-(performance.now()-SP.t0)))}
 function spApply(){
   const free=adsOff(),pr=SP.pr,bn=SP.bn,ia=SP.ia;
-  SP.af.hidden=!free;SP.af.href=SP.back.href;SP.back.style.display=free?'none':'';SP.note.hidden=AF!=='full';
+  SP.af.hidden=!free;SP.af.href=SP.back.href;SP.back.style.display=free?'none':'';
+  if(AF==='full'){if(SP.note.hidden){SP.note.classList.remove('off');SP.note.hidden=false;clearTimeout(SP.nt);SP.nt=setTimeout(()=>{SP.note.classList.add('off');SP.nt=setTimeout(()=>SP.note.hidden=true,700)},10000)}}   // the notice stays about 10 s, then fades; the regular version's sponsors say the rest
+  else{clearTimeout(SP.nt);SP.note.hidden=true}
   if(AF==='full')SP.note.querySelector('span').textContent="This link works on up to 3 devices per 12 hours, so you're seeing the regular version. Ad-free returns automatically in about "+afHours+(afHours===1?' hour.':' hours.');
   SP.ua.textContent=free?'Need help? → help@dcacafe.com':'Sponsor this train → help@dcacafe.com';SP.ua.href='mailto:help@dcacafe.com?subject='+(free?'Need%20help':'Sponsor%20this%20train');
   pr.classList.toggle('own',free);
