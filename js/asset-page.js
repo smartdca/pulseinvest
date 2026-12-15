@@ -585,7 +585,7 @@ function smooth13(arr){ const H=6, out=new Array(arr.length);
     loEl.textContent=ls;loEl.style.color=scoreTierColor(ls);$('caLoSub').textContent=fmtYM(lw.t)+' · $'+Math.round(lw.price);
   }
   function scrub(clientX){if(!GEO)return;const plot=$('caPlot'),rect=plot.getBoundingClientRect();
-    let fx=(clientX-rect.left)/rect.width;fx=Math.max(0,Math.min(1,fx));let idx=Math.round(fx*(GEO.N-1));idx=Math.max(0,Math.min(GEO.N-1,idx));
+    let fx=(clientX-rect.left)/rect.width;fx=Math.max(0,Math.min(1,fx));let idx=0,bd=9;for(let k=0;k<GEO.N;k++){const dd=Math.abs(GEO.xf[k]-fx);if(dd<bd){bd=dd;idx=k;}}
     const Wpx=rect.width,Hpx=rect.height,r=GEO.s[idx],xpx=GEO.xf[idx]*Wpx;
     const scan=$('caScan');scan.style.left=xpx+'px';scan.style.height=Hpx+'px';scan.style.opacity=.6;
     const pdot=$('caPdot'),sdot=$('caSdot');
@@ -664,7 +664,7 @@ function smooth13(arr){ const H=6, out=new Array(arr.length);
     $('cbE1v').style.color=pctColor(pctFav(ext,arr));$('cbE2v').style.color=pctColor(pctFav(cur,arr));
   }
   function scrub(clientX){if(!GEO)return;const plot=$('cbPlot'),rect=plot.getBoundingClientRect();
-    let fx=(clientX-rect.left)/rect.width;fx=Math.max(0,Math.min(1,fx));let idx=Math.round(fx*(GEO.N-1));idx=Math.max(0,Math.min(GEO.N-1,idx));
+    let fx=(clientX-rect.left)/rect.width;fx=Math.max(0,Math.min(1,fx));let idx=0,bd=9;for(let k=0;k<GEO.N;k++){const dd=Math.abs(GEO.xf[k]-fx);if(dd<bd){bd=dd;idx=k;}}
     const Wpx=rect.width,Hpx=rect.height,xpx=GEO.xf[idx]*Wpx,isDD=st.mode==='dd';
     $('cbScan').style.cssText=`left:${xpx}px;height:${Hpx}px;opacity:.6`;
     let mc=pctColor(pctFav(GEO.raw[idx],(isDD?DD:DEV).slice(WEEKS-HIST)));

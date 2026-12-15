@@ -85,6 +85,15 @@ async function fetchBTData(ticker, maxYears) {
     prices = dates.map(d => monthMap.get(d));
   }
 
+  // 季線展開成三個月時,最後一根會多出還沒到的未來月份,這裡一律砍掉
+  {
+    const nowD = new Date();
+    const curKey = `${nowD.getFullYear()}-${String(nowD.getMonth()+1).padStart(2,'0')}`;
+    let keep = dates.length;
+    while (keep > 0 && dates[keep-1] > curKey) keep--;
+    if (keep < dates.length) { dates = dates.slice(0, keep); prices = prices.slice(0, keep); }
+  }
+
   // Return full data — always one entry per month
   return { prices, dates, monthsPerBar: 1 };
 }
