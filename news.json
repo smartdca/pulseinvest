@@ -1,70 +1,64 @@
 {
- "updated": "2026-12-14T15:32:29Z",
+ "updated": "2026-12-15T02:32:19Z",
  "items": {
-  "CRM": {
-   "en": "Salesforce's stock fell to its cheapest valuation relative to peers after Q3 revenue grew 13% but the company issued softer Q4 guidance, according to analyst comparisons of multiples and dividends.",
-   "zh": "Salesforce 在第三季營收成長 13% 後股價下跌，因公司發布較弱的第四季展望，使其成為同業中本益比最低的股票。",
-   "date": "2026-12-11",
+  "NOW": {
+   "en": "A securities class action was filed against ServiceNow alleging the company misled investors about performance obligations by failing to fully disclose how early customer contract renewals pulled business from the fourth quarter into the third quarter.",
+   "zh": "針對 ServiceNow 提起的證券集體訴訟指控該公司未充分披露客戶提前續約如何將業務從第四季度提前至第三季度，誤導投資人有關績效義務的信息。",
+   "date": "2026-12-14",
    "kind": "company"
   },
-  "TMUS": {
-   "en": "T-Mobile and Serve Robotics launched a multi-year partnership to connect 1,700 autonomous delivery robots to T-Mobile's 5G-Advanced network for last-mile logistics.",
-   "zh": "T-Mobile 與 Serve Robotics 宣布多年策略合作，將 1,700 台自動配送機器人連接到 T-Mobile 的 5G-Advanced 網路。",
-   "date": "2026-12-11",
-   "kind": "company"
+  "VUG": {
+   "en": "St. Louis Federal Reserve President Musalem signaled to CNBC that the central bank may implement additional interest-rate increases to manage inflation, adopting a hawkish stance that could pressure growth stock valuations.",
+   "zh": "聖路易斯聯邦準備銀行行長 Musalem 在接受 CNBC 訪問時表示，聯準會可能採取進一步升息以控制通膨，鷹派立場可能對成長股估值造成壓力。",
+   "date": "2026-12-14",
+   "kind": "market"
   },
   "FICO": {
-   "en": "Fair Isaac fell 61% in the year through early December despite posting strong earnings, as a shift in how mortgage lenders evaluate borrowers threatens its historical dominance and the company withheld its fiscal 2027 outlook.",
-   "zh": "Fair Isaac 儘管公布強勁財報，但在截至 12 月初的一年內下跌 61%，原因是抵押貸款人評估借款人的方式轉變威脅其歷史性主導地位，且公司未提供 2027 會計年度展望。",
+   "en": "Fair Isaac stock fell about 61% by early December, becoming the S&P 500's worst performer, as a quiet shift in how mortgage lenders assess borrowers has weakened the company's dominant position in that business despite solid earnings.",
+   "zh": "Fair Isaac 股價跌幅約 61%，成為 S&P 500 表現最差的股票，因為抵押貸款放貸人評估借款人方式的悄然轉變削弱了該公司在該業務中的主導地位，儘管財報表現良好。",
    "date": "2026-12-08",
    "kind": "company"
   },
-  "XRP-USD": {
-   "en": "Bitcoin snapped a nine-week losing streak with a nearly 3% gain, with the only prior instance of nine consecutive weekly losses occurring in 2022 before a further 40% decline.",
-   "zh": "Bitcoin 終結 9 週連跌，漲幅近 3%，唯一的先例是 2022 年隨後又下跌 40%。",
-   "date": "2026-12-13",
-   "kind": "market"
-  },
-  "VUG": {
-   "en": "Central banks face off against Nvidia and technology stocks as traders weigh major policy decisions affecting growth equities.",
-   "zh": "美國聯準會及各國央行政策決定成焦點，Nvidia 等科技股受矚目，影響成長型股票走勢。",
-   "date": "2026-12-14",
-   "kind": "market"
-  },
-  "PEP": {
-   "en": "PepsiCo's board is considering replacements for CEO Ramon Laguarta and weighing strategic changes amid investor dissatisfaction with the food and beverage company's financial performance and lagging U.S. sales, according to the Wall Street Journal.",
-   "zh": "根據華爾街日報報導，PepsiCo 董事會正在考慮更換執行長 Ramon Laguarta，並因投資者對公司財務表現和美國銷售停滯的不滿而權衡更廣泛的策略調整。",
-   "date": "2026-12-12",
-   "kind": "company"
-  },
-  "ORCL": {
-   "en": "Oracle reports fiscal second-quarter 2027 earnings with its stock down roughly 50% year-to-date, on track for its worst annual performance since 2001, as investors scrutinize the company's AI infrastructure spending and debt levels.",
-   "zh": "Oracle 發表 2027 財年第二季財報，股價年初至今下跌約 50%，將創 2001 年來最差年度表現，投資人關注公司 AI 基礎設施支出與債務水位。",
-   "date": "2026-12-14",
-   "kind": "company"
-  },
-  "NOW": {
-   "en": "ServiceNow reported artificial-intelligence production consumption surged 13-fold year to date through Q3, with CFO Gina Mastantuono backing the company's $30 billion revenue goal at a December company event.",
-   "zh": "ServiceNow 報告指人工智慧生產消耗量在第三季止年初迄今激增 13 倍，財務長 Gina Mastantuono 在 12 月公司活動中支持公司 300 億美元營收目標。",
-   "date": "2026-12-11",
-   "kind": "company"
-  },
-  "MSTR": {
-   "en": "Strategy Inc. purchased 500 Bitcoin for $23.8 million as the cryptocurrency's price declined, adding to its holdings while the stock has fallen sharply amid broader crypto weakness.",
-   "zh": "Strategy Inc. 在加密貨幣價格下跌之際購入 500 個比特幣，耗資 2,380 萬美元，同時該股因加密貨幣市場疲弱而大幅下滑。",
-   "date": "2026-12-14",
-   "kind": "company"
-  },
   "SLV": {
-   "en": "Gold fell as rising oil prices triggered concerns about further rate hikes, pressuring precious metals that are sensitive to higher borrowing costs.",
-   "zh": "由於油價上升引發升息憂慮，黃金下跌，對利率敏感的貴金屬面臨壓力。",
+   "en": "Gold fell as dollar strength gained and energy-price increases raised expectations for higher Federal Reserve interest rates, pressuring precious metals.",
+   "zh": "美元走強且能源價格上升引發對聯邦準備委員會升息預期增加的預估，金價下跌並打壓貴金屬。",
    "date": "2026-12-14",
    "kind": "market"
   },
   "DOGE-USD": {
-   "en": "Bitcoin snapped a nine-week losing streak with a nearly 3% gain, marking only the second occurrence of such a losing streak since records show another nine-week decline in 2022 preceded a 40% drop.",
-   "zh": "Bitcoin 終結 9 週連跌，漲幅近 3%，這是自 2022 年以來第二次出現如此長的連跌週期。",
-   "date": "2026-12-13",
+   "en": "Bitcoin fell 1.4% to below $47,000 as US stocks rose ahead of Trump-Xi talks, with crypto liquidations topping $177 million in the period.",
+   "zh": "比特幣下跌 1.4% 至 47,000 美元以下，美股在川普－習會談前上升，加密貨幣清算超過 1.77 億美元。",
+   "date": "2026-12-14",
+   "kind": "market"
+  },
+  "ORCL": {
+   "en": "Oracle reported fiscal second-quarter revenue of $22.1 billion, beating Wall Street expectations, with cloud infrastructure sales surging 80% and shares rising 3.75% after the earnings announcement.",
+   "zh": "Oracle 財報超出預期，第二季營收 22.1 億美元，雲端基礎設施營收激增 80%，股價盤後上漲 3.75%。",
+   "date": "2026-12-14",
+   "kind": "company"
+  },
+  "GEV": {
+   "en": "Vietnam National Industry-Energy Group signed a commercial agreement with GE Vernova International as part of a broader exchange of contracts between U.S. and Vietnamese companies.",
+   "zh": "越南國家工業能源集團與 GE Vernova International 簽訂商業協議，作為美越兩國更廣泛合約交流的一部分。",
+   "date": "2026-12-14",
+   "kind": "company"
+  },
+  "ARM": {
+   "en": "SoftBank has pledged 769 million Arm Holdings shares—72% of the company—as collateral for a margin loan that reached $25 billion in September, according to reporting on the company's financial arrangements.",
+   "zh": "根據報導，SoftBank 已將 7.69 億股 Arm Holdings 股份（占公司 72%）作為抵押品，用於一筆 9 月達到 250 億美元的保證金貸款。",
+   "date": "2026-12-11",
+   "kind": "company"
+  },
+  "MSTR": {
+   "en": "Strategy Inc raised its share buyback authorization cap to $5 billion, its fourth $1 billion increase since September, with roughly $1.29 billion remaining under the new program.",
+   "zh": "Strategy Inc 將股票回購授權上限提高至 50 億美元，這是自 9 月以來第四次增加 10 億美元，新計畫下約還剩 12.9 億美元。",
+   "date": "2026-12-14",
+   "kind": "company"
+  },
+  "XRP-USD": {
+   "en": "Bitcoin fell 1.4% to below $47,000 as US stocks rose ahead of Trump-Xi talks, with crypto liquidations topping $177 million on Monday, according to market reports.",
+   "zh": "比特幣周一下跌 1.4% 至 47,000 美元以下，同時美國股市在川習談判前走高，加密貨幣清算額超過 1.77 億美元。",
+   "date": "2026-12-14",
    "kind": "market"
   }
  }
