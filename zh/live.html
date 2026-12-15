@@ -289,6 +289,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* opening: the sponsor alone in the middle of the screen; when it fades out the settings panel rises from the bottom (a tap skips) */
 #presented small{font:500 13px var(--ui);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 #presented img{width:auto;height:min(16vh,10vw,96px);max-width:80vw}   /* every sponsor: the same logo height, width as the logo needs; the height is as large as the longest logo (TradingView, 7.6:1) still fits */
+/* ad-free: this replaces the "back to DCAcafé" pill at the bottom of the settings panel (same link); the sponsor banner above it is simply gone */
+#afBack{flex:1;min-width:0;height:64px;box-sizing:border-box;padding:0 18px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:#fff;background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.16)}
+#afBack[hidden]{display:none}
+#afBack .t{display:flex;flex-direction:column;gap:6px;min-width:0}#afBack img{height:22px;width:auto;align-self:flex-start}#afBack small{font:500 12px/1.2 var(--ui);color:rgba(255,255,255,.85);white-space:nowrap}
+#afBack .e{font-size:34px;line-height:1;flex:none}
+#afNote{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:28;box-sizing:border-box;width:min(560px,calc(100vw - 20px));padding:10px 14px;border-radius:14px;
+  background:rgba(14,16,20,.82);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.9);font:400 12.5px/1.45 var(--ui);pointer-events:none}
+#afNote b{display:block;font-weight:600;font-size:13px;margin-bottom:2px}#afNote[hidden]{display:none}
+#presented.own img{height:auto;width:min(64vw,440px);max-width:80vw}   /* our own wordmark (ad-free): much wider than a sponsor logo, so it can be larger */
 #presented.off{opacity:0}#presented[hidden]{display:none}
 #sheet.intro{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
 #sheet.rise{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
@@ -441,6 +450,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
 <button id="pipCover" type="button" hidden><span data-i18n="pipOn"></span><small data-i18n="pipBack"></small></button>
 <button id="restCover" type="button" hidden><span data-i18n="restOn"></span><small data-i18n="restBack"></small></button>
 <button id="tabCover" type="button" hidden><span data-i18n="tabFull"></span><small data-i18n="tabBack"></small></button>
+<div id="afNote" role="status" hidden><b>Device limit reached</b><span></span></div>
 <div id="presented" aria-hidden="true"><small data-i18n="presented"></small><img alt=""></div>
 <div id="sheet" class="glass intro" role="dialog" data-i18n-aria="settings">
   <div class="srow">
@@ -449,7 +459,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
   </div>
   <div id="info" hidden><b data-i18n="infoT"></b><p data-i18n="info1"></p><p data-i18n="info2"></p><p class="sa-only"><a id="inSafari" data-i18n="saLink"></a></p><p><a id="homeLink" target="_blank" rel="noopener" data-i18n="home"></a></p>
     <div id="infoAd"><b data-i18n="sponsor"></b><img alt="" class="lg"><p class="d1"></p><p class="d2"></p><a class="go" target="_blank" rel="sponsored noopener"></a><p class="note" data-i18n="affNote"></p></div>
-    <p id="sponsorUs"><a href="mailto:help@dcacafe.com?subject=Sponsor%20this%20train">Sponsor this train → help@dcacafe.com</a></p></div>
+    <p id="sponsorUs"><a id="sponsorUsA" href="mailto:help@dcacafe.com?subject=Sponsor%20this%20train">Sponsor this train → help@dcacafe.com</a></p></div>
   <div id="qdrop" role="listbox"></div>
   <div id="tsBox"></div>
   <div id="qchips" data-i18n-aria="quick"></div>
@@ -459,7 +469,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
   <div class="opt nt"><span data-i18n="night"></span><label class="tg"><input type="checkbox" id="tNight" data-i18n-aria="night"></label></div>
   <span id="sndStat"></span>
   <a id="adBanner" target="_blank" rel="sponsored noopener"><img alt="" class="tg"><b class="of"><span></span><small></small></b><i data-i18n="adLbl"></i></a>
-  <div class="actions"><a id="backSite" data-i18n="back"></a><button id="brewBtn" type="button" hidden data-i18n-aria="brewA"><i></i><b></b></button><button id="go" type="button"></button></div>
+  <div class="actions"><a id="afBack" hidden aria-label="DCAcafé"><span class="t"><img src="/img/brand/dcacafe-wordmark-white.svg" alt="DCAcafé"><small>One last look before you buy</small></span><span class="e" aria-hidden="true">👀</span></a><a id="backSite" data-i18n="back"></a><button id="brewBtn" type="button" hidden data-i18n-aria="brewA"><i></i><b></b></button><button id="go" type="button"></button></div>
   <details id="tools" hidden><summary>測試工具</summary><div class="row2" style="margin-top:8px"><button class="btn" id="call" type="button">叫一班車</button><button class="btn" id="tg" type="button" aria-expanded="false">時間設定</button><span id="next"></span></div><div id="feed" style="margin-top:6px"></div></details>
 </div>
 
@@ -553,7 +563,15 @@ const FRAME_OUT=[467,337,1585,857];
 const CLK=[3.3,3.63,4.44,4.8,5.24,5.59,5.96,6.34,6.79,7.26,7.6,7.95,8.34,9.05,9.47,9.82,10.17,10.52,10.87,11.22,11.56,12.06,12.54,13.02,13.48,13.94,14.42,15.02,15.57,16.18,16.54,16.93,17.39,17.92,27.03,27.41,27.79,28.14,28.48,28.98,29.3,29.63,30.22,30.62,31.04,31.36,31.84,32.22,32.56,32.91,33.52,34.04,34.35,34.84,35.37,35.74,36.06,36.4,36.84,37.45,37.8];
 const ambCv=document.getElementById('amb'),ambG=ambCv.getContext('2d');
 if(BDPAGE)document.documentElement.classList.add("bd","bdp");
-const SITE_AD=FORCE_AD||wPick(Object.fromEntries(BOARD_ADS.map(k=>[k,1])),ADS);   // sponsor of this visit: loading screen, settings banner and the info page, picked once per open
+let SITE_AD=null;   // sponsor of this visit: loading screen, settings banner and the info page, picked once per open
+const pickSiteAd=()=>{if(!SITE_AD)SITE_AD=FORCE_AD||wPick(Object.fromEntries(BOARD_ADS.map(k=>[k,1])),ADS)};
+/* ad-free link (board page only): /board?t=NVDA&key=...  AF: 'ads' = the regular version; 'check' = waiting for the first answer (nothing sponsored shown yet);
+   'free' = ad-free; 'full' = this key is already on its limit of devices, so the regular version with a notice. A key that is bad or expired just gives 'ads'. */
+const AF_KEY=BDPAGE?(k=>/^[A-Za-z0-9_-]{16,64}$/.test(k)?k:'')(new URLSearchParams(location.search).get('key')||''):'';
+const AF_URL='https://dca-presence.7rfybtvvvc.workers.dev/beat';
+let AF=AF_KEY?'check':'ads',afHours=0;
+const adsOff=()=>AF==='check'||AF==='free';
+if(AF==='ads')pickSiteAd();
 /* bump when any platform, train or sponsor picture is remade, so phones fetch the new one instead of a cached copy */
 const PIC_V='?p=6';
 const adImg=(k,f)=>{const a=ADS[k];a.img=a.img||{};if(!a.img[f]){const i=new Image();i.src=a.dir+a[f]+PIC_V;a.img[f]=i}return a.img[f]};
@@ -1221,7 +1239,7 @@ every(()=>{
 var boardAdOn=false,boardSp=null,bTurn=0;   // var: setNight can run before this line
 /* the board follows the train: a sponsor train brings its sponsor; a standard train keeps the last one (the first time, or with no trains, a weighted pick) */
 function boardPick(){const t=TR&&TR.ad&&TR.ad.sponsor;if(t&&ADS[t])return t;if(TR&&boardSp&&ADS[boardSp])return boardSp;return wPick(schedNow().board,ADS)}
-function boardAd(on){const bk=on?FORCE_AD||boardPick():null;on=!!on&&!!bk;if(on===!!boardAdOn)return;boardAdOn=on;
+function boardAd(on){const bk=on&&!adsOff()?FORCE_AD||boardPick():null;on=!!on&&!!bk;if(on===!!boardAdOn)return;boardAdOn=on;
   const pn=document.getElementById('panel'),ap=document.getElementById('adPanel');
   if(on){const k=bk,a=ADS[k];boardSp=k;bTurn++;
     ap.querySelector('.w').src=adImg(k,'logoW').src;ap.querySelector('.k').src=adImg(k,'logoK').src;
@@ -1526,23 +1544,60 @@ let reshT=null,reshFor=null;const reshape=()=>{const land=innerWidth>innerHeight
   clearTimeout(reshT);reshFor=land;reshT=setTimeout(()=>{reshT=null;if(streaming&&(innerWidth>innerHeight)===land){sizeComp();compose();checkComp()}},1500)};addEventListener('resize',reshape);addEventListener('orientationchange',reshape);
 setInterval(()=>{if(streaming&&(innerWidth>innerHeight)!==compLand)reshape()},500);
 if(!STANDALONE){if(bgImg.complete)startStream();else bgImg.addEventListener('load',startStream)}
-/* the station's sponsor: loading screen ("presented by"), settings banner and the info page */
-(()=>{const k=SITE_AD,a=k&&ADS[k],pr=document.getElementById('presented'),bn=document.getElementById('adBanner'),ia=document.getElementById('infoAd');
-  if(!a){pr.hidden=true;bn.hidden=true;ia.hidden=true;sheet.classList.remove('intro');return}
+/* the station's sponsor: loading screen ("presented by"), settings banner and the info page.
+   Ad-free (AF 'check' or 'free'): our own logo on the loading screen, no banner, a plain line on the info page, "Need help?" in place of "Sponsor this train" */
+const SP={pr:$('presented'),bn:$('adBanner'),ia:$('infoAd'),af:$('afBack'),back:$('backSite'),ua:$('sponsorUsA'),note:$('afNote'),t0:performance.now(),bgOk:false,setOk:!AF_KEY,intro:true,wired:false};
+function spEnd(){if(!SP.intro)return;SP.intro=false;removeEventListener('pointerdown',spSkip,true);SP.pr.classList.add('off');setTimeout(()=>SP.pr.hidden=true,800);
+  sheet.classList.add('rise');requestAnimationFrame(()=>sheet.classList.remove('intro'));setTimeout(()=>sheet.classList.remove('rise'),700)}
+function spSkip(e){e.stopPropagation();e.preventDefault();spEnd()}
+let spTimed=false;
+/* the loading screen shows for at least 3 s (longer while the platform picture loads and, with a key, while the first answer is awaited); a tap skips */
+function spTry(){if(spTimed||!SP.bgOk||!SP.setOk)return;spTimed=true;setTimeout(spEnd,Math.max(0,3000-(performance.now()-SP.t0)))}
+function spApply(){
+  const free=adsOff(),pr=SP.pr,bn=SP.bn,ia=SP.ia;
+  SP.af.hidden=!free;SP.af.href=SP.back.href;SP.back.style.display=free?'none':'';SP.note.hidden=AF!=='full';
+  if(AF==='full')SP.note.querySelector('span').textContent="This link works on up to 3 devices per 12 hours, so you're seeing the regular version. Ad-free returns automatically in about "+afHours+(afHours===1?' hour.':' hours.');
+  SP.ua.textContent=free?'Need help? → help@dcacafe.com':'Sponsor this train → help@dcacafe.com';SP.ua.href='mailto:help@dcacafe.com?subject='+(free?'Need%20help':'Sponsor%20this%20train');
+  pr.classList.toggle('own',free);
+  if(free){pr.querySelector('img').src='/img/brand/dcacafe-wordmark-white.svg';pr.querySelector('small').hidden=true;bn.hidden=true;ia.hidden=true;return}
+  pr.querySelector('small').hidden=false;pickSiteAd();
+  const k=SITE_AD,a=k&&ADS[k];
+  if(!a){bn.hidden=true;ia.hidden=true;if(SP.intro){SP.intro=false;removeEventListener('pointerdown',spSkip,true);pr.hidden=true;sheet.classList.remove('intro')}return}
+  bn.hidden=false;ia.hidden=false;
   pr.querySelector('img').src=a.dir+(a.logoT||a.logoW);   // logoT: the same logo with no empty room around it, so every sponsor's logo stands the same height
-  /* the sponsor shows alone for at least 3 s (longer while the platform picture loads, at most 5 s), then fades and the panel rises; a tap skips */
-  let ended=false;const t0=performance.now(),
-    end=()=>{if(ended)return;ended=true;removeEventListener('pointerdown',skip,true);pr.classList.add('off');setTimeout(()=>pr.hidden=true,800);
-      sheet.classList.add('rise');requestAnimationFrame(()=>sheet.classList.remove('intro'));setTimeout(()=>sheet.classList.remove('rise'),700)},
-    skip=e=>{e.stopPropagation();e.preventDefault();end()},
-    done=()=>setTimeout(end,Math.max(0,3000-(performance.now()-t0)));
-  addEventListener('pointerdown',skip,true);
-  if(bgImg.complete)done();else{bgImg.addEventListener('load',done,{once:true});setTimeout(end,5000)}
   bn.href=a.url;bn.querySelector('.tg').src=a.dir+(a.tagW||a.logoW);bn.querySelector('.tg').alt=a.name;const wd=adWords(a);bn.classList.toggle('sl',!!a.slogan);bn.querySelector('.of').classList.toggle('sl',!!a.slogan);bn.querySelector('.of span').textContent=wd[0];bn.querySelector('.of small').textContent=wd[1]||'';
   const L=a.info[LANG]||a.info.en;ia.querySelector('.lg').src=a.dir+(a.logoT||a.logoW);ia.querySelector('.d1').textContent=L[0];ia.querySelector('.d2').textContent=L[1];
   const go=ia.querySelector('.go');go.href=a.url;go.textContent=L[2];
-  bn.addEventListener('click',()=>gaEv('ad_click',{slot:'settings_banner',sponsor:k}));go.addEventListener('click',()=>gaEv('ad_click',{slot:'info',sponsor:k}));
-  gaEv('ad_view',{slot:'loading',sponsor:k})})();
+  if(!SP.wired){SP.wired=true;bn.addEventListener('click',()=>gaEv('ad_click',{slot:'settings_banner',sponsor:SITE_AD}));go.addEventListener('click',()=>gaEv('ad_click',{slot:'info',sponsor:SITE_AD}))}
+  if(SP.intro)gaEv('ad_view',{slot:'loading',sponsor:k})}
+addEventListener('pointerdown',spSkip,true);
+spApply();
+if(bgImg.complete){SP.bgOk=true;spTry()}else{bgImg.addEventListener('load',()=>{SP.bgOk=true;spTry()},{once:true});setTimeout(spEnd,5000)}
+
+/* ad-free presence: ask once on open, then at the pace the server says (every 2 h normally). A bad or expired key just gives the regular version.
+   If the server cannot be reached, a device that passed within the last 24 h stays ad-free; a new one sees the regular version. */
+function setAF(st,h){const was=AF;AF=st;if(h)afHours=h;
+  if(st!==was||st==='full'){if(adsOff())boardAd(false);spApply()}
+  if(!SP.setOk){SP.setOk=true;spTry()}}
+if(AF_KEY){
+  const AF_DEV=(()=>{let d='';try{d=localStorage.getItem('l5afdev')||''}catch(e){}
+    if(!/^[A-Za-z0-9_-]{8,64}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(36).padStart(2,'0')).join('').slice(0,24);try{localStorage.setItem('l5afdev',d)}catch(e){}}return d})();
+  let afTimer=0,afLast=0;
+  const afBeat=async()=>{clearTimeout(afTimer);afLast=Date.now();let res=null,next=900;
+    try{const c=new AbortController(),to=setTimeout(()=>c.abort(),6000);
+      const r=await fetch(AF_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:AF_KEY,device:AF_DEV}),signal:c.signal});clearTimeout(to);res=await r.json()}catch(e){}
+    const st=res&&res.state;
+    if(st==='ok'){try{localStorage.setItem('l5afok',String(Date.now()))}catch(e){}setAF('free')}
+    else if(st==='full')setAF('full',res.retryHours||1);
+    else if(st==='invalid'||st==='expired')setAF('ads');
+    else{let t=0;try{t=+localStorage.getItem('l5afok')||0}catch(e){}setAF(Date.now()-t<24*36e5?'free':'ads')}
+    if(res&&res.next>0)next=res.next;
+    afTimer=setTimeout(afBeat,Math.max(60,next)*1000)};
+  afBeat();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-afLast>30*60*1000)afBeat()});
+  addEventListener('pageshow',e=>{if(e.persisted)afBeat()});
+  addEventListener('pagehide',()=>{try{navigator.sendBeacon(AF_URL,new Blob([JSON.stringify({key:AF_KEY,device:AF_DEV,action:'release'})],{type:'text/plain'}))}catch(e){}});
+}
 window.__videoFS=()=>{
   startStream();if((innerWidth>innerHeight)!==compLand)sizeComp();
   const vt=vout.srcObject&&vout.srcObject.getVideoTracks()[0];if(!vt||vt.readyState==='ended')restream();
