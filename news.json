@@ -1,64 +1,82 @@
 {
- "updated": "2026-12-15T11:02:16Z",
+ "updated": "2026-12-15T15:32:17Z",
  "items": {
+  "NOW": {
+   "en": "A securities class action was filed against ServiceNow alleging the company misled investors about performance obligations by failing to fully disclose how early customer contract renewals shifted business from Q4 2026 into Q3.",
+   "zh": "ServiceNow 遭提起證券集體訴訟，指控該公司未充分披露客戶合約提前續約如何將業務從 2026 年第四季移至第三季，誤導投資人有關績效義務的資訊。",
+   "date": "2026-12-14",
+   "kind": "company"
+  },
+  "VUG": {
+   "en": "An investment firm bought more of a newer position as the S&P Oscillator breached minus-4%, a threshold the firm uses to identify potential buying opportunities in oversold market conditions.",
+   "zh": "一檔投資基金在標普振盪指標跌破負 4% 時增加較新持股，該公司以此閾值判斷超跌市場的買進機會。",
+   "date": "2026-12-15",
+   "kind": "market"
+  },
   "NVDA": {
-   "en": "Nvidia halted shipments of AI chips to Chinese customers that comply with U.S. export restrictions, Reuters reported, disrupting the country's cloud and AI infrastructure buildout.",
-   "zh": "據路透社報導，Nvidia 停止向中國客戶出貨符合美國出口限制的 AI 晶片，打亂中國雲端和 AI 基礎設施建設。",
+   "en": "Nvidia has suspended shipments of several AI chips eligible for sale in China under current U.S. export controls, Reuters reported, reversing its previous strategy to maintain a presence in the Chinese market.",
+   "zh": "據路透社報導，Nvidia 暫停向中國出貨多款符合美國出口管制規定的 AI 晶片，扭轉其先前在中國市場維持存在的策略。",
    "date": "2026-12-15",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac stock fell 61% to become the S&P 500's worst performer in 2026, despite posting solid earnings, as mortgage lenders quietly shift to alternative credit-scoring methods, shaking the company's traditional market dominance.",
-   "zh": "Fair Isaac 股價下跌 61%，成為 S&P 500 表現最差的股票，儘管公司業績穩健，但抵押貸款人悄然轉向替代信用評分方法，動搖了該公司的傳統市場地位。",
+   "en": "Fair Isaac stock fell 61% to become the S&P 500's worst performer, as a shift in how mortgage lenders evaluate borrowers threatens its dominance in a business it long controlled, and the company declined to provide a fiscal 2027 outlook.",
+   "zh": "Fair Isaac 股價下跌 61%，成為 S&P 500 表現最差的股票，因為抵押貸款人評估借款人方式的轉變威脅其對長期主導業務的控制力，且該公司拒絕提供會計年度 2027 年的展望。",
    "date": "2026-12-08",
    "kind": "company"
   },
   "SLV": {
-   "en": "Gold fell as dollar strength and higher energy prices raised expectations for more Federal Reserve rate hikes, pressuring precious metals broadly.",
-   "zh": "美元走強和能源價格上升引發對聯邦準備委員會進一步升息的預期增加，金價下跌並打壓貴金屬市場。",
-   "date": "2026-12-14",
+   "en": "Gold rose 1% as U.S. Treasury yields eased ahead of inflation data, according to Reuters.",
+   "zh": "美國公債殖利率下降，黃金價格上升 1%，市場等待通膨數據公布。",
+   "date": "2026-12-15",
    "kind": "market"
   },
   "DOGE-USD": {
-   "en": "Bitcoin fell below $45,000 as a tech sell-off spread to Asia, with concerns over AI financing rattling global markets and analysts identifying $40,000 as potential support.",
-   "zh": "Bitcoin 跌破 45,000 美元，科技股拋售蔓延至亞洲，AI 融資疑慮衝擊全球市場，分析師認為 40,000 美元為潛在支撐位。",
+   "en": "Bitcoin fell 1.4% to below $47,000 as US stocks rose ahead of Trump-Xi talks, with crypto liquidations topping $177 million after the asset ended a nine-week losing streak.",
+   "zh": "比特幣跌至 47,000 美元以下，跌幅 1.4%，同時美股在川普-習近平會談前上漲，加密貨幣清算額達 1.77 億美元，此前比特幣剛結束九週連跌。",
+   "date": "2026-12-14",
+   "kind": "market"
+  },
+  "VOO": {
+   "en": "An investor notes the S&P 500 oscillator breached minus-4%, a threshold that typically signals oversold conditions and prompts consideration of buying opportunities.",
+   "zh": "投資人指出標普 500 振盪指標跌破負 4% 的臨界值，這個水位通常暗示市場超賣，並促使尋找買進機會。",
    "date": "2026-12-15",
    "kind": "market"
   },
   "ORCL": {
-   "en": "Oracle shares jumped 1.5% after reporting better-than-expected earnings with cloud revenue surging 80% and forecasting a return to positive free cash flow, though the company spent roughly $31 billion on capital expenditures in the quarter.",
-   "zh": "Oracle 股價漲 1.5%，該公司報告超越預期的盈利，雲端收入激增 80%，並預測將恢復正現金流，但該季資本支出約 310 億美元。",
-   "date": "2026-12-14",
+   "en": "Oracle stock jumped after reporting fiscal second-quarter earnings and revenue above expectations, driven by 80% growth in its cloud infrastructure business fueled by artificial intelligence infrastructure demand.",
+   "zh": "Oracle 股價在公布第二季財報超越預期後上漲，其中雲端基礎設施業務成長 80%，主要由人工智慧基礎設施需求推動。",
+   "date": "2026-12-15",
    "kind": "company"
   },
   "GEV": {
-   "en": "Vietnam National Industry-Energy Group signed a commercial agreement with GE Vernova International as part of a broader exchange of contracts between U.S. and Vietnamese companies.",
-   "zh": "越南國家工業-能源集團與 GE Vernova International 簽署商業協議，作為美越兩國更廣泛合約交換的一部分。",
+   "en": "Vietnam National Industry-Energy Group signed a commercial agreement with GE Vernova International as part of a broader exchange of contracts between US and Vietnamese companies.",
+   "zh": "越南國家工業能源集團與 GE Vernova International 簽署商業協議，作為美越兩國更廣泛合約交換的一部分。",
    "date": "2026-12-14",
    "kind": "company"
   },
   "ARM": {
-   "en": "SoftBank has pledged 769 million Arm Holdings shares—72% of the company—as collateral for a margin loan that reached $25 billion in September, according to reporting on the company's financial structure.",
-   "zh": "SoftBank 已將 7.69 億股 Arm Holdings 股份（占公司 72%）作為抵押品，以支持一筆在 9 月增至 250 億美元的保證金貸款。",
+   "en": "SoftBank has pledged 769 million Arm Holdings shares, representing 72% of the company, as collateral for a margin loan that reached $25 billion in September, according to reporting on the RiskReversal Pod.",
+   "zh": "根據 RiskReversal Pod 的報導，軟銀已將 7.69 億股 Arm Holdings 股份（佔公司 72%）質押作為 9 月份增至 250 億美元的保證金貸款的擔保品。",
    "date": "2026-12-11",
    "kind": "company"
   },
   "MSTR": {
-   "en": "Strategy Inc raised its share buyback authorization cap to $5 billion, its fourth $1 billion increase since September, with approximately $1.29 billion remaining under the new authorization.",
-   "zh": "Strategy Inc 將股票回購授權上限提高至 50 億美元，這是自 9 月以來第四次增加 10 億美元，新授權下約有 12.9 億美元的額度剩餘。",
+   "en": "Strategy rose 3% after raising its preferred-share buyback cap to $5 billion, as Executive Chairman Michael Saylor pushed back against quantum-computing concerns about Bitcoin's security on social media.",
+   "zh": "Strategy 股價上漲 3%，在執行主席 Michael Saylor 透過社群媒體駁斥比特幣量子運算安全疑慮後，該公司提高特別股回購授權上限至 50 億美元。",
    "date": "2026-12-14",
    "kind": "company"
   },
   "ADA-USD": {
-   "en": "Bitcoin fell below $45,000 as a broader tech selloff spread to Asian markets, with concerns over artificial-intelligence financing weighing on crypto assets globally.",
-   "zh": "比特幣跌破 45,000 美元，科技類股拋售擴及亞洲市場，AI 融資疑慮拖累全球加密資產表現。",
-   "date": "2026-12-15",
+   "en": "Bitcoin fell 1.4% to below $47,000 as US stocks rose ahead of Trump-Xi talks, with crypto liquidations topping $177 million on the day.",
+   "zh": "比特幣下跌 1.4% 至 47,000 美元以下，美股上漲預期川普習會談，當日加密貨幣清算超過 1.77 億美元。",
+   "date": "2026-12-14",
    "kind": "market"
   },
   "XRP-USD": {
-   "en": "Bitcoin fell below $45,000 as a tech sell-off spread to Asian markets, with concerns over AI financing rattling global markets and analysts identifying $40,000 as a potential support level.",
-   "zh": "Bitcoin 跌破 45,000 美元，科技股拋售蔓延至亞洲市場，AI 融資疑慮衝擊全球市場，分析師認為 40,000 美元為潛在支撐位。",
-   "date": "2026-12-15",
+   "en": "Bitcoin fell 1.4% to below $47,000 as U.S. stocks rose ahead of Trump-Xi talks, with crypto liquidations topping $177 million on the day.",
+   "zh": "比特幣下跌 1.4% 至 $47,000 以下，同時美國股市在川習談話前上揚，加密貨幣清算超過 1.77 億美元。",
+   "date": "2026-12-14",
    "kind": "market"
   }
  }
