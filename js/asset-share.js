@@ -57,6 +57,12 @@
     + '.ap-dock .lb{display:grid;justify-items:center;}.ap-dock .lb>span{grid-area:1/1;}.ap-dock .lb .sz{visibility:hidden;}'
     + '.ap-dock button.on{background:rgba(255,255,255,.16);color:#fff;}'
     + '.ap-dock button.wait{opacity:.45;}'
+    // 滑鼠(桌機)移到哪顆,亮底就換到哪顆;滑鼠離開,亮底回到原本那顆。手機沒有 hover,不受影響。
+    + '.ap-dock button{transition:background .18s ease,color .18s ease;}'
+    + '@media (hover:hover){'
+    + '.ap-dock button:hover{background:rgba(255,255,255,.16);color:#fff;}'
+    + '.ap-dock:hover button.on:not(:hover){background:transparent;color:rgba(255,255,255,.5);}'
+    + '}'
     + '#siteFooter .site-footer{padding-bottom:120px !important;}';   // 頁尾最後一行不要被膠囊蓋住
   document.head.appendChild(css);
 
