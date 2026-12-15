@@ -261,6 +261,7 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
 #sheet{position:fixed;z-index:30;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));
   max-height:calc(100% - 20px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;
   border-radius:30px;padding:18px 18px 16px;box-sizing:border-box;color:#fff;font:15px/1.4 var(--ui);display:flex;flex-direction:column;gap:14px}
+#sheet>*{flex-shrink:0}   /* in a short window the rows keep their size and the sheet scrolls, instead of the rows being squeezed to nothing */
 @media (min-width:700px){#sheet{left:auto;right:max(28px,env(safe-area-inset-right,0px));bottom:24px;width:380px}}
 #sheet[hidden]{display:none}
 /* while searching only the search box and its results show, so the box never gets pushed off screen */
@@ -1577,7 +1578,8 @@ let spTimed=false;
 function spTry(){if(spTimed||!SP.bgOk||!SP.setOk)return;spTimed=true;setTimeout(spEnd,Math.max(0,3000-(performance.now()-SP.t0)))}
 function spApply(){
   const free=adsOff(),pr=SP.pr,bn=SP.bn,ia=SP.ia;
-  SP.af.hidden=!free;SP.af.href=SP.back.href;SP.back.style.display=free?'none':'';
+  const own=free||BDPAGE;   // on the board page both versions show the DCAcafé pill; other pages keep the plain back button
+  SP.af.hidden=!own;SP.af.href=SP.back.href;SP.back.style.display=own?'none':'';
   if(AF==='full'){if(SP.note.hidden){SP.note.classList.remove('off');SP.note.hidden=false;clearTimeout(SP.nt);SP.nt=setTimeout(()=>{SP.note.classList.add('off');SP.nt=setTimeout(()=>SP.note.hidden=true,700)},10000)}}   // the notice stays about 10 s, then fades; the regular version's sponsors say the rest
   else{clearTimeout(SP.nt);SP.note.hidden=true}
   if(AF==='full')SP.note.querySelector('span').textContent="This link works on up to 3 devices per 12 hours, so you're seeing the regular version. Ad-free returns automatically in about "+afHours+(afHours===1?' hour.':' hours.');
