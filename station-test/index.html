@@ -1198,7 +1198,7 @@ try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}
 /* ---- video-stream test: the whole scene is redrawn onto one canvas, streamed into a <video>, so phones treat it as a video (native fullscreen, picture-in-picture) ---- */
 let comp=document.createElement('canvas'),cx2=comp.getContext('2d');
 const bgImg=document.getElementById('bg'),pillarImg=document.getElementById('pillar');
-const bc=document.createElement('canvas');bc.width=1130;bc.height=520;const bcx=bc.getContext('2d');const BX0=588,BY0=1514;
+const bc=document.createElement('canvas');bc.width=1130;bc.height=520;const bcx=bc.getContext('2d');const BX0=BOARDMODE?480:588,BY0=BOARDMODE?380:1514,BGX=BOARDMODE?0:EX;   // where the billboard canvas starts in the picture; the picture's left offset
 const tex=document.createElement('canvas');tex.width=1000;tex.height=385;const tg=tex.getContext('2d');window.__tex=tex;
 function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 // board texture for the video stream: same layout and style as the live board
@@ -1284,6 +1284,7 @@ function sizeComp(){
   const cw=land?ev(L*lo/sho):L,ch=land?L:ev(L*lo/sho);if(comp.width!==cw||comp.height!==ch){comp.width=cw;comp.height=ch}
 }
 function view2(cw,ch){return lay(cw,ch)}
+if(new URLSearchParams(location.search).has('test'))window.__bdTest=()=>{drawTex();warpBoard();sizeComp();compose();return comp.toDataURL('image/jpeg',.8)};
 function warpBoard(){
   bcx.setTransform(1,0,0,1,0,0);bcx.clearRect(0,0,bc.width,bc.height);
   const T=(x,y)=>[x-BX0,y-BY0],N=8,M=4;
@@ -1328,10 +1329,10 @@ function floorLayout(vw,vh,v){
 window.__floorLayout=floorLayout;floorLayout(view.clientWidth,view.clientHeight,VIEW);
 function drawFloor(g,s,tx,ty){if(!flAd||!flCv.width)return;g.globalAlpha=.92;g.drawImage(flCv,tx+(FL_BOX[0]-EX)*s,ty+FL_BOX[1]*s,(FL_BOX[2]-FL_BOX[0])*s,(FL_BOX[3]-FL_BOX[1])*s);g.globalAlpha=1}
 /* idle keep-alive frame for the stream: background and board only, cheap */
-function composeIdle(){const cw=comp.width,ch=comp.height,{s,tx,ty}=view2(cw,ch);cx2.setTransform(1,0,0,1,0,0);cx2.drawImage(bgImg,EX-tx/s,-ty/s,cw/s,ch/s,0,0,cw,ch);floorLayout(cw,ch,{s,tx,ty});drawFloor(cx2,s,tx,ty);cx2.drawImage(bc,tx+BX0*s,ty+BY0*s,bc.width*s,bc.height*s)}
+function composeIdle(){const cw=comp.width,ch=comp.height,{s,tx,ty}=view2(cw,ch);cx2.setTransform(1,0,0,1,0,0);cx2.drawImage(bgImg,BGX-tx/s,-ty/s,cw/s,ch/s,0,0,cw,ch);floorLayout(cw,ch,{s,tx,ty});drawFloor(cx2,s,tx,ty);cx2.drawImage(bc,tx+BX0*s,ty+BY0*s,bc.width*s,bc.height*s)}
 function compose(){
   const cw=comp.width,ch=comp.height,{s,tx,ty}=view2(cw,ch);
-  cx2.setTransform(1,0,0,1,0,0);cx2.drawImage(bgImg,EX-tx/s,-ty/s,cw/s,ch/s,0,0,cw,ch);
+  cx2.setTransform(1,0,0,1,0,0);cx2.drawImage(bgImg,BGX-tx/s,-ty/s,cw/s,ch/s,0,0,cw,ch);
   if(vMode!=='inline')floorLayout(cw,ch,{s,tx,ty});drawFloor(cx2,s,tx,ty);
   cx2.drawImage(bc,tx+BX0*s,ty+BY0*s,bc.width*s,bc.height*s);
   const SS={s,tx,ty,r:1};
