@@ -156,7 +156,7 @@
   }
   #secF .grid::-webkit-scrollbar{display:none;}
   /* 寬螢幕:卡片列右邊延伸到視窗邊緣(不在內容邊界截斷),滑到底最後一張仍對齊內容右緣 */
-  @media (min-width:1300px){
+  @media (min-width:960px){
     #secF .grid{margin-right:calc((100% - 100vw) / 2);padding-right:calc((100vw - 100%) / 2);}
   }
   #secF .card{flex:0 0 312px;scroll-snap-align:start;padding:26px;min-height:404px;}
@@ -324,7 +324,7 @@
     scrollbar-width:none;padding:4px 0 16px;
   }
   #related .insights-scroll::-webkit-scrollbar{height:0;display:none;}
-  @media (min-width:1300px){
+  @media (min-width:960px){
     #related .insights-scroll{margin-right:calc((100% - 100vw) / 2);padding-right:calc((100vw - 100%) / 2);}
   }
   #related .insights-dots{display:none;}

@@ -1226,6 +1226,11 @@ html[data-preview-desktop="1"] .web-ver {
     scrollbar-width: none;
   }
   .blog-scroll::-webkit-scrollbar { display: none; }
+  /* 精選分類卡、投資見解:卡片列右邊延伸到視窗邊緣,不在內容邊界截斷;滑到底最後一張仍對齊內容右緣 */
+  #pickCards, #insightsList {
+    margin-right: calc((100% - 100vw) / 2);
+    padding-right: calc((100vw - 100%) / 2);
+  }
   .blog-dots { display: none; }
 
   /* 左右箭頭導航,跟因子卡橫滑列同一套語言(2026-08-20沿用既有慣例) */
@@ -1443,7 +1448,7 @@ html[data-preview-desktop="1"] .web-ver {
   }
   /* 寬螢幕:卡片列右邊一路延伸到視窗邊緣,滑到螢幕邊才被切,不在 1200 畫布邊界突然截斷。
      右緣留白讓滑到底時最後一張的右緣仍對齊內容右緣。左邊不動。 */
-  @media (min-width: 1300px){
+  @media (min-width: 960px){
     #hotAssetsSection .insights-scroll{
       margin-right: calc((100% - 100vw) / 2);
       padding-right: calc((100vw - 100%) / 2);
