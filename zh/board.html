@@ -465,7 +465,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
 <h3 data-zh="手機、平板、電腦，全螢幕展示">手機、平板、電腦，全螢幕展示</h3>
 <p data-zh="在手機、平板或電腦上開啟，切換全螢幕即可。雙指或滾輪可放大縮小，看板會自動更新。">在手機、平板或電腦上開啟，切換全螢幕即可。雙指或滾輪可放大縮小，看板會自動更新。</p>
 <h3 data-zh="免費使用方式與常見問題">免費使用方式與常見問題</h3>
-<p data-zh="<b>要付費嗎？</b>不用。Beta 測試期間完全免費。"><b>要付費嗎？</b>不用。Beta 測試期間完全免費。</p>
+<p data-zh="<b>要付費嗎？</b>不用。有廣告的版本在 Beta 測試期間完全免費。"><b>要付費嗎？</b>不用。有廣告的版本在 Beta 測試期間完全免費。</p>
 <p data-zh="<b>支援哪些資產？</b>美股、ETF 與主要加密貨幣。"><b>支援哪些資產？</b>美股、ETF 與主要加密貨幣。</p>
 <p data-zh="<b>價格什麼時候更新？</b>股票與 ETF 的價格依各市場的正常交易時段更新，休市期間顯示上一次收盤價。加密貨幣全天更新。"><b>價格什麼時候更新？</b>股票與 ETF 的價格依各市場的正常交易時段更新，休市期間顯示上一次收盤價。加密貨幣全天更新。</p>
 <p data-zh="<b>要安裝嗎？</b>不用，在瀏覽器裡直接使用。"><b>要安裝嗎？</b>不用，在瀏覽器裡直接使用。</p>
@@ -1606,9 +1606,10 @@ if(AF_KEY){
     if(res&&res.next>0)next=res.next;
     afTimer=setTimeout(afBeat,Math.max(60,next)*1000)};
   afBeat();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-afLast>30*60*1000)afBeat()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-afLast>10*60*1000)afBeat()});   // back on screen after a while: report again at once
   addEventListener('pageshow',e=>{if(e.persisted)afBeat()});
-  addEventListener('pagehide',()=>{try{navigator.sendBeacon(AF_URL,new Blob([JSON.stringify({key:AF_KEY,device:AF_DEV,action:'release'})],{type:'text/plain'}))}catch(e){}});
+  addEventListener('pagehide',e=>{if(e.persisted)return;   // a page that may come back (app switched away, kept in memory) keeps its place; only a real close lets it go
+    try{navigator.sendBeacon(AF_URL,new Blob([JSON.stringify({key:AF_KEY,device:AF_DEV,action:'release'})],{type:'text/plain'}))}catch(e){}});
 }
 window.__videoFS=()=>{
   startStream();if((innerWidth>innerHeight)!==compLand)sizeComp();
