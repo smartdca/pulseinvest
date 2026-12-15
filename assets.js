@@ -26,7 +26,26 @@
    ══════════════════════════════════════════════════════════════ */
 window.DCA_ASSETS = [
   /* 本週新資產。 */
-  { ticker:'COIN', duel:true, domain:'coinbase.com',
+  { ticker:'ORCL', duel:true, domain:'oracle.com',
+    /* ── 對比卡主角素材:ORCL vs SPY ─────────────────────
+       徽章:logo/orcl.png(Oracle 紅 #C74634 滿版方形 + 白色 ORACLE 字樣,320x320;向量取自 npm 套件 @thesvg/icons)。
+       wordmark:Oracle 品牌字樣向量檔,Oracle 紅 #C74634,貼滿畫布(字樣偏長,寬高比約 7.7:1)。
+       VS 圖由母圖換色(Oracle 紅 #C74634),scripts/duel-vs-recolor.py --color --dark-floor 1.0。
+       ──────────────────────────────────────────────── */
+    duelVs:'img/duel-vs-orcl-spy.png',
+    duelLogo:'/logo/orcl.png',
+    duelWordmark:'img/duel-wordmark-orcl.png',
+    /* 字樣跟右側 S&P 500(標準,不動)等高:等 Henry iPhone 實機截圖量測(measure-duel.py --shot)後填入。必填,沒填會隱藏字樣。 */
+    duelWmFit:{ m:'translateY(-1.1px) scale(1.089)' },
+    name:{ zh:'甲骨文', en:'Oracle' }, cat:'growth' },
+
+  /* 資產頁內容更新後,一律搬到第二順位(本週新資產之後);原本在第二的順延到第三。 */
+  { ticker:'BTC',  query:'BTC-USD',
+    duelVs:'img/duel-vs-btc-spy.png',
+    duelWordmark:'img/duel-wordmark-btc.png',
+    name:{ zh:'比特幣', en:'Bitcoin' }, cat:'crypto' },
+
+  { ticker:'COIN', domain:'coinbase.com',
     /* ── 對比卡主角素材:COIN vs SPY ─────────────────────
        徽章:logo/coin.png(Coinbase 藍底 + 白色 C 標誌,320x320 滿版方形;標誌取自 npm 套件 @thesvg/icons)。
        wordmark:Coinbase 品牌字樣(Simple Icons 向量檔),Coinbase 藍 #0052FF,貼滿畫布。
@@ -39,12 +58,6 @@ window.DCA_ASSETS = [
        量到左高 50、右高 47,左上緣高 7、下緣高 4 截圖像素 → 縮成 1.001 倍並往下 0.4px,上下緣都對齊。桌機沒有實機截圖,不調。必填,沒填會隱藏字樣。 */
     duelWmFit:{ m:'translateY(0.4px) scale(1.001)' },
     name:{ zh:'Coinbase', en:'Coinbase' }, cat:'growth' },
-
-  /* 資產頁內容更新後,一律搬到第二順位(本週新資產之後);原本在第二的順延到第三。 */
-  { ticker:'BTC',  query:'BTC-USD',
-    duelVs:'img/duel-vs-btc-spy.png',
-    duelWordmark:'img/duel-wordmark-btc.png',
-    name:{ zh:'比特幣', en:'Bitcoin' }, cat:'crypto' },
 
   { ticker:'INTU', domain:'intuit.com',
     /* ── 對比卡主角素材:INTU vs SPY ─────────────────────
@@ -257,6 +270,7 @@ window.DCA_LOGO_IMG = {
   SPY: '/logo/spy.png',
   INTU: '/logo/intu.png',
   COIN: '/logo/coin.png',
+  ORCL: '/logo/orcl.png',
   QQQ: '/logo/qqq.png',
   /* 每週主角:熱搜卡、相關卡、資產頁頂部的 Logo 一律用對決卡確認過的同一張徽章,
      不交給 Brandfetch 自動查(GOOG 查到的是 Alphabet 字樣,跟確認過的 G 不一致)。
