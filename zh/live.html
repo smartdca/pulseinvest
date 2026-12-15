@@ -1561,6 +1561,8 @@ window.__pip=()=>{
 const ROOM={dark:0,warm:0,sw:0,swA:0,fa:0,fd:0,fg:0};let ambKey='';
 /* the metal frame around the screen window (picture pixels): its bright reflections are what shows the passing light most */
 const FRAME_OUT=[467,337,1585,857];
+/* the wheel clacks in train_cycle.mp3 (seconds into the file), one entry per "da-da"; the light pulses with them */
+const CLK=[3.3,3.63,4.44,4.8,5.24,5.59,5.96,6.34,6.79,7.26,7.6,7.95,8.34,9.05,9.47,9.82,10.17,10.52,10.87,11.22,11.56,12.06,12.54,13.02,13.48,13.94,14.42,15.02,15.57,16.18,16.54,16.93,17.39,17.92,27.03,27.41,27.79,28.14,28.48,28.98,29.3,29.63,30.22,30.62,31.04,31.36,31.84,32.22,32.56,32.91,33.52,34.04,34.35,34.84,35.37,35.74,36.06,36.4,36.84,37.45,37.8];
 function drawAmbTo(g,ox,oy,k,cw,ch){
   if(ROOM.dark<0.004&&ROOM.warm<0.004&&ROOM.swA<0.004&&ROOM.fa<0.01&&ROOM.fd<0.01&&ROOM.fg<0.01)return;
   const q=quad;g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,cw,ch);
@@ -1583,18 +1585,23 @@ const ambCv=document.getElementById('amb'),ambG=ambCv.getContext('2d');
 function ambUpdate(now){
   if(!BOARDMODE){ambKey='';return}
   const cl=v=>Math.max(0,Math.min(1,v));
-  let dark=FX.flick*1.0,warm=0,sw=1.15,swA=0,fa=0,fd=FX.flick*2.2,fg=0;
+  // no random dips in the board view: the light only moves with the train (clacks, door lamps), and is still when no train is there
+  let dark=0,warm=0,sw=1.15,swA=0,fa=0,fd=0,fg=0;
   if(!reduce&&!prefs.night&&phase!=='wait'){
     const t=Math.max(0,phaseTime(now));
-    if(phase==='stop'){warm=0.06+0.04*FX.lamp;dark+=FX.trainDim*0.9;fg=0.1+0.22*FX.lamp;fd+=FX.trainDim*2.5}
+    if(phase==='stop'){warm=0.06+0.04*FX.lamp;fg=0.1+0.22*FX.lamp}
     else{const pr=phase==='in'?cl((lastU-U0)/(cfg.us-U0)):cl((lastU-cfg.us)/(cfg.ue-cfg.us)),bell=Math.sin(Math.PI*pr);
-      warm=phase==='in'?0.09*pr:0.06*(1-pr);dark+=0.06*bell*(0.5+0.5*Math.sin(t*17));sw=1.15-1.3*pr;swA=0.12*bell;fa=0.75*bell;fg=0.1*bell;fd+=0.2*bell*(0.5+0.5*Math.sin(t*17))}
+      warm=phase==='in'?0.09*pr:0.06*(1-pr);dark+=0.06*bell*(0.5+0.5*Math.sin(t*17));sw=1.15-1.3*pr;swA=0.12*bell;fa=0.75*bell;fg=0.1*bell;
+      // one soft pulse per clack, locked to the sound; it fades out as the train leaves (the clacks go on, the train is far)
+      const ct=t+(phase==='in'?CYC_STOP-(cfg.tc+cfg.tbe):CYC_STOP+8);let P=0;
+      for(let i=0;i<CLK.length;i++){const d=ct-CLK[i];if(d<0)break;if(d<0.4)P=Math.max(P,d<0.03?d/0.03:Math.exp(-(d-0.03)/0.11))}
+      const ramp=phase==='in'?cl(pr/0.2):cl((0.9-pr)/0.3);dark+=0.04*P*ramp;fd+=0.14*P*ramp}
   }
   ROOM.dark=dark;ROOM.warm=warm;ROOM.sw=sw;ROOM.swA=swA;ROOM.fa=fa;ROOM.fd=fd;ROOM.fg=fg;
   const key=dark.toFixed(3)+'|'+warm.toFixed(3)+'|'+sw.toFixed(2)+'|'+swA.toFixed(3)+'|'+fa.toFixed(2)+'|'+fd.toFixed(2)+'|'+fg.toFixed(2);if(key===ambKey)return;ambKey=key;
   ambG.setTransform(1,0,0,1,0,0);ambG.clearRect(0,0,ambCv.width,ambCv.height);if(domOn())drawAmbTo(ambG,0,0,0.5,ambCv.width,ambCv.height)}
 window.__ambUpdate=ambUpdate;
-if(new URLSearchParams(location.search).has('test')){window.__callTrain=()=>callTrain();window.__ambGet=()=>[ROOM.dark,ROOM.warm,ROOM.sw,ROOM.swA,phase];window.__ambTest=o=>{Object.assign(ROOM,o);ambKey='x';ambG.clearRect(0,0,ambCv.width,ambCv.height);drawAmbTo(ambG,0,0,0.5,ambCv.width,ambCv.height)};}
+if(new URLSearchParams(location.search).has('test')){window.__callTrain=()=>callTrain();window.__ambGet=()=>[ROOM.dark,ROOM.warm,ROOM.sw,ROOM.swA,phase,ROOM.fd];window.__ambTest=o=>{Object.assign(ROOM,o);ambKey='x';ambG.clearRect(0,0,ambCv.width,ambCv.height);drawAmbTo(ambG,0,0,0.5,ambCv.width,ambCv.height)};}
 /* lighting: a steady base, and now and then the station lights dip for a moment; car lights do the same on their own.
    The full-screen overlay is only touched when the light actually changes (rewriting it 8 times a second cost the phone a full-screen redraw each time) */
 (()=>{const fl=document.getElementById('flick'),BASE=0.012;let shown=-1,nextCar=performance.now()+9000;
