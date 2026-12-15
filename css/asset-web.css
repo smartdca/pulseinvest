@@ -155,6 +155,10 @@
     scrollbar-width:none;padding-bottom:6px;
   }
   #secF .grid::-webkit-scrollbar{display:none;}
+  /* 寬螢幕:卡片列右邊延伸到視窗邊緣(不在內容邊界截斷),滑到底最後一張仍對齊內容右緣 */
+  @media (min-width:1300px){
+    #secF .grid{margin-right:calc((100% - 100vw) / 2);padding-right:calc((100vw - 100%) / 2);}
+  }
   #secF .card{flex:0 0 312px;scroll-snap-align:start;padding:26px;min-height:404px;}
   /* 標題預留兩行 → 下面的數字基線永遠齊;說明句推到底 → 卡片底部永遠齊 */
   #secF .k{font-size:var(--fs-ctitle);line-height:1.4;min-height:calc(15px * 1.4 * 2);
@@ -320,6 +324,9 @@
     scrollbar-width:none;padding:4px 0 16px;
   }
   #related .insights-scroll::-webkit-scrollbar{height:0;display:none;}
+  @media (min-width:1300px){
+    #related .insights-scroll{margin-right:calc((100% - 100vw) / 2);padding-right:calc((100vw - 100%) / 2);}
+  }
   #related .insights-dots{display:none;}
   /* 左右箭頭:樣式照抄首頁 .blog-nav / .blog-nav-btn(右下角、34px 圓鈕),兩頁長得一樣。 */
   #related .rel-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;}

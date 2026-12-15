@@ -1441,6 +1441,14 @@ html[data-preview-desktop="1"] .web-ver {
     padding: 4px 40px 16px;
     scroll-padding: 0 40px;
   }
+  /* 寬螢幕:卡片列右邊一路延伸到視窗邊緣,滑到螢幕邊才被切,不在 1200 畫布邊界突然截斷。
+     右緣留白讓滑到底時最後一張的右緣仍對齊內容右緣。左邊不動。 */
+  @media (min-width: 1300px){
+    #hotAssetsSection .insights-scroll{
+      margin-right: calc((100% - 100vw) / 2);
+      padding-right: calc((100vw - 100%) / 2);
+    }
+  }
   #hotAssetsSection .insights-scroll::-webkit-scrollbar{ height: 0; display: none; }
   #hotAssetsSection .insights-dots{ display: none; }
   #hotAssetsSection .hot-card{ flex: none; max-width: none; width: auto; padding: 24px; border-radius: 28px; scroll-snap-align: start; }

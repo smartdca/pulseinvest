@@ -16,11 +16,11 @@
  *   Logo 只用網站自己存的圖(assets.js 的 DCA_LOGO_IMG);外部抓來的 Logo 畫進 canvas 會被
  *   瀏覽器擋住存檔,所以沒有本地圖就用代號文字方塊(跟網站其他地方的後備一樣)。
  *
- * 【自選清單】
- *   跟首頁同一套規則:從主畫面打開的 → 回首頁打開自選清單;
- *   在瀏覽器裡 → 跳「加入主畫面」彈窗(js/install-modal.js 的 requireSilverBean)。
+ * 【行情看板】
+ *   右邊那顆開新視窗到月台報價看板(/board 或 /zh/board),網址帶 ?t=本頁代號;
+ *   加密貨幣用 assets.js 的 query(例如 BTC-USD)。手機桌機都顯示。
  *
- * 兩顆都不記進 DCA Score 計數器;各記一個 GA4 事件(asset_share / asset_watchlist)。
+ * 兩顆都不記進 DCA Score 計數器;各記一個 GA4 事件(asset_share / asset_board)。
  */
 (function () {
   'use strict';
@@ -57,8 +57,7 @@
     + '.ap-dock .lb{display:grid;justify-items:center;}.ap-dock .lb>span{grid-area:1/1;}.ap-dock .lb .sz{visibility:hidden;}'
     + '.ap-dock button.on{background:rgba(255,255,255,.16);color:#fff;}'
     + '.ap-dock button.wait{opacity:.45;}'
-    + '@media (min-width:960px){.ap-dock{display:none !important;}}'
-    + '@media (max-width:959px){#siteFooter .site-footer{padding-bottom:120px !important;}}';   // 頁尾最後一行不要被膠囊蓋住
+    + '#siteFooter .site-footer{padding-bottom:120px !important;}';   // 頁尾最後一行不要被膠囊蓋住
   document.head.appendChild(css);
 
   var dock = document.createElement('div');
@@ -67,17 +66,20 @@
   dock.innerHTML =
     '<button type="button" class="on wait" id="apShare" aria-label="' + (ZH ? '資產分享' : 'Share Asset') + '"><span class="ti">📤</span>'
     + '<span class="lb"><span>' + (ZH ? '資產分享' : 'Share Asset') + '</span><span class="sz" aria-hidden="true">' + (ZH ? '策略 DCA' : 'DCA Calc') + '</span></span></button>'
-    + '<button type="button" id="apWatch" aria-label="' + (ZH ? '自選清單' : 'Watchlist') + '"><span class="ti">⭐</span><span>' + (ZH ? '自選清單' : 'Watchlist') + '</span></button>';
+    + '<button type="button" id="apBoard" aria-label="' + (ZH ? '行情看板' : 'Live Board') + '"><span class="ti">🖥️</span><span>' + (ZH ? '行情看板' : 'Live Board') + '</span></button>';
   document.body.appendChild(dock);
   var shareBtn = document.getElementById('apShare');
 
-  document.getElementById('apWatch').addEventListener('click', function () {
+  // 行情看板:用新視窗開,代號帶進網址的 t=。加密貨幣要用 Yahoo 格式(assets.js 的 query,例如 BTC-USD)。
+  document.getElementById('apBoard').addEventListener('click', function () {
     var t = (typeof COPY !== 'undefined' && COPY.asset && COPY.asset.ticker) || '';
-    ga('asset_watchlist', { ticker: t });
-    var ok = (typeof window.requireSilverBean === 'function') ? window.requireSilverBean() : true;
-    if (!ok) return;
-    var home = (typeof window.dcaHref === 'function') ? window.dcaHref('/') : '/';
-    location.href = home + '#watchlist';
+    ga('asset_board', { ticker: t });
+    var sym = t;
+    try {
+      (window.DCA_ASSETS || []).forEach(function (a) { if (a.ticker === t && a.query) sym = a.query; });
+    } catch (e) {}
+    var path = (ZH ? '/zh/board' : '/board') + '?t=' + encodeURIComponent(sym);
+    window.open(path, '_blank', 'noopener');
   });
 
   /* ── 分享卡 ───────────────────────────────────────────── */
