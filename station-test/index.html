@@ -60,9 +60,8 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
 .bd #stage{width:2048px;height:1152px}.bd #bg{left:0!important;top:0!important;width:2048px!important;height:1152px!important}.bd #hi{display:none!important}
 .bd #floorAd,.bd #flick,.bd #pillar,.bd #train,.bd #fxf,.bd #adHit,.bd #sndBtn,.bd #miniBtn,.bd .opt.snd,.bd #next{display:none!important}
 .bd .opt.nt,.bd #go{display:none!important}
-/* the picture's screen window is a little taller than the panel: in light tone the strips above and below take the panel's own cream */
-.bd #bg{z-index:-2}
-html.bd[data-sty="sEL"] #stage::before{content:"";position:absolute;left:496px;top:366px;width:1059px;height:463px;z-index:-1;background:linear-gradient(90deg,#dcd2bc,#f2ece2 30%,#f4f0e8 50%,#e2d9c5) top/100% 30px no-repeat,linear-gradient(90deg,#e2d9c5,#f9f4eb 30%,#faf7f1 50%,#e9e1cf) bottom/100% 29px no-repeat}
+/* the picture's screen window is 2.29:1, the board content 2.6:1: in board mode the panel is as tall as the window and the content keeps its place in the middle */
+.bd #panel{height:437px;padding:50px 44px 52px}.bd #adPanel{top:48px;bottom:50px}.bd #adQr{bottom:50px}
 #bdBack,#bdFs{display:none;top:calc(14px + env(safe-area-inset-top,0px));bottom:auto}
 .bd #bdBack,.bd #bdFs{display:grid}
 #bdBack{left:max(14px,env(safe-area-inset-left,0px));width:auto;padding:0 16px;border-radius:23px;font:600 14px var(--ui);text-decoration:none;white-space:nowrap}
@@ -573,8 +572,9 @@ function homography(w,h,q){
   // map unit square, then scale by 1/w,1/h
   return [a/w,d/w,0,g/w, b/h,e/h,0,hh/h, 0,0,1,0, c,f,0,1];
 }
-const quad=BOARDMODE?[[496,394],[1555,394],[1555,802],[496,802]]:[[587,1637],[1710,1522],[1710,2026],[587,1995]];   // inner edge of the steel frame (left side was 7-13 px inside it)
-document.getElementById('panel').style.transform=`matrix3d(${homography(1000,385,quad).join(',')})`;
+const PH=BOARDMODE?437:385,DY=BOARDMODE?26:0;   // panel height; where the 385 high content starts inside it
+const quad=BOARDMODE?[[496,366],[1555,366],[1555,829],[496,829]]:[[587,1637],[1710,1522],[1710,2026],[587,1995]];   // inner edge of the steel frame (left side was 7-13 px inside it)
+document.getElementById('panel').style.transform=`matrix3d(${homography(1000,PH,quad).join(',')})`;
 
 /* ---------- live data ---------- */
 const API='https://proxy-three-mu-47.vercel.app/api/ticker-score',PROXY_PASS='https://proxy-three-mu-47.vercel.app/api/proxy',TS_SITEKEY='0x4AAAAAAD5ffempNdQrGMYm';
@@ -1200,12 +1200,13 @@ function goFull(){if(STANDALONE)return;const el=document.documentElement,rq=el.r
 go.onclick=()=>{setVideoMuted(!tAmb.checked);if(tAmb.checked&&!unlocked)unlock();const was=inFS();openSheet(false);if(!was)goFull()};
 syncGo();
 /* board: the corner full screen button. Where the browser has full screen (desktop, iPad, Android) it is real full screen;
-   on iPhone Safari it hides every control until a tap, and points to Add to Home Screen, which has no address bar */
+   on iPhone in the browser it is the native video player (what the stream shows follows the page's zoom); from the Home Screen it hides the buttons until a tap */
 if(BOARDMODE){const de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen,real=!isIPhone&&!!rq;
   const sync=()=>bdf.setAttribute('aria-pressed',real?inFS():de.classList.contains('clean'));
   bdf.onclick=e=>{e.stopPropagation();
     if(real){if(inFS()){const ex=document.exitFullscreen||document.webkitExitFullscreen;try{ex.call(document)}catch(_){}}else{try{const r=rq.call(de);r&&r.catch&&r.catch(()=>{})}catch(_){}}}
-    else{de.classList.add('clean');sync();if(isIPhone&&!STANDALONE)toast(TT('fsHint'))}};
+    else if(STANDALONE){de.classList.add('clean');sync()}   // opened from the Home Screen: no browser bars to hide, only the buttons
+    else{setVideoMuted(!tAmb.checked);goFull()}};   // iPhone in the browser: the video stream in the native player, with the zoom the page has now
   $('view').addEventListener('click',()=>{if(de.classList.contains('clean')){de.classList.remove('clean');sync()}});
   ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{sync();setTimeout(fit,60)}))}
 /* desktop full screen: a minimize button turns it into picture-in-picture (the button press is the gesture PiP needs) */
@@ -1224,7 +1225,7 @@ try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}
 let comp=document.createElement('canvas'),cx2=comp.getContext('2d');
 const bgImg=document.getElementById('bg'),pillarImg=document.getElementById('pillar');
 const bc=document.createElement('canvas');bc.width=1130;bc.height=520;const bcx=bc.getContext('2d');const BX0=BOARDMODE?480:588,BY0=BOARDMODE?360:1514,BGX=BOARDMODE?0:EX;   // where the billboard canvas starts in the picture; the picture's left offset
-const tex=document.createElement('canvas');tex.width=1000;tex.height=385;const tg=tex.getContext('2d');window.__tex=tex;
+const tex=document.createElement('canvas');tex.width=1000;tex.height=PH;const tg=tex.getContext('2d');window.__tex=tex;
 function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 // board texture for the video stream: same layout and style as the live board
 function drawTex(){
@@ -1233,10 +1234,10 @@ function drawTex(){
   const D=css.getPropertyValue('--display').trim()||'sans-serif',B=css.getPropertyValue('--body').trim()||'sans-serif';
   const P=light?{ink:'#121417',dim:'#6a6e75',tk:'#b0581a',up:'#14874d',dn:'#c22f22',amb:'#b0581a'}:{ink:'#ffffff',dim:'#9aa6b2',tk:'#e9a54a',up:'#4cc38a',dn:'#e5604f',amb:'#e9a54a'};
   g.setTransform(1,0,0,1,0,0);g.shadowBlur=0;
-  const grd=g.createRadialGradient(500,160,40,500,192,620);
+  const grd=g.createRadialGradient(500,160+DY,40,500,192+DY,620);
   if(light){grd.addColorStop(0,'#ffffff');grd.addColorStop(.5,'#f8f3e8');grd.addColorStop(1,'#e2d9c4')}else{grd.addColorStop(0,'#0c1014');grd.addColorStop(1,'#05070a')}
-  g.fillStyle=grd;g.fillRect(0,0,1000,385);
-  g.save();g.translate(JIT[0],JIT[1]);
+  g.fillStyle=grd;g.fillRect(0,0,1000,PH);
+  g.save();g.translate(0,DY);g.save();g.translate(JIT[0],JIT[1]);
   const lit=(c,b=10)=>{g.shadowColor=c;g.shadowBlur=light?0:b},off=()=>{g.shadowBlur=0};
   // top-left: logo (on a white tile when it is a real logo), ticker, update time (its colour is the market state)
   if(a.logoImg){g.save();g.beginPath();g.roundRect(44,24,116,116,26);g.fillStyle=light?'#fff':'rgba(255,255,255,.22)';g.shadowColor=light?'rgba(0,0,0,.22)':'rgba(255,255,255,.34)';g.shadowBlur=12;g.shadowOffsetY=light?3:0;g.fill();g.restore();
@@ -1282,8 +1283,9 @@ function drawTex(){
       g.fillText(wd[0],537,355-fs*1.02);g.fillText(wd[1]||'',537,355)}
     else{g.font=`700 98px ${D}`;g.fillText(wd[0],537,355);const ow=g.measureText(wd[0]).width;g.font=`700 38px ${D}`;g.fillText(wd[1]||'',537+ow+6,355)}off();
     g.fillStyle=light?'#666':'#9aa6b2';g.font=`600 14px ${B}`;g.textAlign='right';g.fillText('AD',966,186);g.textAlign='left'}
-  g.fillStyle=light?'rgba(150,130,95,.16)':'rgba(0,0,0,.26)';for(let y=0;y<385;y+=5)g.fillRect(0,y+3.5,1000,1.5);for(let x=0;x<1000;x+=5)g.fillRect(x+3.5,0,1.5,385);
-  if(AD){const q=adImg(boardSp,'qr');if(q.complete&&q.naturalWidth){g.save();rr(g,798,193,168,168,10);g.clip();g.drawImage(q,798,193,168,168);g.restore()}}   // kept clear of the LED mesh so it scans
+  g.restore();
+  g.fillStyle=light?'rgba(150,130,95,.16)':'rgba(0,0,0,.26)';for(let y=0;y<PH;y+=5)g.fillRect(0,y+3.5,1000,1.5);for(let x=0;x<1000;x+=5)g.fillRect(x+3.5,0,1.5,PH);
+  if(AD){const q=adImg(boardSp,'qr');if(q.complete&&q.naturalWidth){g.save();rr(g,798,193+DY,168,168,10);g.clip();g.drawImage(q,798,193+DY,168,168);g.restore()}}   // kept clear of the LED mesh so it scans
 }
 function sq2quad(q){const [x0,y0]=q[0],[x1,y1]=q[1],[x2,y2]=q[2],[x3,y3]=q[3];
   const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/den,h=(dx1*dy3-dx3*dy1)/den;
@@ -1316,11 +1318,8 @@ if(new URLSearchParams(location.search).has('test'))window.__bdTest=()=>{drawTex
 function warpBoard(){
   bcx.setTransform(1,0,0,1,0,0);bcx.clearRect(0,0,bc.width,bc.height);
   const T=(x,y)=>[x-BX0,y-BY0],N=8,M=4;
-  if(BOARDMODE)try{   // the picture's screen window (2.3:1) is a little taller than the panel (2.6:1): the strips above and below take the panel's own edge colour
-    const g=tex.getContext('2d'),a=g.getImageData(300,3,1,1).data,b=g.getImageData(300,381,1,1).data,c=d=>`rgb(${d[0]},${d[1]},${d[2]})`;
-    bcx.fillStyle=c(a);bcx.fillRect(496-BX0,366-BY0,1059,29);bcx.fillStyle=c(b);bcx.fillRect(496-BX0,801-BY0,1059,28)}catch(e){}
   for(let i=0;i<N;i++)for(let j=0;j<M;j++){
-    const u0=i/N,u1=(i+1)/N,v0=j/M,v1=(j+1)/M,P=(u,v)=>T(...HQ(u,v)),S=(u,v)=>[u*1000,v*385];
+    const u0=i/N,u1=(i+1)/N,v0=j/M,v1=(j+1)/M,P=(u,v)=>T(...HQ(u,v)),S=(u,v)=>[u*1000,v*PH];
     tri(tex,S(u0,v0),S(u1,v0),S(u1,v1),P(u0,v0),P(u1,v0),P(u1,v1));tri(tex,S(u0,v0),S(u1,v1),S(u0,v1),P(u0,v0),P(u1,v1),P(u0,v1));
   }
 }
@@ -1428,7 +1427,7 @@ function startStream(){
   if(!comp.captureStream&&!GEN){vstat.textContent='no captureStream';return}
   restream();streaming=true;
   vout.play().then(()=>vstat.textContent='影片串流中').catch(e=>vstat.textContent='串流啟動失敗：'+e.name);
-  const drawTexT=()=>{drawTex();if(prefs.tone==='gray'||prefs.tone==='retro')tg.putImageData(toneImageData(tg.getImageData(0,0,1000,385),prefs.tone),0,0);warpBoard()};window.__drawTexT=drawTexT;drawTexT();
+  const drawTexT=()=>{drawTex();if(prefs.tone==='gray'||prefs.tone==='retro')tg.putImageData(toneImageData(tg.getImageData(0,0,1000,PH),prefs.tone),0,0);warpBoard()};window.__drawTexT=drawTexT;drawTexT();
   every(()=>{if(shown())drawTexT()},1000);document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',()=>setTimeout(drawTexT,50)));
   // iPhone tells us through these events when the native player takes over
   vout.addEventListener('webkitbeginfullscreen',()=>setVMode('fullscreen'));vout.addEventListener('enterpictureinpicture',()=>setVMode('pip'));
