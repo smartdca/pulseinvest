@@ -1552,9 +1552,10 @@ if(AF_KEY){
     if(res&&res.next>0)next=res.next;
     afTimer=setTimeout(afBeat,Math.max(60,next)*1000)};
   afBeat();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-afLast>30*60*1000)afBeat()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-afLast>10*60*1000)afBeat()});   // back on screen after a while: report again at once
   addEventListener('pageshow',e=>{if(e.persisted)afBeat()});
-  addEventListener('pagehide',()=>{try{navigator.sendBeacon(AF_URL,new Blob([JSON.stringify({key:AF_KEY,device:AF_DEV,action:'release'})],{type:'text/plain'}))}catch(e){}});
+  addEventListener('pagehide',e=>{if(e.persisted)return;   // a page that may come back (app switched away, kept in memory) keeps its place; only a real close lets it go
+    try{navigator.sendBeacon(AF_URL,new Blob([JSON.stringify({key:AF_KEY,device:AF_DEV,action:'release'})],{type:'text/plain'}))}catch(e){}});
 }
 window.__videoFS=()=>{
   startStream();if((innerWidth>innerHeight)!==compLand)sizeComp();
