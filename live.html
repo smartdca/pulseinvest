@@ -122,6 +122,7 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
 .clean .fbtn{opacity:0;pointer-events:none}
 #bdRot{position:fixed;left:0;right:0;top:3vh;text-align:center;font:600 15px var(--body);color:#fff;text-shadow:0 1px 4px #000;z-index:6;pointer-events:none}#bdRot small{font-weight:500;opacity:.85}
 #flick{position:absolute;left:0;top:0;width:2160px;height:3840px;background:#000;opacity:0;pointer-events:none;transition:opacity .22s ease}
+#amb{width:2048px;height:1152px;pointer-events:none;display:none}.bd #amb{display:block}
 #panel{position:absolute;left:0;top:0;width:1000px;height:385px;transform-origin:0 0;box-sizing:border-box;overflow:hidden;
   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;padding:24px 44px 26px;gap:0 30px}
 /* four corners: asset + update time | DCA Score gauge / change + price | 7-day chart */
@@ -400,6 +401,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
     <img id="hi" alt="">
     <canvas id="floorAd"></canvas>
     <div id="flick"></div>
+    <canvas id="amb" width="1024" height="576"></canvas>
     <div id="panel" class="sL" aria-live="polite">
       <div class="ptop">
         <div id="logo" aria-hidden="true"><span id="logoTxt">B</span></div>
@@ -1171,8 +1173,8 @@ function fxFrame(now){
   if(Math.abs(lamp-FX.lamp)>0.01){FX.lamp=lamp;if(phase==='stop')stopDrawn=false;if(phase==='stop')drawTrain(lastU,lastB)}
   // headlight: the cab front, while the train runs into the station
   FX.head=0;
-  drawFx(now,false);
-  if(pending||phase!=='wait'||strip>0)raf(fxFrame);else{fxOn=false;drawFx(now,true)}
+  drawFx(now,false);ambUpdate(now);
+  if(pending||phase!=='wait'||strip>0)raf(fxFrame);else{fxOn=false;drawFx(now,true);ambUpdate(now)}
 }
 /* one clock for picture and sound: while the platform sound plays, the train's position is read from the audio
    time (smoothed, minus the device's output delay); otherwise from the page clock */
@@ -1276,7 +1278,7 @@ function setView(on){if(on===BOARDMODE||switching)return;switching=true;
   const apply=()=>{if(url)bgEl.src=url;BOARDMODE=on;document.documentElement.classList.toggle('bd',on);ZM.k=1;ZM.px=0;ZM.py=0;applyGeom();
     boardAd(false);if(on)left=Math.min(left,30);
     vb.setAttribute('aria-pressed',on);vb.setAttribute('aria-label',TT(on?'vwOn':'vwOff'));
-    fit();draw();window.__drawTexT&&window.__drawTexT();switching=false};
+    ambKey='';ambUpdate(performance.now());fit();draw();window.__drawTexT&&window.__drawTexT();switching=false};
   if(!url){apply();return}const im=new Image();im.onload=apply;im.onerror=()=>{switching=false};im.src=url}
 vb.onclick=()=>setView(!BOARDMODE);window.__setView=setView;
 /* desktop full screen: a minimize button turns it into picture-in-picture (the button press is the gesture PiP needs) */
@@ -1440,7 +1442,7 @@ function drawBg(cw,ch,s,tx,ty){const iw=bgImg.naturalWidth||2048,ih=bgImg.natura
   cx2.fillStyle='#000';cx2.fillRect(0,0,cw,ch);
   if(sw>0&&sh>0)cx2.drawImage(bgImg,sx,sy,sw,sh,dx,dy,dw,dh)}
 /* idle keep-alive frame for the stream: background and board only, cheap */
-function composeIdle(){const cw=comp.width,ch=comp.height,{s,tx,ty}=view2(cw,ch);cx2.setTransform(1,0,0,1,0,0);drawBg(cw,ch,s,tx,ty);if(!BOARDMODE){floorLayout(cw,ch,{s,tx,ty});drawFloor(cx2,s,tx,ty)}cx2.drawImage(bc,tx+BX0*s,ty+BY0*s,bc.width*s,bc.height*s)}
+function composeIdle(){const cw=comp.width,ch=comp.height,{s,tx,ty}=view2(cw,ch);cx2.setTransform(1,0,0,1,0,0);drawBg(cw,ch,s,tx,ty);if(!BOARDMODE){floorLayout(cw,ch,{s,tx,ty});drawFloor(cx2,s,tx,ty)}cx2.drawImage(bc,tx+BX0*s,ty+BY0*s,bc.width*s,bc.height*s);if(BOARDMODE)drawAmbTo(cx2,tx,ty,s,cw,ch)}
 function compose(){
   const cw=comp.width,ch=comp.height,{s,tx,ty}=view2(cw,ch);
   cx2.setTransform(1,0,0,1,0,0);drawBg(cw,ch,s,tx,ty);
@@ -1448,6 +1450,7 @@ function compose(){
   cx2.drawImage(bc,tx+BX0*s,ty+BY0*s,bc.width*s,bc.height*s);
   const SS={s,tx,ty,r:1};
   if(FX.flick&&!BOARDMODE){cx2.fillStyle=`rgba(0,0,0,${FX.flick})`;cx2.fillRect(0,0,cw,ch)}
+  if(BOARDMODE)drawAmbTo(cx2,tx,ty,s,cw,ch);
 
   if(phase!=='wait'&&!BOARDMODE)drawTrainTo(cx2,SS,lastU,lastB,cw,ch,false);
   if(!prefs.night&&!BOARDMODE)drawFxFront(cx2,SS,cw,ch);
@@ -1562,10 +1565,39 @@ window.__pip=()=>{
     vstat.textContent='此瀏覽器沒有子母畫面';
   }catch(e){vstat.textContent='子母畫面錯誤：'+e.name}
 };
+/* board view: the train is not drawn, so the room answers it instead. Only around the screen window (never over the board):
+   a soft warm light that grows as the train comes in, light and shadow passing along the frame, the door lamps pulsing, and the station lights dipping. All of it is faint */
+const ROOM={dark:0,warm:0,sw:0,swA:0};let ambKey='';
+function drawAmbTo(g,ox,oy,k,cw,ch){
+  if(ROOM.dark<0.004&&ROOM.warm<0.004&&ROOM.swA<0.004)return;
+  const q=quad;g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,cw,ch);
+  g.moveTo(ox+(q[0][0]-BGX)*k,oy+q[0][1]*k);for(let i=1;i<4;i++)g.lineTo(ox+(q[i][0]-BGX)*k,oy+q[i][1]*k);g.closePath();g.clip('evenodd');
+  if(ROOM.dark>=0.004){g.fillStyle=`rgba(0,0,0,${ROOM.dark.toFixed(3)})`;g.fillRect(0,0,cw,ch)}
+  if(ROOM.warm>=0.004){g.fillStyle=`rgba(255,226,170,${ROOM.warm.toFixed(3)})`;g.fillRect(0,0,cw,ch)}
+  if(ROOM.swA>=0.004){const x=ox+(ROOM.sw*2048-BGX)*k,w=620*k,gr=g.createLinearGradient(x-w,oy,x+w,oy+w*.5);
+    gr.addColorStop(0,'rgba(255,236,200,0)');gr.addColorStop(.5,`rgba(255,236,200,${ROOM.swA.toFixed(3)})`);gr.addColorStop(1,'rgba(255,236,200,0)');
+    g.fillStyle=gr;g.fillRect(0,0,cw,ch)}
+  g.restore()}
+const ambCv=document.getElementById('amb'),ambG=ambCv.getContext('2d');
+function ambUpdate(now){
+  if(!BOARDMODE){ambKey='';return}
+  const cl=v=>Math.max(0,Math.min(1,v));
+  let dark=FX.flick*0.6,warm=0,sw=1.15,swA=0;
+  if(!reduce&&!prefs.night&&phase!=='wait'){
+    const t=Math.max(0,phaseTime(now));
+    if(phase==='stop'){warm=0.03+0.02*FX.lamp;dark+=FX.trainDim*0.5}
+    else{const pr=phase==='in'?cl((lastU-U0)/(cfg.us-U0)):cl((lastU-cfg.us)/(cfg.ue-cfg.us)),bell=Math.sin(Math.PI*pr);
+      warm=phase==='in'?0.045*pr:0.03*(1-pr);dark+=0.03*bell*(0.5+0.5*Math.sin(t*17));sw=1.15-1.3*pr;swA=0.06*bell}
+  }
+  ROOM.dark=dark;ROOM.warm=warm;ROOM.sw=sw;ROOM.swA=swA;
+  const key=dark.toFixed(3)+'|'+warm.toFixed(3)+'|'+sw.toFixed(2)+'|'+swA.toFixed(3);if(key===ambKey)return;ambKey=key;
+  ambG.setTransform(1,0,0,1,0,0);ambG.clearRect(0,0,ambCv.width,ambCv.height);if(domOn())drawAmbTo(ambG,0,0,0.5,ambCv.width,ambCv.height)}
+window.__ambUpdate=ambUpdate;
+if(new URLSearchParams(location.search).has('test')){window.__callTrain=()=>callTrain();window.__ambGet=()=>[ROOM.dark,ROOM.warm,ROOM.sw,ROOM.swA,phase];window.__ambTest=o=>{Object.assign(ROOM,o);ambKey='x';ambG.clearRect(0,0,ambCv.width,ambCv.height);drawAmbTo(ambG,0,0,0.5,ambCv.width,ambCv.height)};}
 /* lighting: a steady base, and now and then the station lights dip for a moment; car lights do the same on their own.
    The full-screen overlay is only touched when the light actually changes (rewriting it 8 times a second cost the phone a full-screen redraw each time) */
 (()=>{const fl=document.getElementById('flick'),BASE=0.012;let shown=-1,nextCar=performance.now()+9000;
-  const setO=o=>{FX.flick=o;if(!reduce&&domOn()&&Math.abs(o-shown)>0.001){fl.style.opacity=o.toFixed(3);shown=o}};
+  const setO=o=>{FX.flick=o;if(!reduce&&domOn()&&Math.abs(o-shown)>0.001){fl.style.opacity=o.toFixed(3);shown=o}if(BOARDMODE)ambUpdate(performance.now())};
   const base=()=>prefs.night?0:BASE;setO(base());
   const quiet=()=>prefs.night||userPaused||!domOn()&&vMode==='inline';
   (function dip(){if(!quiet()){setO(0.07+Math.random()*0.04);setTimeout(()=>{setO(base());
