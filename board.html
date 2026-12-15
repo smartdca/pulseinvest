@@ -1578,9 +1578,11 @@ window.__pip=()=>{
 };
 /* board view: the train is not drawn, so the room answers it instead. Only around the screen window (never over the board):
    a soft warm light that grows as the train comes in, light and shadow passing along the frame, the door lamps pulsing, and the station lights dipping. All of it is faint */
-const ROOM={dark:0,warm:0,sw:0,swA:0};let ambKey='';
+const ROOM={dark:0,warm:0,sw:0,swA:0,fa:0,fd:0,fg:0};let ambKey='';
+/* the metal frame around the screen window (picture pixels): its bright reflections are what shows the passing light most */
+const FRAME_OUT=[467,337,1585,857];
 function drawAmbTo(g,ox,oy,k,cw,ch){
-  if(ROOM.dark<0.004&&ROOM.warm<0.004&&ROOM.swA<0.004)return;
+  if(ROOM.dark<0.004&&ROOM.warm<0.004&&ROOM.swA<0.004&&ROOM.fa<0.01&&ROOM.fd<0.01&&ROOM.fg<0.01)return;
   const q=quad;g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,cw,ch);
   g.moveTo(ox+(q[0][0]-BGX)*k,oy+q[0][1]*k);for(let i=1;i<4;i++)g.lineTo(ox+(q[i][0]-BGX)*k,oy+q[i][1]*k);g.closePath();g.clip('evenodd');
   if(ROOM.dark>=0.004){g.fillStyle=`rgba(0,0,0,${ROOM.dark.toFixed(3)})`;g.fillRect(0,0,cw,ch)}
@@ -1588,20 +1590,28 @@ function drawAmbTo(g,ox,oy,k,cw,ch){
   if(ROOM.swA>=0.004){const x=ox+(ROOM.sw*2048-BGX)*k,w=620*k,gr=g.createLinearGradient(x-w,oy,x+w,oy+w*.5);
     gr.addColorStop(0,'rgba(255,236,200,0)');gr.addColorStop(.5,`rgba(255,236,200,${ROOM.swA.toFixed(3)})`);gr.addColorStop(1,'rgba(255,236,200,0)');
     g.fillStyle=gr;g.fillRect(0,0,cw,ch)}
-  g.restore()}
+  g.restore();
+  if(ROOM.fa>=0.01||ROOM.fd>=0.01||ROOM.fg>=0.01){
+    const o=FRAME_OUT,X=x=>ox+(x-BGX)*k,Y=y=>oy+y*k;g.save();g.beginPath();g.rect(X(o[0]),Y(o[1]),(o[2]-o[0])*k,(o[3]-o[1])*k);
+    g.moveTo(X(q[0][0]),Y(q[0][1]));for(let i=1;i<4;i++)g.lineTo(X(q[i][0]),Y(q[i][1]));g.closePath();g.clip('evenodd');
+    if(ROOM.fd>=0.01){g.fillStyle=`rgba(0,0,0,${ROOM.fd.toFixed(3)})`;g.fillRect(X(o[0]),Y(o[1]),(o[2]-o[0])*k,(o[3]-o[1])*k)}
+    const iw=bgImg.naturalWidth||2048,f=iw/2048,N=20,sl=(o[2]-o[0])/N;g.globalCompositeOperation='lighter';
+    for(let j=0;j<N;j++){const x0=o[0]+j*sl,c=x0+sl/2,w=Math.min(1,ROOM.fg+ROOM.fa*Math.exp(-(((c-ROOM.sw*2048)/300)**2)));if(w<0.01)continue;
+      g.globalAlpha=w;g.drawImage(bgImg,x0*f,o[1]*f,sl*f,(o[3]-o[1])*f,X(x0),Y(o[1]),sl*k+0.6,(o[3]-o[1])*k)}
+    g.restore()}}
 const ambCv=document.getElementById('amb'),ambG=ambCv.getContext('2d');
 function ambUpdate(now){
   if(!BOARDMODE){ambKey='';return}
   const cl=v=>Math.max(0,Math.min(1,v));
-  let dark=FX.flick*0.6,warm=0,sw=1.15,swA=0;
+  let dark=FX.flick*1.0,warm=0,sw=1.15,swA=0,fa=0,fd=FX.flick*2.2,fg=0;
   if(!reduce&&!prefs.night&&phase!=='wait'){
     const t=Math.max(0,phaseTime(now));
-    if(phase==='stop'){warm=0.03+0.02*FX.lamp;dark+=FX.trainDim*0.5}
+    if(phase==='stop'){warm=0.06+0.04*FX.lamp;dark+=FX.trainDim*0.9;fg=0.1+0.22*FX.lamp;fd+=FX.trainDim*2.5}
     else{const pr=phase==='in'?cl((lastU-U0)/(cfg.us-U0)):cl((lastU-cfg.us)/(cfg.ue-cfg.us)),bell=Math.sin(Math.PI*pr);
-      warm=phase==='in'?0.045*pr:0.03*(1-pr);dark+=0.03*bell*(0.5+0.5*Math.sin(t*17));sw=1.15-1.3*pr;swA=0.06*bell}
+      warm=phase==='in'?0.09*pr:0.06*(1-pr);dark+=0.06*bell*(0.5+0.5*Math.sin(t*17));sw=1.15-1.3*pr;swA=0.12*bell;fa=0.75*bell;fg=0.1*bell;fd+=0.2*bell*(0.5+0.5*Math.sin(t*17))}
   }
-  ROOM.dark=dark;ROOM.warm=warm;ROOM.sw=sw;ROOM.swA=swA;
-  const key=dark.toFixed(3)+'|'+warm.toFixed(3)+'|'+sw.toFixed(2)+'|'+swA.toFixed(3);if(key===ambKey)return;ambKey=key;
+  ROOM.dark=dark;ROOM.warm=warm;ROOM.sw=sw;ROOM.swA=swA;ROOM.fa=fa;ROOM.fd=fd;ROOM.fg=fg;
+  const key=dark.toFixed(3)+'|'+warm.toFixed(3)+'|'+sw.toFixed(2)+'|'+swA.toFixed(3)+'|'+fa.toFixed(2)+'|'+fd.toFixed(2)+'|'+fg.toFixed(2);if(key===ambKey)return;ambKey=key;
   ambG.setTransform(1,0,0,1,0,0);ambG.clearRect(0,0,ambCv.width,ambCv.height);if(domOn())drawAmbTo(ambG,0,0,0.5,ambCv.width,ambCv.height)}
 window.__ambUpdate=ambUpdate;
 if(new URLSearchParams(location.search).has('test')){window.__callTrain=()=>callTrain();window.__ambGet=()=>[ROOM.dark,ROOM.warm,ROOM.sw,ROOM.swA,phase];window.__ambTest=o=>{Object.assign(ROOM,o);ambKey='x';ambG.clearRect(0,0,ambCv.width,ambCv.height);drawAmbTo(ambG,0,0,0.5,ambCv.width,ambCv.height)};}
