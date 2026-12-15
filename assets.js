@@ -28,15 +28,16 @@ window.DCA_ASSETS = [
   /* 本週新資產。 */
   { ticker:'ORCL', duel:true, domain:'oracle.com',
     /* ── 對比卡主角素材:ORCL vs SPY ─────────────────────
-       徽章:logo/orcl.png(Oracle 紅 #C74634 滿版方形 + 白色 ORACLE 字樣,320x320;向量取自 npm 套件 @thesvg/icons)。
+       徽章:logo/orcl.png(Oracle 紅滿版方形 + 白色橢圓環符號,320x320;Henry 提供的官方素材)。
        wordmark:Oracle 品牌字樣向量檔,Oracle 紅 #C74634,貼滿畫布(字樣偏長,寬高比約 7.7:1)。
        VS 圖由母圖換色(Oracle 紅 #C74634),scripts/duel-vs-recolor.py --color --dark-floor 1.0。
        ──────────────────────────────────────────────── */
     duelVs:'img/duel-vs-orcl-spy.png',
     duelLogo:'/logo/orcl.png',
     duelWordmark:'img/duel-wordmark-orcl.png',
-    /* 字樣跟右側 S&P 500(標準,不動)等高:等 Henry iPhone 實機截圖量測(measure-duel.py --shot)後填入。必填,沒填會隱藏字樣。 */
-    duelWmFit:{ m:'translateY(-1.1px) scale(1.089)' },
+    /* 字樣跟右側 S&P 500(標準,不動)等高:依 Henry iPhone 實機截圖量測(measure-duel.py --shot)。
+       量到左高 51、右高 47,左上緣高 7、下緣高 3 截圖像素 → 縮到 1.004 倍並往下 0.3px,上下緣都對齊。桌機 Henry 看過 OK,不調。必填,沒填會隱藏字樣。 */
+    duelWmFit:{ m:'translateY(0.3px) scale(1.004)' },
     name:{ zh:'甲骨文', en:'Oracle' }, cat:'growth' },
 
   /* 資產頁內容更新後,一律搬到第二順位(本週新資產之後);原本在第二的順延到第三。 */
