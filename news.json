@@ -1,17 +1,11 @@
 {
- "updated": "2026-12-16T11:02:43Z",
+ "updated": "2026-12-16T15:32:56Z",
  "items": {
   "FICO": {
-   "en": "Fair Isaac's fiscal 2026 revenue rose 27.3% and net income grew 28.1% to $835 million, though the stock has fallen sharply amid concerns about competitive pressures and mortgage volume weakness.",
-   "zh": "Fair Isaac 2026 財年營收成長 27.3%，淨利成長至 8.35 億美元（成長 28.1%），惟股價因競爭壓力與房貸量下滑而大幅下跌。",
+   "en": "Fair Isaac's fiscal 2026 revenue rose 27.3% and net income grew 28.1% to $835 million, though the stock has fallen sharply amid concerns about mortgage originations and competitive threats.",
+   "zh": "Fair Isaac 2026 財年營收成長 27.3%，淨利成長 28.1% 至 8.35 億美元，但股價大幅下跌，原因包括房貸業務量下滑和競爭壓力。",
    "date": "2026-12-12",
    "kind": "company"
-  },
-  "EWT": {
-   "en": "The S&P 500 posted its lowest close since April as inflation, interest-rate and AI concerns weigh on US equities, pressuring broad market indices and their holdings including Taiwan-focused stocks.",
-   "zh": "標普 500 指數跌至 4 月以來最低收盤價，因通膨、利率及 AI 疑慮拖累美股，衝擊包括台灣相關股票在內的廣泛市場指數。",
-   "date": "2026-12-16",
-   "kind": "market"
   },
   "NVDA": {
    "en": "Nvidia shares fell 3.6% on Tuesday, bringing total losses to 50% from the company's October peak, as reports emerged of CEO Jensen Huang admitting to multiple affairs with foreign nationals during a closed-door congressional hearing.",
@@ -20,50 +14,56 @@
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow raised its 2026 artificial-intelligence annual contract value target by 70% to $1.7 billion, while current remaining performance obligations grew 20%.",
-   "zh": "ServiceNow 將 2026 年人工智慧年度合約價值目標提高 70% 至 17 億美元，當前剩餘履行義務成長 20%。",
+   "en": "ServiceNow raised its 2026 artificial-intelligence annual contract value target by 70% to $1.7 billion, while current remaining performance obligations grew 20%, signaling strong demand for its AI platform.",
+   "zh": "ServiceNow 將 2026 年人工智慧年度合約價值目標上調 70% 至 17 億美元，當期剩餘履約義務成長 20%，顯示其 AI 平台需求強勁。",
    "date": "2026-12-16",
    "kind": "company"
   },
   "URA": {
-   "en": "France's EDF approved a €1 billion investment in new nuclear forge, signaling continued expansion of nuclear infrastructure that drives uranium demand for power generation.",
-   "zh": "法國 EDF 核准投入 10 億歐元建設新核燃料工廠，顯示核能基礎設施持續擴張，將帶動電力發電用鈾需求。",
+   "en": "Rising U.S. power demand is driving a shift toward nuclear energy as part of a gas-to-nuclear strategy, potentially increasing demand for uranium fuel.",
+   "zh": "美國電力需求激增推動能源結構轉變，天然氣轉向核能的策略可能會提高鈾燃料的需求。",
+   "date": "2026-12-15",
+   "kind": "market"
+  },
+  "DOGE-USD": {
+   "en": "Bitcoin fell nearly 4% to around $44,000 after U.S. producer prices declined less than expected, keeping focus on a potential January Federal Reserve rate hike.",
+   "zh": "美國生產者物價跌幅小於預期後，Bitcoin 下跌近 4% 至約 44,000 美元，市場持續關注美國聯準會可能在 1 月升息。",
    "date": "2026-12-15",
    "kind": "market"
   },
   "VUG": {
-   "en": "The S&P 500 posted its lowest close since April on December 16, as the broad market index fell amid inflation, interest-rate and artificial-intelligence concerns weighing on stocks.",
-   "zh": "S&P 500 在 12 月 16 日創下自 4 月以來的最低收盤價，受通膨、利率及 AI 疑慮拖累。",
+   "en": "The Dow and Nasdaq erased their 2026 gains as inflation, interest rate and AI concerns weighed on stocks heading into year-end, leaving major indexes struggling.",
+   "zh": "道瓊指數和納斯達克指數抹去 2026 年漲幅，通膨、利率和 AI 憂慮拖累股市表現，主要指數年底前步履蹣跚。",
    "date": "2026-12-16",
    "kind": "market"
   },
   "DIA": {
-   "en": "The Dow Jones Industrial Average erased its 2026 gains as inflation, interest rate and artificial intelligence concerns weigh on stocks heading toward year-end.",
-   "zh": "道瓊指數抹去 2026 年漲幅，因通膨、利率及人工智慧疑慮在年底前壓低股票。",
+   "en": "The Dow Jones and Nasdaq have wiped out their 2026 gains as inflation worries, interest rate concerns, and AI uncertainties weigh on stocks heading toward year-end.",
+   "zh": "道瓊指數與 Nasdaq 因通膨擔憂、利率疑慮與 AI 不確定性而在 2026 年收盤前抹去全年漲幅。",
    "date": "2026-12-16",
    "kind": "market"
   },
   "CRM": {
-   "en": "Salesforce deepened its partnership with Google Cloud through Geminiforce, integrating Salesforce, Slack and Tableau directly into Google's Gemini agent, as the company's AI strategy faces investor scrutiny with shares near $164.50.",
-   "zh": "Salesforce 透過 Geminiforce 深化與 Google Cloud 的合作，將 Salesforce、Slack 與 Tableau 直接整合進 Google 的 Gemini AI agent，此舉正值公司 AI 策略面臨投資人審視、股價在 164.50 美元附近之際。",
-   "date": "2026-12-15",
+   "en": "KeyBanc downgraded Salesforce to Underweight, citing concerns that businesses are cutting spending on traditional software as they shift focus to AI, and set a price target of $145.",
+   "zh": "KeyBanc 將 Salesforce 降級至減碼評級，原因是企業正削減傳統軟體支出以轉向 AI，目標價設定為 $145。",
+   "date": "2026-12-16",
    "kind": "company"
   },
   "TMUS": {
-   "en": "T-Mobile partnered with Serve Robotics to connect 1,700 autonomous delivery robots to its 5G-Advanced network in a multi-year agreement, expanding the carrier's presence in physical AI and autonomous services.",
-   "zh": "T-Mobile 與 Serve Robotics 簽訂多年協議，將 1,700 台自主配送機器人連接至其 5G Advanced 網路，擴展該電信商在物理 AI 和自主服務領域的業務。",
+   "en": "T-Mobile partnered with Serve Robotics to connect 1,700 autonomous delivery robots to its 5G-Advanced network in a multi-year agreement supporting last-mile deliveries for DoorDash, Uber Eats, and Grubhub.",
+   "zh": "T-Mobile 與 Serve Robotics 簽署多年合作協議，將 1,700 台自主配送機器人接入 T-Mobile 的 5G Advanced 網路，支援 DoorDash、Uber Eats 和 Grubhub 的最後一哩路配送。",
    "date": "2026-12-11",
    "kind": "company"
   },
   "FSLR": {
-   "en": "First Solar fell 46% in 2026 after Section 232 uncertainty slowed bookings and it cut 2026 sales guidance in October, though UBS said the stock could double within 12 months.",
-   "zh": "First Solar 2026 年下跌 46%，因 Section 232 不確定性放緩訂單，該公司於 10 月調降 2026 年銷售展望，但瑞銀集團表示該股可能在 12 個月內翻倍。",
+   "en": "First Solar stock fell 46% in 2026 as Section 232 tariff uncertainty slowed bookings, prompting the company to cut its full-year sales guidance in October.",
+   "zh": "First Solar 股價在 2026 年下跌 46%，因 Section 232 關稅不確定性放緩訂單，促使公司在 10 月下調全年銷售預期。",
    "date": "2026-12-15",
    "kind": "company"
   },
   "KKR": {
-   "en": "KKR surpassed its $300 billion fundraising goal for 2024-2026 by raising $330 billion, with the alternative asset manager expecting to return more than $40 billion to investors in 2026.",
-   "zh": "KKR 超額完成 2024-2026 年募資目標，共募集 3,300 億美元（目標 3,000 億美元），並預期 2026 年向投資者返還逾 400 億美元。",
+   "en": "KKR surpassed its $300 billion fundraising target for 2024-2026, raising $330 billion, and expects to return over $40 billion to investors in 2026, according to Co-CEO Joe Bae at a conference.",
+   "zh": "KKR 在 2024-2026 年募資期間超額達成目標，募集 3,300 億美元（目標為 3,000 億美元），並預計在 2026 年向投資者返還超過 400 億美元。",
    "date": "2026-12-12",
    "kind": "company"
   },
@@ -73,21 +73,15 @@
    "date": "2026-12-15",
    "kind": "market"
   },
-  "DOGE-USD": {
-   "en": "Bitcoin traded near $44,000 as the Crypto Fear & Greed Index hit record lows, with analysts debating whether the market could bottom at $40,000 or fall further to $30,000.",
-   "zh": "Bitcoin 交易價格接近 $44,000，加密貨幣恐懼與貪婪指數創下歷史低點，分析師辯論市場可能在 $40,000 見底或進一步跌至 $30,000。",
-   "date": "2026-12-16",
-   "kind": "market"
-  },
   "XRP-USD": {
-   "en": "Bitcoin fell nearly 4% to $44,000 as US producer prices declined less than expected, keeping focus on a potential January Federal Reserve rate hike.",
-   "zh": "美國生產者物價跌幅小於預期，Bitcoin 下跌近 4% 至 44,000 美元，市場聚焦於美聯準可能在 1 月升息。",
+   "en": "Bitcoin fell nearly 4% to around $44,000 as U.S. producer prices declined less than expected, keeping focus on a potential January Federal Reserve rate hike.",
+   "zh": "美國生產者物價跌幅小於預期，Bitcoin 下跌近 4% 至約 44,000 美元，市場聚焦於聯準會可能在 1 月升息的預期。",
    "date": "2026-12-15",
    "kind": "market"
   },
   "BNB-USD": {
-   "en": "Crypto security losses surged 149% in 2026 to $9.6 billion, with the Binance hack accounting for about two-thirds of the total and wallet compromises rising sharply, according to CertiK.",
-   "zh": "根據 CertiK 報告，2026 年加密貨幣安全損失飆升 149% 至 96 億美元，其中 Binance 駭客攻擊約占三分之二，錢包洩露事件大幅增加。",
+   "en": "Crypto security losses surged 149% in 2026 to $9.6 billion, with the Binance hack accounting for two-thirds of total losses amid a sharp rise in wallet compromises, according to CertiK.",
+   "zh": "根據 CertiK 數據，2026 年加密貨幣安全損失飆升 149% 至 96 億美元，其中幣安駭客事件佔總損失的三分之二，錢包遭入侵事件急劇增加。",
    "date": "2026-12-15",
    "kind": "market"
   }
