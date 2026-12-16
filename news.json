@@ -1,82 +1,82 @@
 {
- "updated": "2026-12-15T15:32:17Z",
+ "updated": "2026-12-16T02:32:28Z",
  "items": {
-  "NOW": {
-   "en": "A securities class action was filed against ServiceNow alleging the company misled investors about performance obligations by failing to fully disclose how early customer contract renewals shifted business from Q4 2026 into Q3.",
-   "zh": "ServiceNow 遭提起證券集體訴訟，指控該公司未充分披露客戶合約提前續約如何將業務從 2026 年第四季移至第三季，誤導投資人有關績效義務的資訊。",
-   "date": "2026-12-14",
+  "FICO": {
+   "en": "Fair Isaac's fiscal 2026 revenue rose 27.3% and net income grew 28.1% to $835 million, though the stock fell roughly two-thirds in value during the year as investors weighed profitability gains against concerns over competitive and mortgage-volume pressures.",
+   "zh": "Fair Isaac 2026 財年營收成長 27.3%，淨利成長至 8.35 億美元（成長 28.1%），但股價在一年內下跌約三分之二，投資人權衡獲利成長與競爭及房貸成交量壓力。",
+   "date": "2026-12-12",
    "kind": "company"
-  },
-  "VUG": {
-   "en": "An investment firm bought more of a newer position as the S&P Oscillator breached minus-4%, a threshold the firm uses to identify potential buying opportunities in oversold market conditions.",
-   "zh": "一檔投資基金在標普振盪指標跌破負 4% 時增加較新持股，該公司以此閾值判斷超跌市場的買進機會。",
-   "date": "2026-12-15",
-   "kind": "market"
   },
   "NVDA": {
-   "en": "Nvidia has suspended shipments of several AI chips eligible for sale in China under current U.S. export controls, Reuters reported, reversing its previous strategy to maintain a presence in the Chinese market.",
-   "zh": "據路透社報導，Nvidia 暫停向中國出貨多款符合美國出口管制規定的 AI 晶片，扭轉其先前在中國市場維持存在的策略。",
+   "en": "Nvidia has suspended shipments of four artificial intelligence chips that remain legally cleared for export, according to reports, amid ongoing uncertainty over China trade restrictions.",
+   "zh": "根據報導，Nvidia 暫停了四款仍獲准出口的人工智慧晶片的出貨，此舉發生在中國貿易限制持續不確定之際。",
    "date": "2026-12-15",
    "kind": "company"
   },
-  "FICO": {
-   "en": "Fair Isaac stock fell 61% to become the S&P 500's worst performer, as a shift in how mortgage lenders evaluate borrowers threatens its dominance in a business it long controlled, and the company declined to provide a fiscal 2027 outlook.",
-   "zh": "Fair Isaac 股價下跌 61%，成為 S&P 500 表現最差的股票，因為抵押貸款人評估借款人方式的轉變威脅其對長期主導業務的控制力，且該公司拒絕提供會計年度 2027 年的展望。",
-   "date": "2026-12-08",
-   "kind": "company"
-  },
-  "SLV": {
-   "en": "Gold rose 1% as U.S. Treasury yields eased ahead of inflation data, according to Reuters.",
-   "zh": "美國公債殖利率下降，黃金價格上升 1%，市場等待通膨數據公布。",
+  "NOW": {
+   "en": "ServiceNow shares fell roughly 24% over the past month as software stocks declined amid concerns that AI agents will shrink per-seat licensing revenue, the revenue model on which many software firms rely.",
+   "zh": "ServiceNow 股價過去一個月下跌約 24%，因軟體股因 AI 代理將縮減依使用者席位計費之營收的疑慮而下滑。",
    "date": "2026-12-15",
-   "kind": "market"
+   "kind": "company"
   },
   "DOGE-USD": {
-   "en": "Bitcoin fell 1.4% to below $47,000 as US stocks rose ahead of Trump-Xi talks, with crypto liquidations topping $177 million after the asset ended a nine-week losing streak.",
-   "zh": "比特幣跌至 47,000 美元以下，跌幅 1.4%，同時美股在川普-習近平會談前上漲，加密貨幣清算額達 1.77 億美元，此前比特幣剛結束九週連跌。",
-   "date": "2026-12-14",
-   "kind": "market"
-  },
-  "VOO": {
-   "en": "An investor notes the S&P 500 oscillator breached minus-4%, a threshold that typically signals oversold conditions and prompts consideration of buying opportunities.",
-   "zh": "投資人指出標普 500 振盪指標跌破負 4% 的臨界值，這個水位通常暗示市場超賣，並促使尋找買進機會。",
+   "en": "Bitcoin fell below $45,000 as a tech sell-off spread to Asian markets amid concerns over artificial-intelligence financing, with analysts identifying $40,000 as potential support.",
+   "zh": "比特幣跌破 45,000 美元，科技股拋售蔓延至亞洲市場，受到人工智慧融資憂慮驅動，分析師指出 40,000 美元為潛在支撐位。",
    "date": "2026-12-15",
    "kind": "market"
   },
-  "ORCL": {
-   "en": "Oracle stock jumped after reporting fiscal second-quarter earnings and revenue above expectations, driven by 80% growth in its cloud infrastructure business fueled by artificial intelligence infrastructure demand.",
-   "zh": "Oracle 股價在公布第二季財報超越預期後上漲，其中雲端基礎設施業務成長 80%，主要由人工智慧基礎設施需求推動。",
+  "VUG": {
+   "en": "The S&P 500 posted its lowest close since April on December 15, according to Reuters, marking a significant decline for the broad market index that VUG tracks.",
+   "zh": "根據路透社報導，標普 500 指數在 12 月 15 日創下自 4 月以來的最低收盤價，代表 VUG 追蹤的大盤指數出現重大下跌。",
+   "date": "2026-12-15",
+   "kind": "market"
+  },
+  "DIA": {
+   "en": "The S&P 500 closed at its lowest level since April, according to trading-day commentary, reflecting broad market weakness.",
+   "zh": "根據交易日評論，標普 500 指數收在 4 月以來的最低點，反映股市整體疲軟。",
+   "date": "2026-12-15",
+   "kind": "market"
+  },
+  "CRM": {
+   "en": "Salesforce deepened its partnership with Google Cloud through Geminiforce, integrating Salesforce, Slack, and Tableau into Google's Gemini agent, as the company's AI strategy faces investor scrutiny with shares near $164.50.",
+   "zh": "Salesforce 透過 Geminiforce 深化與 Google Cloud 的合作，將 Salesforce、Slack 和 Tableau 整合進 Google 的 Gemini AI 代理，同時股價在 164.50 美元附近，投資人對其 AI 策略持謹慎態度。",
    "date": "2026-12-15",
    "kind": "company"
   },
-  "GEV": {
-   "en": "Vietnam National Industry-Energy Group signed a commercial agreement with GE Vernova International as part of a broader exchange of contracts between US and Vietnamese companies.",
-   "zh": "越南國家工業能源集團與 GE Vernova International 簽署商業協議，作為美越兩國更廣泛合約交換的一部分。",
-   "date": "2026-12-14",
-   "kind": "company"
-  },
-  "ARM": {
-   "en": "SoftBank has pledged 769 million Arm Holdings shares, representing 72% of the company, as collateral for a margin loan that reached $25 billion in September, according to reporting on the RiskReversal Pod.",
-   "zh": "根據 RiskReversal Pod 的報導，軟銀已將 7.69 億股 Arm Holdings 股份（佔公司 72%）質押作為 9 月份增至 250 億美元的保證金貸款的擔保品。",
+  "TMUS": {
+   "en": "T-Mobile partnered with Serve Robotics to connect 1,700 autonomous delivery robots to its 5G-Advanced network in a multi-year agreement supporting last-mile delivery for DoorDash, Uber Eats, and Grubhub.",
+   "zh": "T-Mobile 與 Serve Robotics 簽訂多年協議，將 1,700 台自主配送機器人連接到 T-Mobile 的 5G Advanced 網路，支援 DoorDash、Uber Eats 和 Grubhub 的末端配送。",
    "date": "2026-12-11",
    "kind": "company"
   },
-  "MSTR": {
-   "en": "Strategy rose 3% after raising its preferred-share buyback cap to $5 billion, as Executive Chairman Michael Saylor pushed back against quantum-computing concerns about Bitcoin's security on social media.",
-   "zh": "Strategy 股價上漲 3%，在執行主席 Michael Saylor 透過社群媒體駁斥比特幣量子運算安全疑慮後，該公司提高特別股回購授權上限至 50 億美元。",
-   "date": "2026-12-14",
+  "FSLR": {
+   "en": "First Solar stock fell 46% in 2026 after Section 232 uncertainty slowed bookings and the company cut its 2026 sales guidance in October, though UBS said it could double within 12 months.",
+   "zh": "First Solar 股價在 2026 年下跌 46%，因 Section 232 的不確定性放緩訂單，公司在 10 月下調 2026 年銷售預測，但瑞銀集團表示該股可能在 12 個月內翻倍。",
+   "date": "2026-12-15",
    "kind": "company"
   },
-  "ADA-USD": {
-   "en": "Bitcoin fell 1.4% to below $47,000 as US stocks rose ahead of Trump-Xi talks, with crypto liquidations topping $177 million on the day.",
-   "zh": "比特幣下跌 1.4% 至 47,000 美元以下，美股上漲預期川普習會談，當日加密貨幣清算超過 1.77 億美元。",
-   "date": "2026-12-14",
+  "KKR": {
+   "en": "KKR surpassed its $300 billion fundraising target for 2024-2026, raising $330 billion, and expects to return over $40 billion to investors in 2026, according to Co-CEO Joe Bae.",
+   "zh": "KKR 在 2024-2026 年募資期間超越 3 億美元目標，共募得 3.3 億美元，共同執行長貝伊表示該公司預期在 2026 年向投資者返還超過 400 億美元。",
+   "date": "2026-12-12",
+   "kind": "company"
+  },
+  "SLV": {
+   "en": "Gold rose amid bargain buying as inflation concerns kept alive expectations the Federal Reserve might raise interest rates, according to Reuters.",
+   "zh": "路透社報導，黃金因投資人逢低買進而上漲，同時通膨擔憂持續推升聯準會升息預期。",
+   "date": "2026-12-15",
    "kind": "market"
   },
   "XRP-USD": {
-   "en": "Bitcoin fell 1.4% to below $47,000 as U.S. stocks rose ahead of Trump-Xi talks, with crypto liquidations topping $177 million on the day.",
-   "zh": "比特幣下跌 1.4% 至 $47,000 以下，同時美國股市在川習談話前上揚，加密貨幣清算超過 1.77 億美元。",
-   "date": "2026-12-14",
+   "en": "Bitcoin fell nearly 4% to around $44,000 as US producer prices declined less than expected, keeping focus on a potential January Federal Reserve rate hike.",
+   "zh": "比特幣跌近 4% 至約 44,000 美元，因美國生產者物價跌幅小於預期，使焦點聚焦於聯準會可能在 1 月升息。",
+   "date": "2026-12-15",
+   "kind": "market"
+  },
+  "BNB-USD": {
+   "en": "Crypto theft surged 149% to $9.6 billion in 2026, with the Binance hack accounting for two-thirds of losses, according to security firm CertiK.",
+   "zh": "根據資安公司 CertiK 的數據，2026 年加密貨幣竊盜案件激增 149%，總損失達 96 億美元，其中幣安遭駭佔損失的三分之二。",
+   "date": "2026-12-15",
    "kind": "market"
   }
  }
