@@ -538,7 +538,32 @@ if(AF==='ads')pickSiteAd();
 /* bump when any platform, train or sponsor picture is remade, so phones fetch the new one instead of a cached copy */
 const PIC_V='?p=6';
 const adImg=(k,f)=>{const a=ADS[k];a.img=a.img||{};if(!a.img[f]){const i=new Image();i.src=a.dir+a[f]+PIC_V;a.img[f]=i}return a.img[f]};
-const gaEv=(n,o)=>{try{window.gtag&&gtag('event',n,o)}catch(e){}};
+const gaEv=(n,o)=>{try{window.gtag&&!AF_KEY&&gtag('event',n,o)}catch(e){}try{ST.ev(n)}catch(e){}};
+/* anonymous usage record: the same code for the three groups (Live / board without a key / board with a key), so the numbers compare.
+   Sends a random per-group device id, how long the page was in front, and the ticker. Never the key itself (keyed: only a short hash), never an IP. */
+const ST=(()=>{
+  const URL_='https://dca-stats.7rfybtvvvc.workers.dev/r',GRP=BDPAGE?(AF_KEY?'board-key':'board'):'live',NAMES={ad_click:1,brew_open:1,brew_subscribe:1,view_switch:1,brand_click:1};
+  if(!/(^|\.)dcacafe\.com$/.test(location.hostname)||/[?&]test(=|&|$)/.test(location.search))return{ev(){}};
+  let dev='';try{dev=localStorage.getItem('l5sid_'+GRP)||'';if(!/^[A-Za-z0-9_-]{8,64}$/.test(dev)){dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(36).padStart(2,'0')).join('');localStorage.setItem('l5sid_'+GRP,dev)}}catch(e){}
+  if(!dev)return{ev(){}};
+  let kh='',last=Date.now(),tot=0,per={},next=1800,sentAt=0,timer=0,opened=false;
+  if(AF_KEY&&crypto.subtle)crypto.subtle.digest('SHA-256',new TextEncoder().encode(AF_KEY)).then(b=>{kh=Array.from(new Uint8Array(b).slice(0,4),x=>x.toString(16).padStart(2,'0')).join('')}).catch(()=>{});
+  const tk=()=>{try{return cur&&cur.tk||''}catch(e){return ''}};
+  const acc=()=>{const n=Date.now();if(!document.hidden){const d=Math.min(n-last,10000)/1000;tot+=d;const t=tk();if(t)per[t]=(per[t]||0)+d}last=n};
+  setInterval(acc,5000);
+  const send=(ev,name,beacon)=>{acc();const t={};for(const k in per){const v=Math.round(per[k]);if(v>0)t[k]=v}
+    const body=JSON.stringify({device:dev,grp:GRP,ev,name:name||'',d:Math.round(tot),t,kh,ref:ev==='open'?refHost():''});
+    tot=0;per={};sentAt=Date.now();
+    try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(URL_,new Blob([body],{type:'text/plain'}));return}
+      fetch(URL_,{method:'POST',body,headers:{'Content-Type':'text/plain'},keepalive:true}).then(r=>r.json()).then(j=>{if(j&&j.next>=600)next=j.next;arm()}).catch(()=>{})}catch(e){}};
+  const refHost=()=>{try{const h=new URL(document.referrer).hostname.replace(/^www\./,'');return /dcacafe\.com$/.test(h)?'':h.toLowerCase().slice(0,60)}catch(e){return ''}};
+  const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(document.hidden)return;send('ping')},next*1000)};
+  setTimeout(()=>{opened=true;send('open');arm()},3000);
+  document.addEventListener('visibilitychange',()=>{if(!opened)return;
+    if(document.hidden){if(tot>=5&&Date.now()-sentAt>300000)send('leave','',true)}
+    else{last=Date.now();if(Date.now()-sentAt>next*1000)send('ping');else arm()}});
+  return{ev(n){if(opened&&NAMES[n])send('event',n)}};
+})();
 let vMode='inline';const domOn=()=>!document.hidden&&vMode==='inline';   // full screen or picture-in-picture: the page itself rests
 
 document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';
@@ -551,7 +576,7 @@ var safariHanded=false;
 (()=>{const a=document.getElementById('inSafari');const set=()=>{a.href='x-safari-'+location.href};set();a.addEventListener('pointerdown',set);
   a.addEventListener('click',()=>{set();safariHanded=true;openSheet(false);document.getElementById('restCover').hidden=false;setTimeout(()=>userPause(),50)})})();
 document.getElementById('restCover').onclick=()=>{safariHanded=false;document.getElementById('restCover').hidden=true;userResume()};
-document.getElementById('homeLink').href=(LANG==='zh'?'/zh/':'/')+'?utm_source=station&utm_medium=board&utm_campaign=station';
+document.getElementById('homeLink').href=(LANG==='zh'?'/zh/':'/')+'?utm_source=station&utm_medium=board&utm_campaign=station';document.getElementById('homeLink').addEventListener('click',()=>ST.ev('brand_click'));
 if(new URLSearchParams(location.search).has('test'))document.getElementById('tools').hidden=false;
 const W=2160,H=3840,stage=document.getElementById('stage'),view=document.getElementById('view');
 const BCX=1151,BCY=1772,BOW=1180,BOH=570;          // billboard centre and outer size in scene pixels
@@ -1253,7 +1278,7 @@ if(BDPAGE){const de=document.documentElement,rq=de.requestFullscreen||de.webkitR
 /* Live: the switch between the platform view and the board view. Nothing is reloaded, so the music keeps playing.
    The new picture is loaded first and everything changes in one go. */
 let switching=false;
-function setView(on){if(on===BOARDMODE||switching)return;switching=true;
+function setView(on){if(on===BOARDMODE||switching)return;switching=true;if(on)try{ST.ev('view_switch')}catch(e){}
   const bgEl=document.getElementById('bg'),url=on?bgEl.src.replace(/platform_w[^\/]*$/,'board_front'+'.webp'+PIC_V):window.__pw;
   const apply=()=>{if(url)bgEl.src=url;BOARDMODE=on;document.documentElement.classList.toggle('bd',on);ZM.k=1;ZM.px=0;ZM.py=0;applyGeom();
     boardAd(false);if(on)left=Math.min(left,30);
