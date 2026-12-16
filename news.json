@@ -1,81 +1,93 @@
 {
- "updated": "2026-12-16T05:02:37Z",
+ "updated": "2026-12-16T11:02:43Z",
  "items": {
   "FICO": {
-   "en": "Fair Isaac's fiscal 2026 revenue rose 27.3% and net income grew 28.1% to $835 million, though the stock has fallen roughly two-thirds in value over the period amid concerns about competitive threats and mortgage volume declines.",
-   "zh": "Fair Isaac 2026 財年營收成長 27.3%，淨利成長 28.1% 至 8.35 億美元，但股價在競爭威脅與房貸量下滑疑慮中暴跌約三分之二。",
+   "en": "Fair Isaac's fiscal 2026 revenue rose 27.3% and net income grew 28.1% to $835 million, though the stock has fallen sharply amid concerns about competitive pressures and mortgage volume weakness.",
+   "zh": "Fair Isaac 2026 財年營收成長 27.3%，淨利成長至 8.35 億美元（成長 28.1%），惟股價因競爭壓力與房貸量下滑而大幅下跌。",
    "date": "2026-12-12",
    "kind": "company"
   },
+  "EWT": {
+   "en": "The S&P 500 posted its lowest close since April as inflation, interest-rate and AI concerns weigh on US equities, pressuring broad market indices and their holdings including Taiwan-focused stocks.",
+   "zh": "標普 500 指數跌至 4 月以來最低收盤價，因通膨、利率及 AI 疑慮拖累美股，衝擊包括台灣相關股票在內的廣泛市場指數。",
+   "date": "2026-12-16",
+   "kind": "market"
+  },
   "NVDA": {
-   "en": "Nvidia stock dropped to a 20-month low after reports that CEO Jensen Huang disclosed more personal affairs than previously known, raising national security concerns over potential foreign intelligence exposure.",
-   "zh": "Nvidia 股價跌至 20 個月低點，原因是傳出執行長黃仁勳揭露比先前已知更多的私人事務，引發對外國情報機構可能接觸的國安隱憂。",
-   "date": "2026-12-15",
+   "en": "Nvidia shares fell 3.6% on Tuesday, bringing total losses to 50% from the company's October peak, as reports emerged of CEO Jensen Huang admitting to multiple affairs with foreign nationals during a closed-door congressional hearing.",
+   "zh": "Nvidia 股價週二下跌 3.6%，使公司從 10 月高峰以來的總跌幅達 50%，原因是執行長黃仁勳在閉門國會聽證會上承認與多名外國籍女性有婚外情。",
+   "date": "2026-12-16",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow launched open protocols and governance frameworks for agentic AI workflows, introducing a Craft Sharing Protocol that supports cross-team AI learning across enterprise workflows and managed services arrangements.",
-   "zh": "ServiceNow 推出開放協議和治理框架，用於 AI 代理工作流，推出 Craft Sharing Protocol 支援企業工作流和託管服務安排中的跨團隊 AI 學習。",
-   "date": "2026-12-14",
+   "en": "ServiceNow raised its 2026 artificial-intelligence annual contract value target by 70% to $1.7 billion, while current remaining performance obligations grew 20%.",
+   "zh": "ServiceNow 將 2026 年人工智慧年度合約價值目標提高 70% 至 17 億美元，當前剩餘履行義務成長 20%。",
+   "date": "2026-12-16",
    "kind": "company"
   },
   "URA": {
-   "en": "France's state utility EDF approved a €1 billion investment in new nuclear manufacturing capacity, bolstering infrastructure backing uranium demand in Europe's energy transition.",
-   "zh": "法國國營電力公司 EDF 核准投資 10 億歐元建立新核能製造設施，強化歐洲能源轉型中對鈾需求的基礎建設支持。",
-   "date": "2026-12-15",
-   "kind": "market"
-  },
-  "DOGE-USD": {
-   "en": "Bitcoin fell nearly 4% to $44,000 after US producer prices declined less than expected, keeping focus on a potential January Federal Reserve rate hike.",
-   "zh": "美國生產者物價下滑幅度小於預期，Bitcoin 應聲下跌近 4% 至 44,000 美元，市場聚焦於聯準會可能在 1 月升息的可能性。",
+   "en": "France's EDF approved a €1 billion investment in new nuclear forge, signaling continued expansion of nuclear infrastructure that drives uranium demand for power generation.",
+   "zh": "法國 EDF 核准投入 10 億歐元建設新核燃料工廠，顯示核能基礎設施持續擴張，將帶動電力發電用鈾需求。",
    "date": "2026-12-15",
    "kind": "market"
   },
   "VUG": {
-   "en": "The S&P 500 posted its lowest close since April on December 15, as broad equity weakness affected the market index that VUG tracks.",
-   "zh": "標普 500 指數在 12 月 15 日跌至 4 月以來最低收盤價，VUG 追蹤的市場指數遭遇廣泛股票下跌。",
-   "date": "2026-12-15",
+   "en": "The S&P 500 posted its lowest close since April on December 16, as the broad market index fell amid inflation, interest-rate and artificial-intelligence concerns weighing on stocks.",
+   "zh": "S&P 500 在 12 月 16 日創下自 4 月以來的最低收盤價，受通膨、利率及 AI 疑慮拖累。",
+   "date": "2026-12-16",
    "kind": "market"
   },
   "DIA": {
-   "en": "The S&P 500 posted its lowest close since April on December 15, according to Reuters market commentary, reflecting weakness across the broad US equity market.",
-   "zh": "美國股市在 12 月 15 日出現下跌，標普 500 指數創下自 4 月以來的最低收盤價，反映美股市場廣泛疲軟。",
-   "date": "2026-12-15",
+   "en": "The Dow Jones Industrial Average erased its 2026 gains as inflation, interest rate and artificial intelligence concerns weigh on stocks heading toward year-end.",
+   "zh": "道瓊指數抹去 2026 年漲幅，因通膨、利率及人工智慧疑慮在年底前壓低股票。",
+   "date": "2026-12-16",
    "kind": "market"
   },
   "CRM": {
-   "en": "Salesforce deepened its partnership with Google Cloud through Geminiforce, integrating Salesforce, Slack and Tableau into Google's Gemini agent, as the company's AI strategy faces investor scrutiny amid valuation concerns.",
-   "zh": "Salesforce 透過 Geminiforce 深化與 Google Cloud 的合作，將 Salesforce、Slack 和 Tableau 整合進 Google 的 Gemini AI 代理，同時公司的 AI 策略面臨投資人在估值疑慮下的審視。",
+   "en": "Salesforce deepened its partnership with Google Cloud through Geminiforce, integrating Salesforce, Slack and Tableau directly into Google's Gemini agent, as the company's AI strategy faces investor scrutiny with shares near $164.50.",
+   "zh": "Salesforce 透過 Geminiforce 深化與 Google Cloud 的合作，將 Salesforce、Slack 與 Tableau 直接整合進 Google 的 Gemini AI agent，此舉正值公司 AI 策略面臨投資人審視、股價在 164.50 美元附近之際。",
    "date": "2026-12-15",
    "kind": "company"
   },
   "TMUS": {
-   "en": "T-Mobile partnered with Serve Robotics to connect 1,700 autonomous delivery robots to its 5G-Advanced network in a multi-year strategic deal to advance physical artificial intelligence.",
-   "zh": "T-Mobile 與 Serve Robotics 簽署多年策略合作，將 1,700 台自主配送機器人連接到 T-Mobile 的 5G Advanced 網路，推動實體 AI 發展。",
+   "en": "T-Mobile partnered with Serve Robotics to connect 1,700 autonomous delivery robots to its 5G-Advanced network in a multi-year agreement, expanding the carrier's presence in physical AI and autonomous services.",
+   "zh": "T-Mobile 與 Serve Robotics 簽訂多年協議，將 1,700 台自主配送機器人連接至其 5G Advanced 網路，擴展該電信商在物理 AI 和自主服務領域的業務。",
    "date": "2026-12-11",
    "kind": "company"
   },
+  "FSLR": {
+   "en": "First Solar fell 46% in 2026 after Section 232 uncertainty slowed bookings and it cut 2026 sales guidance in October, though UBS said the stock could double within 12 months.",
+   "zh": "First Solar 2026 年下跌 46%，因 Section 232 不確定性放緩訂單，該公司於 10 月調降 2026 年銷售展望，但瑞銀集團表示該股可能在 12 個月內翻倍。",
+   "date": "2026-12-15",
+   "kind": "company"
+  },
   "KKR": {
-   "en": "KKR surpassed its $300 billion fundraising goal for 2024-2026, raising $330 billion, and expects to return over $40 billion to investors in 2026, according to Co-CEO Joe Bae at a conference.",
-   "zh": "KKR 在 2024-2026 年募資期間達成 3,300 億美元，超過 3,000 億美元目標，並預計在 2026 年向投資人返還逾 400 億美元，共同執行長貝(Joe Bae)在會議上表示。",
+   "en": "KKR surpassed its $300 billion fundraising goal for 2024-2026 by raising $330 billion, with the alternative asset manager expecting to return more than $40 billion to investors in 2026.",
+   "zh": "KKR 超額完成 2024-2026 年募資目標，共募集 3,300 億美元（目標 3,000 億美元），並預期 2026 年向投資者返還逾 400 億美元。",
    "date": "2026-12-12",
    "kind": "company"
   },
-  "COPX": {
-   "en": "The S&P 500 posted its lowest close since April, reflecting a broader market decline that weighs on commodity and mining stocks including copper miners.",
-   "zh": "標普 500 指數跌至 4 月以來最低收盤價，反映更廣泛的市場下滑壓力波及銅礦商等商品股及礦業股。",
+  "SLV": {
+   "en": "Gold rose on bargain hunting with inflation concerns keeping expectations alive for a Federal Reserve rate hold, according to a Reuters report on market movements in precious metals.",
+   "zh": "根據路透社的報導，黃金因逢低買盤而上漲，通膨擔憂維持市場對美國聯準會按兵不動的預期，貴金屬市場出現波動。",
    "date": "2026-12-15",
    "kind": "market"
   },
+  "DOGE-USD": {
+   "en": "Bitcoin traded near $44,000 as the Crypto Fear & Greed Index hit record lows, with analysts debating whether the market could bottom at $40,000 or fall further to $30,000.",
+   "zh": "Bitcoin 交易價格接近 $44,000，加密貨幣恐懼與貪婪指數創下歷史低點，分析師辯論市場可能在 $40,000 見底或進一步跌至 $30,000。",
+   "date": "2026-12-16",
+   "kind": "market"
+  },
   "XRP-USD": {
-   "en": "Bitcoin fell below $45,000 as a broader tech sell-off spread to Asian markets amid concerns over artificial-intelligence financing, with analysts identifying $40,000 as a potential support level.",
-   "zh": "比特幣跌破 45,000 美元，因人工智慧融資憂慮引發科技股全球拋售，分析師指 40,000 美元為潛在支撐位。",
+   "en": "Bitcoin fell nearly 4% to $44,000 as US producer prices declined less than expected, keeping focus on a potential January Federal Reserve rate hike.",
+   "zh": "美國生產者物價跌幅小於預期，Bitcoin 下跌近 4% 至 44,000 美元，市場聚焦於美聯準可能在 1 月升息。",
    "date": "2026-12-15",
    "kind": "market"
   },
   "BNB-USD": {
-   "en": "Crypto security losses surged 149% in 2026 to $9.6 billion, with the Binance hack accounting for two-thirds of total losses as wallet compromises increased significantly, according to CertiK.",
-   "zh": "根據 CertiK 報告，加密貨幣安全損失在 2026 年激增 149% 至 96 億美元，其中 Binance 駭客事件佔損失總額的三分之二，錢包遭破譯案件大幅增加。",
+   "en": "Crypto security losses surged 149% in 2026 to $9.6 billion, with the Binance hack accounting for about two-thirds of the total and wallet compromises rising sharply, according to CertiK.",
+   "zh": "根據 CertiK 報告，2026 年加密貨幣安全損失飆升 149% 至 96 億美元，其中 Binance 駭客攻擊約占三分之二，錢包洩露事件大幅增加。",
    "date": "2026-12-15",
    "kind": "market"
   }
