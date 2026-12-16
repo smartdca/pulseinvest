@@ -116,7 +116,8 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
 /* the picture's screen window is 2.29:1, the board content 2.6:1: in board mode the panel is as tall as the window and the content keeps its place in the middle */
 .bd #panel{height:437px;padding:50px 44px 52px}.bd #adPanel{top:48px;bottom:50px}.bd #adQr{bottom:50px}
 #bdBack,#bdFs{display:none;top:calc(14px + env(safe-area-inset-top,0px));bottom:auto}
-.bdp #bdFs{display:grid}   /* the board page is the product's own page now: no top-left back button, the panel has one */
+.bdp #bdBack,.bdp #bdFs{display:grid}
+.afk #bdBack{display:none}   /* a link with a key (ad-free, or blocked): no top-left back button */
 #bdBack{left:max(14px,env(safe-area-inset-left,0px));width:auto;padding:0 16px;border-radius:23px;font:600 14px var(--ui);text-decoration:none;white-space:nowrap}
 #bdFs{right:max(14px,env(safe-area-inset-right,0px))}
 #bdFs .x{display:none}#bdFs[aria-pressed="true"] .e{display:none}#bdFs[aria-pressed="true"] .x{display:inline}
@@ -442,7 +443,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
 <button id="sndBtn" class="fbtn glass" type="button" hidden aria-pressed="false" data-i18n-aria="sound">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
 </button>
-<a id="bdBack" class="fbtn glass" data-i18n="back"></a>
+<a id="bdBack" class="fbtn glass" target="_blank" rel="noopener" data-i18n="back"></a>
 <button id="bdFs" class="fbtn glass" type="button" aria-pressed="false" data-i18n-aria="fsAria">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="e" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="x" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
 </button>
@@ -590,7 +591,9 @@ let SITE_AD=null;   // sponsor of this visit: loading screen, settings banner an
 const pickSiteAd=()=>{if(!SITE_AD)SITE_AD=FORCE_AD||wPick(Object.fromEntries(BOARD_ADS.map(k=>[k,1])),ADS)};
 /* ad-free link (board page only): /board?t=NVDA&key=...  AF: 'ads' = the regular version; 'check' = waiting for the first answer (nothing sponsored shown yet);
    'free' = ad-free; 'full' = this key is already on its limit of devices, so the regular version with a notice. A key that is bad or expired just gives 'ads'. */
+const AF_SLOW_MS=300000;   // blocked (over the device limit): prices update every 5 minutes
 const AF_KEY=BDPAGE?(k=>/^[A-Za-z0-9_-]{16,64}$/.test(k)?k:'')(new URLSearchParams(location.search).get('key')||''):'';
+if(AF_KEY)document.documentElement.classList.add('afk');
 const AF_URL='https://dca-presence.7rfybtvvvc.workers.dev/beat';
 let AF=AF_KEY?'check':'ads',afHours=0;
 const adsOff=()=>AF==='check'||AF==='free';
@@ -1731,7 +1734,8 @@ function applyQuote(q){
 }
 function scheduleQuote(){
   if(userPaused)return;
-  const st=cur.state,ms=st==='24h'?(Date.now()-lastTick<60000?600000:30000):(st==='open'||st==='pre'||st==='post')?60000:900000;
+  let ms;const st=cur.state;ms=st==='24h'?(Date.now()-lastTick<60000?600000:30000):(st==='open'||st==='pre'||st==='post')?60000:900000;
+  if(AF==='full')ms=Math.max(ms,AF_SLOW_MS);
   clearTimeout(qTimer);qTimer=setTimeout(refreshQuote,ms+Math.random()*8000);
 }
 async function refreshQuote(){const seq=loadSeq;if(userPaused)return;try{const q=await getJSON(API+'?mode=quote&ticker='+encodeURIComponent(cur.tk));if(seq!==loadSeq)return;applyQuote(q);if(!wsOk)feedMsg('查詢更新 '+new Date().toLocaleTimeString('zh-TW',{hour12:false}))}catch(e){}scheduleQuote()}
@@ -1744,7 +1748,10 @@ function feedMsg(t){const e=document.getElementById('feed');if(e)e.textContent=t
 let lastDraw=0,xSrc=null,bnDead=false;
 const isCrypto=()=>/-USD$/.test(cur.tk)&&cur.state==='24h';
 const bnSym=()=>dispTicker(cur.tk)+'USDT';
-function applyTick(p,tms,pct){cur.p=p;cur.time=Math.floor((tms||Date.now())/1000);cur.okAt=Math.floor(Date.now()/1000);lastTick=Date.now();
+let afTickTk='',afTickAt=0;
+function applyTick(p,tms,pct){
+  if(AF==='full'){const n=Date.now();if(afTickTk===cur.tk&&n-afTickAt<AF_SLOW_MS)return;afTickTk=cur.tk;afTickAt=n}   // a link over its device limit: the price moves every 5 min
+  cur.p=p;cur.time=Math.floor((tms||Date.now())/1000);cur.okAt=Math.floor(Date.now()/1000);lastTick=Date.now();
   if(pct!=null&&isFinite(pct)){cur.c=pct;cur.ref=p/(1+pct/100)}else if(cur.ref)cur.c=(p/cur.ref-1)*100;
   if(series.length)series[series.length-1]=p;const n=performance.now();if(n-lastDraw>500){lastDraw=n;draw()}}
 const fmtT=()=>new Date().toLocaleTimeString('zh-TW',{hour12:false});
@@ -1757,7 +1764,7 @@ function cbPoll(){clearTimeout(cbTimer);if(userPaused||!isCrypto())return;
     else fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbol='+bnSym()).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
       if(seq!==loadSeq||!j||!j.lastPrice)return;xSrc='bn';applyTick(+j.lastPrice,j.closeTime,+j.priceChangePercent);feedMsg('幣安查價 ✓ '+fmtT())})
       .catch(()=>{bnDead=true;coinbase()})}
-  cbTimer=setTimeout(cbPoll,prefs.night?60000:15000)}
+  cbTimer=setTimeout(cbPoll,AF==='full'?AF_SLOW_MS:prefs.night?60000:15000)}
 function startCryptoFeed(){
   if(prefs.night||!isCrypto()||!('WebSocket' in window))return;
   if(!bnDead)startBinance();else startCoinbase()}
