@@ -1,11 +1,17 @@
 {
- "updated": "2026-12-17T11:02:43Z",
+ "updated": "2026-12-17T15:31:17Z",
  "items": {
   "CRM": {
    "en": "KeyBanc downgraded Salesforce to Underweight from Sector Weight with a $145 price target, citing concerns that the company's AI push could hurt its core software business as customers cut spending.",
    "zh": "KeyBanc 將 Salesforce 從同等權重降級至低配，目標價定為 $145，表示公司的 AI 推進可能傷害核心軟體業務，因客戶削減軟體支出。",
    "date": "2026-12-16",
    "kind": "company"
+  },
+  "DIA": {
+   "en": "U.S. homebuilder sentiment fell to its lowest level in 15 years in December, signaling weakness in the construction sector and broader economic concerns that could weigh on the Dow's housing and cyclical stocks.",
+   "zh": "美國 12 月房屋建商信心跌至 15 年低點，反映建築業疲弱，可能拖累道瓊指數中的房屋類和景氣循環股表現。",
+   "date": "2026-12-16",
+   "kind": "market"
   },
   "NVDA": {
    "en": "Anthropic is in talks with lenders to raise $17 billion to purchase advanced artificial-intelligence chips from Nvidia, Bloomberg reported, signaling major demand for the chipmaker's processors.",
@@ -19,10 +25,10 @@
    "date": "2026-12-16",
    "kind": "company"
   },
-  "DIA": {
-   "en": "U.S. homebuilder sentiment fell to its lowest level in 15 years in December, signaling weakness in the construction sector and broader economic concerns that could weigh on the Dow's housing and cyclical stocks.",
-   "zh": "美國 12 月房屋建商信心跌至 15 年低點，反映建築業疲弱，可能拖累道瓊指數中的房屋類和景氣循環股表現。",
-   "date": "2026-12-16",
+  "DOGE-USD": {
+   "en": "Bitcoin rose to $45,000 alongside a rally in technology stocks driven by US-China chip optimism, though the Crypto Fear & Greed Index remained in extreme fear territory ahead of the European Central Bank's rate decision.",
+   "zh": "Bitcoin 隨著科技股上漲而回升至 45,000 美元，漲幅受到美中芯片樂觀前景的帶動，但在歐洲央行利率決策前，加密恐懼與貪婪指數仍維持極度恐懼水準。",
+   "date": "2026-12-17",
    "kind": "market"
   },
   "TMUS": {
@@ -48,12 +54,6 @@
    "zh": "抵押貸款公司 Rate 宣布將同時使用 FICO 和 VantageScore 4.0 信用評分評估申請人，採用對借款人更有利的那一個。",
    "date": "2026-12-16",
    "kind": "company"
-  },
-  "DOGE-USD": {
-   "en": "Bitcoin rose to $45,000 alongside a rally in technology stocks driven by US-China chip optimism, though the Crypto Fear & Greed Index remained in extreme fear territory ahead of the European Central Bank's rate decision.",
-   "zh": "Bitcoin 隨著科技股上漲而回升至 45,000 美元，漲幅受到美中芯片樂觀前景的帶動，但在歐洲央行利率決策前，加密恐懼與貪婪指數仍維持極度恐懼水準。",
-   "date": "2026-12-17",
-   "kind": "market"
   },
   "BNB-USD": {
    "en": "Bitcoin rose to $45,000 as technology stocks rallied on US-China chip optimism, though the Crypto Fear & Greed Index remained in extreme fear ahead of the ECB's rate decision.",
