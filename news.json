@@ -1,63 +1,69 @@
 {
- "updated": "2026-12-17T15:31:17Z",
+ "updated": "2026-12-18T02:32:09Z",
  "items": {
   "CRM": {
-   "en": "KeyBanc downgraded Salesforce to Underweight from Sector Weight with a $145 price target, citing concerns that the company's AI push could hurt its core software business as customers cut spending.",
-   "zh": "KeyBanc 將 Salesforce 從同等權重降級至低配，目標價定為 $145，表示公司的 AI 推進可能傷害核心軟體業務，因客戶削減軟體支出。",
-   "date": "2026-12-16",
-   "kind": "company"
-  },
-  "DIA": {
-   "en": "U.S. homebuilder sentiment fell to its lowest level in 15 years in December, signaling weakness in the construction sector and broader economic concerns that could weigh on the Dow's housing and cyclical stocks.",
-   "zh": "美國 12 月房屋建商信心跌至 15 年低點，反映建築業疲弱，可能拖累道瓊指數中的房屋類和景氣循環股表現。",
-   "date": "2026-12-16",
-   "kind": "market"
-  },
-  "NVDA": {
-   "en": "Anthropic is in talks with lenders to raise $17 billion to purchase advanced artificial-intelligence chips from Nvidia, Bloomberg reported, signaling major demand for the chipmaker's processors.",
-   "zh": "根據彭博報導，Anthropic 正與貸方洽談籌資 170 億美元購買 Nvidia 先進人工智慧晶片，顯示對該晶片製造商產品的重大需求。",
-   "date": "2026-12-17",
-   "kind": "company"
-  },
-  "NOW": {
-   "en": "ServiceNow raised its 2026 AI annual contract value target by 70% to $1.7 billion, while current remaining performance obligations grew 20%, signaling strong demand for its AI-powered platform.",
-   "zh": "ServiceNow 將 2026 年 AI 年度合約價值目標提高 70% 至 17 億美元，當期剩餘履約義務成長 20%，顯示其 AI 平台需求強勁。",
-   "date": "2026-12-16",
-   "kind": "company"
-  },
-  "DOGE-USD": {
-   "en": "Bitcoin rose to $45,000 alongside a rally in technology stocks driven by US-China chip optimism, though the Crypto Fear & Greed Index remained in extreme fear territory ahead of the European Central Bank's rate decision.",
-   "zh": "Bitcoin 隨著科技股上漲而回升至 45,000 美元，漲幅受到美中芯片樂觀前景的帶動，但在歐洲央行利率決策前，加密恐懼與貪婪指數仍維持極度恐懼水準。",
-   "date": "2026-12-17",
-   "kind": "market"
-  },
-  "TMUS": {
-   "en": "T-Mobile partnered with Serve Robotics to connect 1,700 autonomous delivery robots to its 5G-Advanced network in a multi-year agreement, expanding the carrier's presence in physical AI applications.",
-   "zh": "T-Mobile 與 Serve Robotics 簽訂多年協議，將 1,700 台自動配送機器人連接到 T-Mobile 的 5G Advanced 網路，擴展該電信商在物理 AI 應用中的業務。",
-   "date": "2026-12-11",
-   "kind": "company"
-  },
-  "UBER": {
-   "en": "Uber began offering fully driverless commercial robotaxi rides on its app in Las Vegas using Motional's Hyundai IONIQ 5 vehicles, marking a shift from supervised trials to autonomous service in selected areas.",
-   "zh": "Uber 在拉斯維加斯透過 Motional 的現代 IONIQ 5 無人駕駛車開始提供完全自動駕駛的商業計程車服務，標誌著從監督試驗轉向自主運營的進展。",
-   "date": "2026-12-14",
-   "kind": "company"
-  },
-  "MSTR": {
-   "en": "Strategy Inc's investor relations chief said the company overissued 75.3 million shares of its STRC preferred stock for $7.5 billion in the first half of 2026, an admission of excessive capital raising as the stock hits new lows.",
-   "zh": "Strategy Inc 投資者關係主管承認公司在 2026 年上半年發行過多 STRC 特別股，共售出 7,530 萬股募資 75 億美元，此時股價正跌至新低。",
+   "en": "KeyBanc downgraded Salesforce to Underweight with a $145 price target, citing concerns that AI budget shifts, slowing customer remaining performance obligations, and reliance on acquisitions are weighing on growth.",
+   "zh": "KeyBanc 將 Salesforce 調降至弱於大盤，目標價為 $145，理由是 AI 預算轉移、客戶維持性營收義務放緩，以及對併購的依賴正拖累成長。",
    "date": "2026-12-16",
    "kind": "company"
   },
   "FICO": {
-   "en": "Mortgage lender Rate announced it will evaluate applicants using both FICO and VantageScore 4.0 credit scores, applying whichever is more favorable to the borrower.",
-   "zh": "抵押貸款公司 Rate 宣布將同時使用 FICO 和 VantageScore 4.0 信用評分評估申請人，採用對借款人更有利的那一個。",
+   "en": "Mortgage lender Rate announced it will evaluate applicants using both FICO and VantageScore 4.0 credit scores, using whichever is more favorable to the borrower.",
+   "zh": "抵押貸款公司 Rate 宣布將同時使用 FICO 和 VantageScore 4.0 信用評分評估申請人，採用對借款人更有利的分數。",
    "date": "2026-12-16",
    "kind": "company"
   },
+  "URA": {
+   "en": "Trump is pursuing a Saudi nuclear deal as part of negotiations to win Israeli recognition of Riyadh, according to Reuters, highlighting potential growth in nuclear energy demand that could benefit uranium miners.",
+   "zh": "根據路透社報導，川普正推動沙烏地阿拉伯核能協議，作為促成以色列承認利雅德的談判一環，可能帶動核能需求成長，利好鈾礦業者。",
+   "date": "2026-12-17",
+   "kind": "market"
+  },
+  "DOGE-USD": {
+   "en": "Bitcoin rose nearly 5% to hold above $45,000 on Thursday as technology stocks rallied, despite tighter monetary policy in Europe and over $1 billion in crypto ETF outflows across five trading sessions.",
+   "zh": "比特幣周四上漲近 5% 至 45,000 美元上方，科技股反彈帶動，儘管歐洲貨幣政策趨緊且五個交易日內加密貨幣 ETF 淨流出超過 10 億美元。",
+   "date": "2026-12-17",
+   "kind": "market"
+  },
+  "DIA": {
+   "en": "Wall Street's stock rally on December 17 was driven by the absence of bad news rather than positive developments, according to CNBC's Jim Cramer, as markets avoided feared negative outcomes.",
+   "zh": "CNBC 的 Jim Cramer 表示 12 月 17 日華爾街股市上漲主要是因為沒有壞消息出現，而非正面進展帶動。",
+   "date": "2026-12-17",
+   "kind": "market"
+  },
+  "EWT": {
+   "en": "Foxconn, a major Taiwanese manufacturer and key holding in Taiwan's stock market, is cooperating with police after a reported theft of Nvidia chips at its Taiwan facility.",
+   "zh": "台灣大型製造商鴻海及台灣股市主要持股公司，於其台灣廠房傳出 Nvidia 晶片遭竊後，正配合警方調查。",
+   "date": "2026-12-17",
+   "kind": "market"
+  },
+  "TMUS": {
+   "en": "T-Mobile partnered with Serve Robotics for a multi-year deal to connect 1,700 autonomous delivery robots to its 5G-Advanced network, expanding the carrier's presence in physical AI applications.",
+   "zh": "T-Mobile 與 Serve Robotics 簽訂多年合作協議，將 1,700 台自主配送機器人連接到 T-Mobile 的 5G-Advanced 網路，擴展該電信商在實體 AI 應用的布局。",
+   "date": "2026-12-11",
+   "kind": "company"
+  },
+  "NOW": {
+   "en": "ServiceNow announced a strategic partnership with BT to become the first sovereign provider of ServiceNow's service management platform in the UK, enabling customers to modernize services while retaining greater control over their data.",
+   "zh": "ServiceNow 宣布與 BT 建立策略夥伴關係，BT 成為英國首家 ServiceNow 服務管理平台的主權供應商，使客戶能夠現代化服務同時保留對資料的更大控制權。",
+   "date": "2026-12-16",
+   "kind": "company"
+  },
+  "MSTR": {
+   "en": "Strategy transferred about $1.18 billion in Bitcoin according to blockchain tracking, amid roughly $6.7 billion in convertible note obligations and around $26 billion in paper losses on its Bitcoin holdings, without formal disclosure from the company.",
+   "zh": "根據區塊鏈追蹤，Strategy 轉移約 11.8 億美元的比特幣，同時面臨約 67 億美元的可轉換債券義務和約 260 億美元的比特幣持倉紙上虧損，但公司尚未正式披露此舉。",
+   "date": "2026-12-17",
+   "kind": "company"
+  },
   "BNB-USD": {
-   "en": "Bitcoin rose to $45,000 as technology stocks rallied on US-China chip optimism, though the Crypto Fear & Greed Index remained in extreme fear ahead of the ECB's rate decision.",
-   "zh": "Bitcoin 升至 45,000 美元，受科技股在美中晶片樂觀情緒下的反彈帶動，但加密貨幣恐懼與貪婪指數在歐洲央行利率決議前仍維持在極度恐懼水準。",
+   "en": "Bitcoin rose nearly 5% to hold above $45,000 on Thursday despite European rate increases and over $1 billion in crypto ETF outflows across five trading sessions.",
+   "zh": "比特幣周四上漲近 5%，突破 $45,000，儘管歐洲央行升息且五個交易日內加密貨幣 ETF 淨流出逾 10 億美元。",
+   "date": "2026-12-17",
+   "kind": "market"
+  },
+  "SOL-USD": {
+   "en": "Solana co-founder proposes quantum-resistant block finality upgrades in Q1 2027, allowing validators to use quantum-resistant signatures to prove block finality without changing how users sign transactions.",
+   "zh": "Solana 共同創辦人提議在 2027 年第一季推出量子抗性區塊最終性升級，允許驗證人使用量子抗性簽名來證明區塊最終性，同時不改變使用者的簽署方式。",
    "date": "2026-12-17",
    "kind": "market"
   }
