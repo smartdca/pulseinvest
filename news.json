@@ -1,70 +1,70 @@
 {
- "updated": "2026-12-18T05:02:41Z",
+ "updated": "2026-12-18T11:02:27Z",
  "items": {
   "CRM": {
-   "en": "KeyBanc downgraded Salesforce to Underweight with a $145 price target, citing concerns that AI agents will bypass the platform's login system and compress its decades-old pricing model as chief information officers cut software budgets.",
-   "zh": "KeyBanc 將 Salesforce 降級至減持，目標價為 145 美元，認為 AI 代理程式將繞過平台登入系統，且資訊長將削減軟體預算，壓縮其數十年來的定價模式。",
+   "en": "Morgan Stanley lowered its Salesforce price target to $185 from $235, maintaining an Equal-Weight rating amid concerns over AI disruption to traditional software pricing models and slower customer commitments.",
+   "zh": "摩根士丹利將 Salesforce 目標股價從 $235 調降至 $185，維持同等權重評級，擔憂 AI 對傳統軟體定價模式造成衝擊以及客戶承諾放緩。",
    "date": "2026-12-17",
    "kind": "company"
   },
   "FICO": {
-   "en": "Mortgage lender Rate announced it will evaluate applicants using both FICO and VantageScore 4.0 credit scores, automatically using whichever produces a more favorable result for the borrower.",
-   "zh": "抵押貸款公司 Rate 宣布將同時使用 FICO 和 VantageScore 4.0 評估借款人，並自動採用對借款人更有利的信用分數。",
+   "en": "Mortgage lender Rate announced it will evaluate applicants using both FICO and VantageScore 4.0 credit scores, using whichever is more favorable to the borrower.",
+   "zh": "抵押貸款公司 Rate 宣布將同時使用 FICO 和 VantageScore 4.0 評估借款人，採用對借款人更有利的信用評分。",
    "date": "2026-12-16",
    "kind": "company"
   },
-  "DOGE-USD": {
-   "en": "Bitcoin rose nearly 5% to hold above $45,000 on Thursday despite European rate increases and over $1 billion in ETF outflows across five sessions, as reported.",
-   "zh": "比特幣周四上漲近 5% 並守住 4.5 萬美元上方，儘管歐洲央行升息且五個交易日內 ETF 淨流出逾 10 億美元。",
+  "URA": {
+   "en": "Trump is pursuing a Saudi nuclear deal as part of negotiations for Israeli recognition, though Saudi Arabia has not committed to the arrangement.",
+   "zh": "川普以沙烏地阿拉伯核能協議為籌碼爭取以色列認可，惟沙國態度保留。",
+   "date": "2026-12-18",
+   "kind": "market"
+  },
+  "SOL-USD": {
+   "en": "Solana co-founder proposed quantum-resistant block finality in Q1 2027, allowing validators to use quantum-resistant signatures to prove block finality without changing how users sign transactions.",
+   "zh": "Solana 共同創辦人提議在 2027 年第一季推出抗量子區塊最終性，讓驗證者能使用抗量子簽名來證明區塊最終性，而不改變使用者簽署交易的方式。",
    "date": "2026-12-17",
    "kind": "market"
   },
   "DIA": {
-   "en": "Stocks rose Thursday as investors' relief that worst-case scenarios did not materialize outweighed the absence of positive catalysts, according to CNBC's Jim Cramer.",
-   "zh": "美國股市週四上漲，投資人對最壞情況未發生的寬慰情緒抵消了缺乏正面催化劑的影響，CNBC 的 Jim Cramer 表示。",
+   "en": "Wall Street's stock rally on December 17 was driven less by positive news than by the absence of expected bad news, according to Jim Cramer, as markets recovered from earlier concerns.",
+   "zh": "美國股市在 12 月 17 日上漲，主要原因是缺乏預期的負面消息，而非因正面發展，據 Jim Cramer 表示。",
    "date": "2026-12-17",
    "kind": "market"
   },
   "TMUS": {
-   "en": "T-Mobile partnered with Serve Robotics to connect 1,700 autonomous delivery robots to its 5G-Advanced network in a multi-year deal, expanding the carrier's presence in physical AI applications.",
-   "zh": "T-Mobile 與 Serve Robotics 簽訂多年協議，將 1,700 台自主配送機器人連接到 T-Mobile 的 5G Advanced 網路，拓展該電信業者在物理 AI 應用領域的業務。",
-   "date": "2026-12-11",
+   "en": "LG Electronics and T-Mobile completed real-world driving tests of LG's software-defined antenna technology on T-Mobile's 5G Standalone network, achieving a 20% uplift in data transmission speed for connected vehicles.",
+   "zh": "LG Electronics 與 T-Mobile 完成 LG 軟體定義天線技術的實際道路測試，在 T-Mobile 5G Standalone 網路上達成 20% 資料傳輸速度提升，驗證了連網車輛的應用效能。",
+   "date": "2026-12-17",
    "kind": "company"
   },
   "UBER": {
-   "en": "Uber ended a losing streak after multiple analyst downgrades citing competitive pressure from robotaxi companies Tesla and Waymo.",
-   "zh": "Uber 在連續下跌後止跌，多家分析師因 Tesla 與 Waymo 等無人駕駛計程車業者的競爭壓力而調降評等。",
+   "en": "Rivian reached the second milestone in its autonomous-vehicle partnership with Uber, triggering further investment from the ride-hailing company as it expands its robotaxi capabilities.",
+   "zh": "Rivian 在與 Uber 的自駕車合作中達成第二個里程碑，觸發這家乘車服務公司的進一步投資，以擴展其機器人計程車能力。",
    "date": "2026-12-16",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow announced a strategic partnership with BT to become the first sovereign provider of ServiceNow's service management platform in the UK, enabling customers to modernize services while retaining greater control over UK data.",
-   "zh": "ServiceNow 宣布與 BT 建立策略夥伴關係，成為英國首個 ServiceNow 服務管理平台的主權雲端供應商，讓客戶能現代化關鍵服務同時保留對英國資料的控制權。",
+   "en": "ServiceNow announced a strategic partnership with BT to become the first sovereign provider of its service management platform in the UK, tailoring cloud services for the British market.",
+   "zh": "ServiceNow 宣布與 BT 建立策略夥伴關係，成為英國首家提供其服務管理平台主權雲服務的供應商。",
    "date": "2026-12-16",
    "kind": "company"
   },
   "MSTR": {
-   "en": "Strategy stock rose 9% as Bitcoin climbed back toward $45,000 overnight; the company's CEO dismissed concerns that quantum computing poses a threat to Bitcoin, saying there is no proof of such risk and expecting a security upgrade by end of first quarter 2027.",
-   "zh": "Strategy 股價上漲 9%，因比特幣在夜間回升至接近 45,000 美元；公司執行長駁斥量子運算威脅比特幣的疑慮，表示缺乏證據，並預計第一季底前完成安全升級。",
+   "en": "Strategy stock jumped 9% as Bitcoin climbed back toward $45,000 overnight, with CEO Phong Le saying there is no proof quantum computing threatens Bitcoin and expecting a security upgrade by end of Q1 2027.",
+   "zh": "Strategy 股價隨著比特幣夜間反彈至 $45,000 附近上漲 9%，執行長 Phong Le 表示沒有證據顯示量子運算威脅比特幣，並預期在 2027 年第一季末完成安全升級。",
    "date": "2026-12-17",
    "kind": "company"
   },
-  "URA": {
-   "en": "Trump is pursuing a nuclear agreement with Saudi Arabia as part of efforts to secure Israeli recognition, though Riyadh has not signaled flexibility on the terms.",
-   "zh": "川普 (Trump) 推動與沙烏地阿拉伯的核能協議以換取以色列認可，但沙國對談判條件態度堅定。",
-   "date": "2026-12-17",
+  "DOGE-USD": {
+   "en": "Ether reclaimed second place from USDT as the second-largest cryptocurrency while Bitcoin fell below $45,000, with social media sentiment reaching a five-month high and ETH ETF inflows rebounding.",
+   "zh": "以太幣超越 USDT 重新奪回第二大加密貨幣地位，同時比特幣跌破 45,000 美元，社群媒體樂觀情緒達五個月新高，ETH ETF 淨流入反彈。",
+   "date": "2026-12-18",
    "kind": "market"
   },
-  "BNB-USD": {
-   "en": "Ether and crypto equities rallied on Thursday with Ether rising nearly 10% to around $1,490, while Bitcoin-linked Strategy gained roughly 9-10% and Bitcoin ETF IBIT rose about 5%, as chip stocks improved broader risk appetite despite quantum concerns.",
-   "zh": "週四加密貨幣市場上漲，以太幣漲幅近 10% 至約 1,490 美元，Bitcoin 相關股票 Strategy 漲幅約 9-10%，Bitcoin ETF IBIT 漲幅約 5%，芯片股上揚帶動整體風險胃口改善。",
-   "date": "2026-12-17",
-   "kind": "market"
-  },
-  "SOL-USD": {
-   "en": "Solana co-founder proposed quantum-resistant block finality for Q1 2027, allowing validators to use quantum-resistant signatures to prove finality without changing how users sign transactions.",
-   "zh": "Solana 共同創辦人提議在 2027 年第一季推出量子耐受區塊最終性，讓驗證節點能使用量子耐受簽名來證明區塊最終性，同時無需改變使用者簽名方式。",
-   "date": "2026-12-17",
+  "BTC-USD": {
+   "en": "Bitcoin fell below $45,000 as Ether regained the second-largest cryptocurrency spot from USDT, with Ether gaining nearly 10% amid a five-month high in social media optimism and rebounding ETF inflows.",
+   "zh": "Bitcoin 跌破 45,000 美元，Ether 重新奪回第二大加密貨幣地位（超越 USDT），在社群媒體樂觀情緒達五個月高點且 ETF 資金流入回升的推動下，Ether 上漲近 10%。",
+   "date": "2026-12-18",
    "kind": "market"
   }
  }
