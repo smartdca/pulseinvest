@@ -1,69 +1,63 @@
 {
- "updated": "2026-12-18T11:02:27Z",
+ "updated": "2026-12-18T15:32:39Z",
  "items": {
+  "ADBE": {
+   "en": "KeyBanc upgraded Adobe to Sector Weight from Underweight, saying shares may be near bottom as AI rivals, weaker renewals and slowing growth weigh on the outlook.",
+   "zh": "KeyBanc 將 Adobe 從減持評級升至持平評級，認為隨著 AI 競爭對手、續約疲軟和增長放緩等因素影響，股價可能已接近底部。",
+   "date": "2026-12-16",
+   "kind": "company"
+  },
   "CRM": {
-   "en": "Morgan Stanley lowered its Salesforce price target to $185 from $235, maintaining an Equal-Weight rating amid concerns over AI disruption to traditional software pricing models and slower customer commitments.",
-   "zh": "摩根士丹利將 Salesforce 目標股價從 $235 調降至 $185，維持同等權重評級，擔憂 AI 對傳統軟體定價模式造成衝擊以及客戶承諾放緩。",
+   "en": "Morgan Stanley cut its Salesforce price target to $185 from $235, maintaining an Equal-Weight rating amid concerns about AI disrupting the company's traditional software business model.",
+   "zh": "摩根士丹利將 Salesforce 的目標股價從 $235 降至 $185，維持同等權重評級，擔憂 AI 可能擾亂該公司傳統軟體業務。",
    "date": "2026-12-17",
    "kind": "company"
   },
   "FICO": {
-   "en": "Mortgage lender Rate announced it will evaluate applicants using both FICO and VantageScore 4.0 credit scores, using whichever is more favorable to the borrower.",
-   "zh": "抵押貸款公司 Rate 宣布將同時使用 FICO 和 VantageScore 4.0 評估借款人，採用對借款人更有利的信用評分。",
-   "date": "2026-12-16",
+   "en": "Fair Isaac shares rebounded 5.45% on December 16 after a three-month decline of 33.3%, amid intensifying competition in mortgage credit scoring.",
+   "zh": "Fair Isaac 股價在 12 月 16 日反彈 5.45%，此前三個月下跌 33.3%，期間抵押貸款信用評分競爭加劇。",
+   "date": "2026-12-18",
    "kind": "company"
   },
-  "URA": {
-   "en": "Trump is pursuing a Saudi nuclear deal as part of negotiations for Israeli recognition, though Saudi Arabia has not committed to the arrangement.",
-   "zh": "川普以沙烏地阿拉伯核能協議為籌碼爭取以色列認可，惟沙國態度保留。",
-   "date": "2026-12-18",
-   "kind": "market"
-  },
   "SOL-USD": {
-   "en": "Solana co-founder proposed quantum-resistant block finality in Q1 2027, allowing validators to use quantum-resistant signatures to prove block finality without changing how users sign transactions.",
-   "zh": "Solana 共同創辦人提議在 2027 年第一季推出抗量子區塊最終性，讓驗證者能使用抗量子簽名來證明區塊最終性，而不改變使用者簽署交易的方式。",
-   "date": "2026-12-17",
-   "kind": "market"
-  },
-  "DIA": {
-   "en": "Wall Street's stock rally on December 17 was driven less by positive news than by the absence of expected bad news, according to Jim Cramer, as markets recovered from earlier concerns.",
-   "zh": "美國股市在 12 月 17 日上漲，主要原因是缺乏預期的負面消息，而非因正面發展，據 Jim Cramer 表示。",
+   "en": "Solana co-founder proposed quantum-resistant block finality for Q1 2027, allowing validators to use quantum-resistant signatures to prove block finality without changing how users sign transactions.",
+   "zh": "Solana 共同創辦人提議在 2027 年第一季推出抗量子區塊最終性,讓驗證者可使用抗量子簽名證明區塊最終性,無需改變使用者簽署交易的方式。",
    "date": "2026-12-17",
    "kind": "market"
   },
   "TMUS": {
-   "en": "LG Electronics and T-Mobile completed real-world driving tests of LG's software-defined antenna technology on T-Mobile's 5G Standalone network, achieving a 20% uplift in data transmission speed for connected vehicles.",
-   "zh": "LG Electronics 與 T-Mobile 完成 LG 軟體定義天線技術的實際道路測試，在 T-Mobile 5G Standalone 網路上達成 20% 資料傳輸速度提升，驗證了連網車輛的應用效能。",
-   "date": "2026-12-17",
+   "en": "T-Mobile and LG Electronics completed the first real-world driving validation of software-defined antenna technology for connected vehicles on T-Mobile's 5G Standalone network, achieving a 20% uplift in data transmission speed.",
+   "zh": "T-Mobile 與 LG Electronics 完成全球首次軟體定義天線技術在聯網車輛上的實際道路驗證，在 T-Mobile 的 5G Standalone 網路上達成 20% 資料傳輸速度提升。",
+   "date": "2026-12-15",
    "kind": "company"
   },
   "UBER": {
-   "en": "Rivian reached the second milestone in its autonomous-vehicle partnership with Uber, triggering further investment from the ride-hailing company as it expands its robotaxi capabilities.",
-   "zh": "Rivian 在與 Uber 的自駕車合作中達成第二個里程碑，觸發這家乘車服務公司的進一步投資，以擴展其機器人計程車能力。",
-   "date": "2026-12-16",
+   "en": "Uber and Darden Restaurants announced an exclusive long-term partnership enabling customers to order delivery from Darden brands through Uber Eats, with Olive Garden launching exclusively on the platform in early 2027.",
+   "zh": "Uber 與 Darden Restaurants 宣佈簽署獨家長期合作協議，讓顧客可透過 Uber Eats 訂購 Darden 旗下品牌外帶，Olive Garden 將於 2027 年初獨家在該平台推出。",
+   "date": "2026-12-18",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow announced a strategic partnership with BT to become the first sovereign provider of its service management platform in the UK, tailoring cloud services for the British market.",
-   "zh": "ServiceNow 宣布與 BT 建立策略夥伴關係，成為英國首家提供其服務管理平台主權雲服務的供應商。",
+   "en": "ServiceNow announced a strategic partnership with BT to provide sovereign cloud services tailored for the UK market, with BT becoming the first sovereign provider of its service management platform in the country.",
+   "zh": "ServiceNow 宣布與英國電信公司 BT 建立戰略夥伴關係，在英國市場提供主權雲服務，BT 成為該公司服務管理平台在英國的首家主權提供商。",
    "date": "2026-12-16",
    "kind": "company"
   },
   "MSTR": {
-   "en": "Strategy stock jumped 9% as Bitcoin climbed back toward $45,000 overnight, with CEO Phong Le saying there is no proof quantum computing threatens Bitcoin and expecting a security upgrade by end of Q1 2027.",
-   "zh": "Strategy 股價隨著比特幣夜間反彈至 $45,000 附近上漲 9%，執行長 Phong Le 表示沒有證據顯示量子運算威脅比特幣，並預期在 2027 年第一季末完成安全升級。",
-   "date": "2026-12-17",
+   "en": "Strategy increased its Bitcoin holdings by 26.9% in 2026, but share dilution and balance-sheet moves reduced Bitcoin per share by 6.7%, diluting common shareholders despite the larger overall position.",
+   "zh": "Strategy 2026 年增加 Bitcoin 持有量 26.9%，但因股份稀釋及資產負債表調整，每股 Bitcoin 反而下降 6.7%，普通股東權益遭稀釋。",
+   "date": "2026-12-18",
    "kind": "company"
   },
   "DOGE-USD": {
-   "en": "Ether reclaimed second place from USDT as the second-largest cryptocurrency while Bitcoin fell below $45,000, with social media sentiment reaching a five-month high and ETH ETF inflows rebounding.",
-   "zh": "以太幣超越 USDT 重新奪回第二大加密貨幣地位，同時比特幣跌破 45,000 美元，社群媒體樂觀情緒達五個月新高，ETH ETF 淨流入反彈。",
+   "en": "Bitcoin fell to $44,000 as technology stocks held most of Thursday's gains, keeping the broader cryptocurrency market under pressure amid mixed macro signals.",
+   "zh": "Bitcoin 跌至 $44,000，科技股保住週四大部分漲幅，市場在混合總體信號下持續承壓。",
    "date": "2026-12-18",
    "kind": "market"
   },
   "BTC-USD": {
-   "en": "Bitcoin fell below $45,000 as Ether regained the second-largest cryptocurrency spot from USDT, with Ether gaining nearly 10% amid a five-month high in social media optimism and rebounding ETF inflows.",
-   "zh": "Bitcoin 跌破 45,000 美元，Ether 重新奪回第二大加密貨幣地位（超越 USDT），在社群媒體樂觀情緒達五個月高點且 ETF 資金流入回升的推動下，Ether 上漲近 10%。",
+   "en": "Bitcoin slipped to $44,000 as technology stocks held most of Thursday's gains, with the cryptocurrency remaining pressured amid broader market movements.",
+   "zh": "Bitcoin 跌至 44,000 美元，科技股保住週四大部分漲幅，加密貨幣在更廣泛的市場波動中持續承壓。",
    "date": "2026-12-18",
    "kind": "market"
   }
