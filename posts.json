@@ -8781,5 +8781,347 @@
         "content": "Benjamin Cowen 的策略、發言與風險指標圖表出自其 YouTube 頻道 <a href=\"https://www.youtube.com/channel/UCRvqjQPSeaWn-uEx-w0XOIg\" target=\"_blank\" rel=\"noopener\">Into The Cryptoverse</a> 的公開內容；2026 年 12 月比特幣價格參考 Bloomberg、CryptoTimes 等財經媒體報導。本文僅供教育用途，不構成投資建議。"
       }
     ]
+  },
+  {
+    "slug": "santa-claus-rally",
+    "date": "2026-12-20",
+    "category_en": "Deep Dive · Markets",
+    "category_zh": "深度分析 · 市場",
+    "tag_en": "Markets",
+    "tag_zh": "市場",
+    "read_time": 9,
+    "tickers": [
+      "SPY",
+      "QQQ"
+    ],
+    "hero_image": "img/blog-santa-claus-rally-hero.jpg",
+    "hero_video": "img/blog-santa-claus-rally-hero.mp4",
+    "hero_image_credit": "",
+    "title_en": "Is the Santa Claus Rally Real? We Recalculated 22 Years of Data",
+    "title_zh": "聖誕行情是真的嗎？我們把 22 年的數據重新算了一遍",
+    "subtitle_en": "Every December the same saying comes back. Here's how much data actually stands behind it, and whether it's worth changing how you invest.",
+    "subtitle_zh": "每年十二月都會被拿出來講一次的說法，背後到底有多少數據撐著？值不值得為它改變投資節奏？",
+    "teaser_en": "Buy before Christmas, cash in by New Year? We tested the Santa Claus Rally on 22 years of SPY, QQQ and IWM. Take out one year, and the pattern almost disappears.",
+    "teaser_zh": "聖誕節前買進、過年收紅包？我們用 22 年的 SPY、QQQ、IWM 數據重算聖誕行情，拿掉一年，規律幾乎就不見了。",
+    "body_en": [
+      {
+        "type": "p",
+        "content": "Every year around mid-December, someone starts saying it: buy before Christmas and collect your gift in the new year. It sounds half folklore, half rule of thumb, and it gets repeated almost every single year."
+      },
+      {
+        "type": "p",
+        "content": "What we were curious about wasn't whether it works. It was something else: how much data actually stands behind a saying that gets repeated every year? If it works, should people who invest on a schedule put in extra in December? If it doesn't, why do so many people still believe it?"
+      },
+      {
+        "type": "p",
+        "content": "For this piece, we didn't just quote existing articles. We put the question to ChatGPT, kept pushing with follow-ups, and finally asked it to run a backtest on SPY, QQQ and IWM. Then we used public data to recalculate the key numbers ourselves. What follows walks through that conversation step by step."
+      },
+      {
+        "type": "p",
+        "content": "<strong>What we wanted to find out</strong><br>Is the Santa Claus Rally real? How is it defined, and how big is the long-run average?<br>Has it still worked since 2023?<br>Is it worth acting on? How large is the edge, and how reliable?"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-santa.jpg",
+        "alt": "Santa Claus blowing snowflakes as a green rising candlestick chart appears, with the words Santa Claus Rally"
+      },
+      {
+        "type": "h2",
+        "content": "The Definition Is Narrower Than You'd Think"
+      },
+      {
+        "type": "p",
+        "content": "We asked: do stocks really tend to rise around Christmas?"
+      },
+      {
+        "type": "p",
+        "content": "ChatGPT's answer: yes, but the definition has to come first. The Santa Claus Rally is a concept introduced by Yale Hirsch of the Stock Trader’s Almanac. It covers the last five trading days of December plus the first two trading days of January, seven trading days in all. It doesn't mean the market climbs all of December into the new year. By the Almanac's count, the S&P 500 has gained about 1.3% on average over those seven days since 1950."
+      },
+      {
+        "type": "p",
+        "content": "Then it added something we found important: the pattern hasn't worked well from 2023 through 2025. The official Santa Claus Rally failed to show up three years in a row, and in the late-2025 to early-2026 window, the S&P 500 actually slipped 0.11%. We checked both numbers against the <a href=\"https://stocktradersalmanac.com/Alert/20260105.aspx\" target=\"_blank\" rel=\"noopener\">Almanac's original note</a>."
+      },
+      {
+        "type": "p",
+        "content": "Academics don't agree either. A 2016 study in Managerial Finance, using data from 1926 to 2014, found returns in this window were indeed higher, especially for small caps. But another study in the Journal of Accounting and Finance, covering 2000 to 2021, concluded that there is no Santa Claus Rally in the U.S. stock market."
+      },
+      {
+        "type": "p",
+        "content": "We kept going: if you actually traded this, which works best, large caps, tech or small caps? ChatGPT suggested comparing three ETFs: SPY for large caps, QQQ for tech and growth, and IWM for small caps. Using daily adjusted closing prices from 2004 to 2025, it ran a full backtest."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-c1-en.jpg",
+        "alt": "Bar chart, 2004 to 2025: SPY Santa Claus Rally average +0.52% vs +0.32% for any 7 days; QQQ +0.34% vs +0.43%; IWM +0.20% vs +0.30%"
+      },
+      {
+        "type": "p",
+        "content": "The result was a bit of a surprise. Only SPY's Santa Claus Rally average (+0.52%) beat a random stretch of 7 trading days (+0.32%). QQQ averaged just +0.34%, below its own +0.43%, and IWM averaged +0.20%, below its own +0.30%."
+      },
+      {
+        "type": "p",
+        "content": "Next we asked: what about getting in early? Plenty of people say you should be in position before Christmas. ChatGPT compared buying on December 15, December 20 and the fifth-to-last trading day of December, all held to January 5. For all three ETFs, buying on December 15 beat the official rally on average, with SPY at about +0.97%, and buying on December 20 still delivered +0.92%. For SPY and IWM, later entries generally did worse. QQQ was the exception: buying on December 20 (+0.66%) did slightly better than December 15 (+0.55%). Its final verdict: the Santa Claus Rally is useful seasonal background, but not enough to serve as a buy signal on its own."
+      },
+      {
+        "type": "h2",
+        "content": "When We Ran the Numbers Ourselves"
+      },
+      {
+        "type": "p",
+        "content": "We didn't want to take AI-generated numbers at face value. So we found a public S&P 500 total-return dataset and recalculated SPY's Santa Claus Rally for every year from 2004 to 2024. Every year matched ChatGPT's figures, which gave us more confidence in the backtest. But a few things became especially clear along the way."
+      },
+      {
+        "type": "p",
+        "content": "<strong>Early entry looks better partly because you hold longer.</strong> Buying on December 15 and selling on January 5 means holding for about 13 to 14 trading days, while the official rally lasts only 7. Stocks rise over time, so a longer hold naturally produces a higher average. The fair comparison is against holding for the same number of days at any point in the year."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-c2-en.jpg",
+        "alt": "Bar chart: SPY official Santa Claus Rally +0.55% vs +0.31% for any 7-day hold; buying December 15 +0.95% vs +0.62% for any hold of the same length"
+      },
+      {
+        "type": "p",
+        "content": "Compared that way, the real extra return from buying on December 15 shrinks to about 0.3 percentage points, and the share of up years is even slightly lower than for a random 14-day hold."
+      },
+      {
+        "type": "p",
+        "content": "<strong>More important, one year carries a big part of the average.</strong> After the 2008 financial crisis, SPY rose 7.76% during that year's Santa Claus Rally. Take that one year out, and the 2004–2024 average falls from +0.55% to +0.19%, below the +0.31% of a random week. Small caps show it even more: IWM's 2004–2025 average of +0.20% turns into −0.17% without 2008. A sample of about twenty years is easily swayed by one extreme year. It's a reminder that a so-called pattern is sometimes just a handful of unusual years holding up the average."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-c3-en.jpg",
+        "alt": "Bar chart of SPY's return in each year's Santa Claus Rally from 2004 to 2025, with 2008 at +7.76% far above the rest and three straight declines from 2023 to 2025"
+      },
+      {
+        "type": "p",
+        "content": "<strong>Even with an edge, the dollars are small.</strong> For SPY, the rally's average return beat an ordinary week by about 0.2 percentage points. On $10,000, that's roughly $20. And in 7 of the 22 years, this stretch actually lost money."
+      },
+      {
+        "type": "p",
+        "content": "For someone who invests a set amount every month, shifting the debit date to chase that $20 usually costs more in second-guessing and hassle than the small potential edge is worth. The Santa Claus Rally isn't a myth. Large caps really do lean slightly positive at year-end. But the effect is small, unstable and easily inflated by a few years. It reads more like a fun piece of market trivia than a reason to do anything differently."
+      },
+      {
+        "type": "pullquote",
+        "content": "A so-called pattern is sometimes <em>just a handful of unusual years holding up the average.</em>"
+      },
+      {
+        "type": "h2",
+        "content": "The Other Side Has a Point Too"
+      },
+      {
+        "type": "p",
+        "content": "Of course, believers in the Santa Claus Rally have their reasons."
+      },
+      {
+        "type": "p",
+        "content": "<strong>Long-term data is on their side.</strong> The Almanac's numbers cover more than seventy years of the S&P 500 since 1950, and a +1.3% average is no small figure. The 2016 academic study looked at nearly ninety years of data and concluded returns in this window really were higher. By comparison, our 22 years are a small slice."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-c4-en.jpg",
+        "alt": "Comparison chart: S&P 500 Santa Claus Rally average +1.3% since 1950, a 1926 to 2014 study finding above-average returns, and a +0.52% SPY average in this article's 2004 to 2025 backtest"
+      },
+      {
+        "type": "p",
+        "content": "<strong>SPY's numbers aren't bad.</strong> It rose in 15 of 22 years, about 68% of the time, roughly 7 percentage points more often than a random week at 61%. If all you care about is whether this stretch is more likely to go up or down, the answer does lean up."
+      },
+      {
+        "type": "p",
+        "content": "<strong>There are believable human reasons behind it.</strong> Year-end tax-loss selling winds down. Traders go on holiday, volume thins out, and a little buying can push prices higher. Bonuses and new-year money start flowing in, and holiday cheer lifts the mood. None of these has been proven to be the single cause, but together they make the pattern look like more than coincidence."
+      },
+      {
+        "type": "p",
+        "content": "<strong>Three straight misses could just be luck.</strong> Three years is too short to mean much statistically. An average built on seventy years of data can easily absorb a few exceptions in a row."
+      },
+      {
+        "type": "p",
+        "content": "There's also an interesting contradiction. The 2016 study found the effect strongest in small caps, yet from 2004 to 2025, IWM was the weakest of the three ETFs. Has the pattern changed, or did these twenty years just not cooperate? Hard to say, but the gap itself is worth a second look."
+      },
+      {
+        "type": "h2",
+        "content": "The Questions Still Open"
+      },
+      {
+        "type": "p",
+        "content": "Having seen the numbers, we're not going to draw the conclusion for anyone. What we'd rather ask is this: when a market saying nearly disappears once its best year is removed, would you still treat it as a pattern worth relying on? Is the chance to make about $20 more on $10,000 worth changing a contribution schedule you've already set? And if the rally misses again at the end of 2026, would you lean toward seeing the pattern breaking down, or just another stretch of bad luck?"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-gift.jpg",
+        "alt": "An unopened Christmas gift with a red ribbon on a trading desk, next to a monitor showing a candlestick chart, with Christmas tree lights in the background"
+      },
+      {
+        "type": "p",
+        "content": "There's no right answer, and responses will differ with each person's risk tolerance, time horizon and even mood in the moment. The official window for the late-2026 rally runs from December 24, 2026 to January 5, 2027, and the result won't be known until the close on January 5. Whether the final number is positive or negative, it will probably still end up in the market recaps that follow."
+      },
+      {
+        "type": "p",
+        "content": "The next time you hear that some month tends to go up, try taking the same second look: pin down the definition, find a fair comparison, and check whether a few years are quietly holding up the average. Sometimes the quietest approach is the one that keeps working all along."
+      },
+      {
+        "type": "source",
+        "content": "Sources: <a href=\"https://stocktradersalmanac.com/Alert/20260105.aspx\" target=\"_blank\" rel=\"noopener\">Stock Trader’s Almanac, “Santa Claus Rally Comes Up Hair Short” (January 5, 2026)</a>: definition, +1.3% average since 1950, 0.11% decline in 2025–26, three straight misses. Washer, Nippani and Johnson, “Santa Claus Rally and Firm Size,” Managerial Finance, 2016: 1926–2014, stronger effect in small caps. “The Santa Claus Rally in U.S. Stock Market Returns,” Journal of Accounting and Finance, Vol. 23: 2000–2021, concluded there is no Santa Claus Rally in U.S. stocks. SPY, QQQ and IWM backtest figures for 2004–2025 come from a ChatGPT backtest using ETF adjusted closing prices; SPY for 2004–2024 was recalculated independently from public S&P 500 total-return data. Method: returns use dividend-adjusted closes, before trading costs and taxes; “any same-length hold” averages all overlapping windows of the same length in the period. This article is for educational purposes only and is not investment advice. Past performance does not guarantee future results."
+      }
+    ],
+    "body_zh": [
+      {
+        "type": "p",
+        "content": "每年十二月中旬，總會有人開始說：「聖誕節前買進，等著過年收紅包。」這句話聽起來既像民俗，又像經驗法則，而且幾乎年年都會被拿出來講一次。"
+      },
+      {
+        "type": "p",
+        "content": "我們好奇的不是它靈不靈，而是另一件事：一個每年都被重複的說法，背後究竟有多少數據撐著？如果它真的有效，定期投入的人是不是該在十二月多加碼？如果它無效，為什麼還是有那麼多人相信？"
+      },
+      {
+        "type": "p",
+        "content": "這一篇我們沒有直接引用現成文章，而是把問題丟給 ChatGPT，一路追問，最後請它跑了一份 SPY、QQQ、IWM 的回測。之後我們再用公開資料，把關鍵數字自己重算一遍。下面就照著那段對話的順序，一步步往下走。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>我們想搞清楚的事</strong><br>聖誕行情真的存在嗎？定義是什麼？長期平均報酬有多高？<br>2023 年之後還有效嗎？<br>值得特別行動嗎？優勢有多大？穩不穩定？"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-santa.jpg",
+        "alt": "聖誕老人吹起雪花，雪花之間浮現上漲的綠色 K 線，旁邊寫著 Santa Claus Rally"
+      },
+      {
+        "type": "h2",
+        "content": "聖誕行情的定義，比想像中更窄"
+      },
+      {
+        "type": "p",
+        "content": "我們問：聖誕節前後，股市真的比較容易漲嗎？"
+      },
+      {
+        "type": "p",
+        "content": "ChatGPT 的回答是：有，但定義必須先講清楚。所謂「聖誕行情」（Santa Claus Rally），是《Stock Trader’s Almanac》的 Yale Hirsch 提出的概念，指的是十二月最後五個交易日，加上隔年一月頭兩個交易日，一共七個交易日，不是整個十二月一路漲到跨年。根據 Almanac 的統計，1950 年以來，S&P 500 在這七天平均上漲約 1.3%。"
+      },
+      {
+        "type": "p",
+        "content": "它接著補了一句我們覺得相當關鍵的話：這個現象在 2023 到 2025 年不太靈，連續三年正式的聖誕行情都沒有出現；2025 年底到 2026 年初那一次，S&P 500 還小跌了 0.11%。這兩個數字我們都在 <a href=\"https://stocktradersalmanac.com/Alert/20260105.aspx\" target=\"_blank\" rel=\"noopener\">Almanac 的原文</a>裡核對過。"
+      },
+      {
+        "type": "p",
+        "content": "學術界的看法也不一致。一篇 2016 年發表在《Managerial Finance》的研究，用 1926 到 2014 年的資料，發現這段期間報酬確實偏高，而且小型股更明顯。但另一篇發表在《Journal of Accounting and Finance》的研究，看 2000 到 2021 年，結論卻是美股市場不存在聖誕行情。"
+      },
+      {
+        "type": "p",
+        "content": "我們繼續追問：如果真的照這個策略做，大型股、科技股、小型股，哪一個最有效？ChatGPT 建議用三檔 ETF 來比較：代表大型股的 SPY、代表科技與成長股的 QQQ、代表小型股的 IWM。拿到 2004 到 2025 年的每日還原收盤價後，它跑出了一份完整回測。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-c1-zh.jpg",
+        "alt": "長條圖：2004 到 2025 年，SPY 聖誕行情平均 +0.52%、隨便挑 7 天 +0.32%；QQQ +0.34% 對 +0.43%；IWM +0.20% 對 +0.30%"
+      },
+      {
+        "type": "p",
+        "content": "結果有點出乎意料。只有 SPY 的聖誕行情平均報酬（+0.52%）贏過「全年隨便挑 7 個交易日」（+0.32%）。QQQ 只有 +0.34%，低於自己的 +0.43%；IWM 是 +0.20%，也低於自己的 +0.30%。"
+      },
+      {
+        "type": "p",
+        "content": "我們再問：那提早進場呢？很多人說聖誕節前就要先卡位。ChatGPT 比較了 12 月 15 日、12 月 20 日、以及十二月最後第五個交易日進場，都抱到隔年 1 月 5 日。三檔 ETF 都是 12 月 15 日進場的平均報酬比正式的聖誕行情高，SPY 大約 +0.97%，12 月 20 日進場也有 +0.92%。SPY 和 IWM 大致是越晚進場越差，QQQ 則是例外，12 月 20 日進場（+0.66%）反而略好於 12 月 15 日（+0.55%）。它最後的判斷是：聖誕行情可以當成季節性的背景知識，但不足以單獨拿來當買進訊號。"
+      },
+      {
+        "type": "h2",
+        "content": "當我們把數字自己重算一次"
+      },
+      {
+        "type": "p",
+        "content": "AI 跑出來的數字，我們不想直接照單全收。所以另外找了一份公開的 S&P 500 含息歷史資料，把 SPY 2004 到 2024 年每一年的聖誕行情重算一次。結果每一年都和 ChatGPT 的數字對得上，這讓我們對這份回測多了一些信心。不過在重算的過程中，有幾件事變得特別清楚。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>早進場看起來比較好，有一部分只是因為抱得比較久。</strong>12 月 15 日買、1 月 5 日賣，大約要抱 13 到 14 個交易日；正式的聖誕行情只有 7 天。股市長期往上，抱得久，平均報酬本來就會比較高。公平的比法，應該是拿它和「全年任意抱同樣天數」相比。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-c2-zh.jpg",
+        "alt": "長條圖：SPY 正式聖誕行情 +0.55% 對隨便抱 7 天 +0.31%；12 月 15 日進場 +0.95% 對隨便抱同樣天數 +0.62%"
+      },
+      {
+        "type": "p",
+        "content": "這樣一比，12 月 15 日進場真正多出來的只剩大約 0.3 個百分點，上漲年數比例甚至略低於隨便抱 14 天。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>更關鍵的是，有一年撐起了很大一部分的平均。</strong>2008 年金融海嘯之後，那一年的聖誕行情 SPY 漲了 7.76%。如果把這一年拿掉，2004 到 2024 年正式聖誕行情的平均報酬會從 +0.55% 掉到 +0.19%，比隨便挑一週的 +0.31% 還低。小型股更明顯：IWM 2004 到 2025 年的平均是 +0.20%，拿掉 2008 年之後直接變成 −0.17%。二十年左右的樣本，本來就容易被一個極端年份牽動。這也提醒我們，所謂的「規律」，有時候其實只是少數特殊年份在撐場面。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-c3-zh.jpg",
+        "alt": "長條圖：SPY 2004 到 2025 年每年聖誕行情報酬，2008 年 +7.76% 遠高於其他年份，2023 到 2025 年連續三年下跌"
+      },
+      {
+        "type": "p",
+        "content": "<strong>就算有優勢，金額也很小。</strong>以 SPY 來說，聖誕行情比一般一週多出來的平均報酬大約 0.2 個百分點。放一萬美元進去，差不多是 20 美元。而在 22 年裡，有 7 年這段期間其實是賠錢的。"
+      },
+      {
+        "type": "p",
+        "content": "對一個按月定期投入的人來說，為了這 20 美元去調整扣款日，額外的心理成本和操作摩擦，往往遠大於那一點點潛在優勢。聖誕行情不是傳說，大型股在年底確實有一點偏多的傾向，但它小、不穩定，而且很容易被少數年份放大。它比較像是一則有趣的市場冷知識，而不是一個需要特別行動的理由。"
+      },
+      {
+        "type": "pullquote",
+        "content": "所謂的「規律」，<em>有時候其實只是少數特殊年份在撐場面。</em>"
+      },
+      {
+        "type": "h2",
+        "content": "另一邊的聲音，也不是空穴來風"
+      },
+      {
+        "type": "p",
+        "content": "當然，看好聖誕行情的人也有他們的道理。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>長期資料站在他們那邊。</strong>Almanac 統計的是 1950 年以來七十多年的 S&P 500，平均 +1.3% 不是一個小數字。2016 年那篇學術研究更是看了將近九十年的資料，結論是這段期間的報酬確實偏高。相比之下，我們看的 22 年只是其中一小段。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-c4-zh.jpg",
+        "alt": "比較圖：1950 年起 S&P 500 聖誕行情平均 +1.3%，1926 到 2014 年學術研究結論為報酬偏高，2004 到 2025 年 SPY 回測平均 +0.52%"
+      },
+      {
+        "type": "p",
+        "content": "<strong>SPY 的數字其實不差。</strong>22 年裡有 15 年上漲，上漲比例約 68%，比隨便挑一週的 61% 高了大約 7 個百分點。如果你只在乎「這段時間比較容易漲還是跌」，答案確實偏向漲。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>它背後也有說得通的人性理由。</strong>年底為了節稅而賣出虧損部位的賣壓告一段落；交易檯上的人陸續放假，市場變得清淡，一點買盤就容易把價格推高；年終獎金和新年度的資金陸續進場；再加上節日氣氛帶來的樂觀情緒。這些解釋沒有一個被證實是唯一原因，但至少讓這個現象看起來不只是巧合。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>連續三年失靈，也可能只是運氣。</strong>三年在統計上太短，一個靠七十年數據撐起來的平均，本來就容得下連續幾年的例外。"
+      },
+      {
+        "type": "p",
+        "content": "還有一個有意思的矛盾：2016 年的研究說小型股的效果最明顯，但在 2004 到 2025 年這段期間，代表小型股的 IWM 反而是三檔裡表現最弱的。是規律變了，還是這二十年剛好不配合？還說不準，但這個落差本身就值得多看一眼。"
+      },
+      {
+        "type": "h2",
+        "content": "還沒有答案的那些事"
+      },
+      {
+        "type": "p",
+        "content": "看完這些數字，我們沒有打算替誰下結論。比較想知道的是，當一個市場說法被拿掉最好的一年之後幾乎就看不見了，你還會不會繼續把它當成值得依賴的規律？一萬美元大概多賺二十美元的機會，值不值得讓你去動原本已經設定好的扣款節奏？而如果 2026 年底的聖誕行情又再度缺席，你會傾向覺得這是規律正在失效，還是只是又一次剛好沒碰上的運氣？"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-santa-claus-rally-gift.jpg",
+        "alt": "交易桌上一個還沒拆開、綁著紅色緞帶的聖誕禮物，旁邊螢幕上是 K 線圖，背景是聖誕樹的燈光"
+      },
+      {
+        "type": "p",
+        "content": "這些問題沒有標準答案，也會隨著每個人的風險承受度、投資時間長短，甚至當下的心情而有不同回應。2026 年底這一輪的正式觀察期，是 2026 年 12 月 24 日到 2027 年 1 月 5 日，結果要到 1 月 5 日收盤才揭曉。無論最後數字是正是負，它大概都還是會被寫進隔年的市場回顧裡。"
+      },
+      {
+        "type": "p",
+        "content": "下次再聽到類似「某個月份特別容易漲」的說法時，也許可以試著用同樣的方式多看一眼：先把定義釐清，再找一個公平的對照組，最後檢查是不是有少數年份在默默撐著平均。有時候，最不喧嘩的做法，反而才是一路都還在運作的那個。"
+      },
+      {
+        "type": "source",
+        "content": "資料來源：<a href=\"https://stocktradersalmanac.com/Alert/20260105.aspx\" target=\"_blank\" rel=\"noopener\">Stock Trader’s Almanac，〈Santa Claus Rally Comes Up Hair Short〉（2026 年 1 月 5 日）</a>：定義、1950 年以來平均 +1.3%、2025–26 下跌 0.11%、連續三年缺席。Washer、Nippani、Johnson，〈Santa Claus Rally and Firm Size〉，《Managerial Finance》，2016：1926–2014 年，小型股效果較強。〈The Santa Claus Rally in U.S. Stock Market Returns〉，《Journal of Accounting and Finance》第 23 卷：2000–2021 年，結論是美股不存在聖誕行情。SPY、QQQ、IWM 2004–2025 年的回測數字，來自 ChatGPT 以 ETF 還原收盤價所做的回測；SPY 2004–2024 年另以公開的 S&P 500 含息歷史資料重算。計算方式：報酬用含息還原收盤價，不計交易成本與稅；「全年任意同樣天數」是把同期間所有重疊的同長度區間取平均。本文為教育用途，不構成投資建議。過去績效不代表未來表現。"
+      }
+    ]
   }
 ]

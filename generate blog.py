@@ -111,6 +111,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .lang-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
 .hero-img{width:100%;border-radius:20px;overflow:hidden;margin-bottom:34px;aspect-ratio:16/9;}
 .hero-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-img video{width:100%;height:100%;object-fit:cover;display:block;background:#111;}
 .article-body{font-size:16px;line-height:1.78;color:#3a3a3c;}
 .article-body p{margin-bottom:19px;}
 .article-body strong{font-weight:600;color:var(--ink);}
@@ -343,6 +344,16 @@ for post in posts:
     for lang in ("en", "zh"):
         html_lang = "zh-Hant" if lang == "zh" else "en"
         L_title = post["title_zh"] if lang == "zh" else post["title_en"]
+        # 主圖影片（posts.json 的 hero_video）：靜音自動循環播放，hero_image 當封面圖，
+        # 也照舊當社群預覽圖與首頁縮圖。沒有 hero_video 的文章維持原本的圖片。
+        _hv = post.get("hero_video")
+        if _hv:
+            _vsrc = _hv if _hv.startswith("http") else f"/blog/{_hv}"
+            _psrc = post["hero_image"] if post["hero_image"].startswith("http") else f"/blog/{post['hero_image']}"
+            hero_media = f'<video autoplay muted loop playsinline preload="metadata" poster="{_psrc}" aria-label="{L_title}"><source src="{_vsrc}" type="video/mp4"></video>'
+        else:
+            _isrc = post["hero_image"] if post["hero_image"].startswith("http") else f"/blog/{post['hero_image']}"
+            hero_media = f'<img src="{_isrc}" alt="{L_title}" loading="eager">'
         L_sub   = post["subtitle_zh"] if lang == "zh" else post["subtitle_en"]
         L_cat   = post["category_zh"] if lang == "zh" else post["category_en"]
         L_tag   = post["tag_zh"] if lang == "zh" else post["tag_en"]
@@ -470,7 +481,7 @@ for post in posts:
       {ticker_row_html}
     </div>
     <div class="hero-img">
-      <img src="{hero_src}" alt="{L_title}" loading="eager">
+      {hero_media}
     </div>
     <div class="en-content article-body">
 {body_en if lang == 'en' else ''}
