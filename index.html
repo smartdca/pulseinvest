@@ -188,6 +188,12 @@ ZH-HEAD-->
    已同意過的人永遠不會看到(data-dm-ack 優先)。 */
 html:not([data-dm-open="1"]) .dm-overlay{display:none !important;}
 html[data-dm-ack="1"] .dm-overlay{display:none !important;}
+/* 文章卡片的影片主圖：沿用圖片的版面（css/main.css、css/web.css 的 .insight-thumb img 規則） */
+.insight-thumb video{width:100%;height:100%;object-fit:cover;display:block;}
+@media (min-width:960px){
+  .blog-card .insight-thumb video{position:absolute;left:0;top:0;width:100%;height:75%;object-fit:cover;
+    -webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%);}
+}
 </style>
 <script>
 // ⚠️ 這段必須留在 <head>、且不可改成 defer/async —— 它的唯一價值就是「在第一次繪製之前執行」。
@@ -2092,6 +2098,20 @@ async function loadInsights() {
   }
 }
 
+/* 文章卡片的主圖影片：捲到畫面上才載入並播放，離開畫面就暫停，
+   避免首頁一打開就下載所有影片。沒有影片的文章照舊顯示圖片。 */
+function dcaLazyVideos(root){
+  const vids = Array.from((root||document).querySelectorAll('video[data-src]:not([data-obs])'));
+  vids.forEach(v => v.dataset.obs = '1');
+  if(!vids.length) return;
+  const play = v => { if(!v.src){ v.src = v.dataset.src; } v.muted = true; const pr = v.play(); if(pr && pr.catch) pr.catch(()=>{}); };
+  if(!('IntersectionObserver' in window)){ vids.forEach(play); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting) play(e.target); else if(e.target.src) e.target.pause();
+  }), {threshold: 0.3});
+  vids.forEach(v => io.observe(v));
+}
+
 function renderInsights(posts, lang) {
   const zh = lang === 'zh';
   const list = $('insightsList');
@@ -2122,7 +2142,9 @@ function renderInsights(posts, lang) {
     card.innerHTML = `
       <div class="insight-thumb">
         ${deskBlur}
-        <img src="${siteAsset(post.hero_image)}" alt="${title}" loading="lazy">
+        ${post.hero_video
+          ? `<video muted loop playsinline autoplay preload="none" poster="${siteAsset(post.hero_image)}" data-src="${siteAsset(post.hero_video)}" aria-label="${title}"></video>`
+          : `<img src="${siteAsset(post.hero_image)}" alt="${title}" loading="lazy">`}
       </div>
       <div class="insight-body">
         <div class="insight-tag">${tag}</div>
@@ -2138,6 +2160,7 @@ function renderInsights(posts, lang) {
       dotsEl.appendChild(dot);
     }
   });
+  dcaLazyVideos(list);
   // 桌機限定:橫滑列最後附加「查看全部」入口卡,取代原本header那個文字連結
   // (2026-08-20新增)。手機版不加這張卡——手機沿用原本header文字連結,
   // dots計數也不用跟著多算一張。

@@ -965,7 +965,8 @@ for post in posts:
         "teaser_en": post["teaser_en"],
         "teaser_zh": post["teaser_zh"],
         "hero_image": post.get("_thumb_rel", post["hero_image"]) if post["hero_image"].startswith("http") else f"blog/{post.get('_thumb_rel', post['hero_image'])}",
-        "read_time": post["read_time"]
+        "read_time": post["read_time"],
+        **({"hero_video": post["hero_video"] if post["hero_video"].startswith("http") else f"blog/{post['hero_video']}"} if post.get("hero_video") else {})
     })
 
 feed_path = BLOG_DIR / "index.json"
