@@ -255,6 +255,12 @@ html{scroll-padding-top:var(--hd);background:#fbfbfd}
   .wk-grid{gap:7px}
 }
 </style>
+<style>
+/* 桌機:橫滑列右邊延伸到視窗邊緣,不在內容邊界截斷;滑到底最後一張仍對齊內容右緣 */
+@media (min-width:960px){
+  .rm-rail, #rc-railA, #rc-railB, #rc-railC{margin-right:calc((100% - 100vw) / 2) !important;padding-right:calc((100vw - 100%) / 2) !important;}
+}
+</style>
 </head>
 <body class="rm-page">
 <div id="siteHeader"></div>

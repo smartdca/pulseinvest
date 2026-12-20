@@ -405,6 +405,12 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:18px 2
   .site-footer-inner { max-width: 1100px; }
 }
 </style>
+<style>
+/* 桌機:橫滑列右邊延伸到視窗邊緣,不在內容邊界截斷;滑到底最後一張仍對齊內容右緣 */
+@media (min-width:960px){
+  .cat-track{margin-right:calc((100% - 100vw) / 2) !important;padding-right:calc((100vw - 100%) / 2) !important;}
+}
+</style>
 </head>
 <body>
 <!-- 共用頁首(chrome.js 注入) -->
