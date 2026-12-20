@@ -1,45 +1,39 @@
 {
- "updated": "2026-12-20T11:02:30Z",
+ "updated": "2026-12-20T15:32:16Z",
  "items": {
   "UBER": {
-   "en": "Uber and Darden Restaurants announced an exclusive long-term partnership making Uber Eats the sole on-demand delivery marketplace for participating Darden brands including Olive Garden across the U.S.",
-   "zh": "Uber 與 Darden Restaurants 宣布簽訂獨家長期合作協議，使 Uber Eats 成為包括 Olive Garden 在內的 Darden 旗下餐飲品牌在美國的唯一第三方外送平台。",
+   "en": "Uber secured an exclusive long-term partnership with Darden Restaurants, making Uber Eats the sole on-demand delivery marketplace for nine Darden restaurant brands including Olive Garden across the U.S.",
+   "zh": "Uber 與 Darden Restaurants 達成獨家長期合作，Uber Eats 將成為包括 Olive Garden 在內的九個 Darden 餐飲品牌在美國的唯一第三方外送平台。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "CRM": {
-   "en": "KeyBanc downgraded Salesforce to Sell on concerns that AI agents could disrupt its traditional software business and pricing model, with the analyst warning that CIOs may cut its budget first as artificial intelligence bypasses the login screen.",
-   "zh": "KeyBanc 將 Salesforce 降至賣出評級，擔憂 AI 代理可能顛覆其傳統軟體業務和定價模式，分析師警告 CIO 可能優先削減預算，因為人工智慧繞過登入頁面。",
+   "en": "Salesforce received a Sell rating from KeyBanc, which warned that CIOs may cut its budget first as AI agents reduce reliance on traditional login-based software and challenge the company's per-seat pricing model.",
+   "zh": "KeyBanc 給予 Salesforce 賣出評級，警告首席資訊官可能首先削減其預算，因為 AI 代理降低對傳統登入軟體的依賴，並對該公司的按用戶計價模式構成挑戰。",
    "date": "2026-12-17",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program, bundling its Classic FICO and FICO Score 10T at a $10 wholesale price for mortgage lenders, with early adoption from firms including SoFi.",
-   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO Preferred Program，將 Classic FICO 與 FICO Score 10T 以 10 美元的批發價打包，已獲得 SoFi 等貸款機構的早期採用。",
+   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program, bundling Classic FICO and FICO Score 10T at $10 wholesale for mortgage lenders including SoFi, potentially reshaping how lenders purchase its scoring products.",
+   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO Preferred Program，將 Classic FICO 和 FICO Score 10T 以 10 美元批發價打包銷售給包括 SoFi 在內的貸款機構，可能改變貸款業者購買評分產品的方式。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "BNB-USD": {
-   "en": "Bitcoin surged above $47,000 in a 6% jump as a crypto rally erased $313 million in BTC and ETH short positions, according to market reports.",
-   "zh": "Bitcoin 在加密貨幣漲勢帶動下跳升至 47,000 美元以上，漲幅 6%，同時平倉了 313 百萬美元的 BTC 和 ETH 空頭部位。",
-   "date": "2026-12-19",
+   "en": "Binance restricted transactions with KuCoin following EU sanctions, warning that attempted transactions involving sanctioned entities could trigger compliance reviews and wallet restrictions.",
+   "zh": "Binance 在歐盟制裁後限制與 KuCoin 的交易，警告涉及被制裁實體的交易可能引發合規審查和錢包限制。",
+   "date": "2026-12-18",
    "kind": "market"
   },
-  "LOW": {
-   "en": "Lowe's CEO said shoppers using Mylow, the company's AI assistant on Lowes.com, convert to purchases three times more often than other customers, indicating stronger digital engagement than Home Depot.",
-   "zh": "Lowe's 執行長表示，使用公司網站上 AI 助手 Mylow 的購物者轉換率是其他客戶的三倍，顯示該公司數位參與度強於 Home Depot。",
-   "date": "2026-12-13",
-   "kind": "company"
-  },
   "NVDA": {
-   "en": "Nvidia's board told Congress in December that it had no obvious successor to Jensen Huang and brought him back as CEO in November due to concerns about the company without him, according to testimony to Senator Cory Booker.",
-   "zh": "Nvidia 董事會在 12 月告訴國會，公司沒有明顯的執行長接班人，並因擔心失去黃仁勳而在 11 月重新任命他為執行長，此為對參議員 Cory Booker 的證詞內容。",
-   "date": "2026-12-19",
+   "en": "Trump's former AI czar David Sacks warned that 40 of 41 data center projects got canceled, citing voter-backed limits on data centers in local ballot measures, raising concerns for Nvidia's data center business.",
+   "zh": "川普前任 AI 沙皇 David Sacks 警告 40 項中 41 項資料中心專案遭取消，原因是選民在地方投票中支持限制資料中心，引發對 Nvidia 資料中心業務的隱憂。",
+   "date": "2026-12-20",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow stock fell 15% over the past month and hit a 52-week low this week amid fears that AI agents will reduce software sold by seat, following weak guidance from Adobe and Workday, though ServiceNow itself reported no negative news.",
-   "zh": "ServiceNow 股價過去一個月下跌 15%，本週觸及 52 週低點，因 Adobe 和 Workday 疲弱展望引發 AI 代理將減少按座位銷售軟體的憂慮，惟 ServiceNow 本身未發布負面消息。",
+   "en": "ServiceNow stock fell 15% over the past month and hit a 52-week low this week amid broad software sector concerns about AI agents shrinking seat-based pricing, though the company itself reported no adverse news.",
+   "zh": "ServiceNow 股價過去一個月下跌 15%，本周觸及 52 週低點，受到軟體業對 AI 代理縮減按座位計費的擔憂衝擊，但該公司本身未傳出不利消息。",
    "date": "2026-12-18",
    "kind": "company"
   },
@@ -50,14 +44,14 @@
    "kind": "company"
   },
   "SOL-USD": {
-   "en": "Solana co-founder proposes quantum-resistant block finality for validators in the first quarter of 2027, allowing them to use quantum-resistant signatures to prove block finality without changing how users sign transactions.",
-   "zh": "Solana 共同創辦人提議在 2027 年第一季推出量子耐受的區塊最終性，讓驗證者能使用量子耐受簽名來證明區塊最終性，而不改變使用者簽署交易的方式。",
+   "en": "Solana co-founder proposed quantum-resistant block finality for Q1 2027, allowing validators to use quantum-resistant signatures to prove block finality without changing how users sign transactions.",
+   "zh": "Solana 共同創辦人提議在 2027 年第一季推出抗量子區塊最終性，讓驗證者使用抗量子簽名來證明區塊最終性，而無需改變用戶簽名方式。",
    "date": "2026-12-17",
    "kind": "market"
   },
   "BTC-USD": {
-   "en": "Bitcoin surged above $47,000 in a 6% jump as a crypto rally liquidated over $313 million in Bitcoin and Ethereum short positions.",
-   "zh": "Bitcoin 漲幅達 6% 突破 $47,000，加密貨幣漲勢導致超過 $3.13 億美元的 Bitcoin 與 Ethereum 空頭部位被平倉。",
+   "en": "Bitcoin jumped above $47,000 in a 6% gain as a crypto rally liquidated $313 million in short positions on Bitcoin and Ethereum.",
+   "zh": "Bitcoin 在加密貨幣漲勢帶動下跳升逾 $47,000，漲幅達 6%，同時平倉了 $313 百萬的 BTC 及 ETH 空頭部位。",
    "date": "2026-12-19",
    "kind": "market"
   }
