@@ -503,6 +503,12 @@ const ADS={
       slogan:{zh:['Build and trade','with Alpaca'],en:['Build and trade','with Alpaca']},floor:{base:'_fb',logo:'logoW',pad:[0.19,0.04]},   // black tiles, yellow logo
       info:{zh:['交易股票、ETF、選擇權與加密貨幣。','在模擬環境中開發、自動執行下單，並連接 AI 代理，全都透過同一個 API。','前往 Alpaca →'],
             en:['Trade stocks, ETFs, options, and crypto.','Build in paper, automate execution, and connect to agents, all through one API.','Go to Alpaca →']}},
+  // DCAcafé's own ad: leads to the ad-free version's sales page (QR and clicks go through /go/adfree)
+  dcacafe:{name:'DCAcafé',url:'https://dcacafe.com/go/adfree',dir:'/media/live/ads/dcacafe/',
+      logoW:'full-logo-white.svg',logoK:'full-logo-black.svg',markW:'full-logo-white.svg',qr:'qr.png',
+      slogan:{zh:['無廣告的','價格看板'],en:['The ad-free','price board']},
+      info:{zh:['DCAcafé 即時價格看板的無廣告版，個人使用。','沒有贊助商畫面，價格更新更快，一份授權最多同時 3 台裝置。','前往無廣告版 →'],
+            en:['The ad-free version of the DCAcafé live price board, for personal use.','No sponsor screens, faster price updates, and one license works on up to 3 devices at once.','Go to the ad-free version →']}},
   gemini:{name:'Gemini',url:'https://dcacafe.com/go/gemini',dir:'/media/live/ads/gemini/',
       logoW:'full-logo-white.svg',logoK:'full-logo-black.svg',markW:'square-logo-white.svg',qr:'qr.png',
       slogan:{zh:['交易每一個市場','從地球到外太空'],en:['Trade every market','on Earth and beyond']},floor:{base:'_fw',logo:'logoK',pad:[0.19,0.04]},   // white tiles, black logo
@@ -511,7 +517,7 @@ const ADS={
 /* the words in the offer's place: [big, small] for an offer, or the slogan's two lines */
 const adWords=a=>a.slogan?(a.slogan[LANG]||a.slogan.en):a.offer;
 const FORCE_AD=(k=>ADS[k]?k:null)(new URLSearchParams(location.search).get('ad'));   // ?ad=kraken: that sponsor on the board, loading screen, banner and info page (testing)
-const BOARD_ADS=['tv','kraken','gemini','robinhood','alpaca'];        // sponsors the board can show when no sponsor train has come yet
+const BOARD_ADS=['tv','kraken','gemini','robinhood','alpaca','dcacafe'];        // sponsors the board can show when no sponsor train has come yet
 const FLOOR={ad:null,base:'_fw'};       // the floor strip: sponsor (null = the plain yellow tactile strip, no ad); base = tiles for a sponsor without its own floor
 /* weighted random pick: {a:2,b:1} -> a two times in three; only keys in ok */
 function wPick(w,ok){const e=Object.entries(w||{}).filter(([k,n])=>ok[k]&&n>0),T=e.reduce((t,[,n])=>t+n,0);let r=Math.random()*T;for(const [k,n] of e){if((r-=n)<0)return k}return null}
@@ -798,6 +804,8 @@ const TRAINS={
       geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}},
   gemini:{dir:'trains/gemini/',sc:2,glass:5,ad:{sponsor:'gemini',url:'https://dcacafe.com/go/gemini',hit:{p:'w5',x:44,y:453,w:158,h:144}},
       geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}},
+  dcacafe:{dir:'trains/dcacafe/',sc:2,glass:5,ad:{sponsor:'dcacafe',url:'https://dcacafe.com/go/adfree',hit:{p:'w5',x:40,y:447,w:166,h:152}},
+      geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}},
   kraken:{dir:'trains/kraken/',sc:2,glass:5,ad:{sponsor:'kraken',url:'https://dcacafe.com/go/kraken',hit:{p:'w5',x:44,y:453,w:158,h:144}},
       geo:{seg0:'seg0',w0:'win',w1:'win',w2:'win',w3:'win',w4:'win',w5:'win',door:'door',rear:'rear'}},
   tv:{dir:'trains/tv/',sc:2,glass:5,ad:{sponsor:'tv',url:'https://www.tradingview.com/?aff_id=1173907',hit:{p:'w5',x:44,y:453,w:158,h:144}},
@@ -805,7 +813,7 @@ const TRAINS={
 /* window glass variations (scripts/live-train-glass.py): glass1..N laid over window sections at GLASS_BOX
    (x,y,w,h in standard-size picture px), picked at random per window for each train so the windows differ a little */
 const GLASS_BOX=[24,200,148,212];
-const AD_TRAINS=['tv','kraken','gemini','robinhood','alpaca'],AD_SHARE=0.83;            // share of trains that are sponsor trains; sponsors take turns; never two standard trains in a row
+const AD_TRAINS=['tv','kraken','gemini','robinhood','alpaca','dcacafe'],AD_SHARE=0.83;            // share of trains that are sponsor trains; sponsors take turns; never two standard trains in a row
 /* ad schedule: /media/live/ads/schedule.json says which sponsors run, so rotating them needs no code change.
    {"share":0.5,"trains":{"a":3,"b":1},"board":{"a":1},"floor":"a",
     "rules":[{"from":"YYYY-MM-DD","to":"YYYY-MM-DD","hours":[9,17],"trains":{...},"board":{...},"floor":"b","share":0.6}]}
