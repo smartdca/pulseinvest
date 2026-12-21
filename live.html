@@ -100,6 +100,8 @@ body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:h
 #adPanel .arow{display:flex;align-items:flex-end;justify-content:space-between}
 #adPanel .offer{font:700 98px var(--display);line-height:.85;letter-spacing:-.02em;white-space:nowrap}
 #adPanel .offer small{font-size:38px;margin-left:6px;letter-spacing:0}
+#adBanner .zr,#adPanel .zr{display:inline-block;font-style:normal;font-size:1.08em;line-height:.8;transform:translateY(.024em);margin:0 -.075em 0 .075em}
+#adPanel .zr{margin:0 .025em 0 -.025em;transform:translateY(.004em)}   /* on the board the zero sits centred over the first character of the line below */
 #adPanel .offer.sl{font-size:46px;line-height:1.02;letter-spacing:0}#adPanel .offer.sl b,#adPanel .offer.sl small{display:block;width:max-content;font-size:inherit;margin:0}   /* a slogan: two lines */
 .sL #adPanel .offer{text-shadow:0 0 2px #fff,0 0 10px rgba(255,255,255,.5)}
 /* the QR sits above the board's LED mesh so phones can scan it */
@@ -573,7 +575,7 @@ const ADS={
   // DCAcafé's own ad: leads to the ad-free version's sales page (QR and clicks go through /go/adfree)
   dcacafe:{name:'DCAcafé',url:'https://dcacafe.com/go/adfree',dir:'/media/live/ads/dcacafe/',
       logoW:'full-logo-white.svg',logoK:'full-logo-black.svg',markW:'full-logo-white.svg',qr:'qr.png',
-      slogan:{zh:['0廣告的','行情看板'],en:['The ad-free','price board']},
+      slogan:{zh:['Ｏ廣告的','行情看板'],en:['The ad-free','price board']},
       info:{zh:['DCAcafé 即時價格看板的無廣告版，個人使用。','沒有贊助商畫面，價格更新更快，一份授權最多同時 3 台裝置。','前往無廣告版 →'],
             en:['The ad-free version of the DCAcafé live price board, for personal use.','No sponsor screens, faster price updates, and one license works on up to 3 devices at once.','Go to the ad-free version →']}},
   gemini:{name:'Gemini',url:'https://dcacafe.com/go/gemini',dir:'/media/live/ads/gemini/',
@@ -583,6 +585,7 @@ const ADS={
             en:['Gemini is a secure platform for buying, selling, storing, staking, and earning crypto, and for making predictions on real-world outcomes.','Trusted by millions worldwide, Gemini is a super-app for users.','Go to Gemini →']}}};
 /* the words in the offer's place: [big, small] for an offer, or the slogan's two lines */
 const adWords=a=>a.slogan?(a.slogan[LANG]||a.slogan.en):a.offer;
+const adHtml=t=>String(t).replace(/^Ｏ/,'<em class="zr">Ｏ</em>');   // the zero in a Chinese slogan is a full-width Ｏ, drawn a touch larger so it matches the characters
 const FORCE_AD=(k=>ADS[k]?k:null)(new URLSearchParams(location.search).get('ad'));   // ?ad=kraken: that sponsor on the board, loading screen, banner and info page (testing)
 const BOARD_ADS=['tv','kraken','gemini','robinhood','alpaca','dcacafe'];        // sponsors the board can show when no sponsor train has come yet
 const FLOOR={ad:null,base:'_fw'};       // the floor strip: sponsor (null = the plain yellow tactile strip, no ad); base = tiles for a sponsor without its own floor
@@ -1310,7 +1313,7 @@ function boardAd(on){const bk=on&&!adsOff()?FORCE_AD||boardPick():null;on=!!on&&
   const pn=document.getElementById('panel'),ap=document.getElementById('adPanel');
   if(on){const k=bk,a=ADS[k];boardSp=k;bTurn++;
     ap.querySelector('.w').src=adImg(k,'logoW').src;ap.querySelector('.k').src=adImg(k,'logoK').src;
-    const wd=adWords(a),of=ap.querySelector('.offer');of.classList.toggle('sl',!!a.slogan);of.querySelector('b').textContent=wd[0];of.querySelector('small').textContent=wd[1]||'';
+    const wd=adWords(a),of=ap.querySelector('.offer');of.classList.toggle('sl',!!a.slogan);of.querySelector('b').innerHTML=adHtml(wd[0]);of.querySelector('small').textContent=wd[1]||'';
     const q=document.getElementById('adQr');q.href=a.url;q.dataset.sp=k;q.querySelector('img').src=adImg(k,'qr').src;
     gaEv('ad_view',{slot:'board',sponsor:k})}
   pn.classList.toggle('ad',on);ap.hidden=!on;
@@ -1436,7 +1439,7 @@ function drawTex(){
     if(lg.complete&&lg.naturalWidth){const lw=432,lh=lw*lg.naturalHeight/lg.naturalWidth;lit('rgba(255,255,255,.45)',6);g.drawImage(lg,537,30,lw,lh);off()}
     g.fillStyle=P.ink;g.textAlign='left';g.textBaseline='alphabetic';const wd=adWords(AD);lit('rgba(255,255,255,.5)',10);
     if(AD.slogan){let fs=46;g.font=`700 ${fs}px ${D}`;const mw=Math.max(...wd.map(t=>g.measureText(t).width));if(mw>240){fs=Math.floor(fs*240/mw);g.font=`700 ${fs}px ${D}`}
-      g.fillText(wd[0],537,355-fs*1.02);g.fillText(wd[1]||'',537,355)}
+      g.fillText(wd[0].replace(/^Ｏ/,'０'),537,355-fs*1.02);g.fillText(wd[1]||'',537,355)}
     else{g.font=`700 98px ${D}`;g.fillText(wd[0],537,355);const ow=g.measureText(wd[0]).width;g.font=`700 38px ${D}`;g.fillText(wd[1]||'',537+ow+6,355)}off();
     g.fillStyle=light?'#666':'#9aa6b2';g.font=`600 14px ${B}`;g.textAlign='right';g.fillText('AD',966,186);g.textAlign='left'}
   g.restore();
@@ -1637,7 +1640,7 @@ function spApply(){
   if(!a){bn.hidden=true;ia.hidden=true;if(SP.intro){SP.intro=false;removeEventListener('pointerdown',spSkip,true);pr.hidden=true;sheet.classList.remove('intro')}return}
   bn.hidden=false;ia.hidden=false;
   pr.querySelector('img').src=a.dir+(a.logoT||a.logoW);   // logoT: the same logo with no empty room around it, so every sponsor's logo stands the same height
-  bn.href=a.url;bn.querySelector('.tg').src=a.dir+(a.tagW||a.logoW);bn.querySelector('.tg').alt=a.name;const wd=adWords(a);bn.classList.toggle('sl',!!a.slogan);bn.querySelector('.of').classList.toggle('sl',!!a.slogan);bn.querySelector('.of span').textContent=wd[0];bn.querySelector('.of small').textContent=wd[1]||'';
+  bn.href=a.url;bn.querySelector('.tg').src=a.dir+(a.tagW||a.logoW);bn.querySelector('.tg').alt=a.name;const wd=adWords(a);bn.classList.toggle('sl',!!a.slogan);bn.querySelector('.of').classList.toggle('sl',!!a.slogan);bn.querySelector('.of span').innerHTML=adHtml(wd[0]);bn.querySelector('.of small').textContent=wd[1]||'';
   const L=a.info[LANG]||a.info.en;ia.querySelector('.lg').src=a.dir+(a.logoT||a.logoW);ia.querySelector('.d1').textContent=L[0];ia.querySelector('.d2').textContent=L[1];
   const go=ia.querySelector('.go');go.href=a.url;go.textContent=L[2];
   if(!SP.wired){SP.wired=true;bn.addEventListener('click',()=>gaEv('ad_click',{slot:'settings_banner',sponsor:SITE_AD}));go.addEventListener('click',()=>gaEv('ad_click',{slot:'info',sponsor:SITE_AD}))}
