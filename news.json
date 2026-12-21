@@ -1,58 +1,70 @@
 {
- "updated": "2026-12-20T15:32:16Z",
+ "updated": "2026-12-21T02:32:21Z",
  "items": {
-  "UBER": {
-   "en": "Uber secured an exclusive long-term partnership with Darden Restaurants, making Uber Eats the sole on-demand delivery marketplace for nine Darden restaurant brands including Olive Garden across the U.S.",
-   "zh": "Uber 與 Darden Restaurants 達成獨家長期合作，Uber Eats 將成為包括 Olive Garden 在內的九個 Darden 餐飲品牌在美國的唯一第三方外送平台。",
+  "LOW": {
+   "en": "Lowe's said it has launched a corporate venture capital program to invest in start-ups and build commercial partnerships with them. The program targets companies transforming retail, home improvement and supply chain management, and is part of Lowe's Total Home Strategy.",
+   "zh": "Lowe's 宣布成立企業創投計畫，將投資新創公司並與其建立商業合作，聚焦零售、居家修繕與供應鏈管理領域。",
+   "date": "2026-12-16",
+   "kind": "company"
+  },
+  "EWT": {
+   "en": "Taiwan will investigate companies named in a new US tech blacklist, Reuters reports, putting Taiwanese firms central to global technology supply chains under close scrutiny.",
+   "zh": "台灣將調查列入美國新科技黑名單的企業，路透引述報導指出，此舉使台灣科技供應鏈相關企業受到關注。",
+   "date": "2026-12-19",
+   "kind": "market"
+  },
+  "CRM": {
+   "en": "Salesforce has opened its Claudeforce offering to all customers after a beta that drew more than 2,600 participants. It lets customers run sales, marketing and renewal work inside Anthropic's Claude using live Salesforce data.",
+   "zh": "Salesforce 已向所有客戶開放 Claudeforce，先前測試吸引超過 2,600 名參與者。客戶可在 Anthropic 的 Claude 中，以即時 Salesforce 資料處理銷售、行銷與續約工作。",
    "date": "2026-12-18",
    "kind": "company"
   },
-  "CRM": {
-   "en": "Salesforce received a Sell rating from KeyBanc, which warned that CIOs may cut its budget first as AI agents reduce reliance on traditional login-based software and challenge the company's per-seat pricing model.",
-   "zh": "KeyBanc 給予 Salesforce 賣出評級，警告首席資訊官可能首先削減其預算，因為 AI 代理降低對傳統登入軟體的依賴，並對該公司的按用戶計價模式構成挑戰。",
-   "date": "2026-12-17",
-   "kind": "company"
-  },
   "FICO": {
-   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program, bundling Classic FICO and FICO Score 10T at $10 wholesale for mortgage lenders including SoFi, potentially reshaping how lenders purchase its scoring products.",
-   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO Preferred Program，將 Classic FICO 和 FICO Score 10T 以 10 美元批發價打包銷售給包括 SoFi 在內的貸款機構，可能改變貸款業者購買評分產品的方式。",
+   "en": "Fair Isaac partnered with Advantage Partners on the FICO Preferred Program, which bundles Classic FICO and FICO Score 10T for mortgage lenders at a $10 wholesale price, according to a report, with SoFi among early adopters.",
+   "zh": "Fair Isaac 與 Advantage Partners 合作推出 FICO Preferred Program，為房貸機構將 Classic FICO 與 FICO Score 10T 打包，批發價 10 美元，SoFi 為早期採用者之一。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "BNB-USD": {
-   "en": "Binance restricted transactions with KuCoin following EU sanctions, warning that attempted transactions involving sanctioned entities could trigger compliance reviews and wallet restrictions.",
-   "zh": "Binance 在歐盟制裁後限制與 KuCoin 的交易，警告涉及被制裁實體的交易可能引發合規審查和錢包限制。",
-   "date": "2026-12-18",
+   "en": "Bitcoin jumped about 6% to above $47,000 in a crypto rally that wiped out $313 million in bitcoin and ether short positions, according to a report on the market move, as bearish traders were forced to close bets.",
+   "zh": "比特幣上漲約 6%，至 4.7 萬美元以上，加密貨幣反彈使比特幣與以太幣空單損失 3 億 1,300 萬美元，報導指出。",
+   "date": "2026-12-19",
    "kind": "market"
   },
+  "UBER": {
+   "en": "Uber and Darden Restaurants agreed to an exclusive, long-term partnership under which Uber Eats becomes the sole on-demand delivery marketplace for participating Darden brands, including Olive Garden, in the U.S.",
+   "zh": "Uber 與 Darden Restaurants 達成獨家長期合作，Uber Eats 將成為 Darden 旗下參與品牌在美國的唯一隨選外送平台，涵蓋 Olive Garden 等品牌。",
+   "date": "2026-12-18",
+   "kind": "company"
+  },
   "NVDA": {
-   "en": "Trump's former AI czar David Sacks warned that 40 of 41 data center projects got canceled, citing voter-backed limits on data centers in local ballot measures, raising concerns for Nvidia's data center business.",
-   "zh": "川普前任 AI 沙皇 David Sacks 警告 40 項中 41 項資料中心專案遭取消，原因是選民在地方投票中支持限制資料中心，引發對 Nvidia 資料中心業務的隱憂。",
+   "en": "Nvidia unveiled an AI chip revenue-sharing program as the U.S. Senate passed export-control legislation tightening oversight of advanced chip shipments to China and other countries flagged for national security concerns.",
+   "zh": "輝達推出 AI 晶片營收分享機制，同一時間美國參議院通過限制先進晶片出口的法案，目標包括中國等國家。",
    "date": "2026-12-20",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow stock fell 15% over the past month and hit a 52-week low this week amid broad software sector concerns about AI agents shrinking seat-based pricing, though the company itself reported no adverse news.",
-   "zh": "ServiceNow 股價過去一個月下跌 15%，本周觸及 52 週低點，受到軟體業對 AI 代理縮減按座位計費的擔憂衝擊，但該公司本身未傳出不利消息。",
+   "en": "ServiceNow shares hit a 52-week low this week, down about 15% over the month, as weak forecasts from Adobe and Workday raised fears that AI agents will shrink seat-based software sales. ServiceNow itself had no negative news.",
+   "zh": "ServiceNow 股價本週創下 52 週新低，一個月內下跌約 15%，報導指出 Adobe 與 Workday 的疲弱財測，加深市場對 AI 代理縮減按席位計費軟體銷售的疑慮。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "SYK": {
-   "en": "Stryker received FDA 510(k) clearance for its Amplified IVL peripheral intravascular lithotripsy system, expanding its calcium modification toolkit within the Peripheral Vascular division.",
-   "zh": "Stryker 獲得 FDA 510(k) 許可，用於其 Amplified IVL 周邊血管內碎石系統，擴展周邊血管部門的鈣質改質工具組。",
+   "en": "Stryker received FDA 510(k) clearance for its Amplified IVL peripheral intravascular lithotripsy system, expanding the calcium modification products in its Peripheral Vascular division, according to a report.",
+   "zh": "史賽克取得美國 FDA 510(k) 核准，其 Amplified IVL 周邊血管內碎石術系統可處理鈣化病灶，擴充周邊血管事業部的產品組合。",
    "date": "2026-12-18",
    "kind": "company"
   },
-  "SOL-USD": {
-   "en": "Solana co-founder proposed quantum-resistant block finality for Q1 2027, allowing validators to use quantum-resistant signatures to prove block finality without changing how users sign transactions.",
-   "zh": "Solana 共同創辦人提議在 2027 年第一季推出抗量子區塊最終性，讓驗證者使用抗量子簽名來證明區塊最終性，而無需改變用戶簽名方式。",
-   "date": "2026-12-17",
+  "HBAR-USD": {
+   "en": "Bitcoin jumped about 6% to above $47,000 in a crypto rally that, according to a report, wiped out $313 million in bitcoin and ether short positions across the market.",
+   "zh": "根據報導，比特幣上漲約 6%，站上 47,000 美元，加密貨幣市場的反彈讓比特幣與以太幣空單損失 3.13 億美元。",
+   "date": "2026-12-19",
    "kind": "market"
   },
-  "BTC-USD": {
-   "en": "Bitcoin jumped above $47,000 in a 6% gain as a crypto rally liquidated $313 million in short positions on Bitcoin and Ethereum.",
-   "zh": "Bitcoin 在加密貨幣漲勢帶動下跳升逾 $47,000，漲幅達 6%，同時平倉了 $313 百萬的 BTC 及 ETH 空頭部位。",
-   "date": "2026-12-19",
+  "SOL-USD": {
+   "en": "A Solana co-founder has proposed letting validators use quantum-resistant signatures to prove block finality, targeting a first-quarter 2027 timeframe. The report says users would not need to change how they sign transactions.",
+   "zh": "Solana 共同創辦人提議讓驗證節點使用抗量子簽章來證明區塊最終確認，目標為 2027 年第一季。報導指出，使用者簽署交易的方式無需改變。",
+   "date": "2026-12-17",
    "kind": "market"
   }
  }
