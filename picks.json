@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T02:18:24Z",
+  "updated": "2026-12-21T08:20:24Z",
   "updated_display": "Dec 21, 2026",
   "vix": 17.39,
   "featured": {
@@ -157,15 +157,15 @@
       "pool": "crypto",
       "label_en": "Crypto",
       "label_zh": "加密貨幣",
-      "ticker": "BNB-USD",
-      "companyName": "BNB USD",
-      "price": "447.79",
+      "ticker": "BTC-USD",
+      "companyName": "Bitcoin USD",
+      "price": "45684.21",
       "currency": "USD",
-      "rsi": 44.7,
-      "prsi": 0.352,
-      "prsi_pct": 35,
-      "drawdown": -52.8,
-      "score": 74.5,
+      "rsi": 44.5,
+      "prsi": 0.338,
+      "prsi_pct": 34,
+      "drawdown": -52.9,
+      "score": 74.6,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
@@ -179,8 +179,8 @@
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "BNB-USD is 52.8% below its 52-week high, with RSI at the 35th percentile. DCA Score: 74.5.",
-        "zh": "BNB-USD 距 52 週高點 52.8%，RSI 百分位 35%。DCA Score：74.5。"
+        "en": "BTC-USD is 52.9% below its 52-week high, with RSI at the 34th percentile. DCA Score: 74.6.",
+        "zh": "BTC-USD 距 52 週高點 52.9%，RSI 百分位 34%。DCA Score：74.6。"
       }
     }
   ],
@@ -558,15 +558,15 @@
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "BNB-USD",
-        "companyName": "BNB USD",
-        "price": "447.79",
+        "ticker": "BTC-USD",
+        "companyName": "Bitcoin USD",
+        "price": "45684.21",
         "currency": "USD",
-        "rsi": 44.7,
-        "prsi": 0.352,
-        "prsi_pct": 35,
-        "drawdown": -52.8,
-        "score": 74.5,
+        "rsi": 44.5,
+        "prsi": 0.338,
+        "prsi_pct": 34,
+        "drawdown": -52.9,
+        "score": 74.6,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -580,23 +580,23 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "BNB-USD is 52.8% below its 52-week high, with RSI at the 35th percentile. DCA Score: 74.5.",
-          "zh": "BNB-USD 距 52 週高點 52.8%，RSI 百分位 35%。DCA Score：74.5。"
+          "en": "BTC-USD is 52.9% below its 52-week high, with RSI at the 34th percentile. DCA Score: 74.6.",
+          "zh": "BTC-USD 距 52 週高點 52.9%，RSI 百分位 34%。DCA Score：74.6。"
         }
       },
       {
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "HBAR-USD",
-        "companyName": "Hedera USD",
-        "price": "0.0469",
+        "ticker": "BNB-USD",
+        "companyName": "BNB USD",
+        "price": "445.18",
         "currency": "USD",
-        "rsi": 39.8,
-        "prsi": 0.345,
-        "prsi_pct": 34,
-        "drawdown": -64.4,
-        "score": 72.3,
+        "rsi": 47.2,
+        "prsi": 0.403,
+        "prsi_pct": 40,
+        "drawdown": -53.1,
+        "score": 73.8,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -605,28 +605,28 @@
           "vix": "yellow",
           "pfcf": null
         },
-        "multiplier": 1.25,
+        "multiplier": 1.28,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "HBAR-USD is 64.4% below its 52-week high, with RSI at the 34th percentile. DCA Score: 72.3.",
-          "zh": "HBAR-USD 距 52 週高點 64.4%，RSI 百分位 34%。DCA Score：72.3。"
+          "en": "BNB-USD is 53.1% below its 52-week high, with RSI at the 40th percentile. DCA Score: 73.8.",
+          "zh": "BNB-USD 距 52 週高點 53.1%，RSI 百分位 40%。DCA Score：73.8。"
         }
       },
       {
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "SOL-USD",
-        "companyName": "Solana USD",
-        "price": "58.99",
+        "ticker": "XRP-USD",
+        "companyName": "XRP USD",
+        "price": "0.7668",
         "currency": "USD",
-        "rsi": 44.8,
-        "prsi": 0.385,
-        "prsi_pct": 38,
-        "drawdown": -59.8,
-        "score": 72.4,
+        "rsi": 45.2,
+        "prsi": 0.463,
+        "prsi_pct": 46,
+        "drawdown": -67.4,
+        "score": 73.3,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -635,13 +635,13 @@
           "vix": "yellow",
           "pfcf": null
         },
-        "multiplier": 1.25,
+        "multiplier": 1.27,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "SOL-USD is 59.8% below its 52-week high, with RSI at the 38th percentile. DCA Score: 72.4.",
-          "zh": "SOL-USD 距 52 週高點 59.8%，RSI 百分位 38%。DCA Score：72.4。"
+          "en": "XRP-USD is 67.4% below its 52-week high, with RSI at the 46th percentile. DCA Score: 73.3.",
+          "zh": "XRP-USD 距 52 週高點 67.4%，RSI 百分位 46%。DCA Score：73.3。"
         }
       }
     ]
@@ -710,13 +710,13 @@
     "label_zh": "台股",
     "ticker": "2368.TW",
     "companyName": "金像電",
-    "price": "657.00",
+    "price": "664.00",
     "currency": "TWD",
-    "rsi": 22.6,
-    "prsi": 0.026,
+    "rsi": 22.9,
+    "prsi": 0.027,
     "prsi_pct": 3,
-    "drawdown": -56.1,
-    "score": 88.8,
+    "drawdown": -55.6,
+    "score": 87.9,
     "score_source": "official",
     "lights": {
       "ma200w": "green",
@@ -725,16 +725,17 @@
       "vix": "yellow",
       "pfcf": null
     },
-    "multiplier": 1.58,
+    "multiplier": 1.56,
     "blackSwan": false,
     "has_ma": true,
     "has_pfcf": false,
     "blurb": {
-      "en": "2368.TW is 56.1% below its 52-week high, with RSI at the 3th percentile. DCA Score: 88.8.",
-      "zh": "2368.TW 距 52 週高點 56.1%，RSI 百分位 3%。DCA Score：88.8。"
+      "en": "2368.TW is 55.6% below its 52-week high, with RSI at the 3th percentile. DCA Score: 87.9.",
+      "zh": "2368.TW 距 52 週高點 55.6%，RSI 百分位 3%。DCA Score：87.9。"
     }
   },
   "tw_recent": [
+    "2368.TW",
     "2368.TW",
     "2368.TW",
     "2368.TW",
@@ -744,7 +745,6 @@
     "00919.TW",
     "00939.TW",
     "00939.TW",
-    "2368.TW",
     "2368.TW"
   ]
 }
