@@ -9,7 +9,7 @@
 (function(){
   var TOPICS = {
     score: {
-      en: ['iDKgZO1jVBw'],
+      en: ['iDKgZO1jVBw', 'vr8MzUd0DU0', 'ygBD7CCmtM0'],
       zh: []
     }
   };
