@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>DCAcafé · X 授權</title>
+<!--
+  X OAuth 2.0 授權的接收頁（站主自用）。X 授權碼只有 30 秒有效，所以這頁一打開就把它
+  傳給正在等待的 dca-media workflow（ntfy 上一次性的隨機頻道＝state）。
+  授權碼單獨拿到沒有用（還需要 Client Secret 與 code_verifier，都只在 workflow 裡）。
+  刻意不放任何分析工具，避免網址裡的授權碼被記錄。lang-ok：站主自用頁，只寫中文。
+-->
+<style>html,body{margin:0;height:100%;background:#0f0d0b;color:#f4ece0;font:18px/1.6 -apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}p{padding:0 24px}</style>
+</head>
+<body>
+<p id="msg">傳送中…</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var state = q.get('state') || '', code = q.get('code') || '', err = q.get('error') || '';
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  function say(t) { document.getElementById('msg').textContent = t; }
+  if (!/^dcax-[a-f0-9]{32}$/.test(state) || !(code || err)) { say('這頁只在 X 授權時使用。'); return; }
+  fetch('https://ntfy.sh/' + state, { method: 'POST', body: code ? 'code:' + code : 'error:' + err.slice(0, 80) })
+    .then(function (r) {
+      if (!r.ok) throw 0;
+      say(code ? '已收到授權。結果約一分鐘後用手機通知告訴你，這頁可以關掉。' : '授權沒有完成，請回對話告訴 Claude。');
+    })
+    .catch(function () { say('傳送失敗，請回對話告訴 Claude。'); });
+})();
+</script>
+</body>
+</html>
