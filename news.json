@@ -1,69 +1,63 @@
 {
- "updated": "2026-12-21T15:32:19Z",
+ "updated": "2026-12-22T02:32:10Z",
  "items": {
-  "LOW": {
-   "en": "Lowe's said it has launched a corporate venture capital program to invest in and partner with start-ups transforming retail, home improvement and supply chain management. The program is part of its Total Home Strategy.",
-   "zh": "Lowe's 宣布成立企業創投計畫，將投資並與改造零售、居家修繕及供應鏈管理的新創公司合作，此計畫為 Total Home 策略的一部分。",
-   "date": "2026-12-16",
+  "NOW": {
+   "en": "ServiceNow shares fell about 15% over the past month and hit a 52-week low, as weak forecasts from Adobe and Workday fed fears that AI agents will shrink seat-based software sales. The report says ServiceNow had no negative news of its own.",
+   "zh": "ServiceNow 股價一個月內下跌約 15%，並觸及 52 週新低。市場擔心 AI 代理會縮減按席位計價的軟體銷售，Adobe 與 Workday 的疲弱財測加劇了此疑慮。",
+   "date": "2026-12-18",
    "kind": "company"
   },
   "CRM": {
-   "en": "Salesforce has opened Claudeforce, a product that lets customers run sales, marketing and renewal work inside Anthropic's Claude on live Salesforce data, to all customers after a beta with more than 2,600 participants.",
-   "zh": "Salesforce 向所有客戶開放 Claudeforce，讓客戶能在 Anthropic 的 Claude 內直接使用即時 Salesforce 資料處理銷售、行銷與續約工作，測試版參與者逾 2,600 人。",
+   "en": "Salesforce has opened its Claudeforce offering to all customers after a beta that drew more than 2,600 participants. It lets them run sales, marketing and renewal work inside Anthropic's Claude using live Salesforce data.",
+   "zh": "Salesforce 已將 Claudeforce 開放給所有客戶，此前測試版參與者超過 2,600 家。客戶可在 Anthropic 的 Claude 中，直接使用即時 Salesforce 資料處理銷售、行銷與續約工作。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program for mortgage lenders, bundling Classic FICO and FICO Score 10T for a US$10 wholesale price. Early uptake includes lender SoFi, according to the report.",
-   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO Preferred Program 供房貸機構使用，將 Classic FICO 與 FICO Score 10T 以每組 10 美元批發價打包，SoFi 已率先採用。",
+   "en": "Fair Isaac partnered with Advantage Partners Solutions to roll out the FICO Preferred Program for mortgage lenders, bundling Classic FICO and FICO Score 10T for a $10 wholesale price. Early adopters include SoFi, according to a report.",
+   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO Preferred Program，為房貸機構將 Classic FICO 與 FICO Score 10T 打包，以 10 美元批發價提供，SoFi 等機構已率先採用。",
    "date": "2026-12-18",
    "kind": "company"
   },
-  "BTC-USD": {
-   "en": "Bitcoin fell below $46,000 after Bitcoin ETFs logged about $900 million in weekly outflows, according to the report. Investors were also awaiting US inflation data and a $9.5 billion Bitcoin options expiry on Christmas Day.",
-   "zh": "據報導，比特幣 ETF 單週淨流出約 9 億美元，比特幣價格跌破 4.6 萬美元。投資人同時關注美國通膨數據，以及聖誕節當天到期、規模 95 億美元的比特幣選擇權。",
-   "date": "2026-12-21",
-   "kind": "market"
-  },
-  "MCHI": {
-   "en": "Four Chinese technology companies are seeking to raise up to $275 million through initial public offerings in Hong Kong, according to a Reuters report. The listings add to the flow of mainland firms tapping the city's market.",
-   "zh": "路透報導指出，四家中國科技公司擬在香港首次公開募股，募資規模最高達 2.75 億美元，顯示內地科技企業持續赴港籌資。",
+  "HBAR-USD": {
+   "en": "Strategy raised $630 million selling MSTR shares but put only 11% into bitcoin. US spot bitcoin ETFs lost around $900 million last week, and bitcoin slipped to about $45,000 on Monday while ether fell about 4% to near $1,480.",
+   "zh": "Strategy 出售 MSTR 股票募得 6.3 億美元，但只有 11% 用於買進比特幣。美國現貨比特幣 ETF 上週資金流出約 9 億美元，比特幣週一跌至約 4.5 萬美元，以太幣則下跌約 4%，至 1,480 美元附近。",
    "date": "2026-12-21",
    "kind": "market"
   },
   "UBER": {
-   "en": "Uber Eats will serve as the exclusive on-demand delivery platform for participating Darden restaurant brands, such as Olive Garden, under a long-term US agreement announced by the two companies.",
-   "zh": "Uber Eats 將成為 Darden 旗下參與品牌的獨家即時外送平台，包括 Olive Garden，雙方宣布這項美國長期合作。",
+   "en": "Uber and Darden Restaurants agreed to an exclusive, multi-year US delivery partnership making Uber Eats the on-demand delivery platform for participating Darden brands, including Olive Garden, for the first time on a long-term basis.",
+   "zh": "Uber 與 Darden Restaurants 達成為期多年的美國獨家外送合作，Uber Eats 將成為參與品牌的隨選外送平台，包括 Olive Garden 首次長期加入。",
    "date": "2026-12-21",
    "kind": "company"
   },
   "NVDA": {
-   "en": "Nvidia's market value swung by about $952 billion in a single day, a record-setting move that leads 2026's biggest one-day stock swings, according to a Chart of the Day feature.",
-   "zh": "輝達單日市值波動約 9,520 億美元，為 2026 年個股單日波動紀錄之首，據《Chart of the Day》專題報導指出。",
+   "en": "A report says Nvidia's China business is already shrinking as U.S. senators push to tighten AI chip export rules, adding pressure on the chipmaker's future in that market.",
+   "zh": "據報導，美國參議員推動收緊 AI 晶片出口管制，輝達在中國的業務已經萎縮，其在中國市場的前景壓力持續升高。",
    "date": "2026-12-21",
    "kind": "company"
   },
-  "NOW": {
-   "en": "ServiceNow shares fell 15% over the past month to a new 52-week low this week, according to a report. Weak forecasts from Adobe and Workday fed fears that AI agents will shrink seat-based software sales. ServiceNow had no company-specific bad news.",
-   "zh": "ServiceNow 股價一個月內下跌 15%，本週創下 52 週新低。報導指出，Adobe 與 Workday 的保守財測加深市場對 AI 代理壓縮按座位計價軟體銷售的疑慮，ServiceNow 本身並無負面消息。",
-   "date": "2026-12-18",
+  "MSTR": {
+   "en": "Strategy said it bought 1,500 bitcoin for $68.3 million last week, lifting its holdings to 855,000 BTC. Most of the cash it raised from selling common stock went to buying back its STRC preferred shares.",
+   "zh": "Strategy 上週斥資 6,830 萬美元買進 1,500 枚比特幣，持有量增至 855,000 枚 BTC。其透過出售普通股募得的資金多數用於買回 STRC 特別股。",
+   "date": "2026-12-21",
    "kind": "company"
   },
   "SYK": {
-   "en": "Stryker received FDA 510(k) clearance for its Amplified IVL peripheral intravascular lithotripsy system, which expands its calcium modification products in the Peripheral Vascular division, according to a Simply Wall St report.",
-   "zh": "根據 Simply Wall St 報導，史賽克的 Amplified IVL 周邊血管內碎石系統取得 FDA 510(k) 核准，可用於處理血管鈣化，擴充周邊血管事業部的產品線。",
+   "en": "Stryker received FDA 510(k) clearance for its Amplified IVL peripheral intravascular lithotripsy system, which expands the calcium modification products in its Peripheral Vascular division, according to the report. The shares had fallen 8.4% over the prior 30 days.",
+   "zh": "史賽克取得 FDA 510(k) 許可，可用於 Amplified IVL 周邊血管碎石系統，擴充其周邊血管部門的鈣化處理產品線；報導指出，股價過去 30 天已下跌 8.4%。",
    "date": "2026-12-18",
    "kind": "company"
   },
-  "BNB-USD": {
-   "en": "Bitcoin fell below $46,000 after weekly spot ETF outflows reached about $900 million, according to the report. Ether ETFs, however, ended an 11-week streak of outflows, while traders await US inflation data and a $9.5 billion Bitcoin options expiry on Christmas Day.",
-   "zh": "比特幣跌破 46,000 美元，報導指出每週現貨 ETF 淨流出約 9 億美元。以太幣 ETF 則結束連續 11 週的資金流出，市場關注美國通膨數據，以及聖誕節當天到期的 95 億美元比特幣選擇權。",
+  "BTC-USD": {
+   "en": "Bitcoin fell below $46,000 after US spot bitcoin ETFs recorded about $900 million in weekly outflows, according to the report. Ether ETFs ended an 11-week outflow streak, while investors await US inflation data and a $9.5 billion bitcoin options expiry on Christmas Day.",
+   "zh": "比特幣跌破 46,000 美元，報導指美國現貨比特幣 ETF 單週資金流出約 9 億美元。以太幣 ETF 結束連續 11 週資金流出，市場等待美國通膨數據與聖誕節當天 95 億美元比特幣選擇權到期。",
    "date": "2026-12-21",
    "kind": "market"
   },
   "XRP-USD": {
-   "en": "Bitcoin fell below $46,000 after about $900 million in weekly ETF outflows. Ether ETFs ended an 11-week outflow streak, while investors awaited US inflation data and a $9.5 billion Bitcoin options expiry on Christmas Day.",
-   "zh": "比特幣 跌破 46,000 美元，當週比特幣 ETF 約流出 9 億美元。以太幣 ETF 結束連續 11 週的資金流出，市場則等待美國通膨數據，以及聖誕節當天到期、規模 95 億美元的比特幣選擇權。",
+   "en": "Bitcoin slipped below $46,000 after US spot bitcoin ETFs recorded about $900 million in weekly outflows. Ether ETFs ended an 11-week outflow streak, while investors awaited US inflation data and a $9.5 billion bitcoin options expiry on Christmas Day.",
+   "zh": "比特幣跌破 46,000 美元，美國現貨比特幣 ETF 單週淨流出約 9 億美元；以太幣 ETF 結束連續 11 週資金流出，市場關注美國通膨數據與聖誕節當天到期的 95 億美元比特幣選擇權。",
    "date": "2026-12-21",
    "kind": "market"
   }
