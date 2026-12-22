@@ -1,0 +1,196 @@
+<!--EN-HEAD  英文版 head 文案。每支必改。 -->
+<title>MSTR (Strategy) DCA Score｜Smarter Dollar-Cost Averaging - DCAcafé</title>
+<meta name="description" content="Strategy (MSTR) DCA Score turns drawdown, the 200-week average, RSI and market fear into one 0–100 reading, so your dollar-cost averaging leans in when the market offers a better entry. Live charts and data, free to try.">
+<link rel="canonical" href="https://dcacafe.com/asset/mstr.html">
+<!-- ▼▼ 中英雙網址：中文版由 scripts/build-i18n.py 自動產生，不要手改 /zh 底下的檔 ▼▼ -->
+<link rel="alternate" hreflang="en" href="https://dcacafe.com/asset/mstr.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://dcacafe.com/zh/asset/mstr.html">
+<link rel="alternate" hreflang="x-default" href="https://dcacafe.com/asset/mstr.html">
+<!-- ▼▼ 複製到別支資產時「每支必改」:canonical / og:url / 以及下面 title+description+og+twitter 內的代號與公司名。分享(og/twitter)一律英文;標題一律不放分數(靜態會過期)。og:image 共用首頁圖(不用改) ▼▼ -->
+<meta property="og:url" content="https://dcacafe.com/asset/mstr.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DCAcafé">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Strategy (MSTR) · DCA Score | Smarter dollar-cost averaging - DCAcafé">
+<meta property="og:description" content="DCAcafé turns Strategy's drawdown, 200-week trend, RSI and market fear into a single 0–100 DCA Score — so your dollar-cost averaging leans in when the market offers a better entry. Live charts and data, free to try.">
+<meta property="og:image" content="https://dcacafe.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strategy (MSTR) · DCA Score | Smarter dollar-cost averaging - DCAcafé">
+<meta name="twitter:description" content="Strategy's drawdown, 200-week trend, RSI and market fear in a single 0–100 DCA Score — so your dollar-cost averaging leans in when the market offers a better entry.">
+<meta name="twitter:image" content="https://dcacafe.com/og-image.png">
+<!-- ▲▲ 每支必改結束 ▲▲ -->
+<!--/EN-HEAD-->
+
+<!--ZH-HEAD  中文版 head 文案。這段在英文版是註解，不會輸出；
+     scripts/build-i18n.py 會把它換進 /zh 版的 head。改中文文案只改這裡。
+<title>MSTR Strategy DCA Score｜定期定額加碼訊號與關鍵指標 - DCAcafé</title>
+<meta name="description" content="Strategy（MSTR）的 DCA Score 把回撤、200 週均線、RSI 與市場恐慌整合成 0–100 的單一讀數，讓定期定額在市場出現較好進場點時加重。即時圖表與數據，免費試用。">
+<meta property="og:title" content="Strategy（MSTR）· DCA Score｜更聰明的定期定額 - DCAcafé">
+<meta property="og:description" content="DCAcafé 把 Strategy 的回撤、200 週趨勢、RSI 與市場恐慌整合成單一的 0–100 DCA Score，讓定期定額在市場出現較好進場點時加重。即時圖表與數據，免費試用。">
+<meta name="twitter:title" content="Strategy（MSTR）· DCA Score｜更聰明的定期定額 - DCAcafé">
+<meta name="twitter:description" content="Strategy 的回撤、200 週趨勢、RSI 與市場恐慌，整合成單一的 0–100 DCA Score，讓定期定額在市場出現較好進場點時加重。">
+ZH-HEAD-->
+
+<!--ASSET  這一支的專屬資料。COPY.asset 的內容，語法就是 JS 物件。 -->
+  /* ─────────────── MSTR 專屬 ─────────────── */
+  asset: {
+    ticker:'MSTR', logo:'S', logoDomain:null, updatedAt:null,
+    company:{zh:'Strategy Inc. · NASDAQ', en:'Strategy Inc. · NASDAQ'},
+    price:'$—', change:{ txt:'—', dir:'up' },
+    score:85, tier:'D',
+
+    /* 介紹區(每支獨立生成，不走句庫)。10 段:各段 lead + body。
+       第四段「真正的挑戰」:Henry 定調——挑戰不在對手，在結構:溢價(mNAV)、股息、賣出比特幣。金融商品一段強調產品豐富度，不放利率數字(STRC 利率每月調整、不保證)。
+       持有比特幣數量、賣出事件、mNAV、準備金政策皆已查證並標明日期。 */
+    intro:{ zh:[
+      { lead:'這是誰。', body:'{T} 是 Strategy，前身是 MicroStrategy，2025 年改名。它 1989 年創立，是一家美國的企業分析軟體公司，總部在維吉尼亞州。共同創辦人麥可·塞勒（Michael Saylor）擔任執行董事長，Phong Le 是總裁兼執行長。2020 年 8 月起，它把公司的現金拿去買比特幣，之後靠賣股票、發債券與特別股籌錢，持續買進，自稱是全球第一家比特幣財庫公司。截至 2026 年 12 月 20 日，Strategy 累計持有 855,000 枚比特幣，約占比特幣 2,100 萬枚總量的 4.07%。軟體本業還在，但它的股價跟著比特幣走的程度，遠高於跟著軟體走。' },
+      { lead:'它的金融商品。', body:'{T} 賣的不只一種股票。圍繞著手上的比特幣，它建了一整組金融商品，各自對應不同類型的投資人：MSTR 普通股給想持有公司股權的人；STRK、STRF、STRD 是股息優先於普通股的特別股，條款各不相同，STRE 是在盧森堡掛牌的特別股；STRC 更進一步，股息率每月重新調整，不是固定的。這些都是公司用來籌錢、再買進比特幣的工具。有兩件事要記得：股息不保證，而且這些特別股都不是以公司持有的比特幣作擔保，只對公司剩餘資產有優先求償權。本頁的資料與分析，只針對 MSTR 普通股。' },
+      { lead:'它的脾氣。', body:'{T} 常被當成「帶槓桿的比特幣」看待，起伏通常比比特幣本身更大。2026 年 6 月 26 日，它盤中跌到 82.16 美元，當時比特幣約 59,560 美元。2026 年 12 月 21 日，它的股價離高點已跌掉約 70%，比 200 週均線低約 65%。普通股不配息，報酬完全來自價格。' },
+      { lead:'真正的挑戰。', body:'既然有現貨比特幣 ETF，為什麼有人要買這家公司的股票？答案是它的起伏通常比比特幣本身更大：比特幣漲時它往往漲更多，比特幣跌時它通常跌更重，所以 {T} 有點像「帶槓桿的比特幣」。這既是它的吸引力，也是它的挑戰。挑戰不在對手，在結構，主要是三件事：溢價、股息，還有賣出比特幣。' },
+      { lead:'溢價能不能維持。', body:'{T} 的價值和它持有的比特幣之間，有一個會伸縮的差距，常被稱為 mNAV：高於 1 代表市場願意為這家公司多付一筆溢價，低於 1 代表折價。溢價很重要，因為公司靠發新股與特別股籌錢買比特幣，溢價高時最順，溢價消失就吃力。2026 年 6 月 26 日，Strategy 的企業價值 mNAV 一度跌到 1 以下；2026 年 6 月，它的特別股 STRC 也一度跌到 71.40 美元，比 100 美元的面額低約 25%。' },
+      { lead:'股息要照付。', body:'那一整組特別股每年都有股息要發，另外還有債務利息，不管比特幣漲跌都要付。為了應付，公司設了美元準備金，並訂下政策，至少維持 12 個月的股息與利息覆蓋。籌錢要看市場臉色：新股與特別股賣得順，就不用動到比特幣；市場收緊時，比特幣就可能成為資金來源。' },
+      { lead:'賣出比特幣是一件大事。', body:'這家公司長期的立場是只買不賣，外界把賣出視為放棄長久以來「不賣」的立場。2026 年 6 月 1 日，它申報在 5 月 26 日到 31 日賣出 32 枚比特幣，是 2022 年 12 月以來第一次公開賣出。2026 年 7 月 6 日，它又申報賣出 3,588 枚，是公司史上最大的一次賣出。公司的申報文件寫明所得預計用於支付特別股股息；董事長則表示這是對特別股持有人的承諾，不是撤出比特幣。無論怎麼定調，股息與比特幣持有量之間從此有了直接的連結。到 2026 年 12 月 20 日，累計持有量已回到 855,000 枚，高於 5 月底的 843,706 枚。' },
+      { lead:'接下來看什麼。', body:'看 {T}，重點不是單週買進多少，而是三件事。一是溢價（mNAV）能不能回到 1 以上。二是特別股的價格有沒有維持在面額附近，這決定公司還能不能靠它們籌錢。三是準備金能覆蓋幾個月的股息，以及公司需要賣出比特幣的頻率。這一切的底層，是比特幣本身的走勢。三件事都穩，這套做法就能繼續轉動；有一件鬆動，壓力就會透過股價與籌資成本放大。' },
+      { lead:'所以交給工具。', kw:true, body:'一支 2026 年 12 月 21 日離高點已跌掉約 70% 的股票，最容易讓人停手，或是在反彈時追高。與其自己猜溢價哪天回來、特別股撐不撐得住，不如把判斷交給 <span class="kw">DCA Score</span>。它只讀價格位置、回撤深度、買氣強弱與市場恐慌程度，分數低就照原節奏慢慢買，分數高時才依分數提高加碼幅度，系統給的倍數永遠不低於 1.0。' },
+      { lead:'專屬提醒。', body:'{T} 的自由現金流為負，股價相對自由現金流的倍數看不出貴或便宜，所以估值這一項會照實顯示，但不計入 <span class="kw">DCA Score</span>，現金流轉正後自動恢復。在那之前，只有均線偏離、買氣、回撤與市場恐慌四項在運作。另外，公司持有的比特幣按市價入帳，帳面損益會隨比特幣價格大幅波動，單看一季的獲利或虧損數字，並不能代表本業的現金創造力。' } ],
+      en:[
+      { lead:'Who it is.', body:"{T} is Strategy, formerly MicroStrategy, which renamed itself in 2025. Founded in 1989, it is an American enterprise-analytics software company based in Virginia. Co-founder Michael Saylor is executive chairman and Phong Le is president and CEO. In August 2020 it began putting its cash into bitcoin, and it has kept buying since, paying for it by selling shares, bonds and preferred stock. It calls itself the world's first Bitcoin Treasury Company. As of 20 December 2026 it held 855,000 bitcoin in total, about 4.07% of the 21 million that will ever exist. The software business is still there, but the share price follows bitcoin far more closely than it follows software." },
+      { lead:'Its securities.', body:"{T} sells more than one kind of stock. Around its bitcoin holdings it has built a family of securities, each designed for a different kind of investor. MSTR common stock is for people who want ownership of the company. STRK, STRF and STRD are preferred shares that pay dividends ahead of common holders, each with its own terms, and STRE is a preferred listed in Luxembourg. STRC goes a step further: its dividend rate is reset every month instead of staying fixed. All of them are tools the company uses to raise money and buy more bitcoin. Two things to keep in mind: dividends are not guaranteed, and none of these preferred shares is backed by the company's bitcoin; they only have a preferred claim on whatever is left of the company's assets. The data and analysis on this page are about MSTR common stock only." },
+      { lead:'Its temper.', body:"{T} is often treated as bitcoin with leverage, and it usually swings more than bitcoin itself. On 26 June 2026 it fell as low as $82.16 during the day, with bitcoin at about $59,560. On 21 December 2026 the stock sat about 70% below its high and about 65% below its 200-week average. The common stock pays no dividend, so the return comes entirely from price." },
+      { lead:'The real challenge.', body:"If a spot bitcoin ETF is available, why would anyone buy this company's stock instead? Because it usually swings more than bitcoin itself: when bitcoin rises it often rises more, and when bitcoin falls it usually falls harder. That makes {T} behave like bitcoin with leverage, which is both its appeal and its challenge. The challenge isn't a rival. It's the structure, and it comes down to three things: the premium, the dividends, and selling bitcoin." },
+      { lead:'Can the premium hold?', body:"The gap between what {T} is worth and the value of the bitcoin it holds moves up and down. It is often called mNAV: above 1 means the market is paying a premium for the company, below 1 means a discount. The premium matters because the company raises money by selling new shares and preferred stock to buy bitcoin, which goes smoothly when the premium is high and gets harder when it fades. On 26 June 2026 Strategy's enterprise mNAV briefly slipped below 1, and in June 2026 its preferred share STRC fell as low as $71.40, about 25% below its $100 par value." },
+      { lead:'The dividends keep coming.', body:"The preferred shares owe dividends every year, and there is interest on its debt too, and all of it has to be paid whether bitcoin is up or down. To cover it, the company keeps a US-dollar reserve and has set a policy of holding at least 12 months of dividends and interest. Raising cash depends on the market: when new share and preferred sales go well, bitcoin doesn't need to be touched, and when markets tighten, bitcoin can become the source of funds." },
+      { lead:'Selling bitcoin is a big deal.', body:"For years the company's stance was to buy and never sell, and outsiders read these sales as it giving up that long-held position. On 1 June 2026 it disclosed that it had sold 32 bitcoin between 26 and 31 May, its first disclosed sale since December 2022. On 6 July 2026 it disclosed another 3,588, the largest sale in the company's history. Its filings say the proceeds are expected to pay dividends on its preferred stock; its chairman described the move as a commitment to preferred holders, not a retreat from bitcoin. However it is framed, dividends and bitcoin holdings have been directly linked ever since. By 20 December 2026 its holdings were back up to 855,000, above the 843,706 it held at the end of May." },
+      { lead:'What to watch.', body:"What matters isn't any one week's purchase. It's three things. First, whether the mNAV premium gets back above 1. Second, whether the preferred shares trade near their par value, because that decides whether the company can keep raising money through them. Third, how many months of dividends the dollar reserve can cover, and how often the company needs to sell bitcoin. Bitcoin's own price sits under all of it. If all three hold, the machine keeps turning; if one slips, the pressure shows up in the share price and in the cost of raising money." },
+      { lead:'So let the tool decide.', kw:true, body:"A stock that sat about 70% below its high on 21 December 2026 is exactly the kind that makes people stop buying or chase the bounce. Rather than guess when the premium might return or whether the preferred shares will hold up, hand the call to <span class='kw'>DCA Score</span>. It reads only price position, drawdown depth, buying strength and market fear: low score, keep the original pace; a higher one scales the add-on up, and the multiple it gives is never below 1.0." },
+      { lead:'One thing to know.', body:"{T}'s free cash flow is negative, so its price-to-free-cash-flow multiple can't tell cheap from expensive. That valuation line is shown as it is but left out of the <span class='kw'>DCA Score</span>, and it returns automatically once cash flow turns positive. Until then only four signals are working: distance from the long-term average, buying strength, drawdown and market fear. Also, the company holds its bitcoin at market value, so its reported profit or loss swings with the bitcoin price. One quarter's earnings figure isn't a clean guide to how much cash the core business generates." } ]
+    },
+
+    /* 五因子當下落點:color 決定顯示哪組 label/note;num/aux 為當下數值(雙語 aux)。 */
+    factors:{
+      ma:  { color:'green', num:'−65%', aux:{zh:'遠低於長期均線，是歷來最低的位置之一', en:'far below its long-term average, at the low end of its history'} },
+      rsi: { color:'green', num:'23',    aux:{zh:'買氣偏弱，低於歷來絕大多數時候', en:'weak, below most of its history'} },
+      dd:  { color:'green', num:'−70%', aux:{zh:'比歷來多數回落都深', en:'deeper than most of its past pullbacks'} },
+      vix: { color:'amber', num:'17',    aux:{zh:'略低於近 15 年的平均', en:'a little below its 15-year average'} },
+      pfcf:{ color:'off', offReason:'negative_fcf', num:{zh:'負值', en:'Negative'}, aux:{zh:'自由現金流為負', en:'negative free cash flow'} }
+    },
+    /* 圖表當下落點色(磁鐵/掃描用的是 pctFav 即時算，這裡僅備援語意) */
+
+    /* 基本數據 */
+    idData:[
+      { lbl:{zh:'資產類型', en:'Asset type'}, val:{zh:'美股 · 個股', en:'US equity · single stock'} },
+      { lbl:{zh:'代號', en:'Ticker'}, val:{zh:'MSTR', en:'MSTR'} },
+      { lbl:{zh:'產業', en:'Sector'}, val:{zh:'科技 · 軟體與比特幣財庫', en:'Technology · software and bitcoin treasury'} },
+      { lbl:{zh:'交易所', en:'Exchange'}, val:{zh:'NASDAQ（美國）', en:'NASDAQ (US)'} },
+      { lbl:{zh:'計價幣別', en:'Currency'}, val:{zh:'USD 美元', en:'USD'} },
+      { lbl:{zh:'規模', en:'Size'}, val:{zh:'大型股（百億美元等級）', en:'Large-cap (tens-of-billions tier)'} }
+    ],
+    earn:[
+      { top:{zh:'公司整體值多少', en:'What the whole company is worth'}, v:'—', u:{zh:'', en:''}, note:{zh:'規模越大通常越穩健。', en:'Bigger size usually means steadier.'} },
+      { top:{zh:'本益比 P/E', en:'P/E ratio'}, v:'—', u:{zh:'', en:''}, note:{zh:'帳面虧損時沒有本益比。公司的帳面損益隨比特幣價格大幅波動。', en:'There is no P/E when the books show a loss. Its reported profit or loss swings with the bitcoin price.'} },
+      { top:{zh:'每股盈餘 EPS', en:'Earnings per share'}, v:'−52.33', u:{zh:'美元', en:'USD'}, note:{zh:'每股一年賺多少；帳面隨比特幣市價波動，參考價值有限。', en:'What each share earns a year; it swings with the bitcoin price, so it says little.'} },
+      { top:{zh:'年營收', en:'Annual revenue'}, v:{zh:'4.95', en:'0.50'}, u:{zh:'億美元', en:'B USD'}, note:{zh:'軟體本業一整年做的生意。', en:'Business done in a year by the software side.'} },
+      { top:{zh:'淨利率', en:'Net margin'}, v:'—', u:{zh:'', en:''}, note:{zh:'帳面損益隨比特幣價格大幅波動，這個數字參考價值有限。', en:'Reported profit swings with the bitcoin price, so this number says little.'} }
+    ],
+    risk:[
+      { top:{zh:'殖利率', en:'Dividend yield'}, v:'0', u:{zh:'%', en:'%'}, note:{zh:'普通股不配息，報酬完全來自價格。', en:'No dividend on the common stock — the return is all price.'} },
+      { top:{zh:'52 週最高', en:'52-week high'}, v:'$197', c:'var(--up)', note:{zh:'過去一年股價的最高點。', en:'The highest price over the past year.'} },
+      { top:{zh:'52 週最低', en:'52-week low'}, v:'$59', c:'var(--down)', note:{zh:'過去一年股價的最低點。', en:'The lowest price over the past year.'} },
+      { top:{zh:'毛利率', en:'Gross margin'}, v:'67.8', u:{zh:'%', en:'%'}, note:{zh:'軟體本業扣掉成本後每 100 元還剩約 68 元。', en:'About 68 left from every 100 after cost of revenue in the software business.'} }
+    ],
+
+    /* FAQ(資產專屬，4 題，中英;主詞守系統、不下指令) */
+    faq:[
+      { q:{zh:'DCAcafé 對 {T} 的分數，是投資建議嗎？', en:'Is DCAcafé’s score for {T} investment advice?'},
+        a:{zh:'不是。DCAcafé 是一個數據工具，幫你思考 {T} 的投入時機與金額分配，所有決策都是你自己做的。過去表現不代表未來結果。',
+           en:'No. DCAcafé is a data tool that helps you think through the timing and sizing of investing in {T}; every decision is your own. Past performance doesn’t indicate future results.'} },
+      { q:{zh:'{T} 的數據來自哪裡？', en:'Where does {T}’s data come from?'},
+        a:{zh:'{T} 的股價與 RSI 來自 Yahoo Finance 公開 API，VIX 來自 CBOE，估值數據來自公開財報資料。資料每日更新一次。',
+           en:'{T}’s price and RSI come from Yahoo Finance’s public API, VIX from CBOE, and valuation from public financial filings. Data is refreshed once daily.'} },
+      { q:{zh:'{T} 現在的「加碼倍數」是什麼意思？', en:'What does {T}’s “add-on multiple” mean?'},
+        a:{zh:'當 {T} 的 DCA Score 達 60 分以上，系統會算出超過基本預算的對應投入金額。分數越高、對應上限越高，最高到基本預算的 1.8 倍。這是系統算出的當期上限，不是規定——你可以自行調整。',
+           en:'When {T}’s DCA Score reaches 60 or above, the system computes an amount beyond your base budget. The higher the score, the higher the matching cap — up to 1.8× the base. It’s the system’s cap for the period, not a rule; you can adjust it yourself.'} },
+      { q:{zh:'為什麼 {T} 對應的加碼金額會變動？', en:'Why does {T}’s add-on amount change?'},
+        a:{zh:'因為市場條件在變。系統每次都會重新讀取 {T} 的 RSI、回撤與 VIX 來計算。這正是重點：讓投入金額跟著市場調整，而不是反過來。',
+           en:'Because market conditions change. Each time, the system re-reads {T}’s RSI, drawdown and VIX to compute it. That’s the whole point: let the amount follow the market, not the other way around.'} }
+    ]
+  },
+
+  /* ─────────────── SEO 層 ─────────────── */
+  seo: {
+    /* title 單組;用「訊號/指標」不用「建議」 */
+    title:{ zh:'MSTR Strategy DCA Score｜定期定額加碼訊號與關鍵指標 - DCAcafé',
+            en:'MSTR DCA Score｜Dollar-Cost-Averaging Signals & Key Indicators - DCAcafé' },
+    /* h1 單組;含關鍵詞，「建議」改「訊號/指標」 */
+    h1:{ zh:'MSTR（Strategy）DCA Score 與定期定額加碼訊號',
+         en:'MSTR DCA Score and dollar-cost-averaging signals' },
+    description:{ zh:[
+      'MSTR Strategy 的 DCA Score 每個交易日更新。這頁把回撤、200 週長期均線、RSI 與市場恐慌整合成一個 0–100 讀數，分數越高、系統對應的定期定額加碼幅度越大。附股價與分數走勢圖、五因子拆解與即時數據。',
+      '看 MSTR Strategy 的 DCA Score 落在哪裡。系統讀取股價回撤、相對 200 週均線的位置、RSI 買賣力道與市場恐慌，換算成定期定額的加碼訊號，回撤越深、分數越高，對應加碼幅度隨之提高。含互動圖表與關鍵指標。',
+      'MSTR Strategy DCA Score，一頁看懂定期定額該用多少力道。回撤、長期均線、RSI、VIX 與估值五個訊號合成分數，系統依分數對應加碼幅度，最高到基本預算的 1.8 倍。附歷史加碼熱區圖。',
+      '追蹤 Strategy 的 DCA Score。它是全球最大的比特幣企業持有者，股價起伏通常比比特幣本身更大；系統把回撤幅度、相對 200 週均線的偏離、RSI 與市場恐慌轉成 0–100 讀數，對應定期定額加碼幅度。含五因子拆解與完整歷史圖表。' ],
+      en:[
+      'Strategy’s DCA Score is updated every trading day. This page folds drawdown, the 200-week long-term average, RSI and market fear into one 0–100 reading; the higher the score, the larger the system’s matching dollar-cost-averaging add-on. Price-and-score chart, five-factor breakdown and live data.',
+      'See where Strategy’s DCA Score sits. The system reads price drawdown, position against the 200-week average, RSI and market fear, then turns them into a dollar-cost-averaging add-on signal; the deeper the drawdown, the higher the score and matching add-on. Interactive charts and key indicators included.',
+      'MSTR DCA Score: see at a glance how hard your dollar-cost averaging should lean. Drawdown, the long-term average, RSI, VIX and valuation combine into the score, and the system matches an add-on cap up to 1.8× the base budget. Historical add-on heat-map included.',
+      'Track Strategy’s DCA Score. It is the largest corporate holder of bitcoin, and its stock usually swings more than bitcoin itself; the system turns drawdown, deviation from the 200-week average, RSI and market fear into a 0–100 reading that scales the dollar-cost-averaging add-on. Five-factor breakdown and full-history chart included.' ] },
+    /* pick:此頁挑第幾套 description */
+    descPick:0,
+    alt:{
+      bean:  {zh:'MSTR DCA Score 咖啡豆分數視覺', en:'MSTR DCA Score coffee-bean gauge'},
+      chartA:{zh:'MSTR 股價與 DCA Score 走勢圖', en:'MSTR price and DCA Score chart'},
+      chartB:{zh:'MSTR 回撤／偏離幅度與 DCA Score 對照圖', en:'MSTR drawdown/deviation vs. DCA Score chart'}
+    },
+    ogImage:'https://dcacafe.com/og-image.png'
+  }
+};
+<!--/ASSET-->
+
+<!--STATIC  給不執行 JS 的 AI 爬蟲讀的英文靜態內容。
+     生成時直接嵌進 asset/mstr.html 的原始 HTML。
+     只寫「不會變動」的內容；即時數字（分數、股價、漲跌幅）範本裡留「—」給 JS 填。
+@H1@
+MSTR DCA Score and dollar-cost-averaging signals
+@LOGO@
+S
+@TICKER@
+MSTR
+@COMPANY@
+Strategy Inc. · NASDAQ
+@INTRO_EYEBROW@
+Explore MSTR
+@INTRO_BODY@
+      <p><span class="lead">Who it is.</span>MSTR is Strategy, formerly MicroStrategy, which renamed itself in 2025. Founded in 1989, it is an American enterprise-analytics software company based in Virginia. Co-founder Michael Saylor is executive chairman and Phong Le is president and CEO. In August 2020 it began putting its cash into bitcoin, and it has kept buying since, paying for it by selling shares, bonds and preferred stock. It calls itself the world's first Bitcoin Treasury Company. As of 20 December 2026 it held 855,000 bitcoin in total, about 4.07% of the 21 million that will ever exist. The software business is still there, but the share price follows bitcoin far more closely than it follows software.</p>
+      <p><span class="lead">Its securities.</span>MSTR sells more than one kind of stock. Around its bitcoin holdings it has built a family of securities, each designed for a different kind of investor. MSTR common stock is for people who want ownership of the company. STRK, STRF and STRD are preferred shares that pay dividends ahead of common holders, each with its own terms, and STRE is a preferred listed in Luxembourg. STRC goes a step further: its dividend rate is reset every month instead of staying fixed. All of them are tools the company uses to raise money and buy more bitcoin. Two things to keep in mind: dividends are not guaranteed, and none of these preferred shares is backed by the company's bitcoin; they only have a preferred claim on whatever is left of the company's assets. The data and analysis on this page are about MSTR common stock only.</p>
+      <p><span class="lead">Its temper.</span>MSTR is often treated as bitcoin with leverage, and it usually swings more than bitcoin itself. On 26 June 2026 it fell as low as $82.16 during the day, with bitcoin at about $59,560. On 21 December 2026 the stock sat about 70% below its high and about 65% below its 200-week average. The common stock pays no dividend, so the return comes entirely from price.</p>
+      <p><span class="lead">The real challenge.</span>If a spot bitcoin ETF is available, why would anyone buy this company's stock instead? Because it usually swings more than bitcoin itself: when bitcoin rises it often rises more, and when bitcoin falls it usually falls harder. That makes MSTR behave like bitcoin with leverage, which is both its appeal and its challenge. The challenge isn't a rival. It's the structure, and it comes down to three things: the premium, the dividends, and selling bitcoin.</p>
+      <p><span class="lead">Can the premium hold?</span>The gap between what MSTR is worth and the value of the bitcoin it holds moves up and down. It is often called mNAV: above 1 means the market is paying a premium for the company, below 1 means a discount. The premium matters because the company raises money by selling new shares and preferred stock to buy bitcoin, which goes smoothly when the premium is high and gets harder when it fades. On 26 June 2026 Strategy's enterprise mNAV briefly slipped below 1, and in June 2026 its preferred share STRC fell as low as $71.40, about 25% below its $100 par value.</p>
+      <p><span class="lead">The dividends keep coming.</span>The preferred shares owe dividends every year, and there is interest on its debt too, and all of it has to be paid whether bitcoin is up or down. To cover it, the company keeps a US-dollar reserve and has set a policy of holding at least 12 months of dividends and interest. Raising cash depends on the market: when new share and preferred sales go well, bitcoin doesn't need to be touched, and when markets tighten, bitcoin can become the source of funds.</p>
+      <p><span class="lead">Selling bitcoin is a big deal.</span>For years the company's stance was to buy and never sell, and outsiders read these sales as it giving up that long-held position. On 1 June 2026 it disclosed that it had sold 32 bitcoin between 26 and 31 May, its first disclosed sale since December 2022. On 6 July 2026 it disclosed another 3,588, the largest sale in the company's history. Its filings say the proceeds are expected to pay dividends on its preferred stock; its chairman described the move as a commitment to preferred holders, not a retreat from bitcoin. However it is framed, dividends and bitcoin holdings have been directly linked ever since. By 20 December 2026 its holdings were back up to 855,000, above the 843,706 it held at the end of May.</p>
+      <p><span class="lead">What to watch.</span>What matters isn't any one week's purchase. It's three things. First, whether the mNAV premium gets back above 1. Second, whether the preferred shares trade near their par value, because that decides whether the company can keep raising money through them. Third, how many months of dividends the dollar reserve can cover, and how often the company needs to sell bitcoin. Bitcoin's own price sits under all of it. If all three hold, the machine keeps turning; if one slips, the pressure shows up in the share price and in the cost of raising money.</p>
+      <p><span class="lead">So let the tool decide.</span>A stock that sat about 70% below its high on 21 December 2026 is exactly the kind that makes people stop buying or chase the bounce. Rather than guess when the premium might return or whether the preferred shares will hold up, hand the call to <span class="kw">DCA Score</span>. It reads only price position, drawdown depth, buying strength and market fear: low score, keep the original pace; a higher one scales the add-on up, and the multiple it gives is never below 1.0.</p>
+      <p><span class="lead">One thing to know.</span>MSTR's free cash flow is negative, so its price-to-free-cash-flow multiple can't tell cheap from expensive. That valuation line is shown as it is but left out of the <span class="kw">DCA Score</span>, and it returns automatically once cash flow turns positive. Until then only four signals are working: distance from the long-term average, buying strength, drawdown and market fear. Also, the company holds its bitcoin at market value, so its reported profit or loss swings with the bitcoin price. One quarter's earnings figure isn't a clean guide to how much cash the core business generates.</p>
+@CHART_BODY@
+      <p>MSTR price since its listing, with the DCA Score line on top — at a glance you can see how far it has run, and how hard the market has knocked it down along the way. Both lines are already stacked for you.</p>
+      <p>For a closer look, <span class="kw">tap “hot zones”</span> to bring up the add-on bands. Every lit band is a moment the score said “you could buy a little more” — the darker the colour, the rarer that spot.</p>
+      <p>Then use the period buttons above to pull back across its whole history or zoom into the recent stretch. Price shows you the moves; the score shows you the timing.</p>
+@FAQ_ITEMS@
+      <div class="faq-item">
+        <button class="faq-q">Is DCAcafé’s score for MSTR investment advice?<span class="faq-chev">▾</span></button>
+        <div class="faq-a"><p>No. DCAcafé is a data tool that helps you think through the timing and sizing of investing in MSTR; every decision is your own. Past performance doesn’t indicate future results.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Where does MSTR’s data come from?<span class="faq-chev">▾</span></button>
+        <div class="faq-a"><p>MSTR’s price and RSI come from Yahoo Finance’s public API, VIX from CBOE, and valuation from public financial filings. Data is refreshed once daily.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What does MSTR’s “add-on multiple” mean?<span class="faq-chev">▾</span></button>
+        <div class="faq-a"><p>When MSTR’s DCA Score reaches 60 or above, the system computes an amount beyond your base budget. The higher the score, the higher the matching cap — up to 1.8× the base. It’s the system’s cap for the period, not a rule; you can adjust it yourself.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Why does MSTR’s add-on amount change?<span class="faq-chev">▾</span></button>
+        <div class="faq-a"><p>Because market conditions change. Each time, the system re-reads MSTR’s RSI, drawdown and VIX to compute it. That’s the whole point: let the amount follow the market, not the other way around.</p></div>
+      </div>
+STATIC-->

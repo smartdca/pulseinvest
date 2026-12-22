@@ -26,7 +26,19 @@
    ══════════════════════════════════════════════════════════════ */
 window.DCA_ASSETS = [
   /* 本週新資產。 */
-  { ticker:'ORCL', duel:true, domain:'oracle.com',
+  { ticker:'MSTR', duel:true, domain:'strategy.com',
+    /* ── 對比卡主角素材:MSTR vs SPY ─────────────────────
+       徽章:logo/mstr.png(Strategy 官方頭像:橘底 #FA660F + 黑色 Strategy 字樣與 ₿,320x320;Henry 提供的官方素材)。
+       wordmark:Strategy 官方橘色字樣向量檔(含 ₿ 符號),橘 #FA660F,貼滿畫布。
+       VS 圖由母圖換色(橘 #FA660F),scripts/duel-vs-recolor.py --color --dark-floor 1.0。
+       ──────────────────────────────────────────────── */
+    duelVs:'img/duel-vs-mstr-spy.png',
+    duelLogo:'/logo/mstr.png',
+    duelWordmark:'img/duel-wordmark-mstr.png',
+    duelWmFit:{ m:'none' },
+    name:{ zh:'Strategy', en:'Strategy' }, cat:'growth' },
+
+  { ticker:'ORCL', domain:'oracle.com',
     /* ── 對比卡主角素材:ORCL vs SPY ─────────────────────
        徽章:logo/orcl.png(Oracle 紅滿版方形 + 白色橢圓環符號,320x320;Henry 提供的官方素材)。
        wordmark:Oracle 品牌字樣向量檔,Oracle 紅 #C74634,貼滿畫布(字樣偏長,寬高比約 7.7:1)。
@@ -272,6 +284,7 @@ window.DCA_LOGO_IMG = {
   INTU: '/logo/intu.png',
   COIN: '/logo/coin.png',
   ORCL: '/logo/orcl.png',
+  MSTR: '/logo/mstr.png',
   QQQ: '/logo/qqq.png',
   /* 每週主角:熱搜卡、相關卡、資產頁頂部的 Logo 一律用對決卡確認過的同一張徽章,
      不交給 Brandfetch 自動查(GOOG 查到的是 Alphabet 字樣,跟確認過的 G 不一致)。
