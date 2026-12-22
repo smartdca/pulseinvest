@@ -1,81 +1,87 @@
 {
- "updated": "2026-12-22T11:02:58Z",
+ "updated": "2026-12-22T15:32:43Z",
  "items": {
   "NOW": {
-   "en": "ServiceNow shares fell about 15% in a month and reached a 52-week low, as weak forecasts from Adobe and Workday fed fears that AI agents will shrink seat-based software sales. The report noted ServiceNow had no bad news of its own.",
-   "zh": "ServiceNow 股價一個月內下跌約 15%，並觸及 52 週新低；報導指出，Adobe 與 Workday 疲弱的財測加深市場對 AI 代理壓縮按席位計價軟體銷售的擔憂，ServiceNow 本身並無負面消息。",
+   "en": "ServiceNow shares fell about 15% over a month and hit a 52-week low, as weak forecasts from Adobe and Workday fed fears that AI agents will shrink seat-based software sales. The report notes ServiceNow had no negative news of its own.",
+   "zh": "ServiceNow 股價一個月內跌約 15%，並創下 52 週新低。市場擔憂 AI 代理可能縮減按座位計價的軟體銷售，Adobe 與 Workday 的弱勢財測加劇此疑慮，ServiceNow 本身並無負面消息。",
    "date": "2026-12-18",
    "kind": "company"
   },
+  "EWT": {
+   "en": "European shares rose while Wall Street looked weaker on new US chip curbs, according to Reuters, with semiconductor stocks in focus as investors weighed the restrictions' impact on the sector.",
+   "zh": "歐洲股市上揚，美股則因美國新晶片管制措施而走弱，路透報導指半導體股成為市場焦點，投資人正評估相關限制對產業的衝擊。",
+   "date": "2026-12-22",
+   "kind": "market"
+  },
   "CRM": {
-   "en": "Salesforce opened its Claudeforce product to all customers after a beta that drew more than 2,600 participants. It lets customers run sales, marketing and renewal work inside Anthropic's Claude using live Salesforce data.",
-   "zh": "Salesforce 將 Claudeforce 開放給所有客戶，先前測試版已有逾 2,600 家客戶參與。客戶可在 Anthropic 的 Claude 內，運用即時 Salesforce 資料處理銷售、行銷與續約工作。",
+   "en": "Salesforce has opened Claudeforce to all customers after a beta with more than 2,600 participants. It lets users run sales, marketing and renewal work inside Anthropic's Claude on live Salesforce data.",
+   "zh": "Salesforce 已向所有客戶開放 Claudeforce，讓客戶在 Anthropic 的 Claude 內，以即時 Salesforce 資料處理銷售、行銷與續約工作。先前測試參與者逾 2,600 位。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program for mortgage lenders, bundling Classic FICO and FICO Score 10T at a US$10 wholesale price. According to the report, SoFi is among early adopters.",
-   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO Preferred Program，為房貸機構將 Classic FICO 與 FICO Score 10T 打包，批發價 10 美元。報導指出 SoFi 為早期採用者之一。",
+   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program for mortgage lenders. It bundles Classic FICO and FICO Score 10T for a US$10 wholesale price, with SoFi among early adopters, according to a report.",
+   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO 優選方案，供房貸機構以 10 美元批發價取得 Classic FICO 與 FICO Score 10T，SoFi 為早期採用業者之一。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "XRP-USD": {
-   "en": "Bitcoin rebounded above $45,000 as Asian stocks slid after the US passed a bill limiting China's access to advanced AI chips and US computing power, according to the report. It also snapped a 45-day loss-selling streak.",
-   "zh": "比特幣反彈至 4.5 萬美元上方，亞洲股市同步下跌，報導指美國通過限制中國取得先進 AI 晶片及美國運算能力的法案。比特幣也結束連續 45 日的拋售潮。",
+   "en": "Bitcoin declined after the US passed a bill limiting China's access to advanced AI chips and to renting US computing power, despite snapping a 45-day loss-selling streak.",
+   "zh": "比特幣在美國通過限制中國取得先進 AI 晶片及租用美國運算能力的法案後下跌，儘管結束了連續 45 天的虧損賣出潮。",
    "date": "2026-12-22",
    "kind": "market"
   },
-  "EWT": {
-   "en": "The US House of Representatives has approved legislation on export controls for chips, according to Reuters. Semiconductor stocks make up a large share of Taiwan's market, which this ETF tracks.",
-   "zh": "路透社報導，美國眾議院通過晶片出口管制相關法案。半導體類股在 EWT 追蹤的台股中占比很高。",
-   "date": "2026-12-21",
+  "EWY": {
+   "en": "European shares rose while Wall Street slipped as new US chip export curbs weighed on semiconductor stocks, Reuters reported. The move came as traders weighed the restrictions' impact on global chipmakers.",
+   "zh": "歐洲股市上漲，美股則因美國晶片出口限制而走弱，路透報導指出半導體股承壓，市場也開始關注對全球晶片業者的影響。",
+   "date": "2026-12-22",
    "kind": "market"
   },
   "UBER": {
-   "en": "Uber and Darden Restaurants agreed to an exclusive US delivery partnership, making Uber Eats the exclusive on-demand delivery platform for participating Darden restaurant brands, the companies said in a joint announcement.",
-   "zh": "Uber 與 Darden Restaurants 達成獨家美國外送合作，Uber Eats 將成為 Darden 旗下參與品牌的獨家即時外送平台，雙方於聯合公告中宣布。",
+   "en": "Uber and Darden Restaurants announced an exclusive, multi-year U.S. delivery deal making Uber Eats the on-demand delivery platform for participating Darden brands, including Olive Garden, for the first time on a long-term basis.",
+   "zh": "Uber 與 Darden Restaurants 宣布達成多年期美國外送獨家合作，Uber Eats 將成為 Darden 旗下參與品牌的隨選外送平台，包括 Olive Garden。",
    "date": "2026-12-21",
    "kind": "company"
   },
   "NVDA": {
-   "en": "Nvidia shares slid overnight, along with memory and other AI-linked stocks, after a report said Beijing is weighing countermeasures against a proposed US bill that would restrict GPU rentals. The report said Beijing summoned memory chipmakers CXMT and YMTC to assess equipment inventories.",
-   "zh": "輝達（NVDA）等股隔夜下跌，據報導北京正考慮反制美國針對 GPU 租賃的晶片法案，並已召見 CXMT 與 YMTC 評估設備庫存。",
+   "en": "Nvidia shares fell, leading chip stocks lower on Tuesday as Congress passed a bill tightening AI chip export controls that heads to President Trump's desk, according to market reports.",
+   "zh": "輝達股價周二下跌，帶動晶片股走低，因國會通過收緊 AI 晶片出口管制的法案，該法案將送交川普總統簽署。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "MSTR": {
-   "en": "In a weekly update, Strategy bought 1,500 bitcoin for $68.3 million, while most cash raised from common stock sales went to repurchasing its STRC preferred shares, according to a report.",
-   "zh": "Strategy 公司在每週更新中買進 1,500 枚比特幣，耗資 6,830 萬美元，同時多數普通股募資款項用於買回 STRC 特別股。",
+   "en": "Strategy tripled its weekly bitcoin purchases to 1,500 BTC ahead of Christmas, lifting its holdings to 855,000 coins, according to a report. Most of the capital raised went to buybacks rather than bitcoin.",
+   "zh": "Strategy 將每週比特幣買進增至三倍，買進 1,500 BTC，持有量達 855,000 枚；多數資金則用於買回，而非比特幣。",
    "date": "2026-12-21",
    "kind": "company"
   },
   "SYK": {
-   "en": "Stryker received FDA 510(k) clearance for its Amplified IVL peripheral intravascular lithotripsy system, which expands its calcium modification products in the Peripheral Vascular division. The report notes the shares were down 8.4% over the prior 30 days.",
-   "zh": "史賽克取得美國 FDA 510(k) 許可，其 Amplified IVL 周邊血管碎石系統可用於處理鈣化病灶，擴充周邊血管事業部產品線。報導指股價過去 30 天下跌 8.4%。",
+   "en": "Stryker received FDA 510(k) clearance for its Amplified IVL peripheral intravascular lithotripsy system, adding to its calcium modification products in the Peripheral Vascular division, according to a Simply Wall St report.",
+   "zh": "史賽克取得美國 FDA 510(k) 認證，其 Amplified IVL 周邊血管內碎石系統獲准上市，擴充周邊血管事業部的鈣化處理產品線。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "SLV": {
-   "en": "Gold extended its losses as traders priced in possible interest-rate hikes, with attention turning to a key US inflation reading that is closely watched by investors, according to a Reuters report.",
-   "zh": "黃金跌勢延續，市場押注聯準會可能升息，投資人將焦點轉向即將公布的美國重要通膨數據，此為路透社報導的市場動態。",
+   "en": "Reuters reports gold extended its losses further as traders bet on rate hikes, with attention on key US inflation data that bears on precious metals such as silver.",
+   "zh": "路透報導，黃金跌幅擴大，市場押注升息，焦點放在美國關鍵通膨數據，也牽動白銀等貴金屬走勢。",
    "date": "2026-12-22",
    "kind": "market"
   },
   "GLD": {
-   "en": "Gold extended its losses as traders bet on interest-rate hikes, with investors focused on a key US inflation reading that could shape the outlook for borrowing costs, according to a Reuters report.",
-   "zh": "路透社報導，黃金價格延續跌勢，因市場押注利率將再升息，投資人正關注即將公布的美國重要通膨數據，可能影響借貸成本走向。",
+   "en": "Gold extended its losses as traders priced in possible interest-rate hikes, keeping the focus on key US inflation data due later in the week, according to a Reuters report.",
+   "zh": "國際金價延續跌勢，市場押注聯準會可能升息，投資人聚焦即將公布的美國關鍵通膨數據，路透社報導指出。",
    "date": "2026-12-22",
    "kind": "market"
   },
   "BTC-USD": {
-   "en": "Bitcoin slipped below $46,000 after about $900 million in weekly ETF outflows, according to the report. Investors are awaiting US inflation data and a $9.5 billion Bitcoin options expiry due on Christmas Day.",
-   "zh": "比特幣跌破 46,000 美元，報導指出上週 ETF 淨流出約 9 億美元。投資人正等待美國通膨數據，以及聖誕節當天到期、規模 95 億美元的比特幣選擇權。",
-   "date": "2026-12-21",
+   "en": "Bitcoin rebounded above $45,000 even as Asian stocks fell after the US passed a bill limiting China's access to advanced AI chips and to renting US computing power, the report said, after snapping a 45-day loss-selling streak.",
+   "zh": "比特幣回升至 4.5 萬美元上方，同期亞洲股市因美國通過限制中國取得先進 AI 晶片及租用美國運算能力的法案而下跌，報導指比特幣已結束連續 45 天的虧損賣出潮。",
+   "date": "2026-12-22",
    "kind": "market"
   },
   "HBAR-USD": {
-   "en": "Bitcoin held near $45,500 on Tuesday as Asian chip stocks fell after new US curbs on China's access to advanced AI chips and US computing power, according to a market report.",
-   "zh": "比特幣在週二徘徊於 45,500 美元附近，亞洲晶片股因美國新法限制中國取得先進 AI 晶片及租用美國運算能力而下跌。",
+   "en": "Bitcoin declined around $45,000 after the US passed a bill limiting China's access to advanced AI chips and renting US computing power, according to the report. It had just snapped a 45-day streak of loss-selling.",
+   "zh": "美國通過限制中國取得先進 AI 晶片及租用美國運算能力的法案後，比特幣在 45,000 美元附近走弱，此前它剛結束 45 天的虧損賣壓。",
    "date": "2026-12-22",
    "kind": "market"
   }
