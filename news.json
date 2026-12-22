@@ -1,63 +1,69 @@
 {
- "updated": "2026-12-22T02:32:10Z",
+ "updated": "2026-12-22T05:02:28Z",
  "items": {
   "NOW": {
-   "en": "ServiceNow shares fell about 15% over the past month and hit a 52-week low, as weak forecasts from Adobe and Workday fed fears that AI agents will shrink seat-based software sales. The report says ServiceNow had no negative news of its own.",
-   "zh": "ServiceNow 股價一個月內下跌約 15%，並觸及 52 週新低。市場擔心 AI 代理會縮減按席位計價的軟體銷售，Adobe 與 Workday 的疲弱財測加劇了此疑慮。",
+   "en": "ServiceNow shares fell about 15% over the past month to a 52-week low. The report links the drop to weak forecasts from Adobe and Workday and fears that AI agents will shrink seat-based software sales, and says ServiceNow had no bad news of its own.",
+   "zh": "ServiceNow 過去一個月股價下跌約 15%，並創下 52 週新低。報導指 Adobe 與 Workday 財測疲弱，加上市場擔心 AI 代理會縮減按座位計價的軟體銷售。",
    "date": "2026-12-18",
    "kind": "company"
   },
+  "EWT": {
+   "en": "Wall Street stocks and oil prices both gained as investors weighed AI prospects against inflation risks, Reuters reported on December 21, marking a broad gain across US stocks and crude.",
+   "zh": "美股與油價同步走揚，投資人聚焦 AI 發展前景與通膨風險，路透社於 12 月 21 日報導，涵蓋美國股市與原油兩大市場。",
+   "date": "2026-12-21",
+   "kind": "market"
+  },
   "CRM": {
-   "en": "Salesforce has opened its Claudeforce offering to all customers after a beta that drew more than 2,600 participants. It lets them run sales, marketing and renewal work inside Anthropic's Claude using live Salesforce data.",
-   "zh": "Salesforce 已將 Claudeforce 開放給所有客戶，此前測試版參與者超過 2,600 家。客戶可在 Anthropic 的 Claude 中，直接使用即時 Salesforce 資料處理銷售、行銷與續約工作。",
+   "en": "Salesforce has opened its Claudeforce offering to all customers after a beta with more than 2,600 participants. It lets customers run sales, marketing and renewal work inside Anthropic's Claude using live Salesforce data.",
+   "zh": "Salesforce 已將 Claudeforce 開放給所有客戶，先前測試版參與者超過 2,600 人。客戶可在 Anthropic 的 Claude 中，使用即時 Salesforce 資料處理銷售、行銷與續約工作。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac partnered with Advantage Partners Solutions to roll out the FICO Preferred Program for mortgage lenders, bundling Classic FICO and FICO Score 10T for a $10 wholesale price. Early adopters include SoFi, according to a report.",
-   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO Preferred Program，為房貸機構將 Classic FICO 與 FICO Score 10T 打包，以 10 美元批發價提供，SoFi 等機構已率先採用。",
+   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program for mortgage lenders, bundling Classic FICO and FICO Score 10T for a US$10 wholesale price. Lenders such as SoFi have started using it, according to a report.",
+   "zh": "費爾艾薩克與 Advantage Partners Solutions 合作推出 FICO Preferred Program 抵押貸款方案，將 Classic FICO 與 FICO Score 10T 打包以每組 10 美元批發價提供，據報導 SoFi 等機構已開始採用。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "HBAR-USD": {
-   "en": "Strategy raised $630 million selling MSTR shares but put only 11% into bitcoin. US spot bitcoin ETFs lost around $900 million last week, and bitcoin slipped to about $45,000 on Monday while ether fell about 4% to near $1,480.",
-   "zh": "Strategy 出售 MSTR 股票募得 6.3 億美元，但只有 11% 用於買進比特幣。美國現貨比特幣 ETF 上週資金流出約 9 億美元，比特幣週一跌至約 4.5 萬美元，以太幣則下跌約 4%，至 1,480 美元附近。",
+   "en": "Bitcoin fell below $46,000 after US spot bitcoin ETFs logged about $900 million in weekly outflows, according to the report. Ether ETFs ended an 11-week outflow streak, while investors awaited US inflation data and a $9.5 billion bitcoin options expiry on Christmas Day.",
+   "zh": "比特幣跌破 46,000 美元，美國現貨比特幣 ETF 單週淨流出約 9 億美元。以太幣 ETF 結束連續 11 週資金流出，市場同時等待美國通膨數據與聖誕節當天到期、規模約 95 億美元的比特幣選擇權。",
    "date": "2026-12-21",
    "kind": "market"
   },
   "UBER": {
-   "en": "Uber and Darden Restaurants agreed to an exclusive, multi-year US delivery partnership making Uber Eats the on-demand delivery platform for participating Darden brands, including Olive Garden, for the first time on a long-term basis.",
-   "zh": "Uber 與 Darden Restaurants 達成為期多年的美國獨家外送合作，Uber Eats 將成為參與品牌的隨選外送平台，包括 Olive Garden 首次長期加入。",
-   "date": "2026-12-21",
-   "kind": "company"
-  },
-  "NVDA": {
-   "en": "A report says Nvidia's China business is already shrinking as U.S. senators push to tighten AI chip export rules, adding pressure on the chipmaker's future in that market.",
-   "zh": "據報導，美國參議員推動收緊 AI 晶片出口管制，輝達在中國的業務已經萎縮，其在中國市場的前景壓力持續升高。",
+   "en": "Uber and Darden Restaurants agreed to an exclusive, multi-year US delivery partnership. Uber Eats becomes the on-demand delivery platform for participating Darden brands, including Olive Garden.",
+   "zh": "Uber 與 Darden Restaurants 達成為期多年的美國獨家外送合作，Uber Eats 將成為 Darden 旗下參與品牌的即時外送平台，包括 Olive Garden。",
    "date": "2026-12-21",
    "kind": "company"
   },
   "MSTR": {
-   "en": "Strategy said it bought 1,500 bitcoin for $68.3 million last week, lifting its holdings to 855,000 BTC. Most of the cash it raised from selling common stock went to buying back its STRC preferred shares.",
-   "zh": "Strategy 上週斥資 6,830 萬美元買進 1,500 枚比特幣，持有量增至 855,000 枚 BTC。其透過出售普通股募得的資金多數用於買回 STRC 特別股。",
+   "en": "Strategy bought 1,500 bitcoin, tripling its weekly purchase pace and lifting its holdings to 855,000 BTC. Most of its capital went to buying back its STRC preferred shares, according to the report.",
+   "zh": "據報導，Strategy 買進 1,500 枚比特幣，週買進量增至三倍，持有量達 855,000 枚，多數資金則用於買回 STRC 特別股。",
    "date": "2026-12-21",
    "kind": "company"
   },
   "SYK": {
-   "en": "Stryker received FDA 510(k) clearance for its Amplified IVL peripheral intravascular lithotripsy system, which expands the calcium modification products in its Peripheral Vascular division, according to the report. The shares had fallen 8.4% over the prior 30 days.",
-   "zh": "史賽克取得 FDA 510(k) 許可，可用於 Amplified IVL 周邊血管碎石系統，擴充其周邊血管部門的鈣化處理產品線；報導指出，股價過去 30 天已下跌 8.4%。",
+   "en": "Stryker received FDA 510(k) clearance for its Amplified IVL peripheral intravascular lithotripsy system, expanding its calcium-modification tools in the Peripheral Vascular division, according to a report that also notes shares were down 8.4% over 30 days.",
+   "zh": "史賽克取得 FDA 510(k) 核准，其 Amplified IVL 周邊血管內碎石系統可用於鈣化處理，擴充周邊血管事業部產品線；報導指出，該股過去 30 天下跌 8.4%。",
    "date": "2026-12-18",
    "kind": "company"
   },
+  "GLD": {
+   "en": "Gold hit a near three-week low as investors focused on upcoming US inflation data, Reuters reported. Inflation readings are closely watched by bullion traders because they shape US interest-rate expectations, which affect the non-yielding metal.",
+   "zh": "黃金價格跌至近三週新低，Reuters 報導指出投資人將焦點轉向即將公布的美國 通膨數據。通膨數據會影響美國利率預期，而黃金因不生息，受其影響較大。",
+   "date": "2026-12-21",
+   "kind": "market"
+  },
   "BTC-USD": {
-   "en": "Bitcoin fell below $46,000 after US spot bitcoin ETFs recorded about $900 million in weekly outflows, according to the report. Ether ETFs ended an 11-week outflow streak, while investors await US inflation data and a $9.5 billion bitcoin options expiry on Christmas Day.",
-   "zh": "比特幣跌破 46,000 美元，報導指美國現貨比特幣 ETF 單週資金流出約 9 億美元。以太幣 ETF 結束連續 11 週資金流出，市場等待美國通膨數據與聖誕節當天 95 億美元比特幣選擇權到期。",
+   "en": "Bitcoin slipped below $46,000 after US spot bitcoin ETFs recorded about $900 million in weekly outflows, according to the report. Investors are also awaiting US inflation data and a $9.5 billion bitcoin options expiry on Christmas Day.",
+   "zh": "比特幣跌破 46,000 美元，報導指出美國現貨比特幣 ETF 單週資金淨流出約 9 億美元。投資人同時關注美國通膨數據，以及聖誕節當天到期、規模達 95 億美元的比特幣選擇權。",
    "date": "2026-12-21",
    "kind": "market"
   },
   "XRP-USD": {
-   "en": "Bitcoin slipped below $46,000 after US spot bitcoin ETFs recorded about $900 million in weekly outflows. Ether ETFs ended an 11-week outflow streak, while investors awaited US inflation data and a $9.5 billion bitcoin options expiry on Christmas Day.",
-   "zh": "比特幣跌破 46,000 美元，美國現貨比特幣 ETF 單週淨流出約 9 億美元；以太幣 ETF 結束連續 11 週資金流出，市場關注美國通膨數據與聖誕節當天到期的 95 億美元比特幣選擇權。",
+   "en": "Bitcoin slipped below $46,000 after about $900 million in weekly ETF outflows, while Ether ETFs ended an 11-week outflow streak. Investors are awaiting US inflation data and a $9.5 billion Bitcoin options expiry on Christmas Day.",
+   "zh": "比特幣跌破 46,000 美元，此前美國現貨比特幣 ETF 單週淨流出約 9 億美元，以太幣 ETF 則結束連續 11 週的資金流出。投資人正等待美國通膨數據，以及聖誕節當天 95 億美元的比特幣選擇權到期。",
    "date": "2026-12-21",
    "kind": "market"
   }
