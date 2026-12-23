@@ -43,6 +43,7 @@ ap.add_argument('--qr-side', type=float, default=0.074, help='QR sticker side (v
 ap.add_argument('--qr-dy', type=float, default=0.0, help='move the QR sticker down (v units)')
 ap.add_argument('--cab-h', type=float, default=0.050, help='logo height on the cab side (v units)')
 ap.add_argument('--qr-edge', choices=['none', 'frame', 'shadow'], default='none', help='set the QR sticker off a light body')
+ap.add_argument('--sprite', default=None, help='a character sprite (png, with a .json of scale/x/y beside it) placed on the stopped view of sections w0-w2')
 A = ap.parse_args()
 SRC = os.path.join(A.root, 'standard'); OUT = os.path.join(A.root, A.name); os.makedirs(OUT, exist_ok=True)
 SC = A.scale
@@ -177,6 +178,76 @@ def save(name, rgba, blur=41):
     rb = np.where(ab > 1e-3, pb/np.maximum(ab, 1e-3), 0)
     Image.fromarray(np.dstack([np.clip(rb, 0, 255), a*255]).astype('uint8')).save(os.path.join(OUT, name+'_b.webp'), quality=86, method=6)
 
+# a sprite is drawn once in the stopped view (1600x900, the page's own layout) and cut into the section pictures it covers.
+# Per section: where the picture's corner lands on screen (X, Y) and its size on screen (sk, per car-image unit) in that view.
+SPRITE_VIEW = {'w2': (467.188, 49.174, 0.95878), 'w1': (250.140, 91.908, 0.85117), 'w0': (57.453, 129.846, 0.75564)}
+AC = -0.000716573
+
+def add_sprite(out, rgb_a, rgb=None, kmask=None, hole=None, px=None, t=None):
+    from scipy.ndimage import map_coordinates as mc
+    if not A.sprite or out not in SPRITE_VIEW: return rgb_a
+    meta = __import__('json').load(open(os.path.splitext(A.sprite)[0] + '.json'))
+    sp = np.asarray(Image.open(A.sprite).convert('RGBA')).astype(float)
+    a_ = sp[..., 3:]/255; pm = np.dstack([sp[..., :3]*a_, a_*255])          # premultiplied
+    X, Y, sk = SPRITE_VIEW[out]; a = sk/SC
+    H, W = rgb_a.shape[:2]
+    j, i = np.mgrid[0:H, 0:W].astype(float); u = i+0.5; v = j+0.5
+    sx = X + a*u; sy = Y + a*(AC*u + AB*v)
+    cx = (sx - meta['x'])*meta['scale'] - 0.5; cy = (sy - meta['y'])*meta['scale'] - 0.5
+    inside = (cx > -1) & (cx < pm.shape[1]) & (cy > -1) & (cy < pm.shape[0])
+    if not inside.any(): return rgb_a
+    # the sprite is larger than the picture's pixels on screen, so average it down first (about scale*a pixels per picture pixel)
+    from scipy.ndimage import uniform_filter
+    k = max(1, int(round(meta['scale']*a)))
+    chans = [mc(uniform_filter(pm[..., c], k) if k > 1 else pm[..., c], [cy, cx], order=1, mode='constant', cval=0) for c in range(4)]
+    pr = np.stack(chans, -1)
+    al = pr[..., 3:]/255
+    # the character is printed on the car, so the car's own lines run across it: the horizontal fold lines (read from the steel
+    # along lines of constant t, so they follow the car's perspective) and the panel seams at the section edges.
+    # Nothing is read from windows or the sign, and the window part takes the same row light as the steel beside it, so there is no step at the window edge (opaque, no reflections).
+    if rgb is not None:
+        from scipy.ndimage import gaussian_filter, gaussian_filter1d, median_filter
+        L = rgb.astype(float) @ [0.299, 0.587, 0.114]
+        bad = (gaussian_filter(kmask.astype(float), 6*SC) > 0.02)
+        if hole is not None and hole.any(): bad |= gaussian_filter(hole.astype(float), 6*SC) > 0.02
+        Hh, Ww = L.shape
+        # rows: bin by t (fine), median of the valid steel in the middle of the section
+        tb = np.round((t - t.min())/(t.max() - t.min())*(Hh-1)).astype(int)
+        mid = (px > 20) & (px < 235) & ~bad & (rgb.sum(-1) > 60)
+        prof = np.zeros(Hh); cnt = np.zeros(Hh)
+        np.add.at(prof, tb[mid], L[mid]); np.add.at(cnt, tb[mid], 1)
+        ok = cnt > 8; prof = np.where(ok, prof/np.maximum(cnt, 1), np.nan)
+        idx = np.arange(Hh); prof = np.interp(idx, idx[ok], prof[ok])        # rows with no steel (window, sign) are carried across
+        smooth = gaussian_filter1d(prof, 40*SC, mode='nearest')
+        rowk = np.clip(prof/np.maximum(smooth, 20), 0.6, 1.15)
+        broad = np.clip(0.82+0.18*smooth/165, 0.75, 1.05)
+        rel = (rowk*broad)[tb]
+        # seams: columns near the section edges, relative to the rows
+        edge = (px < 6) | (px > 248)
+        colr = np.ones(Ww)
+        for u in np.where(edge[0])[0]:
+            v_ = ~bad[:, u] & (rgb[:, u].sum(-1) > 60)
+            if v_.sum() > 50: colr[u] = np.clip(np.median(L[v_, u]/np.maximum(prof[tb[v_, u]], 20)), 0.7, 1.1)
+        k_ = rel          # no vertical lines on the character: the seams between sections are left out
+        # the window frame shows through as a crease, like the fold line below it: only thin light and shade along the frame's edges,
+        # nothing laid over the character. Light from the upper left: edges facing it catch light, the far edges fall into shade.
+        if kmask.any():
+            from scipy.ndimage import distance_transform_edt as edt
+            dout = edt(~kmask)
+            def crease(m, sig):
+                g = gaussian_filter(m.astype(float), sig*SC, mode='nearest')
+                gy, gx = np.gradient(g)
+                e = -gy                                         # horizontal edges only (+ where the edge faces up); no vertical lines
+                return e/np.maximum(np.abs(e).max(), 1e-9)
+            c = 0.08*crease(kmask, 0.9) + 0.05*crease(dout < 7*SC, 0.9)
+            k_ = k_*(1 + c*2.2)
+        col = pr[..., :3]/np.maximum(al, 1e-3)*k_[..., None]
+        pr = np.dstack([col*al, al*255])
+    res = rgb_a.astype(float)
+    res[..., :3] = res[..., :3]*(1-al) + pr[..., :3]
+    res[..., 3:] = np.maximum(res[..., 3:], pr[..., 3:])
+    return np.clip(res, 0, 255).astype('uint8')
+
 def paint(name, out, x0, keep, G0=None, extra=None, blur=41):
     im, _ = load(name)
     H, W = im.shape[:2]
@@ -198,7 +269,9 @@ def paint(name, out, x0, keep, G0=None, extra=None, blur=41):
         body_c = body_c*(1-ad[..., None]) + adc*ad[..., None]
     if extra is not None: body_c = extra(body_c, px, py, L)
     out_rgb = rgb.copy(); out_rgb[body] = body_c[body]
-    save(out, np.dstack([out_rgb, im[..., 3]]), blur)
+    km = win_mask(px, t, WIN) if A.sprite and out in SPRITE_VIEW else None
+    hl = (keep(px, py, t, rgb) & ~km) if km is not None else None
+    save(out, add_sprite(out, np.dstack([out_rgb, im[..., 3]]), rgb, km, hl, px, t), blur)
 
 def yellow(rgb, py, y_min=560):
     """the yellow door threshold strips (kept); flags and stickers higher up are wrapped over"""
@@ -208,10 +281,10 @@ def yellow(rgb, py, y_min=560):
 WIN = [(12, 175, -0.0732, 0.0242, 15)]
 SIGN = [[(2, 455), (254, 465), (254, 543), (2, 526)]]
 for p in range(6):
-    src = 'wins' if p == 1 else 'win'
+    src = 'wins' if p == 1 and not A.sprite else 'win'      # with a character on the car the destination sign is left off
     def keep(px, py, t, rgb, p=p):
         k = win_mask(px, t, WIN)
-        if p == 1: k |= poly_mask(px.shape, SIGN)
+        if p == 1 and not A.sprite: k |= poly_mask(px.shape, SIGN)
         return k
     paint(src, 'w%d' % p, 345, keep, G0=p*LW)
 
