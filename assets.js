@@ -38,6 +38,9 @@ window.DCA_ASSETS = [
     duelWmFit:{ m:'none' },
     name:{ zh:'Strategy', en:'Strategy' }, cat:'growth' },
 
+  /* 新增的資產頁(只開資產頁、不做對比卡)排第二順位,在本週主角之後。 */
+  { ticker:'CRM', domain:'salesforce.com', name:{ zh:'賽富時', en:'Salesforce' }, cat:'growth' },
+
   { ticker:'ORCL', domain:'oracle.com',
     /* ── 對比卡主角素材:ORCL vs SPY ─────────────────────
        徽章:logo/orcl.png(Oracle 紅滿版方形 + 白色橢圓環符號,320x320;Henry 提供的官方素材)。
@@ -105,7 +108,6 @@ window.DCA_ASSETS = [
   /* 只開資產頁、不做對比卡(duel 不填):週選資產之外的加開資產。 */
   { ticker:'BE', domain:'bloomenergy.com', name:{ zh:'Bloom Energy', en:'Bloom Energy' }, cat:'growth' },
   { ticker:'COST', domain:'costco.com', name:{ zh:'好市多', en:'Costco' }, cat:'growth' },
-  { ticker:'CRM', domain:'salesforce.com', name:{ zh:'賽富時', en:'Salesforce' }, cat:'growth' },
 
   { ticker:'DIS', domain:'disney.com', name:{ zh:'迪士尼', en:'Disney' }, cat:'growth' },
 
