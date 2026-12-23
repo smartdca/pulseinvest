@@ -170,26 +170,35 @@ def logo_fg(L, shape, col=None):
         return col*np.clip(0.86+0.14*L/165, 0.78, 1.04)[..., None]
     return (255*np.clip(0.8+0.2*L/165, 0.75, 1.0))[..., None].repeat(3, -1) if DARK and not A.ink else np.broadcast_to(np.array([int(A.ink[i:i+2], 16) for i in (1, 3, 5)], float) if A.ink else np.full(3, 18.0), shape+(3,))
 
-def save(name, rgba, blur=41):
+def blur_rgba(rgba, blur=41):
     res = np.clip(rgba, 0, 255).astype('uint8')
-    Image.fromarray(res).save(os.path.join(OUT, name+'.webp'), quality=90, method=6)
     a = res[..., 3:].astype(float)/255; pre = res[..., :3]*a; k = blur*SC
     pb = uniform_filter1d(pre, k, axis=1, mode='nearest'); ab = uniform_filter1d(a, k, axis=1, mode='nearest')
     rb = np.where(ab > 1e-3, pb/np.maximum(ab, 1e-3), 0)
-    Image.fromarray(np.dstack([np.clip(rb, 0, 255), a*255]).astype('uint8')).save(os.path.join(OUT, name+'_b.webp'), quality=86, method=6)
+    return np.dstack([np.clip(rb, 0, 255), a*255]).astype('uint8')
+
+def save(name, rgba, blur=41, blurred=None):
+    res = np.clip(rgba, 0, 255).astype('uint8')
+    Image.fromarray(res).save(os.path.join(OUT, name+'.webp'), quality=90, method=6)
+    bl = blur_rgba(rgba, blur) if blurred is None else np.clip(blurred, 0, 255).astype('uint8')
+    Image.fromarray(bl).save(os.path.join(OUT, name+'_b.webp'), quality=86, method=6)
 
 # a sprite is drawn once in the stopped view (1600x900, the page's own layout) and cut into the section pictures it covers.
 # Per section: where the picture's corner lands on screen (X, Y) and its size on screen (sk, per car-image unit) in that view.
-SPRITE_VIEW = {'w2': (467.188, 49.174, 0.95878), 'w1': (250.140, 91.908, 0.85117), 'w0': (57.453, 129.846, 0.75564)}
+SPRITE_VIEW = {'w3': (711.677, 1.038, 1.07999), 'w2': (467.188, 49.174, 0.95878), 'w1': (250.140, 91.908, 0.85117), 'w0': (57.453, 129.846, 0.75564)}   # w3: only the motion blur reaches it
 AC = -0.000716573
 
-def add_sprite(out, rgb_a, rgb=None, kmask=None, hole=None, px=None, t=None):
+def add_sprite(out, rgb_a, rgb=None, kmask=None, hole=None, px=None, t=None, blur=0):
     from scipy.ndimage import map_coordinates as mc
     if not A.sprite or out not in SPRITE_VIEW: return rgb_a
     meta = __import__('json').load(open(os.path.splitext(A.sprite)[0] + '.json'))
     sp = np.asarray(Image.open(A.sprite).convert('RGBA')).astype(float)
     a_ = sp[..., 3:]/255; pm = np.dstack([sp[..., :3]*a_, a_*255])          # premultiplied
     X, Y, sk = SPRITE_VIEW[out]; a = sk/SC
+    if blur:    # motion blur along the car, done on the whole character so it carries across the section edges
+        kb = max(1, int(round(blur*SC*a*meta['scale'])))
+        pm = np.pad(pm, ((0, 0), (kb, kb), (0, 0))); pm = uniform_filter1d(pm, kb, axis=1, mode='constant')
+        meta = dict(meta, x=meta['x'] - kb/meta['scale'])      # the padded picture starts kb pixels further left
     H, W = rgb_a.shape[:2]
     j, i = np.mgrid[0:H, 0:W].astype(float); u = i+0.5; v = j+0.5
     sx = X + a*u; sy = Y + a*(AC*u + AB*v)
@@ -271,7 +280,12 @@ def paint(name, out, x0, keep, G0=None, extra=None, blur=41):
     out_rgb = rgb.copy(); out_rgb[body] = body_c[body]
     km = win_mask(px, t, WIN) if A.sprite and out in SPRITE_VIEW else None
     hl = (keep(px, py, t, rgb) & ~km) if km is not None else None
-    save(out, add_sprite(out, np.dstack([out_rgb, im[..., 3]]), rgb, km, hl, px, t), blur)
+    base = np.dstack([out_rgb, im[..., 3]])
+    if km is not None:
+        save(out, add_sprite(out, base, rgb, km, hl, px, t), blur,
+             blurred=add_sprite(out, blur_rgba(base, blur), rgb, km, hl, px, t, blur=blur))
+    else:
+        save(out, base, blur)
 
 def yellow(rgb, py, y_min=560):
     """the yellow door threshold strips (kept); flags and stickers higher up are wrapped over"""
