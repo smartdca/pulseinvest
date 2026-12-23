@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T02:17:07Z",
+  "updated": "2026-12-23T08:17:13Z",
   "updated_display": "Dec 23, 2026",
-  "vix": 17.35,
+  "vix": 17.0,
   "featured": {
     "pool": "growth",
     "label_en": "Growth",
@@ -159,13 +159,13 @@
       "label_zh": "加密貨幣",
       "ticker": "XRP-USD",
       "companyName": "XRP USD",
-      "price": "0.7623",
+      "price": "0.7726",
       "currency": "USD",
-      "rsi": 44.5,
-      "prsi": 0.448,
-      "prsi_pct": 45,
-      "drawdown": -67.5,
-      "score": 73.1,
+      "rsi": 40.9,
+      "prsi": 0.368,
+      "prsi_pct": 37,
+      "drawdown": -67.1,
+      "score": 75.3,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
@@ -174,13 +174,13 @@
         "vix": "yellow",
         "pfcf": null
       },
-      "multiplier": 1.26,
+      "multiplier": 1.31,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "XRP-USD is 67.5% below its 52-week high, with RSI at the 45th percentile. DCA Score: 73.1.",
-        "zh": "XRP-USD 距 52 週高點 67.5%，RSI 百分位 45%。DCA Score：73.1。"
+        "en": "XRP-USD is 67.1% below its 52-week high, with RSI at the 37th percentile. DCA Score: 75.3.",
+        "zh": "XRP-USD 距 52 週高點 67.1%，RSI 百分位 37%。DCA Score：75.3。"
       }
     }
   ],
@@ -560,13 +560,13 @@
         "label_zh": "加密貨幣",
         "ticker": "XRP-USD",
         "companyName": "XRP USD",
-        "price": "0.7623",
+        "price": "0.7726",
         "currency": "USD",
-        "rsi": 44.5,
-        "prsi": 0.448,
-        "prsi_pct": 45,
-        "drawdown": -67.5,
-        "score": 73.1,
+        "rsi": 40.9,
+        "prsi": 0.368,
+        "prsi_pct": 37,
+        "drawdown": -67.1,
+        "score": 75.3,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -575,28 +575,28 @@
           "vix": "yellow",
           "pfcf": null
         },
-        "multiplier": 1.26,
+        "multiplier": 1.31,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "XRP-USD is 67.5% below its 52-week high, with RSI at the 45th percentile. DCA Score: 73.1.",
-          "zh": "XRP-USD 距 52 週高點 67.5%，RSI 百分位 45%。DCA Score：73.1。"
+          "en": "XRP-USD is 67.1% below its 52-week high, with RSI at the 37th percentile. DCA Score: 75.3.",
+          "zh": "XRP-USD 距 52 週高點 67.1%，RSI 百分位 37%。DCA Score：75.3。"
         }
       },
       {
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "ADA-USD",
-        "companyName": "Cardano USD",
-        "price": "0.1259",
+        "ticker": "BTC-USD",
+        "companyName": "Bitcoin USD",
+        "price": "47288.09",
         "currency": "USD",
-        "rsi": 48.1,
-        "prsi": 0.494,
-        "prsi_pct": 49,
-        "drawdown": -70.1,
-        "score": 72.1,
+        "rsi": 40.6,
+        "prsi": 0.27,
+        "prsi_pct": 27,
+        "drawdown": -51.2,
+        "score": 75.2,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -605,13 +605,13 @@
           "vix": "yellow",
           "pfcf": null
         },
-        "multiplier": 1.24,
+        "multiplier": 1.3,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "ADA-USD is 70.1% below its 52-week high, with RSI at the 49th percentile. DCA Score: 72.1.",
-          "zh": "ADA-USD 距 52 週高點 70.1%，RSI 百分位 49%。DCA Score：72.1。"
+          "en": "BTC-USD is 51.2% below its 52-week high, with RSI at the 27th percentile. DCA Score: 75.2.",
+          "zh": "BTC-USD 距 52 週高點 51.2%，RSI 百分位 27%。DCA Score：75.2。"
         }
       },
       {
@@ -620,13 +620,13 @@
         "label_zh": "加密貨幣",
         "ticker": "HBAR-USD",
         "companyName": "Hedera USD",
-        "price": "0.0456",
+        "price": "0.0455",
         "currency": "USD",
-        "rsi": 43.3,
-        "prsi": 0.419,
-        "prsi_pct": 42,
-        "drawdown": -65.4,
-        "score": 71.7,
+        "rsi": 39.1,
+        "prsi": 0.329,
+        "prsi_pct": 33,
+        "drawdown": -65.5,
+        "score": 74.2,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -635,13 +635,13 @@
           "vix": "yellow",
           "pfcf": null
         },
-        "multiplier": 1.23,
+        "multiplier": 1.28,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "HBAR-USD is 65.4% below its 52-week high, with RSI at the 42th percentile. DCA Score: 71.7.",
-          "zh": "HBAR-USD 距 52 週高點 65.4%，RSI 百分位 42%。DCA Score：71.7。"
+          "en": "HBAR-USD is 65.5% below its 52-week high, with RSI at the 33th percentile. DCA Score: 74.2.",
+          "zh": "HBAR-USD 距 52 週高點 65.5%，RSI 百分位 33%。DCA Score：74.2。"
         }
       }
     ]
@@ -710,12 +710,12 @@
     "label_zh": "台股",
     "ticker": "7769.TW",
     "companyName": "鴻勁",
-    "price": "2475.00",
+    "price": "2445.00",
     "currency": "TWD",
-    "rsi": 20.6,
+    "rsi": 20.3,
     "prsi": 0.012,
     "prsi_pct": 1,
-    "drawdown": -70.0,
+    "drawdown": -70.4,
     "score": 87.7,
     "score_source": "official",
     "lights": {
@@ -730,21 +730,21 @@
     "has_ma": false,
     "has_pfcf": false,
     "blurb": {
-      "en": "7769.TW is 70.0% below its 52-week high, with RSI at the 1th percentile. DCA Score: 87.7.",
-      "zh": "7769.TW 距 52 週高點 70.0%，RSI 百分位 1%。DCA Score：87.7。"
+      "en": "7769.TW is 70.4% below its 52-week high, with RSI at the 1th percentile. DCA Score: 87.7.",
+      "zh": "7769.TW 距 52 週高點 70.4%，RSI 百分位 1%。DCA Score：87.7。"
     }
   },
   "tw_recent": [
     "7769.TW",
     "7769.TW",
     "7769.TW",
-    "2368.TW",
-    "2368.TW",
-    "2368.TW",
-    "2368.TW",
-    "00939.TW",
-    "00939.TW",
     "7769.TW",
-    "00919.TW"
+    "2368.TW",
+    "2368.TW",
+    "2368.TW",
+    "2368.TW",
+    "00939.TW",
+    "00939.TW",
+    "7769.TW"
   ]
 }
