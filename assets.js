@@ -105,6 +105,7 @@ window.DCA_ASSETS = [
   /* 只開資產頁、不做對比卡(duel 不填):週選資產之外的加開資產。 */
   { ticker:'BE', domain:'bloomenergy.com', name:{ zh:'Bloom Energy', en:'Bloom Energy' }, cat:'growth' },
   { ticker:'COST', domain:'costco.com', name:{ zh:'好市多', en:'Costco' }, cat:'growth' },
+  { ticker:'CRM', domain:'salesforce.com', name:{ zh:'賽富時', en:'Salesforce' }, cat:'growth' },
 
   { ticker:'DIS', domain:'disney.com', name:{ zh:'迪士尼', en:'Disney' }, cat:'growth' },
 
