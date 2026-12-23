@@ -1,87 +1,81 @@
 {
- "updated": "2026-12-22T15:32:43Z",
+ "updated": "2026-12-23T02:32:46Z",
  "items": {
-  "NOW": {
-   "en": "ServiceNow shares fell about 15% over a month and hit a 52-week low, as weak forecasts from Adobe and Workday fed fears that AI agents will shrink seat-based software sales. The report notes ServiceNow had no negative news of its own.",
-   "zh": "ServiceNow 股價一個月內跌約 15%，並創下 52 週新低。市場擔憂 AI 代理可能縮減按座位計價的軟體銷售，Adobe 與 Workday 的弱勢財測加劇此疑慮，ServiceNow 本身並無負面消息。",
-   "date": "2026-12-18",
-   "kind": "company"
-  },
   "EWT": {
-   "en": "European shares rose while Wall Street looked weaker on new US chip curbs, according to Reuters, with semiconductor stocks in focus as investors weighed the restrictions' impact on the sector.",
-   "zh": "歐洲股市上揚，美股則因美國新晶片管制措施而走弱，路透報導指半導體股成為市場焦點，投資人正評估相關限制對產業的衝擊。",
+   "en": "Broader US stocks slid as sentiment around AI shares faltered again, while Middle East attacks pushed oil prices higher, according to a Reuters report on the day's trading session.",
+   "zh": "美股因 AI 相關股票信心再度轉弱而下跌，中東攻擊推升油價，據路透報導。",
    "date": "2026-12-22",
    "kind": "market"
   },
   "CRM": {
-   "en": "Salesforce has opened Claudeforce to all customers after a beta with more than 2,600 participants. It lets users run sales, marketing and renewal work inside Anthropic's Claude on live Salesforce data.",
-   "zh": "Salesforce 已向所有客戶開放 Claudeforce，讓客戶在 Anthropic 的 Claude 內，以即時 Salesforce 資料處理銷售、行銷與續約工作。先前測試參與者逾 2,600 位。",
+   "en": "Salesforce has opened Claudeforce, a product that runs sales, marketing and renewal work inside Anthropic's Claude using live Salesforce data, to all customers after a beta with more than 2,600 users.",
+   "zh": "Salesforce 將 Claudeforce 開放給所有客戶，此功能可在 Anthropic 的 Claude 內，以即時 Salesforce 資料執行銷售、行銷與續約工作，測試版用戶逾 2,600 人。",
    "date": "2026-12-18",
    "kind": "company"
   },
-  "FICO": {
-   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program for mortgage lenders. It bundles Classic FICO and FICO Score 10T for a US$10 wholesale price, with SoFi among early adopters, according to a report.",
-   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO 優選方案，供房貸機構以 10 美元批發價取得 Classic FICO 與 FICO Score 10T，SoFi 為早期採用業者之一。",
-   "date": "2026-12-18",
+  "CDNS": {
+   "en": "Cadence announced that Renesas Electronics achieved a 94% cut in engineering effort across 119 use cases in automotive chip design using Cadence's AI Super Agents, according to the company.",
+   "zh": "益華電腦宣布，瑞薩電子採用其 AI Super Agents 處理 119 項汽車晶片設計案例，工程投入減少 94%，公司表示。",
+   "date": "2026-12-17",
    "kind": "company"
+  },
+  "SLV": {
+   "en": "Gold hit a more than three-week low as energy-driven inflation fears pushed bond yields higher, according to a Reuters report, a move that also bears on silver, which trades in the same precious metals market.",
+   "zh": "路透社報導指出，能源價格推升的通膨疑慮使債券殖利率走高，黃金價格跌至三週多來的低點，貴金屬市場也因此承壓。",
+   "date": "2026-12-22",
+   "kind": "market"
   },
   "XRP-USD": {
-   "en": "Bitcoin declined after the US passed a bill limiting China's access to advanced AI chips and to renting US computing power, despite snapping a 45-day loss-selling streak.",
-   "zh": "比特幣在美國通過限制中國取得先進 AI 晶片及租用美國運算能力的法案後下跌，儘管結束了連續 45 天的虧損賣出潮。",
+   "en": "Bitcoin jumped about 9% in under three hours on Tuesday, climbing from about $45,400 toward $49,500, according to a report, as trading volume rose ahead of a $12 billion options expiry.",
+   "zh": "比特幣在 3 小時內上漲約 9%，從約 45,400 美元升至 49,500 美元附近，據報導交易量同步增加，市場並逼近 120 億美元的選擇權到期。",
    "date": "2026-12-22",
    "kind": "market"
   },
   "EWY": {
-   "en": "European shares rose while Wall Street slipped as new US chip export curbs weighed on semiconductor stocks, Reuters reported. The move came as traders weighed the restrictions' impact on global chipmakers.",
-   "zh": "歐洲股市上漲，美股則因美國晶片出口限制而走弱，路透報導指出半導體股承壓，市場也開始關注對全球晶片業者的影響。",
+   "en": "Reuters reported that stocks slid in a broad selloff as sentiment on AI-related shares faltered again, while attacks in the Middle East pushed oil prices higher, weighing on the wider market.",
+   "zh": "路透報導，股市因 AI 相關股票信心再度動搖而全面下跌，中東多地攻擊事件推升油價，拖累整體大盤表現。",
    "date": "2026-12-22",
    "kind": "market"
   },
-  "UBER": {
-   "en": "Uber and Darden Restaurants announced an exclusive, multi-year U.S. delivery deal making Uber Eats the on-demand delivery platform for participating Darden brands, including Olive Garden, for the first time on a long-term basis.",
-   "zh": "Uber 與 Darden Restaurants 宣布達成多年期美國外送獨家合作，Uber Eats 將成為 Darden 旗下參與品牌的隨選外送平台，包括 Olive Garden。",
-   "date": "2026-12-21",
+  "NVDA": {
+   "en": "S&P Global cut Nvidia's credit rating one notch to AA- from AA, with a negative outlook, citing governance lapses and export-control investigations rather than weak finances. The company has $53.5 billion in cash against $32.5 billion of debt, according to the report.",
+   "zh": "標普全球將輝達信用評等由 AA 調降一級至 AA-，展望為負面，理由是治理問題與出口管制調查，而非財務疲弱。",
+   "date": "2026-12-22",
    "kind": "company"
   },
-  "NVDA": {
-   "en": "Nvidia shares fell, leading chip stocks lower on Tuesday as Congress passed a bill tightening AI chip export controls that heads to President Trump's desk, according to market reports.",
-   "zh": "輝達股價周二下跌，帶動晶片股走低，因國會通過收緊 AI 晶片出口管制的法案，該法案將送交川普總統簽署。",
+  "ETN": {
+   "en": "Eaton announced commercial availability of its NeoCore medium-voltage solid-state transformer, which UL Solutions certified to the 6th edition of UL 2877, aimed at AI data center power systems.",
+   "zh": "Eaton 宣布 NeoCore 中壓固態變壓器正式上市，已通過 UL Solutions 依 UL 2877 第 6 版認證，鎖定 AI 資料中心供電。",
+   "date": "2026-12-16",
+   "kind": "company"
+  },
+  "NOW": {
+   "en": "ServiceNow faces a new securities class action lawsuit alleging it misled investors about AI native subscription changes. The complaint claims early customer renewals tied to its AI tier distorted reported growth metrics and masked underlying trends.",
+   "zh": "ServiceNow 遭股東提出證券集體訴訟，指控其對 AI 原生訂閱方案的揭露具有誤導性。訴狀稱，與 AI 方案綁定的早期客戶續約扭曲了財報成長數據，並掩蓋了潛在趨勢。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "MSTR": {
-   "en": "Strategy tripled its weekly bitcoin purchases to 1,500 BTC ahead of Christmas, lifting its holdings to 855,000 coins, according to a report. Most of the capital raised went to buybacks rather than bitcoin.",
-   "zh": "Strategy 將每週比特幣買進增至三倍，買進 1,500 BTC，持有量達 855,000 枚；多數資金則用於買回，而非比特幣。",
-   "date": "2026-12-21",
-   "kind": "company"
-  },
-  "SYK": {
-   "en": "Stryker received FDA 510(k) clearance for its Amplified IVL peripheral intravascular lithotripsy system, adding to its calcium modification products in the Peripheral Vascular division, according to a Simply Wall St report.",
-   "zh": "史賽克取得美國 FDA 510(k) 認證，其 Amplified IVL 周邊血管內碎石系統獲准上市，擴充周邊血管事業部的鈣化處理產品線。",
-   "date": "2026-12-18",
-   "kind": "company"
-  },
-  "SLV": {
-   "en": "Reuters reports gold extended its losses further as traders bet on rate hikes, with attention on key US inflation data that bears on precious metals such as silver.",
-   "zh": "路透報導，黃金跌幅擴大，市場押注升息，焦點放在美國關鍵通膨數據，也牽動白銀等貴金屬走勢。",
+   "en": "Strategy Inc. announced in its own release that it bought 1,500 additional bitcoin and added them to its digital asset holdings, continuing its weekly bitcoin accumulation program ahead of the year-end.",
+   "zh": "Strategy 公司宣布在年底前再買進 1,500 枚比特幣，並納入其數位資產持有量，延續每週累積比特幣的操作。",
    "date": "2026-12-22",
-   "kind": "market"
+   "kind": "company"
   },
   "GLD": {
-   "en": "Gold extended its losses as traders priced in possible interest-rate hikes, keeping the focus on key US inflation data due later in the week, according to a Reuters report.",
-   "zh": "國際金價延續跌勢，市場押注聯準會可能升息，投資人聚焦即將公布的美國關鍵通膨數據，路透社報導指出。",
+   "en": "Gold fell to a more than three-week low as concerns about energy-driven inflation pushed bond yields higher, according to Reuters, adding pressure on the precious metal's price.",
+   "zh": "黃金跌至三週多來的低點，路透社報導，能源推升的通膨疑慮使債券殖利率走高，為貴金屬價格帶來壓力。",
    "date": "2026-12-22",
    "kind": "market"
   },
-  "BTC-USD": {
-   "en": "Bitcoin rebounded above $45,000 even as Asian stocks fell after the US passed a bill limiting China's access to advanced AI chips and to renting US computing power, the report said, after snapping a 45-day loss-selling streak.",
-   "zh": "比特幣回升至 4.5 萬美元上方，同期亞洲股市因美國通過限制中國取得先進 AI 晶片及租用美國運算能力的法案而下跌，報導指比特幣已結束連續 45 天的虧損賣出潮。",
+  "ADA-USD": {
+   "en": "Bitcoin jumped about 9% in under three hours on December 22, rising from about $45,400 and adding roughly $4,000, according to a report, ahead of a $12 billion options expiry. Buying momentum reportedly faded near $49,500.",
+   "zh": "比特幣於 12 月 22 日不到三小時內上漲約 9%，據報導由約 45,400 美元升逾 4,000 美元，就在 120 億美元選擇權到期前。買盤動能據報在 49,500 美元附近減弱。",
    "date": "2026-12-22",
    "kind": "market"
   },
   "HBAR-USD": {
-   "en": "Bitcoin declined around $45,000 after the US passed a bill limiting China's access to advanced AI chips and renting US computing power, according to the report. It had just snapped a 45-day streak of loss-selling.",
-   "zh": "美國通過限制中國取得先進 AI 晶片及租用美國運算能力的法案後，比特幣在 45,000 美元附近走弱，此前它剛結束 45 天的虧損賣壓。",
+   "en": "Bitcoin rose about 9% in under three hours on December 22, climbing from $45,395 toward $49,500, according to the report. Trading volume rose, but buying pressure faded near the higher level ahead of a $12 billion options expiry.",
+   "zh": "據報導，比特幣在 12 月 22 日三小時內上漲約 9%，由 45,395 美元升至 49,500 美元附近，交易量同步放大，但買盤力道在高點附近減弱。",
    "date": "2026-12-22",
    "kind": "market"
   }
