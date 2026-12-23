@@ -288,6 +288,9 @@ for p in range(6):
         return k
     paint(src, 'w%d' % p, 345, keep, G0=p*LW)
 
+if A.sprite:   # plain wrap for the windows that are not part of a full car (w0 carries part of the character)
+    paint('win', 'wp', 345, lambda px, py, t, rgb: win_mask(px, t, WIN), G0=0)
+
 DOOR = [(68, 151, -0.0745, 0.0255, 13), (186, 277, -0.0745, 0.0255, 13)]
 paint('door', 'door', 600, lambda px, py, t, rgb: win_mask(px, t, DOOR) | yellow(rgb, py))
 
