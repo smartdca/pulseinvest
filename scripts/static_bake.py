@@ -16,6 +16,8 @@
 用法:python3 scripts/static_bake.py   (build-i18n、Publish Blog 都會呼叫 bake_all)
 ────────────────────────────────────────────────────────────────
 """
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import glob
 import html
 import json
@@ -79,6 +81,9 @@ def _link(path, lang, zh_ready):
 # ── 文章 ──
 def posts():
     ps = json.loads(_read(os.path.join(ROOT, 'posts.json')))
+    # 排程中的文章(日期還沒到,台北時間)頁面還不存在,不能先放連結;規則同 generate blog.py
+    today = datetime.now(ZoneInfo('Asia/Taipei')).strftime('%Y-%m-%d')
+    ps = [p for p in ps if p.get('date', '') <= today]
     return sorted(ps, key=lambda p: p.get('date', ''), reverse=True)
 
 

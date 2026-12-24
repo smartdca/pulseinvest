@@ -312,6 +312,22 @@ def related_html(post, lang):
     head = "延伸閱讀" if lang == "zh" else "Keep reading"
     return '<div class="related-posts" role="region" aria-label="%s"><h2 class="related-head">%s</h2>\n%s</div>' % (head, head, items)
 
+# ── 搜尋說明（description／og／twitter／結構化資料）─────────────────────────
+# posts.json 的 desc_en／desc_zh（選填）只給搜尋引擎與分享預覽用，頁面上看不到；
+# 沒填就沿用副標。副標與標題裡的雙引號在這裡轉義，否則說明會在引號處被截斷。
+DESC_MIN_EN = 120
+
+def attr(text):
+    return text.replace('"', "&quot;")
+
+def seo_desc(post, lang):
+    return post.get("desc_" + lang) or post["subtitle_" + lang]
+
+for _p in posts + _scheduled:
+    _n = len(seo_desc(_p, "en"))
+    if _n < DESC_MIN_EN:
+        print(f"::warning::{_p['slug']} 英文搜尋說明只有 {_n} 字元（低於 {DESC_MIN_EN}），可在 posts.json 加 desc_en")
+
 # ── Generate article pages ─────────────────────────────────────────────────
 for post in posts:
     slug = post["slug"]
@@ -350,11 +366,12 @@ for post in posts:
         if _hv:
             _vsrc = _hv if _hv.startswith("http") else f"/blog/{_hv}"
             _psrc = post["hero_image"] if post["hero_image"].startswith("http") else f"/blog/{post['hero_image']}"
-            hero_media = f'<video autoplay muted loop playsinline preload="metadata" poster="{_psrc}" aria-label="{L_title}"><source src="{_vsrc}" type="video/mp4"></video>'
+            hero_media = f'<video autoplay muted loop playsinline preload="metadata" poster="{_psrc}" aria-label="{attr(L_title)}"><source src="{_vsrc}" type="video/mp4"></video>'
         else:
             _isrc = post["hero_image"] if post["hero_image"].startswith("http") else f"/blog/{post['hero_image']}"
-            hero_media = f'<img src="{_isrc}" alt="{L_title}" loading="eager">'
+            hero_media = f'<img src="{_isrc}" alt="{attr(L_title)}" loading="eager">'
         L_sub   = post["subtitle_zh"] if lang == "zh" else post["subtitle_en"]
+        L_desc  = seo_desc(post, lang)
         L_cat   = post["category_zh"] if lang == "zh" else post["category_en"]
         L_tag   = post["tag_zh"] if lang == "zh" else post["tag_en"]
         own_url = f"https://dcacafe.com/{'zh/' if lang == 'zh' else ''}blog/{slug}.html"
@@ -387,7 +404,7 @@ for post in posts:
 }})();
 </script>
 <title>{L_title} — DCAcafé</title>
-<meta name="description" content="{L_sub}">
+<meta name="description" content="{attr(L_desc)}">
 <link rel="canonical" href="{own_url}">
 {hreflang_links}
 {locale_meta}
@@ -396,11 +413,11 @@ for post in posts:
 <link rel="apple-touch-icon" href="/IMG_9104.png">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{own_url}">
-<meta property="og:title" content="{L_title}">
-<meta property="og:description" content="{L_sub}">
+<meta property="og:title" content="{attr(L_title)}">
+<meta property="og:description" content="{attr(L_desc)}">
 <meta property="og:image" content="{hero_abs}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{L_title}">
+<meta name="twitter:title" content="{attr(L_title)}">
 <!-- 團隊流量排除:網址加 ?team=on 之後,這支瀏覽器的造訪不再送進 GA4;?team=off 還原 -->
 <script>
 (function(){{
@@ -419,14 +436,14 @@ for post in posts:
   gtag('js', new Date());
   gtag('config', 'G-Z1JDQB1HTQ');
 </script>
-<meta name="twitter:description" content="{L_sub}">
+<meta name="twitter:description" content="{attr(L_desc)}">
 <meta name="twitter:image" content="{hero_abs}">
 <script type="application/ld+json">
 {{
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "{L_title}",
-  "description": "{L_sub}",
+  "headline": {json.dumps(L_title, ensure_ascii=False)},
+  "description": {json.dumps(L_desc, ensure_ascii=False)},
   "image": "{hero_abs}",
   "datePublished": "{date_str}",
   "dateModified": "{date_str}",
