@@ -1,76 +1,88 @@
 {
- "updated": "2026-12-23T15:32:17Z",
+ "updated": "2026-12-24T02:32:27Z",
  "items": {
+  "CRM": {
+   "en": "Salesforce expanded its AI offerings with a Geminiforce integration built on Google Cloud's Gemini agent platform, linking Salesforce, Slack, Tableau and Google Workspace under shared governance controls. It also agreed to acquire Noma Security, the report said.",
+   "zh": "Salesforce 推出結合 Google Cloud Gemini 代理平台的 Geminiforce 整合，串接 Slack、Tableau 與 Google Workspace，並同意收購 Noma Security 以強化 AI 安全。",
+   "date": "2026-12-23",
+   "kind": "company"
+  },
   "EWT": {
-   "en": "Broader US stocks slid as sentiment around AI shares faltered again, while Middle East attacks pushed oil prices higher, according to a Reuters report on the day's trading session.",
-   "zh": "美股因 AI 相關股票信心再度轉弱而下跌，中東攻擊推升油價，據路透報導。",
+   "en": "According to a Reuters report, a new US chip bill threatens to spread the costs of the tech war to chip suppliers and US allies, beyond American firms themselves.",
+   "zh": "路透報導指出，美國一項新晶片法案恐將科技戰的衝擊擴大到晶片供應商與美國盟友，供應鏈上的非美國企業也可能受到影響。",
    "date": "2026-12-22",
    "kind": "market"
   },
-  "CRM": {
-   "en": "Salesforce has opened Claudeforce, a product that runs sales, marketing and renewal work inside Anthropic's Claude using live Salesforce data, to all customers after a beta with more than 2,600 users.",
-   "zh": "Salesforce 將 Claudeforce 開放給所有客戶，此功能可在 Anthropic 的 Claude 內，以即時 Salesforce 資料執行銷售、行銷與續約工作，測試版用戶逾 2,600 人。",
-   "date": "2026-12-18",
+  "LOW": {
+   "en": "Lowe's is launching a corporate venture capital program that will invest in early-stage startups focused on retail, home improvement, and supply-chain solutions, a move the report frames as a growth avenue beyond housing.",
+   "zh": "Lowe's 將推出企業創投計畫，投資聚焦零售、居家修繕與供應鏈解決方案的早期新創公司，報導認為此舉有助於拓展房市以外的成長動能。",
+   "date": "2026-12-22",
    "kind": "company"
   },
   "CDNS": {
-   "en": "Cadence announced that Renesas Electronics achieved a 94% cut in engineering effort across 119 use cases in automotive chip design using Cadence's AI Super Agents, according to the company.",
-   "zh": "益華電腦宣布，瑞薩電子採用其 AI Super Agents 處理 119 項汽車晶片設計案例，工程投入減少 94%，公司表示。",
-   "date": "2026-12-17",
+   "en": "According to reports, Cadence Design Systems shares fell 13.9% to $277.71 on December 22, their worst one-day drop since December 2008, erasing roughly $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026.",
+   "zh": "據報導，益華電腦 Cadence 股價 12 月 22 日重挫 13.9%，收在 277.71 美元，為 2008 年 12 月以來最大單日跌幅，市值蒸發約 120 億美元，原因是美國國會通過《2026 年出口管制現代化法》。",
+   "date": "2026-12-23",
    "kind": "company"
   },
-  "SLV": {
-   "en": "Gold hit a more than three-week low as energy-driven inflation fears pushed bond yields higher, according to a Reuters report, a move that also bears on silver, which trades in the same precious metals market.",
-   "zh": "路透社報導指出，能源價格推升的通膨疑慮使債券殖利率走高，黃金價格跌至三週多來的低點，貴金屬市場也因此承壓。",
-   "date": "2026-12-22",
+  "BTC-USD": {
+   "en": "Bitcoin traded near $47,000 as US inflation data pushed traders to price in an 85% chance of a January interest rate hike, according to the report. US spot Bitcoin ETFs have seen about $2 billion in net outflows in December.",
+   "zh": "比特幣交易價格接近 47,000 美元，市場因美國通膨數據升溫，交易員預估 1 月升息機率達 85%。報導指出，美國現貨比特幣 ETF 12 月淨流出約 20 億美元。",
+   "date": "2026-12-23",
    "kind": "market"
   },
-  "XRP-USD": {
-   "en": "Bitcoin jumped about 9% in under three hours on Tuesday, climbing from about $45,400 toward $49,500, according to a report, as trading volume rose ahead of a $12 billion options expiry.",
-   "zh": "比特幣在 3 小時內上漲約 9%，從約 45,400 美元升至 49,500 美元附近，據報導交易量同步增加，市場並逼近 120 億美元的選擇權到期。",
-   "date": "2026-12-22",
+  "INDA": {
+   "en": "Indian shares edged higher, reversing intraday losses as oil prices retreated, Reuters reported. The benchmark indexes gained ground during the session, with the report citing lower crude prices as the main driver of the turnaround.",
+   "zh": "印度股市小幅走高，盤中跌幅收斂並轉為上漲，路透社報導指出，油價回落是推動股市回升的主要因素。",
+   "date": "2026-12-23",
    "kind": "market"
-  },
-  "EWY": {
-   "en": "Reuters reported that stocks slid in a broad selloff as sentiment on AI-related shares faltered again, while attacks in the Middle East pushed oil prices higher, weighing on the wider market.",
-   "zh": "路透報導，股市因 AI 相關股票信心再度動搖而全面下跌，中東多地攻擊事件推升油價，拖累整體大盤表現。",
-   "date": "2026-12-22",
-   "kind": "market"
-  },
-  "NVDA": {
-   "en": "S&P Global cut Nvidia's credit rating one notch to AA- from AA, with a negative outlook, citing governance lapses and export-control investigations rather than weak finances. The company has $53.5 billion in cash against $32.5 billion of debt, according to the report.",
-   "zh": "標普全球將輝達信用評等由 AA 調降一級至 AA-，展望為負面，理由是治理問題與出口管制調查，而非財務疲弱。",
-   "date": "2026-12-22",
-   "kind": "company"
   },
   "ETN": {
-   "en": "Eaton announced commercial availability of its NeoCore medium-voltage solid-state transformer, which UL Solutions certified to the 6th edition of UL 2877, aimed at AI data center power systems.",
-   "zh": "Eaton 宣布 NeoCore 中壓固態變壓器正式上市，已通過 UL Solutions 依 UL 2877 第 6 版認證，鎖定 AI 資料中心供電。",
-   "date": "2026-12-16",
+   "en": "Eaton launched commercial availability of its NeoCore medium-voltage solid-state transformer platform, certified to the 6th edition of UL 2877 and aimed at next-generation data centers, while advancing 15 kV and 35 kV versions.",
+   "zh": "Eaton 推出 NeoCore 中壓固態變壓器平台的商業供應，已取得 UL 2877 第 6 版認證，鎖定次世代資料中心，並推進 15 kV 與 35 kV 版本。",
+   "date": "2026-12-20",
+   "kind": "company"
+  },
+  "KLAC": {
+   "en": "KLA faces tighter China export limits after the US Congress passed the Export Controls Modernization Act of 2026 on December 21, a law that adds stricter controls on advanced chip equipment, including the inspection and metrology tools central to KLA's portfolio.",
+   "zh": "KLA 面臨更嚴格的中國出口限制，美國國會於 12 月 21 日通過《2026 年出口管制現代化法案》，加強先進半導體設備出貨管制，涵蓋 KLA 產品線核心的檢測與量測設備。",
+   "date": "2026-12-22",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow faces a new securities class action lawsuit alleging it misled investors about AI native subscription changes. The complaint claims early customer renewals tied to its AI tier distorted reported growth metrics and masked underlying trends.",
-   "zh": "ServiceNow 遭股東提出證券集體訴訟，指控其對 AI 原生訂閱方案的揭露具有誤導性。訴狀稱，與 AI 方案綁定的早期客戶續約扭曲了財報成長數據，並掩蓋了潛在趨勢。",
+   "en": "ServiceNow faces a new securities class action alleging misleading disclosures about AI-native subscription changes. The complaint says early customer renewals tied to its AI tier distorted reported growth and masked underlying trends.",
+   "zh": "ServiceNow 遭投資人提出新的證券集體訴訟，指控其關於 AI 原生訂閱方案變動的揭露具有誤導性。訴狀稱，與 AI 方案相關的客戶提前續約扭曲了營收成長數據，並掩蓋了潛在趨勢。",
    "date": "2026-12-22",
    "kind": "company"
   },
-  "MSTR": {
-   "en": "Strategy Inc. announced in its own release that it bought 1,500 additional bitcoin and added them to its digital asset holdings, continuing its weekly bitcoin accumulation program ahead of the year-end.",
-   "zh": "Strategy 公司宣布在年底前再買進 1,500 枚比特幣，並納入其數位資產持有量，延續每週累積比特幣的操作。",
+  "FICO": {
+   "en": "A report says FICO posted its best profits in company history even as its stock fell sharply, a worse year than 2008. Investors are weighing a 99-cent rival and a freeze on mortgage score prices.",
+   "zh": "一篇報導指出，FICO 創下公司史上最佳獲利，股價卻大幅重挫，跌幅超過 2008 年。市場正關注一款 99 美分的競爭對手，以及抵押貸款信用評分價格凍結的影響。",
    "date": "2026-12-22",
    "kind": "company"
+  },
+  "SLV": {
+   "en": "Gold prices held steady ahead of key US inflation data, Reuters reported. Silver, the metal SLV holds, is part of the same precious-metals market, where prices often move in the same direction.",
+   "zh": "黃金價格在美國重要通膨數據公布前持穩，路透社報導。白銀與黃金同屬貴金屬，價格走勢常同向變動。",
+   "date": "2026-12-23",
+   "kind": "market"
   },
   "GLD": {
-   "en": "Gold fell to a more than three-week low as concerns about energy-driven inflation pushed bond yields higher, according to Reuters, adding pressure on the precious metal's price.",
-   "zh": "黃金跌至三週多來的低點，路透社報導，能源推升的通膨疑慮使債券殖利率走高，為貴金屬價格帶來壓力。",
-   "date": "2026-12-22",
+   "en": "Gold held steady as investors awaited a key US inflation data release, Reuters reported. The report is closely watched for clues on the Federal Reserve's interest rate path, which affects non-yielding bullion.",
+   "zh": "黃金價格在美國重要通膨數據公布前持平，路透社報導，市場關注數據對聯準會利率走向的影響，因黃金不產生利息而受利率影響明顯。",
+   "date": "2026-12-23",
+   "kind": "market"
+  },
+  "XRP-USD": {
+   "en": "According to a crypto market report, XRP has fallen about 19% over the past month as sellers kept the upper hand on the Binance exchange, pointing to persistent selling pressure during the period.",
+   "zh": "據加密市場報導，XRP 過去一個月下跌約 19%，賣方持續在 Binance 交易所佔上風，期間賣壓未見緩解。",
+   "date": "2026-12-23",
    "kind": "market"
   },
   "HBAR-USD": {
-   "en": "Bitcoin rose about 9% in under three hours on December 22, climbing from $45,395 toward $49,500, according to the report. Trading volume rose, but buying pressure faded near the higher level ahead of a $12 billion options expiry.",
-   "zh": "據報導，比特幣在 12 月 22 日三小時內上漲約 9%，由 45,395 美元升至 49,500 美元附近，交易量同步放大，但買盤力道在高點附近減弱。",
-   "date": "2026-12-22",
+   "en": "Bitcoin traded near $47,000 as US inflation data pushed traders to price in an 85% chance of a January rate hike, according to the report. Spot Bitcoin ETFs have seen net outflows of about $2 billion in December.",
+   "zh": "比特幣交易價位接近 47,000 美元，報導指出美國通膨數據推升市場預期，交易員認為 1 月升息機率達 85%，12 月比特幣 ETF 淨流出約 20 億美元。",
+   "date": "2026-12-23",
    "kind": "market"
   }
  }
