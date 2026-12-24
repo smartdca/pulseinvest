@@ -100,6 +100,37 @@ def post_list_html(lang, n=None):
     return ''.join(out)
 
 
+# 洞察頁的結構化資料:這頁是什麼＋文章清單(與畫面上的列表同一份、同順序;不含排程中的文章)
+INS_LD_RE = re.compile(r'<script type="application/ld\+json" id="insightsLd">.*?</script>\n?', re.S)
+
+
+def put_insights_ld(page, lang):
+    site = 'https://dcacafe.com'
+    base = site + ('/zh' if lang == 'zh' else '')
+    head = INS_LD_RE.sub('', page)
+    d = re.search(r'<meta name="description" content="([^"]*)">', re.sub(r'<!--.*?-->', '', head, flags=re.S))
+    own = re.search(r'<link rel="canonical" href="([^"]*)">', head).group(1)   # 本頁網址(中英各自的 canonical)
+    obj = {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': own + '#webpage',
+        'url': own,
+        'name': 'DCAcafé 投資見解' if lang == 'zh' else 'DCAcafé Insights',
+        'description': html.unescape(d.group(1)) if d else '',
+        'inLanguage': 'zh-Hant' if lang == 'zh' else 'en',
+        'publisher': {'@type': 'Organization', '@id': site + '/#organization', 'name': 'DCAcafé', 'url': site + '/'},
+        'mainEntity': {
+            '@type': 'ItemList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'url': '%s/blog/%s.html' % (base, p['slug']),
+                 'name': p['title_zh'] if lang == 'zh' else p['title_en']}
+                for i, p in enumerate(posts(), 1)],
+        },
+    }
+    tag = '<script type="application/ld+json" id="insightsLd">%s</script>\n' % json.dumps(obj, ensure_ascii=False).replace('</', '<\\/')
+    return head.replace('</head>', tag + '</head>', 1)
+
+
 def home_posts_html(lang):
     zr = _zh_ready()
     out = []
@@ -288,6 +319,7 @@ def bake_page(path, rel, en_src=None):
         new = put_block(new, r'<div id="faqList">', 'FAQ', learn_faq_html(page, lang))
     if in_root and name == 'insights.html':
         new = put_block(new, r'<div class="posts-list" id="postsList">', 'POSTS', post_list_html(lang))
+        new = put_insights_ld(new, lang)
     if in_root and name == 'index.html':
         new = put_block(new, r'<div class="insights-scroll blog-scroll" id="insightsList">', 'HOMEPOSTS', home_posts_html(lang))
         new = put_block(new, r'<div class="insights-scroll" id="hotAssetsList">', 'HOMEASSETS', home_assets_html(lang))
