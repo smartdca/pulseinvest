@@ -9124,5 +9124,341 @@
         "content": "資料來源：<a href=\"https://stocktradersalmanac.com/Alert/20260105.aspx\" target=\"_blank\" rel=\"noopener\">Stock Trader’s Almanac，〈Santa Claus Rally Comes Up Hair Short〉（2026 年 1 月 5 日）</a>：定義、1950 年以來平均 +1.3%、2025–26 下跌 0.11%、連續三年缺席。Washer、Nippani、Johnson，〈Santa Claus Rally and Firm Size〉，《Managerial Finance》，2016：1926–2014 年，小型股效果較強。〈The Santa Claus Rally in U.S. Stock Market Returns〉，《Journal of Accounting and Finance》第 23 卷：2000–2021 年，結論是美股不存在聖誕行情。SPY、QQQ、IWM 2004–2025 年的回測數字，來自 ChatGPT 以 ETF 還原收盤價所做的回測；SPY 2004–2024 年另以公開的 S&P 500 含息歷史資料重算。計算方式：報酬用含息還原收盤價，不計交易成本與稅；「全年任意同樣天數」是把同期間所有重疊的同長度區間取平均。本文為教育用途，不構成投資建議。過去績效不代表未來表現。"
       }
     ]
+  },
+  {
+    "slug": "rich-get-richer-in-crises",
+    "date": "2026-12-27",
+    "category_en": "The Cost of Money",
+    "category_zh": "錢的代價",
+    "tag_en": "The Cost of Money",
+    "tag_zh": "錢的代價",
+    "read_time": 10,
+    "tickers": [
+      "SPY",
+      "NVDA",
+      "ORCL",
+      "BTC-USD",
+      "GLD"
+    ],
+    "hero_image": "img/blog-rich-get-richer-in-crises-hero.jpg",
+    "hero_image_credit": "",
+    "title_en": "Why Do the Rich Get Richer, Faster, in Every Financial Crisis?",
+    "title_zh": "為什麼每次金融危機，有錢人反而更快更有錢？",
+    "subtitle_en": "How does bailout money flow, and who gets it first? We follow Bonnie's breakdown and try to answer where ordinary investors can stand.",
+    "subtitle_zh": "救市的錢怎麼流、先流到誰手上？我們順著 Bonnie 的拆解，試著回答一般人能站在哪裡。",
+    "teaser_en": "In 2020 the economy nearly stopped, yet stocks, gold and Bitcoin soared. Bonnie traces where bailout money goes first, and why the next crisis may start with AI debt.",
+    "teaser_zh": "2020 年經濟幾乎停擺，股票、黃金和比特幣卻大漲。Bonnie 追蹤救市的錢先流到誰手上，以及下一次危機為什麼可能從 AI 債務開始。",
+    "body_en": [
+      {
+        "type": "p",
+        "content": "In 2020, the pandemic brought the global economy to a near standstill and many people lost their jobs. Yet that same year, U.S. stocks, gold and Bitcoin all soared. If a crisis hurts everyone, why do some people come out richer?"
+      },
+      {
+        "type": "p",
+        "content": "In the first two parts of The Cost of Money, we took apart <a href=\"the-money-machine.html\">how the money machine runs</a> and followed <a href=\"the-invisible-bill.html\">where the bill ends up</a>. This time, we turn to a video by Bonnie of the YouTube channel Bonnie Blockchain, which tackles this exact question, to see who gets newly printed money first. She traces bailout money step by step: where it comes from, who gets it first, and where the next crisis might start. Below are five questions. For each one, we start with Bonnie's view, then add our own."
+      },
+      {
+        "type": "h2",
+        "content": "If a crisis hurts everyone, why do some people come out richer?"
+      },
+      {
+        "type": "p",
+        "content": "Bonnie's view is that a financial crisis isn't everyone getting poorer together. It's a reshuffling of wealth. Within months of the pandemic hitting in 2020, the Federal Reserve's balance sheet jumped from about $4.2 trillion to about $7.2 trillion. That extra $3 trillion was roughly 14% of U.S. GDP at the time. The real economy nearly stopped, yet markets rebounded fast on policy support: the S&P 500 rose about 68% from its low to the end of the year, gold gained about 25% for the year, and Bitcoin climbed about 300%."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s1.jpg",
+        "alt": "Stacks of freshly printed hundred-dollar bills"
+      },
+      {
+        "type": "p",
+        "content": "The U.S. banking crisis of March 2023 played out the same way. On March 12, the Fed launched an emergency lending program, the BTFP, letting banks borrow against devalued bonds at face value. Ten days later, it raised rates anyway. Tightening with one hand and adding liquidity with the other, Bonnie argues, shows one thing: when the financial system is under threat, central banks get pushed into acting even if inflation hasn't been tamed. That month, financial stocks fell about 9.6%, while tech stocks rose about 11% and Bitcoin gained more than 21%."
+      },
+      {
+        "type": "p",
+        "content": "<strong>Our view:</strong> In both crises, the biggest winners weren't the people who timed the rescue. They were the people who were already in the market when the crisis hit. Almost nobody can say in advance when a bailout will come or how big it will be. What you can do is make sure you already own assets when it does."
+      },
+      {
+        "type": "h2",
+        "content": "Why doesn't printing money create wealth?"
+      },
+      {
+        "type": "p",
+        "content": "Bonnie draws on the 18th-century economist Richard Cantillon: whoever gets newly created money first benefits first. Printing can produce huge amounts of dollars in a short time, but it can't produce the same amount of houses, goods or energy. New money flows into the financial system first, institutions use it to buy stocks, real estate and risk assets, and prices rise there first. Wages adjust much more slowly."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s2.jpg",
+        "alt": "A shopping cart full of groceries riding a rising red arrow, symbolizing rising prices"
+      },
+      {
+        "type": "p",
+        "content": "Federal Reserve research shows that from the end of 2019 to the first quarter of 2021, U.S. household wealth grew by about $18 trillion. Roughly 80% of that came from rising prices of assets like stocks and real estate, and the least wealthy half of households received only about 3.3% of it. By June 2022, CPI inflation hit 9.1%, while average hourly earnings after inflation were 3.6% lower than a year earlier."
+      },
+      {
+        "type": "p",
+        "content": "<strong>Our view:</strong> Ordinary people can't change the order in which new money flows. But there's one thing you can decide: whether your money sits in cash that inflation dilutes, or in the assets new money flows into. That 3.3% is the other side of the bill in <a href=\"the-invisible-bill.html\">The Invisible Bill</a>, and as we worked out in <a href=\"cpi-money-depreciation.html\">the piece on how CPI reveals how fast cash loses value</a>, cash that just sits there carries a cost of its own."
+      },
+      {
+        "type": "h2",
+        "content": "When governments step in, who is really being protected?"
+      },
+      {
+        "type": "p",
+        "content": "Bonnie points to the 2008 rescue of AIG. On March 15, 2009, under pressure, AIG disclosed the counterparties that received bailout money: Goldman Sachs got $12.9 billion, Société Générale $11.9 billion and Deutsche Bank $11.8 billion. On the surface, the government saved an insurance company. In practice, it protected creditors and trading partners across the global financial web."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s3.jpg",
+        "alt": "A finger turning dice that spell BANK into BAIL"
+      },
+      {
+        "type": "p",
+        "content": "In the AI era, bailouts carry an extra layer of national strategy. In August 2025, the U.S. government took a roughly 9.9% stake in Intel for $8.9 billion, becoming a direct shareholder in a chipmaker. Bonnie's conclusion: when a crisis reaches a systemically important node, whether to rescue it is rarely just a business decision."
+      },
+      {
+        "type": "p",
+        "content": "<strong>Our view:</strong> Ordinary investors won't appear on any bailout list. That's a fact, and there's no point pretending otherwise. But it's also a reminder: governments rescue the system, not the particular stock you own. Treating \"they'll bail it out in the end\" as your own insurance may be riskier than it looks."
+      },
+      {
+        "type": "h2",
+        "content": "Why do some people worry the next crisis will start with AI debt?"
+      },
+      {
+        "type": "p",
+        "content": "This is where the video spends the most time. Morgan Stanley forecasts global AI-related debt issuance of close to $570 billion in 2026, and Goldman Sachs and Apollo arranged a $44 billion financing to buy NVIDIA chips and lease them to SpaceX on a five-year contract. Bonnie's question is blunt: real estate held for 20 years may still appreciate, but a chip can be overtaken in two years by new chips twice as efficient. How does a five-year lease hold up? She also raises a darker worry: if those assumptions prove wrong, the capital destroyed could make 2008's money printing look like a rounding error, and since central banks can't rewrite a chip's depreciation curve, they may end up printing without end."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s4.jpg",
+        "alt": "A stone block carved with AI Debt beside rows of data center servers and construction cranes"
+      },
+      {
+        "type": "p",
+        "content": "Markets have started to price in that doubt. A Reuters analysis in December 2026 found that over three months, bond spreads widened just 0.18 percentage points for the largest cloud companies and 0.3 points for chipmakers, but 1.18 points for data center project bonds. Meanwhile, U.S. CPI inflation rose from 2.7% in November 2025 to 3.7% in November 2026, making it harder for the Fed to ease."
+      },
+      {
+        "type": "p",
+        "content": "Still, Bonnie doesn't call AI a bubble. In Oracle's quarter ending November 2026, cloud infrastructure revenue grew 146% and remaining performance obligations reached $638 billion. The fundamentals are real. What worries her is contagion: behind this debt are private credit, insurers and pension funds, which is to say everyone's money. If some companies default, institutions may be forced to sell stocks and Treasuries to cover the gap. Even if you've never bought an AI stock, you could still be hit."
+      },
+      {
+        "type": "p",
+        "content": "<strong>Our view:</strong> We <a href=\"is-ai-the-next-bubble-dalio-framework.html\">tested whether AI is a bubble</a> using Ray Dalio's framework before. Bonnie looks at another side: even if it isn't a bubble, the debt could crack first. Whether AI becomes the next crisis, she doesn't know, and neither do we. Oracle's results and data center spreads each tell a believable story. What we care about more is the contagion path she describes: a crisis doesn't check what you own before deciding whether to hit you. Rather than guessing which industry will break, it may be more practical to make sure your plan can survive a long market decline."
+      },
+      {
+        "type": "h2",
+        "content": "Why doesn't world-changing technology guarantee early investors a profit?"
+      },
+      {
+        "type": "p",
+        "content": "Bonnie uses the 2014 U.S. shale oil boom as a parallel. That year, new drilling technology lifted U.S. crude output by about 1.2 million barrels a day, the largest annual increase since records began in 1900. Money poured in, banks lent and investors bought bonds. Then oil prices collapsed in the second half of 2014, business models built on high prices fell apart, and hundreds of North American oil and gas companies went bankrupt over the following years. The irony: in 2018, the U.S. still overtook Saudi Arabia and Russia to become the world's largest oil producer. The technology succeeded, but the early borrowers and lenders lost heavily."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s5.jpg",
+        "alt": "A hundred-dollar bill on fire"
+      },
+      {
+        "type": "p",
+        "content": "<strong>Our view:</strong> This may be the most memorable part of the whole video. Betting on the right trend, the right company and the right timing are three completely different things. Few people get all three right, so rather than guessing which company will win, it can make more sense to own the whole market and let the winners rise on their own."
+      },
+      {
+        "type": "h2",
+        "content": "Our Take: You Can't Be First in Line, but You Can Stay in the Game"
+      },
+      {
+        "type": "p",
+        "content": "After these five questions, the line that stays with us is Cantillon's: whoever gets new money first benefits first. For most people, that order is hard to change. We aren't banks or big institutions, and we won't show up on any bailout list."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s6.jpg",
+        "alt": "A signpost pointing to stocks, gold, real estate, bonds and more on an investment newspaper"
+      },
+      {
+        "type": "p",
+        "content": "But Bonnie's examples carry another message: after every rescue, the people who benefited were the ones who already owned assets. The S&P 500 rebounding from its 2020 low, Bitcoin in the month of the 2023 banking crisis: the gains went to people who stayed in the market, not to those waiting for a clearer picture before getting in."
+      },
+      {
+        "type": "pullquote",
+        "content": "Ordinary investors can rarely get to the front of the new-money line, <em>but they can choose not to stand at the very back.</em>"
+      },
+      {
+        "type": "p",
+        "content": "So our view is this: ordinary investors can rarely get to the front of the new-money line, but they can choose not to stand at the very back. The point of dollar-cost averaging isn't to guess when the next crisis or bailout will come. It's to make sure you own some assets at all times. When markets panic and you have cash set aside, put in a little more; the rest of the time, keep investing as planned."
+      },
+      {
+        "type": "p",
+        "content": "Of course, this isn't the only answer. The shale story is a reminder that world-changing technology doesn't guarantee early investors a profit. If AI debt really does break, markets could fall a long way before any rescue arrives. People who keep investing have to be able to hold on through that stretch too."
+      },
+      {
+        "type": "p",
+        "content": "<strong>Questions for you</strong><br>1. If the next crisis really does start with AI debt, where do you think you'd stand in the flow of new money?<br>2. If the market falls 30%, would you have cash set aside to put in a little more, or could you only watch it fall?<br>3. Do you believe a bailout will always come? If the Fed couldn't step in because inflation wouldn't come down, would your plan still hold?"
+      },
+      {
+        "type": "p",
+        "content": "These questions have no standard answers, and we're still thinking about them too."
+      },
+      {
+        "type": "source",
+        "content": "Sources: <a href=\"https://youtu.be/a2vfElquo-s\" target=\"_blank\" rel=\"noopener\">Bonnie Blockchain, “Why do the rich get richer faster in every financial crisis?” (in Chinese)</a>. Federal Reserve, “Wealth Inequality and COVID-19” (August 2021); U.S. Bureau of Labor Statistics, November 2026 CPI; Morgan Stanley AI debt issuance forecast (June 2026, via Reuters); Reuters analysis of AI debt spreads (December 2026); Oracle fiscal 2027 second-quarter results (December 14, 2026); DatacenterDynamics on the $44 billion Apollo and Goldman Sachs SpaceX GPU financing; Brookings on the Fed’s response to the Silicon Valley Bank failure. This article is for educational purposes only and is not investment advice."
+      }
+    ],
+    "body_zh": [
+      {
+        "type": "p",
+        "content": "2020 年疫情讓全球經濟幾乎停擺，很多人丟了工作，但同一年美股、黃金和比特幣卻大漲。危機明明讓大家都受傷，為什麼有人反而變得更有錢？"
+      },
+      {
+        "type": "p",
+        "content": "〈錢的代價〉前兩篇，我們拆過<a href=\"the-money-machine.html\">印鈔機怎麼運轉</a>，也追過<a href=\"the-invisible-bill.html\">那張帳單最後寄到誰手上</a>。這一篇借 YouTube 頻道「邦妮區塊鏈」的 Bonnie 拆解這個問題的影片，看新印出來的錢，先流到誰手上。她順著救市的錢一路追：錢從哪裡來、先流到誰手上，下一次危機又可能從哪裡開始。下面整理成五個問題，每一題先說 Bonnie 的看法，再說我們怎麼想。"
+      },
+      {
+        "type": "h2",
+        "content": "危機明明讓大家都受傷，為什麼有人反而變得更有錢？"
+      },
+      {
+        "type": "p",
+        "content": "Bonnie 的看法是，金融危機不是「大家一起變窮」，而是一場財富大洗牌。2020 年疫情爆發後短短幾個月，聯準會的資產負債表從約 4.2 兆美元暴增到約 7.2 兆美元，多出的 3 兆美元，差不多是美國當時一年 GDP 的 14%。實體經濟近乎停擺，金融市場卻在政策支撐下迅速反彈：標普 500 從低點到年底反彈約 68%，黃金全年漲約 25%，比特幣漲了約 300%。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s1.jpg",
+        "alt": "一疊疊剛印好的百元美鈔"
+      },
+      {
+        "type": "p",
+        "content": "2023 年 3 月的美國銀行危機也一樣。聯準會在 3 月 12 日推出緊急借款工具 BTFP，讓銀行用貶值的債券按面額抵押借錢，十天後卻照樣升息。一邊收緊、一邊放水，Bonnie 認為這說明了一件事：只要金融體系受到威脅，就算通膨還沒壓下來，央行還是會被迫出手。那個月金融股跌約 9.6%，科技股反而漲約 11%，比特幣漲逾 21%。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>我們的看法：</strong>兩次危機裡賺最多的，不是猜中救市時間點的人，而是危機發生時「本來就在場」的人。救市什麼時候來、救多少，事前幾乎沒有人說得準；能做的，是讓自己在那個時候手上已經有資產。"
+      },
+      {
+        "type": "h2",
+        "content": "印鈔為什麼不等於造富？"
+      },
+      {
+        "type": "p",
+        "content": "Bonnie 用了 18 世紀經濟學家坎蒂隆（Richard Cantillon）的觀點：新印出來的錢，誰先拿到，誰就先受益。印鈔可以在短時間生出大量美元，卻生不出同樣多的房子、商品或能源。新錢先流進金融體系，機構拿去買股票、房地產和風險資產，價格先漲；薪資卻調得慢得多。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s2.jpg",
+        "alt": "裝滿食物的購物車沿著上升的紅色箭頭往上衝，象徵物價上漲"
+      },
+      {
+        "type": "p",
+        "content": "聯準會的研究顯示，2019 年底到 2021 年第一季，美國家庭財富增加了約 18 兆美元，大約八成來自股票和房地產等資產價格上漲，財富最少的那一半家庭只分到約 3.3%。到了 2022 年 6 月，CPI 年增率衝到 9.1%，扣掉通膨後的實質平均時薪卻比一年前少了 3.6%。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>我們的看法：</strong>新錢流動的順序，一般人改變不了。但有一件事是自己能決定的：手上的錢是放在「會被通膨稀釋」的現金裡，還是放在「新錢會流過去」的資產裡。那 3.3%，就是〈<a href=\"the-invisible-bill.html\">隱形的帳單</a>〉裡那張帳單的另一面；我們也在〈<a href=\"cpi-money-depreciation.html\">原來用消費者物價指數，就能算出鈔票折舊的速度</a>〉算過，現金放著不動，本身就是一種成本。"
+      },
+      {
+        "type": "h2",
+        "content": "政府出手救市，真正被保護的是誰？"
+      },
+      {
+        "type": "p",
+        "content": "Bonnie 舉了 2008 年救 AIG 的例子。2009 年 3 月 15 日，AIG 在壓力下公布拿到救援資金的交易對手名單：高盛 129 億美元、法國興業銀行 119 億美元、德意志銀行 118 億美元。表面上救的是一家保險公司，實際上保住的是全球金融網裡的債權人和交易對手。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s3.jpg",
+        "alt": "手指把骰子上的 BANK 翻成 BAIL"
+      },
+      {
+        "type": "p",
+        "content": "到了 AI 時代，救市還多了國家戰略的考量。2025 年 8 月，美國政府以 89 億美元取得 Intel 約 9.9% 的股份，直接成了半導體公司的股東。Bonnie 的結論是：當危機碰到系統性的關鍵節點，救不救往往不只是商業決定。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>我們的看法：</strong>一般投資人不會出現在任何一份救援名單上，這是事實，不必假裝不是。但這也提醒我們一件事：政府救的是「系統」，不是你手上的某一檔股票。把「反正最後一定會救」當成自己的保險，風險可能比想像中大。"
+      },
+      {
+        "type": "h2",
+        "content": "下一次危機，為什麼有人擔心會從 AI 債務開始？"
+      },
+      {
+        "type": "p",
+        "content": "這是影片花最多篇幅的部分。Morgan Stanley 預估，2026 年全球 AI 相關債務發行會接近 5,700 億美元；高盛和 Apollo 還安排了一筆 440 億美元的融資，買 NVIDIA 晶片、以五年合約租給 SpaceX。Bonnie 點出的疑問很直接：房地產放 20 年可能還增值，晶片兩年後就可能被效率高一倍的新晶片取代，那五年的租金要怎麼撐？她也提到一種更悲觀的擔心：如果這些假設被證明是錯的，被摧毀的資本可能大到讓 2008 年的印鈔看起來像零頭，而央行改寫不了晶片的折舊曲線，最後只能一路印下去。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s4.jpg",
+        "alt": "刻著 AI Debt 的石塊壓在一旁，背景是資料中心機櫃與工地起重機"
+      },
+      {
+        "type": "p",
+        "content": "市場已經開始反映這種疑慮。路透社 2026 年 12 月的分析顯示，三個月內，大型雲端公司的債券利差只擴大 0.18 個百分點，晶片公司 0.3 個百分點，資料中心專案債券卻擴大了 1.18 個百分點。同時，美國 CPI 年增率從 2025 年 11 月的 2.7% 回升到 2026 年 11 月的 3.7%，聯準會想放寬也沒那麼容易。"
+      },
+      {
+        "type": "p",
+        "content": "不過 Bonnie 也沒有把 AI 說成泡沫。Oracle 截至 2026 年 11 月底的那一季，雲端基礎設施營收年增 146%，未履行合約高達 6,380 億美元，基本面是真的。她真正擔心的是傳染：這些債務背後是私人信貸、保險和退休基金，說穿了就是大家的錢。一旦部分企業違約，機構可能被迫拋售股票和公債來補洞，就算你從沒買過 AI 股，也可能被波及。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>我們的看法：</strong>AI 到底是不是泡沫，我們之前用 Ray Dalio 的框架<a href=\"is-ai-the-next-bubble-dalio-framework.html\">自己檢驗過一次</a>；Bonnie 看的是另一面：就算不是泡沫，債務也可能先出事。AI 會不會變成下一場危機，她不知道，我們也不知道，Oracle 的財報和資料中心的利差，各自都說得通。我們比較在意的是她講的傳染路徑：危機不會先問你買了什麼才決定要不要波及你。比起猜哪一個產業會出事，先確定自己的計畫在「市場大跌一段時間」的情況下還撐得住，可能更實際。"
+      },
+      {
+        "type": "h2",
+        "content": "改變世界的技術，為什麼不保證早期投資人賺錢？"
+      },
+      {
+        "type": "p",
+        "content": "Bonnie 用 2014 年的美國頁岩油革命當對照。那一年，靠著新的開採技術，美國原油日產量增加約 120 萬桶，是 1900 年有紀錄以來最大的年增幅。資金蜂擁而入，銀行放款、投資人買債，結果 2014 年下半年油價暴跌，建立在高油價上的商業模式撐不住，接下來幾年北美有數百家油氣公司破產。諷刺的是，2018 年美國還是超越沙烏地阿拉伯和俄羅斯，成為全球最大產油國。技術革命成功了，早期借錢擴產和放款的人卻損失慘重。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s5.jpg",
+        "alt": "一張正在燃燒的百元美鈔"
+      },
+      {
+        "type": "p",
+        "content": "<strong>我們的看法：</strong>這可能是整支影片最值得記住的一段。押對趨勢和押對公司、押對時間點，是三件完全不同的事。一般人很難同時做對三件，所以與其猜哪一家會是贏家，不如持有整個市場，讓贏家自己浮出來。"
+      },
+      {
+        "type": "h2",
+        "content": "我們怎麼看：排不到第一個，但可以一直在場"
+      },
+      {
+        "type": "p",
+        "content": "看完這五題，我們最有感的是坎蒂隆效應那句話：新錢先到誰手上，誰就先受益。對大多數人來說，這個順序很難改變。我們不是銀行，不是大型機構，也不會出現在被救的名單上。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-rich-get-richer-in-crises-s6.jpg",
+        "alt": "寫著股票、黃金、房地產、債券等方向的路標立在投資報紙上"
+      },
+      {
+        "type": "p",
+        "content": "但 Bonnie 舉的例子裡還藏著另一個訊息：每一次救市之後，受益的都是「當時已經持有資產的人」。2020 年從低點反彈的標普 500，2023 年銀行危機那個月的比特幣，受益的都是還留在市場裡的人，而不是等到看清楚才想進場的人。"
+      },
+      {
+        "type": "pullquote",
+        "content": "一般投資人很難排到新錢的最前面，<em>但可以選擇不要站在最後面。</em>"
+      },
+      {
+        "type": "p",
+        "content": "所以我們的看法是：一般投資人很難排到新錢的最前面，但可以選擇不要站在最後面。定期定額的意義，不是猜下一次危機或救市什麼時候來，而是讓自己在任何時候都持有一部分資產；市場恐慌時，手上有預備金就多投入一點，其他時候照原本的計畫繼續投入。"
+      },
+      {
+        "type": "p",
+        "content": "當然，這不是唯一的答案。頁岩油的故事提醒我們，改變世界的技術不保證早期投資人賺錢；如果 AI 債務真的出事，市場可能先跌得很深，救市才姍姍來遲。持續投入的人，也得撐得過那一段。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>留給你的問題</strong><br>1. 如果下一次危機真的從 AI 債務開始，你覺得自己會站在新錢流動的哪個位置？<br>2. 當市場跌 30% 時，你手上是有預備金可以多投入一點，還是只能看著它跌？<br>3. 你相信「救市一定會來」嗎？如果聯準會因為通膨壓不下來而不能出手，你的計畫還成立嗎？"
+      },
+      {
+        "type": "p",
+        "content": "這些問題沒有標準答案，我們也還在想。"
+      },
+      {
+        "type": "source",
+        "content": "資料來源：<a href=\"https://youtu.be/a2vfElquo-s\" target=\"_blank\" rel=\"noopener\">邦妮區塊鏈〈為什麼每次金融危機，有錢人反而更快更有錢？看懂下一次美國救市的投資機會〉</a>。聯準會〈Wealth Inequality and COVID-19〉（2021 年 8 月）；美國勞工統計局 2026 年 11 月 CPI；Morgan Stanley AI 債務發行預估（2026 年 6 月，路透社報導）；路透社 AI 債務利差分析（2026 年 12 月）；Oracle 2027 會計年度第二季財報（2026 年 12 月 14 日）；DatacenterDynamics：Apollo 與高盛 440 億美元 SpaceX GPU 融資；Brookings：矽谷銀行倒閉後聯準會的措施。本文為教育用途，不構成投資建議。"
+      }
+    ]
   }
 ]
