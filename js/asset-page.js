@@ -1026,7 +1026,9 @@ renderRelated(); RERENDER.push(renderRelated);
       mk({zh:'殖利率',en:'Dividend yield'}, b.dividendYield!=null?(b.dividendYield*100).toFixed(2):null, {u:{zh:'%',en:'%'}, note:{zh:'每年股息約佔股價的比例。',en:'Yearly dividend as a share of price.'}}),
       mk({zh:'52 週最高',en:'52-week high'}, b.high52!=null?fmtMoney(b.high52):null, {c:'var(--up)', note:{zh:'過去一年股價的最高點。',en:'Highest price over the past year.'}}),
       mk({zh:'52 週最低',en:'52-week low'}, b.low52!=null?fmtMoney(b.low52):null, {c:'var(--down)', note:{zh:'過去一年股價的最低點。',en:'Lowest price over the past year.'}}),
-      mk({zh:'毛利率',en:'Gross margin'}, b.grossMargin!=null?marginPct(b.grossMargin):null, {u:{zh:'%',en:'%'}, note:{zh:'扣掉成本後每 100 元剩多少。',en:'Left from every 100 after cost of goods.'}}),
+      (b.grossMargin==null && b.grossNA)
+        ? {top:{zh:'毛利率',en:'Gross margin'}, v:'\u2014', note:{zh:'這家公司的財報沒有單獨列出毛利。',en:'This company does not report gross profit separately in its filings.'}}
+        : mk({zh:'毛利率',en:'Gross margin'}, b.grossMargin!=null?marginPct(b.grossMargin):null, {u:{zh:'%',en:'%'}, note:{zh:'扣掉成本後每 100 元剩多少。',en:'Left from every 100 after cost of goods.'}}),
     ];
     }
 
