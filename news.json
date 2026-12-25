@@ -1,69 +1,57 @@
 {
- "updated": "2026-12-25T02:32:28Z",
+ "updated": "2026-12-25T05:02:28Z",
  "items": {
   "CDNS": {
-   "en": "Cadence Design Systems fell 13.9% to $277.71 on December 22, its worst single-day drop since December 2008, erasing roughly $12 billion in market value. The decline followed Congress passing the Export Controls Modernization Act of 2026, according to the report.",
-   "zh": "Cadence 股價在 12 月 22 日下跌 13.9% 至 277.71 美元，為 2008 年 12 月以來最大單日跌幅，市值蒸發約 120 億美元。報導指出，國會通過《2026 年出口管制現代化法》後引發拋售。",
+   "en": "Cadence Design Systems shares fell 13.9% to $277.71 on Tuesday, December 22, their worst single-day drop since December 2008, erasing roughly $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026, according to a report.",
+   "zh": "據報導，Cadence Design Systems 股價於 12 月 22 日下跌 13.9%，收在 277.71 美元，為 2008 年 12 月以來最大單日跌幅，市值蒸發約 120 億美元，原因是國會通過《2026 年出口管制現代化法案》。",
    "date": "2026-12-23",
    "kind": "company"
   },
-  "EWT": {
-   "en": "Stock markets climbed on Christmas Eve after a US-China trade truce, while the dollar held firm, Reuters reported. The rally came in thin holiday trading, the report said.",
-   "zh": "路透社報導，平安夜股市因美中貿易休兵而上漲，美元同時維持強勢，節前假期交易量相對清淡，大盤漲勢多來自休兵消息。",
-   "date": "2026-12-24",
-   "kind": "market"
-  },
   "CRM": {
-   "en": "According to a report, Salesforce agreed to acquire Noma Security Inc while expanding its AI push with a Geminiforce integration built on Google Cloud's Gemini agent platform. The link connects Salesforce, Slack, Tableau and Google Workspace in one AI-assisted workflow with shared governance controls.",
-   "zh": "據報導，Salesforce 同意收購 Noma Security，並推出以 Google Cloud Gemini 代理平台為基礎的 Geminiforce 整合，串聯 Salesforce、Slack、Tableau 與 Google Workspace 的 AI 工作流程。",
+   "en": "Salesforce agreed to acquire Noma Security Inc to strengthen its AI security offerings. The company also launched a Geminiforce integration built on Google Cloud's Gemini agent platform, linking Salesforce, Slack, Tableau and Google Workspace.",
+   "zh": "Salesforce 同意收購 Noma Security 以強化 AI 安全能力，並推出以 Google Cloud Gemini 代理平台為基礎的 Geminiforce 整合，串連 Salesforce、Slack、Tableau 與 Google Workspace。",
    "date": "2026-12-23",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program for mortgage lenders, bundling Classic FICO and FICO Score 10T for a US$10 wholesale price. Early adopters include SoFi, according to a report.",
-   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO 優選計畫，供房貸機構使用，將 Classic FICO 與 FICO Score 10T 以 10 美元批發價打包，SoFi 等機構已率先採用。",
+   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program for mortgage lenders, bundling Classic FICO and FICO Score 10T for a US$10 wholesale price. Early adopters include SoFi, according to the report.",
+   "zh": "FICO 與 Advantage Partners Solutions 合作推出 FICO Preferred Program，供房貸機構使用，將 Classic FICO 與 FICO Score 10T 打包，批發價為 10 美元。據報導，SoFi 為早期採用者。",
    "date": "2026-12-18",
    "kind": "company"
   },
   "LEO-USD": {
-   "en": "Bitcoin and Asian equities edged higher after the US and China extended their trade truce by six months, which eased fears of another round of tariff hikes, the report said.",
-   "zh": "比特幣與亞洲股市在美中將貿易休戰延長六個月後小幅走高，據報導此舉緩解了再度加徵關稅的疑慮。",
+   "en": "Bitcoin climbed toward the $50,000 level as geopolitical tensions eased, according to a report, though lighter Christmas trading and weak ETF demand were flagged as risks to its recovery.",
+   "zh": "比特幣在地緣政治緊張緩和後逼近 5 萬美元，據報導，但聖誕假期交易清淡及 ETF 需求疲弱，被視為反彈的風險。",
    "date": "2026-12-24",
    "kind": "market"
   },
   "LOW": {
-   "en": "Lowe's is launching a corporate venture capital program, as reported, that will invest in early-stage startups focused on retail, home improvement and supply-chain solutions, a move that adds an avenue beyond its core housing business.",
-   "zh": "勞氏推出企業創投計畫，將投資聚焦零售、居家修繕與供應鏈解決方案的早期新創公司，據報導此舉可拓展房市以外的成長管道。",
+   "en": "Lowe's is launching a corporate venture capital program that will invest in early-stage startups focused on retail, home improvement and supply-chain solutions. The program is aimed at companies working outside the housing market.",
+   "zh": "Lowe's 正在推出企業創投計畫，將投資專注於零售、家居修繕與供應鏈解決方案的早期新創公司，目標是拓展房市以外的業務。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "KLAC": {
-   "en": "U.S. lawmakers unanimously passed the Export Controls Modernization Act of 2026 on December 21, tightening chip export rules to China. According to the report, the Act adds stricter controls on advanced inspection and metrology tools central to KLA's product portfolio.",
-   "zh": "美國國會於 12 月 21 日一致通過《2026 年出口管制現代化法》，收緊對中國的晶片出口規範。報導指出，該法將加強管制 KLA 產品組合核心的先進檢測與量測設備。",
-   "date": "2026-12-22",
-   "kind": "company"
-  },
-  "NOW": {
-   "en": "A new securities class action accuses ServiceNow of misleading disclosures about changes to its AI native subscriptions. The complaint claims early customer renewals tied to its AI tier distorted reported growth metrics and masked underlying trends.",
-   "zh": "一項新的證券集體訴訟指控 ServiceNow 對 AI 原生訂閱方案的變動揭露有誤導之處。訴狀主張，與 AI 方案相關的客戶提前續約，扭曲了公司公布的成長數據。",
+   "en": "KLA shares fell 6.91% after Congress backed export rules for chipmaking tools, according to a report. The report said China was 34.5% of KLA's last reported quarter and supplied 98% of its revenue growth from June to September.",
+   "zh": "國會通過晶片設備出口規範後，KLA 股價下跌 6.91%；報導指出中國占 KLA 上一季營收 34.5%，並貢獻其 6 月至 9 月營收成長的 98%。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "ALNY": {
-   "en": "Alnylam Pharmaceuticals was dropped from the Nasdaq-100 index as part of the exchange's annual reconstitution, with changes taking effect before the open on Monday, December 21, alongside five new members including Anthropic and General Motors.",
-   "zh": "那斯達克 100 指數年度調整中，Alnylam Pharmaceuticals 遭剔除，變動於 12 月 21 日週一開盤前生效，同時納入 Anthropic 與通用汽車等五家新成員。",
+   "en": "Alnylam Pharmaceuticals was removed from the Nasdaq-100 index during the exchange's annual reconstitution, according to a report of the change. The Nasdaq-100 is a benchmark of large non-financial companies listed on the Nasdaq exchange.",
+   "zh": "Alnylam Pharmaceuticals 在那斯達克交易所年度成分股調整中，被移出那斯達克 100 指數，相關變動已由報導披露。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "ADA-USD": {
-   "en": "Bitcoin and Asian stocks edged higher after the US and China extended their trade truce by six months, easing fears of another round of tariff hikes, a news report said.",
-   "zh": "據報導，美中將貿易休戰延長六個月，比特幣與亞洲股市小幅上漲，關稅再度加碼的疑慮也因此緩解。",
+   "en": "Bitcoin and Asian stocks edged higher on Christmas Eve after the US and China extended their trade truce by six months, easing fears of another round of tariff hikes.",
+   "zh": "比特幣與亞洲股市小幅上漲，美國與中國將貿易休戰延長六個月，市場對新一輪關稅加碼的疑慮暫時緩解。",
    "date": "2026-12-24",
    "kind": "market"
   },
   "DOGE-USD": {
-   "en": "Bitcoin, the largest cryptocurrency and a market bellwether, climbed toward $50,000 as geopolitical tensions eased, but lower trading activity over Christmas and weak spot ETF demand could put its recovery at risk.",
-   "zh": "最大加密貨幣比特幣隨地緣政治緊張局勢緩和逼近 5 萬美元，但聖誕假期交易量下降與現貨 ETF 需求疲弱，恐使其反彈面臨風險。",
+   "en": "Bitcoin and Asian stocks edged higher on Christmas Eve after the US and China extended their trade truce by six months, easing fears of another round of tariff hikes.",
+   "zh": "比特幣與亞洲股市小幅上漲，美中將貿易休戰延長六個月，市場暫時降低再度加徵關稅的疑慮。",
    "date": "2026-12-24",
    "kind": "market"
   }
