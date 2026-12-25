@@ -100,6 +100,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .article-meta{display:flex;align-items:center;gap:10px;padding:15px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:30px;flex-wrap:wrap;}
 .meta-date{font-size:12px;color:var(--ink3);font-family:var(--font-sans);font-variant-numeric:tabular-nums;}
 .meta-date-label{opacity:.7;margin-right:2px;}
+.meta-updated{font-size:12px;color:var(--ink3);font-family:var(--font-sans);font-variant-numeric:tabular-nums;margin-top:8px;}
 .meta-tag{font-size:11px;font-weight:600;font-family:var(--font-sans);background:var(--al);color:var(--accent);padding:3px 10px;border-radius:20px;}
 .meta-read{font-size:12px;color:var(--ink3);font-family:var(--font-sans);font-variant-numeric:tabular-nums;}
 .cat-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:15px;}
@@ -332,6 +333,7 @@ for _p in posts + _scheduled:
 for post in posts:
     slug = post["slug"]
     date_str = post["date"]
+    _upd = post.get("updated")
     
     body_en = render_blocks(post["body_en"], "en-")
     body_zh = render_blocks(post["body_zh"], "zh-")
@@ -446,7 +448,7 @@ for post in posts:
   "description": {json.dumps(L_desc, ensure_ascii=False)},
   "image": "{hero_abs}",
   "datePublished": "{date_str}",
-  "dateModified": "{date_str}",
+  "dateModified": "{post.get('updated', date_str)}",
   "author": {{
     "@type": "Person",
     "name": "Henry P.",
@@ -495,6 +497,7 @@ for post in posts:
         </button>
         <span class="meta-read" id="read">{post['read_time']} min</span>
       </div>
+      {('<div class="meta-updated">' + ('內容更新於' if lang == 'zh' else 'Content updated') + ' ' + _upd + '</div>') if _upd else ''}
       {ticker_row_html}
     </div>
     <div class="hero-img">
@@ -1007,7 +1010,7 @@ for post in posts:
         blog_urls += (
             "  <url>\n"
             f"    <loc>{loc}</loc>\n"
-            f"    <lastmod>{post['date']}</lastmod>\n"
+            f"    <lastmod>{post.get('updated', post['date'])}</lastmod>\n"
             "    <changefreq>monthly</changefreq>\n"
             "    <priority>0.7</priority>\n"
             f"{hl}"
