@@ -1,76 +1,70 @@
 {
- "updated": "2026-12-24T15:32:21Z",
+ "updated": "2026-12-25T02:32:28Z",
  "items": {
-  "CRM": {
-   "en": "Salesforce expanded its AI push with a Geminiforce integration built on Google Cloud's Gemini agent platform, linking Salesforce, Slack, Tableau and Google Workspace in one AI-assisted workflow layer. Management also agreed to acquire Noma Security, according to a report.",
-   "zh": "Salesforce 擴大 AI 布局，推出以 Google Cloud Gemini 代理平台為基礎的 Geminiforce 整合，串接 Slack、Tableau 與 Google Workspace；同時同意收購 Noma Security。",
+  "CDNS": {
+   "en": "Cadence Design Systems fell 13.9% to $277.71 on December 22, its worst single-day drop since December 2008, erasing roughly $12 billion in market value. The decline followed Congress passing the Export Controls Modernization Act of 2026, according to the report.",
+   "zh": "Cadence 股價在 12 月 22 日下跌 13.9% 至 277.71 美元，為 2008 年 12 月以來最大單日跌幅，市值蒸發約 120 億美元。報導指出，國會通過《2026 年出口管制現代化法》後引發拋售。",
    "date": "2026-12-23",
    "kind": "company"
   },
+  "EWT": {
+   "en": "Stock markets climbed on Christmas Eve after a US-China trade truce, while the dollar held firm, Reuters reported. The rally came in thin holiday trading, the report said.",
+   "zh": "路透社報導，平安夜股市因美中貿易休兵而上漲，美元同時維持強勢，節前假期交易量相對清淡，大盤漲勢多來自休兵消息。",
+   "date": "2026-12-24",
+   "kind": "market"
+  },
+  "CRM": {
+   "en": "According to a report, Salesforce agreed to acquire Noma Security Inc while expanding its AI push with a Geminiforce integration built on Google Cloud's Gemini agent platform. The link connects Salesforce, Slack, Tableau and Google Workspace in one AI-assisted workflow with shared governance controls.",
+   "zh": "據報導，Salesforce 同意收購 Noma Security，並推出以 Google Cloud Gemini 代理平台為基礎的 Geminiforce 整合，串聯 Salesforce、Slack、Tableau 與 Google Workspace 的 AI 工作流程。",
+   "date": "2026-12-23",
+   "kind": "company"
+  },
+  "FICO": {
+   "en": "Fair Isaac partnered with Advantage Partners Solutions to launch the FICO Preferred Program for mortgage lenders, bundling Classic FICO and FICO Score 10T for a US$10 wholesale price. Early adopters include SoFi, according to a report.",
+   "zh": "Fair Isaac 與 Advantage Partners Solutions 合作推出 FICO 優選計畫，供房貸機構使用，將 Classic FICO 與 FICO Score 10T 以 10 美元批發價打包，SoFi 等機構已率先採用。",
+   "date": "2026-12-18",
+   "kind": "company"
+  },
+  "LEO-USD": {
+   "en": "Bitcoin and Asian equities edged higher after the US and China extended their trade truce by six months, which eased fears of another round of tariff hikes, the report said.",
+   "zh": "比特幣與亞洲股市在美中將貿易休戰延長六個月後小幅走高，據報導此舉緩解了再度加徵關稅的疑慮。",
+   "date": "2026-12-24",
+   "kind": "market"
+  },
   "LOW": {
-   "en": "Lowe's is launching a corporate venture capital program aimed at early-stage startups in retail, home improvement and supply-chain solutions, according to a report. The move gives the home improvement retailer a way to back companies beyond its core housing business.",
-   "zh": "據報導，Lowe's 將成立企業創投計畫，投資專注於零售、家居修繕與供應鏈解決方案的早期新創公司。此舉讓這家零售商能投資房市以外的企業。",
+   "en": "Lowe's is launching a corporate venture capital program, as reported, that will invest in early-stage startups focused on retail, home improvement and supply-chain solutions, a move that adds an avenue beyond its core housing business.",
+   "zh": "勞氏推出企業創投計畫，將投資聚焦零售、居家修繕與供應鏈解決方案的早期新創公司，據報導此舉可拓展房市以外的成長管道。",
    "date": "2026-12-22",
    "kind": "company"
   },
-  "CDNS": {
-   "en": "Cadence Design Systems fell 13.9% to $277.71 on Tuesday, December 22, its worst single-day drop since December 2008, according to a market report. The selloff erased roughly $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026.",
-   "zh": "Cadence 股價於 12 月 22 日下跌 13.9%，收在 277.71 美元，為 2008 年 12 月以來單日最大跌幅。國會通過《2026 年出口管制現代化法案》後，市值約蒸發 120 億美元。",
-   "date": "2026-12-23",
-   "kind": "company"
-  },
-  "SLV": {
-   "en": "Gold held steady on December 23 as investors waited for a key US inflation data release, Reuters reported. The precious metal's flat trading came ahead of the data, which can shape expectations for interest rates.",
-   "zh": "路透社報導，黃金價格在美國通膨數據公布前走勢持平，投資人等待數據對利率預期的影響。",
-   "date": "2026-12-23",
-   "kind": "market"
-  },
-  "XRP-USD": {
-   "en": "A report says XRP fell about 19% over the past month as sellers kept the upper hand on the Binance exchange. The decline came as selling pressure outweighed buying on that venue throughout the period.",
-   "zh": "一篇報導指出，XRP 一個月內下跌約 19%，賣方在幣安交易所持續佔上風，賣壓在該期間持續大於買盤。",
-   "date": "2026-12-23",
-   "kind": "market"
-  },
-  "ETN": {
-   "en": "Eaton launched commercial availability of its NeoCore medium-voltage solid-state transformer platform, certified to the 6th edition of UL 2877 and aimed at next-generation data centers, while advancing 15 kV and 35 kV variants.",
-   "zh": "伊頓推出 NeoCore 中壓固態變壓器平台商業供應，已通過 UL 2877 第 6 版認證，鎖定次世代資料中心，並推進 15 kV 與 35 kV 版本。",
-   "date": "2026-12-20",
-   "kind": "company"
-  },
   "KLAC": {
-   "en": "KLA shares fell about 6.9% after Congress backed export rules for chipmaking tools. A report says China supplied 98% of KLA's revenue growth from June to September and was 34.5% of its last reported quarter.",
-   "zh": "KLA 股價下跌約 6.9%，因國會通過晶片製造設備出口規範。報導指出，6 月至 9 月營收成長的 98% 來自中國，中國占上一季營收 34.5%。",
+   "en": "U.S. lawmakers unanimously passed the Export Controls Modernization Act of 2026 on December 21, tightening chip export rules to China. According to the report, the Act adds stricter controls on advanced inspection and metrology tools central to KLA's product portfolio.",
+   "zh": "美國國會於 12 月 21 日一致通過《2026 年出口管制現代化法》，收緊對中國的晶片出口規範。報導指出，該法將加強管制 KLA 產品組合核心的先進檢測與量測設備。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "NOW": {
-   "en": "ServiceNow faces a new securities class action alleging misleading disclosures tied to AI native subscription changes. According to the complaint, early customer renewals linked to its AI tier distorted reported growth metrics and masked underlying trends.",
-   "zh": "ServiceNow 遭到一起新的證券集體訴訟，指控其與 AI 原生訂閱方案變動相關的揭露具有誤導性。訴狀稱，客戶提前續約使 AI 方案相關的營收成長數據失真，並掩蓋了實際趨勢。",
+   "en": "A new securities class action accuses ServiceNow of misleading disclosures about changes to its AI native subscriptions. The complaint claims early customer renewals tied to its AI tier distorted reported growth metrics and masked underlying trends.",
+   "zh": "一項新的證券集體訴訟指控 ServiceNow 對 AI 原生訂閱方案的變動揭露有誤導之處。訴狀主張，與 AI 方案相關的客戶提前續約，扭曲了公司公布的成長數據。",
    "date": "2026-12-22",
    "kind": "company"
   },
-  "FICO": {
-   "en": "A report says Fair Isaac's stock has fallen further than in 2008, even though the company posted its best profits ever. It cites a 99-cent rival and a freeze on mortgage score prices as factors weighing on investors.",
-   "zh": "報導指出 FICO 股價跌幅已超過 2008 年，儘管公司獲利創歷史新高。報導提到一款 99 美分的競爭產品，以及抵押貸款評分價格凍結，是拖累投資人信心的因素。",
+  "ALNY": {
+   "en": "Alnylam Pharmaceuticals was dropped from the Nasdaq-100 index as part of the exchange's annual reconstitution, with changes taking effect before the open on Monday, December 21, alongside five new members including Anthropic and General Motors.",
+   "zh": "那斯達克 100 指數年度調整中，Alnylam Pharmaceuticals 遭剔除，變動於 12 月 21 日週一開盤前生效，同時納入 Anthropic 與通用汽車等五家新成員。",
    "date": "2026-12-22",
    "kind": "company"
-  },
-  "GLD": {
-   "en": "According to a Reuters report, gold prices held steady while traders awaited key US inflation data that investors watch closely for clues on the path of interest rates.",
-   "zh": "路透報導，金價在美國重要通膨數據公布前持穩，市場密切關注該數據所釋出的聯準會利率走向線索。",
-   "date": "2026-12-23",
-   "kind": "market"
-  },
-  "BTC-USD": {
-   "en": "Bitcoin traded near $47,000 as a report said fresh US inflation data raised expectations of a January Federal Reserve rate hike, with traders pricing an 85% chance. US spot Bitcoin ETFs have seen about $2 billion in net outflows in December.",
-   "zh": "比特幣交易價格接近 47,000 美元，報導指出美國通膨數據推升市場對 1 月升息的預期，交易員定價升息機率達 85%。美國現貨比特幣 ETF 12 月淨流出約 20 億美元。",
-   "date": "2026-12-23",
-   "kind": "market"
   },
   "ADA-USD": {
-   "en": "Bitcoin traded near $47,000 as US inflation data pushed traders to price in an 85% chance of a January interest rate hike, according to the report. US spot Bitcoin ETFs have recorded about $2 billion in net outflows during December.",
-   "zh": "比特幣交易價格接近 4.7 萬美元，報導指出美國通膨數據推升市場預期，交易員預估 1 月升息機率達 85%。美國現貨比特幣 ETF 12 月淨流出約 20 億美元。",
-   "date": "2026-12-23",
+   "en": "Bitcoin and Asian stocks edged higher after the US and China extended their trade truce by six months, easing fears of another round of tariff hikes, a news report said.",
+   "zh": "據報導，美中將貿易休戰延長六個月，比特幣與亞洲股市小幅上漲，關稅再度加碼的疑慮也因此緩解。",
+   "date": "2026-12-24",
+   "kind": "market"
+  },
+  "DOGE-USD": {
+   "en": "Bitcoin, the largest cryptocurrency and a market bellwether, climbed toward $50,000 as geopolitical tensions eased, but lower trading activity over Christmas and weak spot ETF demand could put its recovery at risk.",
+   "zh": "最大加密貨幣比特幣隨地緣政治緊張局勢緩和逼近 5 萬美元，但聖誕假期交易量下降與現貨 ETF 需求疲弱，恐使其反彈面臨風險。",
+   "date": "2026-12-24",
    "kind": "market"
   }
  }
