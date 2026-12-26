@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T02:18:43Z",
+  "updated": "2026-12-26T08:12:26Z",
   "updated_display": "Dec 26, 2026",
   "vix": 14.82,
   "featured": {
@@ -157,30 +157,30 @@
       "pool": "crypto",
       "label_en": "Crypto",
       "label_zh": "加密貨幣",
-      "ticker": "ADA-USD",
-      "companyName": "Cardano USD",
-      "price": "0.1303",
+      "ticker": "LEO-USD",
+      "companyName": "UNUS SED LEO USD",
+      "price": "8.9023",
       "currency": "USD",
-      "rsi": 55.8,
-      "prsi": 0.651,
-      "prsi_pct": 65,
-      "drawdown": -69.1,
-      "score": 63.9,
+      "rsi": 33.1,
+      "prsi": 0.11,
+      "prsi_pct": 11,
+      "drawdown": -14.1,
+      "score": 65.3,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
-        "rsi": "red",
-        "dd": "green",
+        "rsi": "green",
+        "dd": "red",
         "vix": "red",
         "pfcf": null
       },
-      "multiplier": 1.08,
+      "multiplier": 1.11,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "ADA-USD is 69.1% below its 52-week high, with RSI at the 65th percentile. DCA Score: 63.9.",
-        "zh": "ADA-USD 距 52 週高點 69.1%，RSI 百分位 65%。DCA Score：63.9。"
+        "en": "LEO-USD is 14.1% below its 52-week high, with RSI at the 11th percentile. DCA Score: 65.3.",
+        "zh": "LEO-USD 距 52 週高點 14.1%，RSI 百分位 11%。DCA Score：65.3。"
       }
     }
   ],
@@ -404,36 +404,6 @@
         "pool": "growth",
         "label_en": "Growth",
         "label_zh": "成長股",
-        "ticker": "NOW",
-        "companyName": "ServiceNow, Inc.",
-        "price": "80.26",
-        "currency": "USD",
-        "rsi": 42.1,
-        "prsi": 0.261,
-        "prsi_pct": 26,
-        "drawdown": -49.5,
-        "score": 79.1,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "yellow",
-          "dd": "green",
-          "vix": "red",
-          "pfcf": "green"
-        },
-        "multiplier": 1.38,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": true,
-        "blurb": {
-          "en": "NOW is 49.5% below its 52-week high, with RSI at the 26th percentile. DCA Score: 79.1.",
-          "zh": "NOW 距 52 週高點 49.5%，RSI 百分位 26%。DCA Score：79.1。"
-        }
-      },
-      {
-        "pool": "growth",
-        "label_en": "Growth",
-        "label_zh": "成長股",
         "ticker": "FICO",
         "companyName": "Fair Isaac Corporation",
         "price": "635.17",
@@ -458,6 +428,36 @@
         "blurb": {
           "en": "FICO is 64.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 80.4.",
           "zh": "FICO 距 52 週高點 64.1%，RSI 百分位 30%。DCA Score：80.4。"
+        }
+      },
+      {
+        "pool": "growth",
+        "label_en": "Growth",
+        "label_zh": "成長股",
+        "ticker": "NOW",
+        "companyName": "ServiceNow, Inc.",
+        "price": "80.26",
+        "currency": "USD",
+        "rsi": 42.1,
+        "prsi": 0.261,
+        "prsi_pct": 26,
+        "drawdown": -49.5,
+        "score": 79.1,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "green",
+          "rsi": "yellow",
+          "dd": "green",
+          "vix": "red",
+          "pfcf": "green"
+        },
+        "multiplier": 1.38,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": true,
+        "blurb": {
+          "en": "NOW is 49.5% below its 52-week high, with RSI at the 26th percentile. DCA Score: 79.1.",
+          "zh": "NOW 距 52 週高點 49.5%，RSI 百分位 26%。DCA Score：79.1。"
         }
       }
     ],
@@ -558,45 +558,15 @@
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "ADA-USD",
-        "companyName": "Cardano USD",
-        "price": "0.1303",
-        "currency": "USD",
-        "rsi": 55.8,
-        "prsi": 0.651,
-        "prsi_pct": 65,
-        "drawdown": -69.1,
-        "score": 63.9,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "red",
-          "dd": "green",
-          "vix": "red",
-          "pfcf": null
-        },
-        "multiplier": 1.08,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": false,
-        "blurb": {
-          "en": "ADA-USD is 69.1% below its 52-week high, with RSI at the 65th percentile. DCA Score: 63.9.",
-          "zh": "ADA-USD 距 52 週高點 69.1%，RSI 百分位 65%。DCA Score：63.9。"
-        }
-      },
-      {
-        "pool": "crypto",
-        "label_en": "Crypto",
-        "label_zh": "加密貨幣",
         "ticker": "LEO-USD",
         "companyName": "UNUS SED LEO USD",
-        "price": "8.9076",
+        "price": "8.9023",
         "currency": "USD",
-        "rsi": 38.2,
-        "prsi": 0.179,
-        "prsi_pct": 18,
+        "rsi": 33.1,
+        "prsi": 0.11,
+        "prsi_pct": 11,
         "drawdown": -14.1,
-        "score": 64.3,
+        "score": 65.3,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -605,28 +575,28 @@
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.09,
+        "multiplier": 1.11,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "LEO-USD is 14.1% below its 52-week high, with RSI at the 18th percentile. DCA Score: 64.3.",
-          "zh": "LEO-USD 距 52 週高點 14.1%，RSI 百分位 18%。DCA Score：64.3。"
+          "en": "LEO-USD is 14.1% below its 52-week high, with RSI at the 11th percentile. DCA Score: 65.3.",
+          "zh": "LEO-USD 距 52 週高點 14.1%，RSI 百分位 11%。DCA Score：65.3。"
         }
       },
       {
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "DOGE-USD",
-        "companyName": "Dogecoin USD",
-        "price": "0.0500",
+        "ticker": "ADA-USD",
+        "companyName": "Cardano USD",
+        "price": "0.1275",
         "currency": "USD",
-        "rsi": 57.4,
-        "prsi": 0.696,
-        "prsi_pct": 70,
-        "drawdown": -67.0,
-        "score": 63.0,
+        "rsi": 54.5,
+        "prsi": 0.629,
+        "prsi_pct": 63,
+        "drawdown": -69.8,
+        "score": 64.7,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -635,13 +605,43 @@
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.06,
+        "multiplier": 1.09,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "DOGE-USD is 67.0% below its 52-week high, with RSI at the 70th percentile. DCA Score: 63.0.",
-          "zh": "DOGE-USD 距 52 週高點 67.0%，RSI 百分位 70%。DCA Score：63.0。"
+          "en": "ADA-USD is 69.8% below its 52-week high, with RSI at the 63th percentile. DCA Score: 64.7.",
+          "zh": "ADA-USD 距 52 週高點 69.8%，RSI 百分位 63%。DCA Score：64.7。"
+        }
+      },
+      {
+        "pool": "crypto",
+        "label_en": "Crypto",
+        "label_zh": "加密貨幣",
+        "ticker": "DOGE-USD",
+        "companyName": "Dogecoin USD",
+        "price": "0.0492",
+        "currency": "USD",
+        "rsi": 54.5,
+        "prsi": 0.645,
+        "prsi_pct": 64,
+        "drawdown": -67.6,
+        "score": 64.5,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "green",
+          "rsi": "red",
+          "dd": "green",
+          "vix": "red",
+          "pfcf": null
+        },
+        "multiplier": 1.09,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": false,
+        "blurb": {
+          "en": "DOGE-USD is 67.6% below its 52-week high, with RSI at the 64th percentile. DCA Score: 64.5.",
+          "zh": "DOGE-USD 距 52 週高點 67.6%，RSI 百分位 64%。DCA Score：64.5。"
         }
       }
     ]
@@ -738,13 +738,13 @@
     "2368.TW",
     "2368.TW",
     "2368.TW",
-    "00939.TW",
-    "00939.TW",
-    "7769.TW",
-    "7769.TW",
-    "7769.TW",
-    "7769.TW",
     "2368.TW",
+    "00939.TW",
+    "00939.TW",
+    "7769.TW",
+    "7769.TW",
+    "7769.TW",
+    "7769.TW",
     "2368.TW"
   ]
 }
