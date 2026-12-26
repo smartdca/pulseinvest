@@ -70,5 +70,6 @@
 - `HANDOFF 每週新增資產.md` — 每週新增資產的完整流程（含首頁對決卡、VS 圖換色、預覽）
 - `HANDOFF 對決卡換主角.md` — 已併入上一份，只剩指引
 - `HANDOFF 浮動計算獨立化與公式收口.md` — 浮動 DCA Score 查詢元件
+- `HANDOFF 資產頁內容標準.md` — **新增或更新資產頁前先讀**：段落結構、長度、查證與長青用字標準；推前跑 `scripts/check-asset-content.py`
 - `HANDOFF 人氣泡泡頁.md` — `trending.html` 泡泡物理模擬（改那一頁之前一定要先讀）
 - `HANDOFF 新頁面建立流程.md` — **做任何新頁面之前先讀**：每頁基本盤清單（含下拉更新）、版面規則、換行規則、中文版與 workflow 設定、重工原因
