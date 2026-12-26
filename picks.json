@@ -1,35 +1,35 @@
 {
-  "updated": "2026-12-25T08:35:02Z",
-  "updated_display": "Dec 25, 2026",
+  "updated": "2026-12-26T02:18:43Z",
+  "updated_display": "Dec 26, 2026",
   "vix": 14.82,
   "featured": {
-    "pool": "growth",
-    "label_en": "Growth",
-    "label_zh": "成長股",
-    "ticker": "CDNS",
-    "companyName": "Cadence Design Systems, Inc.",
-    "price": "279.62",
+    "pool": "real",
+    "label_en": "Real Assets",
+    "label_zh": "實物資產",
+    "ticker": "SLV",
+    "companyName": "iShares Silver Trust",
+    "price": "38.30",
     "currency": "USD",
-    "rsi": 44.6,
-    "prsi": 0.287,
-    "prsi_pct": 29,
-    "drawdown": -32.8,
-    "score": 81.1,
+    "rsi": 36.4,
+    "prsi": 0.215,
+    "prsi_pct": 22,
+    "drawdown": -63.7,
+    "score": 74.7,
     "score_source": "official",
     "lights": {
       "ma200w": "green",
-      "rsi": "yellow",
+      "rsi": "green",
       "dd": "green",
       "vix": "red",
-      "pfcf": "green"
+      "pfcf": null
     },
-    "multiplier": 1.42,
+    "multiplier": 1.29,
     "blackSwan": false,
     "has_ma": true,
-    "has_pfcf": true,
+    "has_pfcf": false,
     "blurb": {
-      "en": "CDNS is 32.8% below its 52-week high, with RSI at the 29th percentile. DCA Score: 81.1.",
-      "zh": "CDNS 距 52 週高點 32.8%，RSI 百分位 29%。DCA Score：81.1。"
+      "en": "SLV is 63.7% below its 52-week high, with RSI at the 22th percentile. DCA Score: 74.7.",
+      "zh": "SLV 距 52 週高點 63.7%，RSI 百分位 22%。DCA Score：74.7。"
     }
   },
   "picks": [
@@ -97,15 +97,15 @@
       "pool": "growth",
       "label_en": "Growth",
       "label_zh": "成長股",
-      "ticker": "FICO",
-      "companyName": "Fair Isaac Corporation",
-      "price": "635.17",
+      "ticker": "CDNS",
+      "companyName": "Cadence Design Systems, Inc.",
+      "price": "279.62",
       "currency": "USD",
-      "rsi": 45.0,
-      "prsi": 0.305,
-      "prsi_pct": 30,
-      "drawdown": -64.1,
-      "score": 80.5,
+      "rsi": 44.6,
+      "prsi": 0.287,
+      "prsi_pct": 29,
+      "drawdown": -32.8,
+      "score": 81.2,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
@@ -114,73 +114,73 @@
         "vix": "red",
         "pfcf": "green"
       },
-      "multiplier": 1.41,
+      "multiplier": 1.42,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": true,
       "blurb": {
-        "en": "FICO is 64.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 80.5.",
-        "zh": "FICO 距 52 週高點 64.1%，RSI 百分位 30%。DCA Score：80.5。"
+        "en": "CDNS is 32.8% below its 52-week high, with RSI at the 29th percentile. DCA Score: 81.2.",
+        "zh": "CDNS 距 52 週高點 32.8%，RSI 百分位 29%。DCA Score：81.2。"
       }
     },
     {
       "pool": "real",
       "label_en": "Real Assets",
       "label_zh": "實物資產",
-      "ticker": "SLV",
-      "companyName": "iShares Silver Trust",
-      "price": "38.30",
+      "ticker": "URA",
+      "companyName": "Global X Uranium ETF",
+      "price": "30.71",
       "currency": "USD",
-      "rsi": 36.4,
-      "prsi": 0.215,
-      "prsi_pct": 22,
-      "drawdown": -63.7,
-      "score": 74.7,
+      "rsi": 55.2,
+      "prsi": 0.594,
+      "prsi_pct": 59,
+      "drawdown": -50.3,
+      "score": 67.4,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
-        "rsi": "green",
+        "rsi": "red",
         "dd": "green",
         "vix": "red",
         "pfcf": null
       },
-      "multiplier": 1.29,
+      "multiplier": 1.15,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "SLV is 63.7% below its 52-week high, with RSI at the 22th percentile. DCA Score: 74.7.",
-        "zh": "SLV 距 52 週高點 63.7%，RSI 百分位 22%。DCA Score：74.7。"
+        "en": "URA is 50.3% below its 52-week high, with RSI at the 59th percentile. DCA Score: 67.4.",
+        "zh": "URA 距 52 週高點 50.3%，RSI 百分位 59%。DCA Score：67.4。"
       }
     },
     {
       "pool": "crypto",
       "label_en": "Crypto",
       "label_zh": "加密貨幣",
-      "ticker": "LEO-USD",
-      "companyName": "UNUS SED LEO USD",
-      "price": "8.9093",
+      "ticker": "ADA-USD",
+      "companyName": "Cardano USD",
+      "price": "0.1303",
       "currency": "USD",
-      "rsi": 38.3,
-      "prsi": 0.18,
-      "prsi_pct": 18,
-      "drawdown": -14.1,
-      "score": 63.3,
+      "rsi": 55.8,
+      "prsi": 0.651,
+      "prsi_pct": 65,
+      "drawdown": -69.1,
+      "score": 63.9,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
-        "rsi": "green",
-        "dd": "red",
+        "rsi": "red",
+        "dd": "green",
         "vix": "red",
         "pfcf": null
       },
-      "multiplier": 1.07,
+      "multiplier": 1.08,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "LEO-USD is 14.1% below its 52-week high, with RSI at the 18th percentile. DCA Score: 63.3.",
-        "zh": "LEO-USD 距 52 週高點 14.1%，RSI 百分位 18%。DCA Score：63.3。"
+        "en": "ADA-USD is 69.1% below its 52-week high, with RSI at the 65th percentile. DCA Score: 63.9.",
+        "zh": "ADA-USD 距 52 週高點 69.1%，RSI 百分位 65%。DCA Score：63.9。"
       }
     }
   ],
@@ -350,7 +350,7 @@
         "prsi": 0.301,
         "prsi_pct": 30,
         "drawdown": -54.1,
-        "score": 72.7,
+        "score": 72.8,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -359,13 +359,13 @@
           "vix": "red",
           "pfcf": "green"
         },
-        "multiplier": 1.25,
+        "multiplier": 1.26,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": true,
         "blurb": {
-          "en": "KLAC is 54.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 72.7.",
-          "zh": "KLAC 距 52 週高點 54.1%，RSI 百分位 30%。DCA Score：72.7。"
+          "en": "KLAC is 54.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 72.8.",
+          "zh": "KLAC 距 52 週高點 54.1%，RSI 百分位 30%。DCA Score：72.8。"
         }
       }
     ],
@@ -374,15 +374,15 @@
         "pool": "growth",
         "label_en": "Growth",
         "label_zh": "成長股",
-        "ticker": "FICO",
-        "companyName": "Fair Isaac Corporation",
-        "price": "635.17",
+        "ticker": "CDNS",
+        "companyName": "Cadence Design Systems, Inc.",
+        "price": "279.62",
         "currency": "USD",
-        "rsi": 45.0,
-        "prsi": 0.305,
-        "prsi_pct": 30,
-        "drawdown": -64.1,
-        "score": 80.5,
+        "rsi": 44.6,
+        "prsi": 0.287,
+        "prsi_pct": 29,
+        "drawdown": -32.8,
+        "score": 81.2,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -391,13 +391,13 @@
           "vix": "red",
           "pfcf": "green"
         },
-        "multiplier": 1.41,
+        "multiplier": 1.42,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": true,
         "blurb": {
-          "en": "FICO is 64.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 80.5.",
-          "zh": "FICO 距 52 週高點 64.1%，RSI 百分位 30%。DCA Score：80.5。"
+          "en": "CDNS is 32.8% below its 52-week high, with RSI at the 29th percentile. DCA Score: 81.2.",
+          "zh": "CDNS 距 52 週高點 32.8%，RSI 百分位 29%。DCA Score：81.2。"
         }
       },
       {
@@ -434,64 +434,34 @@
         "pool": "growth",
         "label_en": "Growth",
         "label_zh": "成長股",
-        "ticker": "ALNY",
-        "companyName": "Alnylam Pharmaceuticals, Inc.",
-        "price": "172.00",
+        "ticker": "FICO",
+        "companyName": "Fair Isaac Corporation",
+        "price": "635.17",
         "currency": "USD",
-        "rsi": 41.2,
-        "prsi": 0.292,
-        "prsi_pct": 29,
-        "drawdown": -59.3,
-        "score": 76.0,
+        "rsi": 45.0,
+        "prsi": 0.305,
+        "prsi_pct": 30,
+        "drawdown": -64.1,
+        "score": 80.4,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
           "rsi": "yellow",
           "dd": "green",
           "vix": "red",
-          "pfcf": null
+          "pfcf": "green"
         },
-        "multiplier": 1.32,
+        "multiplier": 1.41,
         "blackSwan": false,
         "has_ma": true,
-        "has_pfcf": false,
+        "has_pfcf": true,
         "blurb": {
-          "en": "ALNY is 59.3% below its 52-week high, with RSI at the 29th percentile. DCA Score: 76.0.",
-          "zh": "ALNY 距 52 週高點 59.3%，RSI 百分位 29%。DCA Score：76.0。"
+          "en": "FICO is 64.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 80.4.",
+          "zh": "FICO 距 52 週高點 64.1%，RSI 百分位 30%。DCA Score：80.4。"
         }
       }
     ],
     "real": [
-      {
-        "pool": "real",
-        "label_en": "Real Assets",
-        "label_zh": "實物資產",
-        "ticker": "SLV",
-        "companyName": "iShares Silver Trust",
-        "price": "38.30",
-        "currency": "USD",
-        "rsi": 36.4,
-        "prsi": 0.215,
-        "prsi_pct": 22,
-        "drawdown": -63.7,
-        "score": 74.7,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "green",
-          "dd": "green",
-          "vix": "red",
-          "pfcf": null
-        },
-        "multiplier": 1.29,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": false,
-        "blurb": {
-          "en": "SLV is 63.7% below its 52-week high, with RSI at the 22th percentile. DCA Score: 74.7.",
-          "zh": "SLV 距 52 週高點 63.7%，RSI 百分位 22%。DCA Score：74.7。"
-        }
-      },
       {
         "pool": "real",
         "label_en": "Real Assets",
@@ -551,6 +521,36 @@
           "en": "GLD is 33.0% below its 52-week high, with RSI at the 18th percentile. DCA Score: 66.7.",
           "zh": "GLD 距 52 週高點 33.0%，RSI 百分位 18%。DCA Score：66.7。"
         }
+      },
+      {
+        "pool": "real",
+        "label_en": "Real Assets",
+        "label_zh": "實物資產",
+        "ticker": "PALL",
+        "companyName": "abrdn Physical Palladium Shares ETF",
+        "price": "16.86",
+        "currency": "USD",
+        "rsi": 41.9,
+        "prsi": 0.288,
+        "prsi_pct": 29,
+        "drawdown": -54.7,
+        "score": 59.8,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "yellow",
+          "rsi": "yellow",
+          "dd": "green",
+          "vix": "red",
+          "pfcf": null
+        },
+        "multiplier": 1,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": false,
+        "blurb": {
+          "en": "PALL is 54.7% below its 52-week high, with RSI at the 29th percentile. DCA Score: 59.8.",
+          "zh": "PALL 距 52 週高點 54.7%，RSI 百分位 29%。DCA Score：59.8。"
+        }
       }
     ],
     "crypto": [
@@ -558,15 +558,45 @@
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
+        "ticker": "ADA-USD",
+        "companyName": "Cardano USD",
+        "price": "0.1303",
+        "currency": "USD",
+        "rsi": 55.8,
+        "prsi": 0.651,
+        "prsi_pct": 65,
+        "drawdown": -69.1,
+        "score": 63.9,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "green",
+          "rsi": "red",
+          "dd": "green",
+          "vix": "red",
+          "pfcf": null
+        },
+        "multiplier": 1.08,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": false,
+        "blurb": {
+          "en": "ADA-USD is 69.1% below its 52-week high, with RSI at the 65th percentile. DCA Score: 63.9.",
+          "zh": "ADA-USD 距 52 週高點 69.1%，RSI 百分位 65%。DCA Score：63.9。"
+        }
+      },
+      {
+        "pool": "crypto",
+        "label_en": "Crypto",
+        "label_zh": "加密貨幣",
         "ticker": "LEO-USD",
         "companyName": "UNUS SED LEO USD",
-        "price": "8.9093",
+        "price": "8.9076",
         "currency": "USD",
-        "rsi": 38.3,
-        "prsi": 0.18,
+        "rsi": 38.2,
+        "prsi": 0.179,
         "prsi_pct": 18,
         "drawdown": -14.1,
-        "score": 63.3,
+        "score": 64.3,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -575,28 +605,28 @@
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.07,
+        "multiplier": 1.09,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "LEO-USD is 14.1% below its 52-week high, with RSI at the 18th percentile. DCA Score: 63.3.",
-          "zh": "LEO-USD 距 52 週高點 14.1%，RSI 百分位 18%。DCA Score：63.3。"
+          "en": "LEO-USD is 14.1% below its 52-week high, with RSI at the 18th percentile. DCA Score: 64.3.",
+          "zh": "LEO-USD 距 52 週高點 14.1%，RSI 百分位 18%。DCA Score：64.3。"
         }
       },
       {
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "ADA-USD",
-        "companyName": "Cardano USD",
-        "price": "0.1327",
+        "ticker": "DOGE-USD",
+        "companyName": "Dogecoin USD",
+        "price": "0.0500",
         "currency": "USD",
-        "rsi": 58.5,
-        "prsi": 0.703,
+        "rsi": 57.4,
+        "prsi": 0.696,
         "prsi_pct": 70,
-        "drawdown": -68.5,
-        "score": 62.8,
+        "drawdown": -67.0,
+        "score": 63.0,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -610,43 +640,17 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "ADA-USD is 68.5% below its 52-week high, with RSI at the 70th percentile. DCA Score: 62.8.",
-          "zh": "ADA-USD 距 52 週高點 68.5%，RSI 百分位 70%。DCA Score：62.8。"
-        }
-      },
-      {
-        "pool": "crypto",
-        "label_en": "Crypto",
-        "label_zh": "加密貨幣",
-        "ticker": "DOGE-USD",
-        "companyName": "Dogecoin USD",
-        "price": "0.0506",
-        "currency": "USD",
-        "rsi": 58.9,
-        "prsi": 0.719,
-        "prsi_pct": 72,
-        "drawdown": -66.7,
-        "score": 62.5,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "red",
-          "dd": "green",
-          "vix": "red",
-          "pfcf": null
-        },
-        "multiplier": 1.05,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": false,
-        "blurb": {
-          "en": "DOGE-USD is 66.7% below its 52-week high, with RSI at the 72th percentile. DCA Score: 62.5.",
-          "zh": "DOGE-USD 距 52 週高點 66.7%，RSI 百分位 72%。DCA Score：62.5。"
+          "en": "DOGE-USD is 67.0% below its 52-week high, with RSI at the 70th percentile. DCA Score: 63.0.",
+          "zh": "DOGE-USD 距 52 週高點 67.0%，RSI 百分位 70%。DCA Score：63.0。"
         }
       }
     ]
   },
   "featured_history": [
+    {
+      "t": "SLV",
+      "d": "2026-12-26"
+    },
     {
       "t": "CDNS",
       "d": "2026-12-25"
@@ -698,10 +702,6 @@
     {
       "t": "TMUS",
       "d": "2026-12-13"
-    },
-    {
-      "t": "MSTR",
-      "d": "2026-12-12"
     }
   ],
   "tw": {
@@ -737,13 +737,13 @@
   "tw_recent": [
     "2368.TW",
     "2368.TW",
-    "00939.TW",
-    "00939.TW",
-    "7769.TW",
-    "7769.TW",
-    "7769.TW",
-    "7769.TW",
     "2368.TW",
+    "00939.TW",
+    "00939.TW",
+    "7769.TW",
+    "7769.TW",
+    "7769.TW",
+    "7769.TW",
     "2368.TW",
     "2368.TW"
   ]
