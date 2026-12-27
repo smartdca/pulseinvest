@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T02:18:11Z",
+  "updated": "2026-12-27T08:13:11Z",
   "updated_display": "Dec 27, 2026",
   "vix": 14.82,
   "featured": {
@@ -157,30 +157,30 @@
       "pool": "crypto",
       "label_en": "Crypto",
       "label_zh": "加密貨幣",
-      "ticker": "ADA-USD",
-      "companyName": "Cardano USD",
-      "price": "0.1258",
+      "ticker": "LEO-USD",
+      "companyName": "UNUS SED LEO USD",
+      "price": "8.8958",
       "currency": "USD",
-      "rsi": 52.5,
-      "prsi": 0.587,
-      "prsi_pct": 59,
-      "drawdown": -70.2,
-      "score": 66.1,
+      "rsi": 14.1,
+      "prsi": 0.007,
+      "prsi_pct": 1,
+      "drawdown": -14.2,
+      "score": 67.9,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
-        "rsi": "red",
-        "dd": "green",
+        "rsi": "green",
+        "dd": "red",
         "vix": "red",
         "pfcf": null
       },
-      "multiplier": 1.12,
+      "multiplier": 1.16,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "ADA-USD is 70.2% below its 52-week high, with RSI at the 59th percentile. DCA Score: 66.1.",
-        "zh": "ADA-USD 距 52 週高點 70.2%，RSI 百分位 59%。DCA Score：66.1。"
+        "en": "LEO-USD is 14.2% below its 52-week high, with RSI at the 1th percentile. DCA Score: 67.9.",
+        "zh": "LEO-USD 距 52 週高點 14.2%，RSI 百分位 1%。DCA Score：67.9。"
       }
     }
   ],
@@ -558,75 +558,15 @@
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "ADA-USD",
-        "companyName": "Cardano USD",
-        "price": "0.1258",
-        "currency": "USD",
-        "rsi": 52.5,
-        "prsi": 0.587,
-        "prsi_pct": 59,
-        "drawdown": -70.2,
-        "score": 66.1,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "red",
-          "dd": "green",
-          "vix": "red",
-          "pfcf": null
-        },
-        "multiplier": 1.12,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": false,
-        "blurb": {
-          "en": "ADA-USD is 70.2% below its 52-week high, with RSI at the 59th percentile. DCA Score: 66.1.",
-          "zh": "ADA-USD 距 52 週高點 70.2%，RSI 百分位 59%。DCA Score：66.1。"
-        }
-      },
-      {
-        "pool": "crypto",
-        "label_en": "Crypto",
-        "label_zh": "加密貨幣",
-        "ticker": "DOGE-USD",
-        "companyName": "Dogecoin USD",
-        "price": "0.0483",
-        "currency": "USD",
-        "rsi": 51.9,
-        "prsi": 0.602,
-        "prsi_pct": 60,
-        "drawdown": -68.2,
-        "score": 65.9,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "red",
-          "dd": "green",
-          "vix": "red",
-          "pfcf": null
-        },
-        "multiplier": 1.12,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": false,
-        "blurb": {
-          "en": "DOGE-USD is 68.2% below its 52-week high, with RSI at the 60th percentile. DCA Score: 65.9.",
-          "zh": "DOGE-USD 距 52 週高點 68.2%，RSI 百分位 60%。DCA Score：65.9。"
-        }
-      },
-      {
-        "pool": "crypto",
-        "label_en": "Crypto",
-        "label_zh": "加密貨幣",
         "ticker": "LEO-USD",
         "companyName": "UNUS SED LEO USD",
-        "price": "8.8953",
+        "price": "8.8958",
         "currency": "USD",
-        "rsi": 33.0,
-        "prsi": 0.108,
-        "prsi_pct": 11,
+        "rsi": 14.1,
+        "prsi": 0.007,
+        "prsi_pct": 1,
         "drawdown": -14.2,
-        "score": 65.4,
+        "score": 67.9,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -635,13 +575,73 @@
           "vix": "red",
           "pfcf": null
         },
+        "multiplier": 1.16,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": false,
+        "blurb": {
+          "en": "LEO-USD is 14.2% below its 52-week high, with RSI at the 1th percentile. DCA Score: 67.9.",
+          "zh": "LEO-USD 距 52 週高點 14.2%，RSI 百分位 1%。DCA Score：67.9。"
+        }
+      },
+      {
+        "pool": "crypto",
+        "label_en": "Crypto",
+        "label_zh": "加密貨幣",
+        "ticker": "DOGE-USD",
+        "companyName": "Dogecoin USD",
+        "price": "0.0488",
+        "currency": "USD",
+        "rsi": 52.5,
+        "prsi": 0.614,
+        "prsi_pct": 61,
+        "drawdown": -67.8,
+        "score": 65.6,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "green",
+          "rsi": "red",
+          "dd": "green",
+          "vix": "red",
+          "pfcf": null
+        },
         "multiplier": 1.11,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "LEO-USD is 14.2% below its 52-week high, with RSI at the 11th percentile. DCA Score: 65.4.",
-          "zh": "LEO-USD 距 52 週高點 14.2%，RSI 百分位 11%。DCA Score：65.4。"
+          "en": "DOGE-USD is 67.8% below its 52-week high, with RSI at the 61th percentile. DCA Score: 65.6.",
+          "zh": "DOGE-USD 距 52 週高點 67.8%，RSI 百分位 61%。DCA Score：65.6。"
+        }
+      },
+      {
+        "pool": "crypto",
+        "label_en": "Crypto",
+        "label_zh": "加密貨幣",
+        "ticker": "ADA-USD",
+        "companyName": "Cardano USD",
+        "price": "0.1274",
+        "currency": "USD",
+        "rsi": 54.1,
+        "prsi": 0.616,
+        "prsi_pct": 62,
+        "drawdown": -69.8,
+        "score": 65.1,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "green",
+          "rsi": "red",
+          "dd": "green",
+          "vix": "red",
+          "pfcf": null
+        },
+        "multiplier": 1.1,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": false,
+        "blurb": {
+          "en": "ADA-USD is 69.8% below its 52-week high, with RSI at the 62th percentile. DCA Score: 65.1.",
+          "zh": "ADA-USD 距 52 週高點 69.8%，RSI 百分位 62%。DCA Score：65.1。"
         }
       }
     ]
@@ -736,13 +736,13 @@
   },
   "tw_recent": [
     "7769.TW",
-    "2368.TW",
-    "2368.TW",
-    "2368.TW",
-    "2368.TW",
-    "00939.TW",
-    "00939.TW",
     "7769.TW",
+    "2368.TW",
+    "2368.TW",
+    "2368.TW",
+    "2368.TW",
+    "00939.TW",
+    "00939.TW",
     "7769.TW",
     "7769.TW",
     "7769.TW"
