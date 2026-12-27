@@ -1,75 +1,69 @@
 {
- "updated": "2026-12-27T02:32:39Z",
+ "updated": "2026-12-27T05:02:44Z",
  "items": {
   "KLAC": {
-   "en": "A report says China accounted for 98% of KLA's revenue growth from June to September, and 34.5% of its last reported quarter. KLA shares fell 6.91% after Congress backed export rules for chipmaking tools.",
-   "zh": "報導指出，KLA 在 6 至 9 月間的營收成長有 98% 來自中國，上一季中國占營收 34.5%。國會支持晶片製造設備出口規範後，KLA 股價下跌 6.91%。",
+   "en": "On December 21, U.S. lawmakers unanimously passed the Export Controls Modernization Act of 2026, tightening chip export rules to China. The report says the act adds stricter controls on advanced inspection and metrology tools central to KLA's product portfolio.",
+   "zh": "美國國會於 12 月 21 日一致通過《2026 年出口管制現代化法》，收緊對中國的晶片出口規範。報導指出，新法將加強管制 KLA 產品線核心的先進檢測與量測設備。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "CRM": {
-   "en": "Salesforce shares are having their worst December on record, despite the company posting its biggest quarter in its history. The report ties the selloff to a debt-funded buyback, a softer forecast, and a survey of CIOs weighing software budgets.",
-   "zh": "Salesforce 股價正經歷有史以來最差的 12 月，儘管公司剛公布歷來最大的季度營收。報導指出，拋售與舉債融資買回股票、較保守的財測，以及一項 CIO 調查有關。",
+   "en": "Salesforce shares are on track for their worst December on record, despite the company posting its biggest quarter in its history, according to a report. The report cites a debt-funded buyback, a softer forecast and a survey of CIOs weighing software budgets.",
+   "zh": "根據報導，Salesforce 股價即將創下有史以來最差的 12 月表現，儘管公司剛公布歷史上規模最大的一季營收。報導指出，拖累股價的因素包括舉債支應的庫藏股買回、較保守的財測，以及 CIO 對軟體預算的調查。",
    "date": "2026-12-25",
    "kind": "company"
   },
   "CDNS": {
-   "en": "Cadence Design Systems fell 13.9% to $277.71 on Tuesday, December 22, its worst single-day drop since December 2008, erasing roughly $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026, according to a report.",
-   "zh": "Cadence 股價在 12 月 22 日因美國國會通過《2026 年出口管制現代化法案》而重挫 13.9%，收在 277.71 美元，為 2008 年 12 月以來最大單日跌幅，市值蒸發約 120 億美元。",
+   "en": "Cadence Design Systems fell 13.9% to $277.71 on December 22, its worst one-day drop since December 2008, erasing about $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026, according to a report.",
+   "zh": "益華電腦（CDNS）股價於 12 月 22 日下跌 13.9% 至 277.71 美元，為 2008 年 12 月以來單日最大跌幅。報導指出，國會通過《2026 年出口管制現代化法》後，市值蒸發約 120 億美元。",
    "date": "2026-12-23",
    "kind": "company"
   },
   "ADA-USD": {
-   "en": "Cardano is asking ADA token holders to vote on updating the constitution that governs its on-chain decision-making, ahead of a major network upgrade, according to a report published on Christmas Day.",
-   "zh": "據聖誕節當天的報導，Cardano 請 ADA 持有者投票更新規範鏈上決策的憲章，以配合即將到來的重大網路升級。",
+   "en": "Cardano is asking ADA voters to update the network's constitution, its governance rulebook, ahead of a major upgrade. The report frames the vote as a step before that upgrade.",
+   "zh": "Cardano 請 ADA 投票者修訂網路的治理憲章，也就是規範網路運作的規則，以配合即將推出的重大升級。",
    "date": "2026-12-25",
    "kind": "market"
   },
   "EWT": {
-   "en": "Reuters reported Wall Street closed higher in a holiday-shortened session on Christmas Eve, driven by trade optimism and gains in megacap stocks, with the broad market up for the day.",
-   "zh": "路透社報導，美股在平安夜縮短交易時段中收高，貿易樂觀情緒與大型科技股上漲帶動大盤走揚。",
+   "en": "According to Reuters, Trump is set to sign a bill that restricts China's access to AI chips, and Beijing has threatened retaliation against the measure. The restrictions target advanced semiconductors, a key sector in Taiwan's stock market.",
+   "zh": "路透報導，川普將簽署法案限制中國取得 AI 晶片，北京已威脅將採取報復。此舉針對先進半導體，而半導體是台灣股市的重要產業。",
    "date": "2026-12-24",
    "kind": "market"
   },
   "LOW": {
-   "en": "According to a security firm's report, code on Lowe's online store may be designed to capture payment card information at checkout, a potential skimming risk flagged by the firm.",
-   "zh": "根據一家資安公司報告，Lowe's 線上商店發現疑似用於結帳時側錄付款卡資料的程式碼，被該公司列為潛在風險。",
+   "en": "A security firm reported finding code on the Lowe's online store that could be designed to capture payment card information at checkout. The finding, as reported, points to a possible skimming operation targeting shoppers' card data.",
+   "zh": "安全公司報告在 Lowe's 線上商店發現疑似用於竊取付款卡資料的程式碼，可在結帳時擷取顧客的信用卡資訊，事件可能影響網站購物者。",
    "date": "2026-12-26",
    "kind": "company"
   },
   "ETN": {
-   "en": "Eaton launched commercial availability of its NeoCore medium-voltage solid-state transformer platform, certified to the 6th edition of UL 2877 and aimed at next-generation data centers. It is also advancing 15 kV and 35 kV variants.",
-   "zh": "伊頓推出 NeoCore 中壓固態變壓器平台正式商用，已通過 UL 2877 第 6 版認證，主打次世代資料中心，並推進 15 kV 與 35 kV 版本。",
+   "en": "Eaton launched commercial availability of its NeoCore medium-voltage solid-state transformer platform, certified to the 6th edition of UL 2877 and aimed at next-generation data centers, and is advancing 15 kV and 35 kV variants.",
+   "zh": "伊頓公司推出 NeoCore 中壓固態變壓器平台商用版，已通過 UL 2877 第 6 版認證，鎖定次世代資料中心，並推進 15 kV 與 35 kV 機型。",
    "date": "2026-12-20",
    "kind": "company"
   },
-  "FICO": {
-   "en": "An article reports FICO's stock is having a worse year than in 2008, even though the company posted its best profits ever. It attributes the slide to a freeze on mortgage score prices and a 99-cent rival score gaining attention.",
-   "zh": "報導指出，FICO 股價跌幅超過 2008 年，儘管公司創下史上最佳獲利。原因包括抵押貸款評分價格遭凍結，以及 99 美分的競爭對手評分受到關注。",
-   "date": "2026-12-22",
-   "kind": "company"
-  },
   "NOW": {
-   "en": "A new securities class action lawsuit accuses ServiceNow of misleading disclosures about AI native subscription changes. It alleges that early customer renewals tied to its AI tier distorted reported growth metrics, and plaintiffs argue the company did not fully explain how shifting contracts affected results.",
-   "zh": "一項新的證券集體訴訟指控 ServiceNow 對 AI 原生訂閱變動的揭露有誤導之嫌，主張與 AI 方案相關的早期客戶續約扭曲了報告的成長指標。",
+   "en": "A new securities class action accuses ServiceNow of misleading disclosures about changes to its AI-native subscriptions. The complaint says early customer renewals tied to its AI tier distorted reported growth metrics and masked underlying trends.",
+   "zh": "ServiceNow（NOW） 遭遇證券集體訴訟，指控其對 AI 原生訂閱變動的揭露具有誤導性。訴狀主張，與 AI 方案相關的提前續約扭曲了成長數據，並掩蓋了實際趨勢。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "URA": {
-   "en": "Reuters reports that South Korea will begin work on a nuclear-powered submarine and is seeking nuclear fuel from the United States for the vessel, a request tied to the nuclear fuel supply chain.",
-   "zh": "路透社報導，韓國將開始建造核動力潛艦，並向美國尋求核燃料供應，相關需求牽動核燃料供應鏈的發展動向。",
+   "en": "South Korea will begin work on a nuclear-powered submarine and is seeking nuclear fuel from the United States, according to a Reuters report on the country's naval nuclear program plans.",
+   "zh": "南韓將開始建造核動力潛艦，並向美國尋求核燃料供應，據路透社報導，相關計畫涉及核燃料的取得與海軍核動力技術的發展。",
    "date": "2026-12-25",
    "kind": "market"
   },
   "DOGE-USD": {
-   "en": "Bitcoin climbed toward $50,000 on Christmas Day as oil prices slid and technology stocks bounced, according to a market report, a move that helped lift the broader crypto market.",
-   "zh": "比特幣在聖誕節當天逼近 5 萬美元，據市場報導，因油價下跌、科技股回升而上漲，帶動加密貨幣市場整體走揚。",
+   "en": "Bitcoin climbed to $50,000 on Christmas Day, its highest level since Dec. 10, as a year-end 'Santa rally' held. The report also flagged a possible 'death cross' in January as a sign of further weakness.",
+   "zh": "比特幣於聖誕節當天升上 5 萬美元，為 12 月 10 日以來最高水準，年底「聖誕行情」仍在延續。報導指出，1 月可能出現「死亡交叉」，或顯示走勢將轉弱。",
    "date": "2026-12-25",
    "kind": "market"
   },
   "LEO-USD": {
-   "en": "US spot Bitcoin ETFs took in about $282 million on Christmas Eve, reversing earlier outflows. The funds still ended the holiday-shortened week with $7.6 million in net inflows after nearly $294 million left on Monday and Tuesday.",
-   "zh": "美國 現貨 比特幣 ETF 在 聖誕夜 淨流入約 2.82 億美元，扭轉先前資金流出。假期 縮短 的 交易週 結束時 淨流入 為 760 萬美元，因 週一 與 週二 曾 流出 近 2.94 億美元。",
+   "en": "US spot Bitcoin ETFs drew $282 million on Christmas Eve, and ended the holiday-shortened week with $7.6 million in net inflows after roughly $294 million left on Monday and Tuesday, according to the report.",
+   "zh": "根據報導，美國現貨比特幣 ETF 在聖誕夜單日淨流入約 2.82 億美元，扭轉週一與週二合計約 2.94 億美元的淨流出，該週累計淨流入 760 萬美元。",
    "date": "2026-12-25",
    "kind": "market"
   }
