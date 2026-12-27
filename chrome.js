@@ -93,6 +93,7 @@
     '/live.html',
     '/real-money.html',
     '/guide.html',
+    '/dca-calculator.html',
   /* ZH_READY-ASSETS-END */
   /* ZH_READY-BLOG-START */
     '/blog/rich-get-richer-in-crises.html',
