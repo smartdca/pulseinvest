@@ -123,6 +123,30 @@ def shell(lang, body, learn):
 '''
 
 
+def coffee(lang):
+    """30 年咖啡豆原物料價格圖(資料在 calc/coffee.csv,月平均)。"""
+    rows = [l.split(',') for l in read(os.path.join(SRC, 'coffee.csv')).splitlines() if l and l[0] != '#']
+    v = [float(p) for _, p in rows]
+    end = len(v) - 1
+    X = lambda i: 36 + 232 * i / end
+    Y = lambda p: 156 - 32 * p
+    peak = max(range(50), key=lambda i: v[i])
+    low = min(range(len(v)), key=lambda i: v[i])
+    avg = len(v) / sum(1 / p for p in v)
+    t = lambda x, y, s, anchor='start', cls='': '<text x="%.1f" y="%.1f" text-anchor="%s"%s>%s</text>' % (x, y, anchor, ' class="%s"' % cls if cls else '', s)
+    w = {'zh': ('每月都買，平均成本 $%.2f', '1997 高點', '咖啡豆原物料價格走勢：1996 年底每磅 $%.2f，1997 年高點 $%.2f，2002 年低點 $%.2f，最近 $%.2f；每月都買的平均成本約 $%.2f'),
+         'en': ('Buying monthly, average $%.2f', '1997 high', 'Coffee bean commodity price per pound: $%.2f in late 1996, a 1997 high of $%.2f, a 2002 low of $%.2f, and $%.2f most recently. Buying every month averages about $%.2f')}[lang]
+    year = lambda y: next(i for i, r in enumerate(rows) if r[0] == '%d-01' % y)
+    out = ['<svg class="cof" viewBox="0 0 312 178" role="img" aria-label="%s">' % (w[2] % (v[0], v[peak], v[low], v[end], avg)),
+           '<path d="M36 160H268" class="ax"/><path d="M36 %.1fH268" class="av"/>' % Y(avg),
+           '<path d="M%s" class="ln"/>' % 'L'.join('%.1f %.1f' % (X(i), Y(p)) for i, p in enumerate(v))]
+    out += [t(X(year(y)), 175, y, 'middle') for y in (2000, 2005, 2010, 2015, 2020, 2025)]
+    out += ['<circle cx="%.1f" cy="%.1f" r="4"/>' % (X(i), Y(v[i])) for i in (0, peak, low, end)]
+    out += [t(29, Y(v[0]) + 4, '$%.2f' % v[0], 'end', 'n'), t(X(peak) - 8, Y(v[peak]) - 21, w[1]), t(X(peak) - 8, Y(v[peak]) - 9, '$%.2f' % v[peak], cls='n'),
+            t(X(low), Y(v[low]) + 16, '$%.2f' % v[low], 'middle', 'n'), t(275, Y(v[end]) + 5, '$%.2f' % v[end], cls='n b'), t(268, Y(avg) + 18, w[0] % avg, 'end', 'a')]
+    return ''.join(out) + '</svg>'
+
+
 def main():
     src = read(os.path.join(SRC, 'src.html'))
     word = read(os.path.join(ROOT, 'img/brand/dcacafe-wordmark.svg'))
@@ -130,7 +154,7 @@ def main():
     path = lambda i: re.search(r'<path id="%s"[^>]*? d="([^"]*)"' % i, word).group(1)
     uri = 'data:image/svg+xml;base64,' + base64.b64encode(white.replace('<svg ', '<svg width="3919" height="1034" ', 1).encode()).decode()
     for lang, g, out in (('en', 2, PAGE), ('zh', 1, 'zh/' + PAGE)):
-        learn = read(os.path.join(SRC, 'learn-%s.html' % lang))
+        learn = read(os.path.join(SRC, 'learn-%s.html' % lang)).replace('@@COFFEE@@', coffee(lang))
         s = MARK.sub(lambda m: m.group(g), src)
         for k, val in {'@@LEARN@@': learn, '@@CANDLE@@': path('candle'), '@@DEE@@': path('D'), '@@LOGOW@@': uri, '@@ZH@@': '/zh' if lang == 'zh' else ''}.items():
             s = s.replace(k, val)
