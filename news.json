@@ -1,69 +1,63 @@
 {
- "updated": "2026-12-27T05:02:44Z",
+ "updated": "2026-12-27T11:02:59Z",
  "items": {
   "KLAC": {
-   "en": "On December 21, U.S. lawmakers unanimously passed the Export Controls Modernization Act of 2026, tightening chip export rules to China. The report says the act adds stricter controls on advanced inspection and metrology tools central to KLA's product portfolio.",
-   "zh": "美國國會於 12 月 21 日一致通過《2026 年出口管制現代化法》，收緊對中國的晶片出口規範。報導指出，新法將加強管制 KLA 產品線核心的先進檢測與量測設備。",
+   "en": "KLA faces new China export limits after US Congress unanimously passed the Export Controls Modernization Act of 2026 on December 21, according to a report. The law tightens controls on advanced inspection and metrology tools central to KLA's portfolio, where China is a key market.",
+   "zh": "據報導，美國國會一致通過《2026 年出口管制現代化法》，將收緊對中國的先進晶片設備出口，KLA 的檢測與量測設備也在限制範圍內。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "CRM": {
-   "en": "Salesforce shares are on track for their worst December on record, despite the company posting its biggest quarter in its history, according to a report. The report cites a debt-funded buyback, a softer forecast and a survey of CIOs weighing software budgets.",
-   "zh": "根據報導，Salesforce 股價即將創下有史以來最差的 12 月表現，儘管公司剛公布歷史上規模最大的一季營收。報導指出，拖累股價的因素包括舉債支應的庫藏股買回、較保守的財測，以及 CIO 對軟體預算的調查。",
+   "en": "Salesforce shares are on track for their worst December on record, even though the company just posted its largest quarter ever. The report cites a debt-funded buyback, a softer forecast, and a survey of CIOs focused on their software budgets.",
+   "zh": "Salesforce 股價將出現有史以來最差的 12 月表現，儘管公司剛公布史上最大單季營收。報導指出，原因包括以債務支應的庫藏股買回、較保守的財測，以及一項針對 CIO 軟體預算的調查。",
    "date": "2026-12-25",
    "kind": "company"
   },
   "CDNS": {
-   "en": "Cadence Design Systems fell 13.9% to $277.71 on December 22, its worst one-day drop since December 2008, erasing about $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026, according to a report.",
-   "zh": "益華電腦（CDNS）股價於 12 月 22 日下跌 13.9% 至 277.71 美元，為 2008 年 12 月以來單日最大跌幅。報導指出，國會通過《2026 年出口管制現代化法》後，市值蒸發約 120 億美元。",
+   "en": "Cadence Design Systems fell 13.9% to $277.71 on Tuesday, December 22, its worst one-day drop since December 2008, erasing roughly $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026, according to a report.",
+   "zh": "Cadence Design Systems（CDNS）在 12 月 22 日週二收跌 13.9%，收在 277.71 美元，為 2008 年 12 月以來最大單日跌幅，市值蒸發約 120 億美元，起因為國會通過《2026 年出口管制現代化法案》。",
    "date": "2026-12-23",
    "kind": "company"
   },
-  "ADA-USD": {
-   "en": "Cardano is asking ADA voters to update the network's constitution, its governance rulebook, ahead of a major upgrade. The report frames the vote as a step before that upgrade.",
-   "zh": "Cardano 請 ADA 投票者修訂網路的治理憲章，也就是規範網路運作的規則，以配合即將推出的重大升級。",
-   "date": "2026-12-25",
-   "kind": "market"
-  },
-  "EWT": {
-   "en": "According to Reuters, Trump is set to sign a bill that restricts China's access to AI chips, and Beijing has threatened retaliation against the measure. The restrictions target advanced semiconductors, a key sector in Taiwan's stock market.",
-   "zh": "路透報導，川普將簽署法案限制中國取得 AI 晶片，北京已威脅將採取報復。此舉針對先進半導體，而半導體是台灣股市的重要產業。",
-   "date": "2026-12-24",
+  "LEO-USD": {
+   "en": "Bitcoin traded near $47,000 as US inflation figures fueled expectations of a January rate hike, with traders pricing in an 85% chance, according to the report. Spot Bitcoin ETFs have recorded about $2 billion in net outflows during December.",
+   "zh": "比特幣接近 47,000 美元，報導指美國通膨數據推升 1 月升息預期，交易者定價機率達 85%。比特幣現貨 ETF 12 月淨流出約 20 億美元。",
+   "date": "2026-12-23",
    "kind": "market"
   },
   "LOW": {
-   "en": "A security firm reported finding code on the Lowe's online store that could be designed to capture payment card information at checkout. The finding, as reported, points to a possible skimming operation targeting shoppers' card data.",
-   "zh": "安全公司報告在 Lowe's 線上商店發現疑似用於竊取付款卡資料的程式碼，可在結帳時擷取顧客的信用卡資訊，事件可能影響網站購物者。",
+   "en": "According to a security firm's report, code found on Lowe's online store may be designed to capture payment card information at checkout, a potential skimming threat for shoppers who buy online.",
+   "zh": "根據資安公司報告，Lowe's 線上商店發現疑似用於結帳時側錄付款卡資訊的程式碼，恐對網購消費者構成風險。",
    "date": "2026-12-26",
    "kind": "company"
   },
   "ETN": {
-   "en": "Eaton launched commercial availability of its NeoCore medium-voltage solid-state transformer platform, certified to the 6th edition of UL 2877 and aimed at next-generation data centers, and is advancing 15 kV and 35 kV variants.",
-   "zh": "伊頓公司推出 NeoCore 中壓固態變壓器平台商用版，已通過 UL 2877 第 6 版認證，鎖定次世代資料中心，並推進 15 kV 與 35 kV 機型。",
+   "en": "Eaton launched commercial availability of its NeoCore medium-voltage solid-state transformer platform, certified to the 6th edition of UL 2877 and aimed at next-generation data centers, with 15 kV and 35 kV variants in development and a broader EMEA and APAC rollout planned.",
+   "zh": "伊頓推出中壓固態變壓器 NeoCore 平台商業供應，已通過 UL 2877 第 6 版認證，瞄準新一代資料中心，並規劃拓展至 EMEA 與 APAC 地區。",
    "date": "2026-12-20",
    "kind": "company"
   },
   "NOW": {
-   "en": "A new securities class action accuses ServiceNow of misleading disclosures about changes to its AI-native subscriptions. The complaint says early customer renewals tied to its AI tier distorted reported growth metrics and masked underlying trends.",
-   "zh": "ServiceNow（NOW） 遭遇證券集體訴訟，指控其對 AI 原生訂閱變動的揭露具有誤導性。訴狀主張，與 AI 方案相關的提前續約扭曲了成長數據，並掩蓋了實際趨勢。",
+   "en": "A new securities class action accuses ServiceNow of misleading disclosures about AI native subscription changes. The complaint says early customer renewals tied to its AI tier distorted reported growth metrics and masked underlying trends.",
+   "zh": "一項新的證券集體訴訟指控 ServiceNow 對 AI 原生訂閱方案的變動揭露有誤導之嫌。訴狀稱，與其 AI 方案相關的客戶提前續約扭曲了財報成長數據，並掩蓋了底層趨勢。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "URA": {
-   "en": "South Korea will begin work on a nuclear-powered submarine and is seeking nuclear fuel from the United States, according to a Reuters report on the country's naval nuclear program plans.",
-   "zh": "南韓將開始建造核動力潛艦，並向美國尋求核燃料供應，據路透社報導，相關計畫涉及核燃料的取得與海軍核動力技術的發展。",
+   "en": "Reuters reports South Korea will begin work on a nuclear-powered submarine and is seeking US fuel for the vessel's reactor, a move that puts nuclear fuel supply in focus.",
+   "zh": "據路透報導，韓國將正式展開核動力潛艦的研製工作，並向美國尋求潛艦反應爐所需燃料，此舉使核燃料供應受到關注。",
    "date": "2026-12-25",
    "kind": "market"
   },
   "DOGE-USD": {
-   "en": "Bitcoin climbed to $50,000 on Christmas Day, its highest level since Dec. 10, as a year-end 'Santa rally' held. The report also flagged a possible 'death cross' in January as a sign of further weakness.",
-   "zh": "比特幣於聖誕節當天升上 5 萬美元，為 12 月 10 日以來最高水準，年底「聖誕行情」仍在延續。報導指出，1 月可能出現「死亡交叉」，或顯示走勢將轉弱。",
+   "en": "Bitcoin, the largest crypto asset by market value, climbed toward $50,000 on Christmas Day as oil prices fell and tech stocks bounced, a market report said.",
+   "zh": "比特幣為市值最高的加密貨幣，聖誕節當天逼近 5 萬美元，市場報導指出，油價下跌、科技股反彈，帶動比特幣走高。",
    "date": "2026-12-25",
    "kind": "market"
   },
-  "LEO-USD": {
-   "en": "US spot Bitcoin ETFs drew $282 million on Christmas Eve, and ended the holiday-shortened week with $7.6 million in net inflows after roughly $294 million left on Monday and Tuesday, according to the report.",
-   "zh": "根據報導，美國現貨比特幣 ETF 在聖誕夜單日淨流入約 2.82 億美元，扭轉週一與週二合計約 2.94 億美元的淨流出，該週累計淨流入 760 萬美元。",
+  "ADA-USD": {
+   "en": "Cardano is asking ADA token holders to vote on updating its constitution, the rulebook that governs its on-chain decisions, ahead of a major network upgrade, the report said.",
+   "zh": "Cardano 請 ADA 代幣持有人投票，修訂其治理規則的「憲法」，以配合一項重大網路升級，報導指出。",
    "date": "2026-12-25",
    "kind": "market"
   }
