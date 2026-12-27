@@ -1,47 +1,48 @@
 <style>
 /* 顏色全部集中在這裡，之後要做深色模式只換這一段 */
-:root{color-scheme:only light;--bg:#fbfbfd;--card:#fff;--tile:#f5f5f7;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#8e8e93;--line:#e6e6ea;--gold:#c8813a;--gold2:#a5662a;--cream:#faf3e8;--btn:linear-gradient(160deg,#2b2620,#17130f);--grow:#b57242;--put:#4a220d;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.07)}
+:root{color-scheme:only light;--bg:#fbfbfd;--card:#fff;--tile:#f5f5f7;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#8e8e93;--line:#e6e6ea;--gold:#c8813a;--gold2:#a5662a;--cream:#faf3e8;--btn:linear-gradient(160deg,#2b2620,#17130f);--grow:#b57242;--put:#4a220d;--sh:0 4px 12px rgba(0,0,0,.05),0 16px 48px rgba(0,0,0,.08);--bs:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.12)}
 main,main *,dialog,dialog *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:75px}html body #siteHeader nav{position:fixed;top:0;left:0;right:0;z-index:200;padding-top:calc(18px + env(safe-area-inset-top))}
-body{margin:0;padding-top:calc(69px + env(safe-area-inset-top,0px));background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang TC","Noto Sans TC",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;padding-top:calc(69px + env(safe-area-inset-top,0px));background:var(--bg);color:var(--ink);letter-spacing:-.1px;font:15px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang TC","Noto Sans TC",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 :where(main,dialog) button,:where(main,dialog) input{font:inherit;color:inherit}:where(main,dialog) button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 :focus-visible{outline:3px solid #c8813a88;outline-offset:2px}
 .w{max-width:480px;margin:0 auto;padding:0 18px}
-.card{background:var(--card);border:1px solid #ececef;border-radius:24px;box-shadow:var(--sh);padding:20px;margin:0 0 16px;position:relative}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;min-height:52px;padding:0 24px;font-weight:700;font-size:17px;background:var(--btn);color:#fff}
-.btn.sub{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);padding:20px;margin:0 0 16px;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;min-height:47px;padding:0 24px;font-weight:700;font-size:15px;background:var(--btn);color:#fff;box-shadow:var(--bs)}
+.btn.sub{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .pill{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;min-height:44px;padding:0 16px;background:var(--cream);color:var(--gold2);font-weight:700}
 .pill[aria-pressed=true]{background:var(--gold);color:#fff}
 .g{color:var(--ink2)}.nw{white-space:nowrap}
-.field{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:0 6px 0 18px;min-height:52px;background:var(--card)}
+.field{display:flex;align-items:center;gap:8px;border:1.5px solid transparent;border-radius:14px;padding:0 6px 0 14px;min-height:50px;background:var(--tile)}.add .field{background:var(--card)}
 .field:focus-within{border-color:var(--gold)}
 .field input{border:0;outline:0;background:none;flex:1;font-size:16px;width:100%;height:48px;padding:0}
 .field input::placeholder{color:var(--ink3)}
-h2{font-size:21px;line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.25;font-weight:650;margin:0 0 9px;letter-spacing:-.3px}
 :where(main,dialog) a{color:var(--gold2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
 .hero{text-align:center;padding:12px 0 10px}.hero.r{padding:20px 0 16px}.hero.r .eye{display:none}.hero.r .h1{font-size:25px;margin:0;line-height:1.24}
-.eye{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
-h1,.h1{font-size:27px;color:var(--ink);line-height:1.2;letter-spacing:-.02em;margin:4px 0 0;font-weight:700}
+.eye{font-size:10px;font-weight:600;letter-spacing:2.8px;color:var(--gold)}
+h1,.h1{font-size:27px;color:var(--ink);line-height:1.2;letter-spacing:-.6px;margin:4px 0 0;font-weight:650}
 h1 em,.h1 em{font-style:normal;color:var(--gold);display:block}
 
 </style>
 <div id="siteHeader"></div>
 <main class="w">
 <style>
-#intro{text-align:center;padding:48px 0 26px}#intro h1{font-size:«32¦30»px;line-height:1.2;margin:0}#intro h1 .eye{display:block;letter-spacing:.2em;font-size:11px;line-height:16px;margin-bottom:12px}
-#intro .sub{margin:14px auto 0;font-size:14px;line-height:1.65;color:var(--ink2);max-width:330px}
-#im{display:block;margin:36px auto 0;padding:0;position:relative;width:146px;height:248px}#im .m{position:absolute;left:0;right:0;top:0;z-index:2}#im .c{position:absolute;left:16px;top:55px}
+#intro{text-align:center;padding:60px 0 30px}#intro h1{font-size:«30¦28»px;line-height:1.18;margin:0}#intro h1 .eye{display:block;line-height:15px;margin-bottom:10px}
+#intro .sub{margin:10px auto 0;font-size:14px;line-height:1.6;color:var(--ink2);max-width:330px}
+#im{display:block;margin:26px auto 0;padding:0;position:relative;width:146px;height:248px}#im .m{position:absolute;left:0;right:0;top:0;z-index:2}#im .c{position:absolute;left:16px;top:55px}
 #im .led{animation:led 1.6s ease-in-out infinite}@keyframes led{50%{fill:#ff8a2a;r:6px}}
 #im.on .m{animation:hum .09s linear infinite}@keyframes hum{50%{transform:translateY(1px)}}
-#intro .btn{width:100%;margin-top:22px;min-height:58px;font-size:19px}#intro .btn svg{margin-inline-end:9px}
-#from{background:var(--cream);color:var(--gold2);border-radius:20px;padding:9px 14px;margin:10px 0 0;text-align:center;font-weight:700;font-size:15px}#intro .free{font-size:14px;color:var(--ink2);margin:10px 0 0}
+#intro .btn{width:230px;margin-top:22px}#intro .btn svg{margin-inline-end:9px}
+.pd{display:inline-block;margin-top:14px;font-size:11px;line-height:16px;padding:6px 15px;border:1px solid var(--line);border-radius:20px;background:var(--tile);color:#9a9a9f}
+#from{background:var(--cream);color:var(--gold2);border-radius:20px;padding:9px 14px;margin:10px 0 0;text-align:center;font-weight:700;font-size:15px}#intro .free{font-size:12px;color:var(--ink3);margin:12px 0 0}
 </style>
 <p id="from" hidden></p>
-<section id="intro"><h1><span class="eye">«定期定額計算機 DCA Calculator¦DCA Calculator»</span>«定期投一點，¦Invest a little, regularly.»<em>«未來會變多少？¦See what it becomes.»</em></h1><p class="sub">«不懂投資也沒關係。回答 7 個簡單問題，<br>看看你的錢會怎麼長大。¦New to investing? No problem. Answer 7 easy questions and watch your money grow.»</p><button id="im" data-start «aria-label="開始沖泡"¦aria-label="Start brewing"»></button><button class="btn" data-start><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.300 6.800a8 8 0 1 0 11.400 0"/>«</svg>開始沖泡</button>¦</svg>Start brewing</button>»<p class="free">«免費，不用註冊，每一題都能略過¦Free. No sign-up. Skip any question.»</p></section>
+<section id="intro"><h1><span class="eye">«定期定額計算機 DCA Calculator¦DCA Calculator»</span>«定期投一點，¦Invest a little, regularly.»<em>«未來會變多少？¦See what it becomes.»</em></h1><p class="sub">«沒有投資經驗也能用。<br>回答 7 個簡單問題，看見長期累積的成果。¦No experience needed. Answer 7 simple questions and see what steady investing can build.»</p><span class="pd">«非投資建議 · 過去不代表未來¦Not investment advice · Past ≠ Future»</span><button id="im" data-start «aria-label="開始沖泡"¦aria-label="Start brewing"»></button><button class="btn" data-start><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.300 6.800a8 8 0 1 0 11.400 0"/>«</svg>開始沖泡</button>¦</svg>Start brewing</button>»<p class="free">«免費，不用註冊，每一題都能略過¦Free. No sign-up. Skip any question.»</p></section>
 <div class="hero r" id="hero" hidden><p class="h1" id="h1"></p></div>
 
 <style>
@@ -101,19 +102,38 @@ h1 em,.h1 em{font-style:normal;color:var(--gold);display:block}
 .say{border-radius:20px;padding:12px 16px;margin-top:10px;font-size:15px}.say.me{background:var(--tile);margin-inline-start:40px}.say.ai{background:var(--cream);margin-inline-end:24px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.chips .pill{min-height:40px;font-size:14px;padding:0 14px}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:end;padding:7px 2px;border-top:1px solid #f0f0f2}th:first-child,td:first-child{text-align:start}th{color:var(--ink2);font-weight:500}
+.yl{margin-top:12px;border-top:1px solid #f0f0f2}.yl summary{justify-content:space-between;list-style:none}.yl summary::-webkit-details-marker{display:none}.yl summary::after{content:"";width:8px;height:8px;margin:-4px 5px 0;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.yl[open] summary::after{transform:rotate(225deg);margin-top:5px}.yl[open]{padding-bottom:0}
+.go{padding:14px 0;border-top:1px solid #f0f0f2}.go:first-of-type{border-top:0;padding-top:6px}.go b{font-size:15px;font-weight:650}.go p{margin:3px 0 12px;font-size:13px;line-height:1.7;color:var(--ink2)}.go .btn{display:flex;width:230px;margin:0 auto;text-decoration:none}
 details summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
 </style>
 <section id="res" hidden>
 <div class="card" id="rc"><div id="cap"></div><div id="cups"></div><div class="sum"><span class="g" style="font-size:14px;line-height:1.4"><span id="sy"></span><br><span style="font-size:12px" id="sr"></span></span><b id="sv"></b></div><div class="g" id="sp"></div><div id="nx"></div><ul class="more" id="sm"></ul></div>
 <div class="acts"><button class="btn" id="share">«分享這一杯</button><button¦Share my cup</button><button» class="btn sub" id="edit"«>改條件</button>¦>Edit</button>»<button class="btn sub" id="bk" hidden>«↺ 上一步¦↺ Back»</button></div>
 <p class="disc">«固定報酬試算，不是預測，也不構成投資建議¦Fixed-return estimate. Not a forecast or investment advice.»</p>
-<div class="card"><h2 id="eh"></h2><div class="g" style="font-size:15px" id="et"></div><svg id="chart" role="img" «aria-label="每年投入與成長"¦aria-label="Money in and growth by year"»></svg><div class="rd"><b id="ry"></b>«<span>投入 <b id="ri">¦<span>In <b id="ri">»</b></span>«<span>總額 <b id="rv">¦<span>Total <b id="rv">»</b></span></div><p class="g" style="font-size:13px;margin:6px 0 0">«在圖上滑動，看每一年的數字。¦Slide along the chart to see each year.»</p></div>
+<div class="card"><h2 id="eh"></h2><div class="g" style="font-size:13px;line-height:1.7" id="et"></div><svg id="chart" role="img" «aria-label="每年投入與成長"¦aria-label="Money in and growth by year"»></svg><div class="rd"><b id="ry"></b>«<span>投入 <b id="ri">¦<span>In <b id="ri">»</b></span>«<span>總額 <b id="rv">¦<span>Total <b id="rv">»</b></span></div><p class="g" style="font-size:13px;margin:6px 0 0">«在圖上滑動，看每一年的數字。¦Slide along the chart to see each year.»</p><details class="yl"><summary>«逐年明細¦Year by year»</summary><table><thead><tr>«<th>年</th><th>投入</th><th>成長</th><th>總額</th>¦<th>Year</th><th>In</th><th>Growth</th><th>Total</th>»</tr></thead><tbody id="tb"></tbody></table></details></div>
 <div class="card" id="tipc"><h2 style="margin-bottom:2px">«內行人的沖泡秘訣¦Brewing secrets from the pros»</h2><p class="g" style="margin:0 0 8px;font-size:14px">«一樣的錢，差別常在這些小事。點點看。¦Same money. Small habits, big difference.»</p><div id="tips"></div></div>
 <div class="card"><h2>«還有想算的？問問 D咖¦Anything else? Ask Decaf»</h2><form class="field" id="af"><input id="aq" autocomplete="off" placeholder="«例如：第 5 年買房，停扣兩年¦e.g. after 3 years I can only do $300»"><button class="btn" style="min-height:40px;padding:0 18px;«font-size:15px">送出</button>¦font-size:15px">Send</button>»</form><div class="chips" id="ac"></div><div id="al" aria-live="polite"></div><p class="g" style="font-size:13px;margin:10px 0 0">«D咖是 AI 實習客服，負責聽懂你的話，金額由程式計算。D咖可能會聽錯，改了什麼會列出來，也能復原。問題會記錄下來改進工具，請不要輸入個人資料。¦Decaf is our AI intern. Decaf reads your words; the calculator does the math. Decaf can mishear, so every change is listed and can be undone. Questions are saved to improve this tool. Please leave out personal details.»</p></div>
-<div class="card"><details><summary>«逐年明細¦Year by year»</summary><table><thead><tr>«<th>年</th><th>投入</th><th>成長</th><th>總額</th>¦<th>Year</th><th>In</th><th>Growth</th><th>Total</th>»</tr></thead><tbody id="tb"></tbody></table></details></div>
-<div class="card" id="then"><h2>«接下來呢？¦What's next?»</h2><div class="next" style="margin:0;padding:0;background:none"><div class="two2"><button class="opt" id="again"><span><b>«再泡一杯¦Start over»</b></span></button><a class="opt on" id="ha" target="_blank" rel="noopener" style="text-decoration:none"><span><b>«看歷史表現¦Past results»</b></span></a></div></div><p class="g" style="font-size:13px;margin:10px 0 0;text-align:center" id="hn"></p></div>
+<div class="card" id="then"><h2>«接下來呢？¦What's next?»</h2><div class="go"><b>«想換個目標試試？¦Want to try a different goal?»</b><p>«從頭開始，再來一杯新的。¦Start fresh and brew a new cup.»</p><button class="btn sub" id="again">«重新試算¦Start over»</button></div><div class="go"><b>«有想定投的股票、ETF、還是加密貨幣？¦Have a stock, ETF or crypto in mind?»</b><p>«先去看看過去表現如何。¦See how it did in the past first.»</p><a class="btn" id="ha" target="_blank" rel="noopener">«歷史回測¦Backtest»</a></div><p class="g" style="font-size:13px;margin:2px 0 0">«過去的表現不代表未來。¦Past performance does not predict the future.»</p></div>
 </section>
 
+<style>
+/* 說明內容比照學習空間：小標籤、兩色標題、灰色內文、清單式問答 */
+#learn{padding-top:4px}#learn .card{border-radius:20px;padding:19px 21px 22px;margin:0 0 38px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+#learn .num{font-size:10px;line-height:15px;font-weight:600;letter-spacing:2px;color:var(--gold);margin:0 0 7px}
+#learn h2{font-size:20px;line-height:1.25;font-weight:650;letter-spacing:-.3px;margin:0 0 10px}#learn h2 em{font-style:normal;color:var(--gold);display:block}
+#learn p{font-size:13px;line-height:1.7;color:var(--ink2);margin:0 0 10px}#learn p b,#learn .lead{color:var(--ink)}#learn .lead{font-weight:600}
+#learn h3{font-size:14px;font-weight:650;margin:16px 0 6px}#learn .card>:last-child{margin-bottom:0}
+#learn .src{font-size:12px;color:var(--ink3);margin-top:13px}
+#learn .btn{display:flex;width:230px;margin:18px auto 0}
+.jump{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 22px;padding:2px 18px;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}.jump a{flex:none;text-decoration:none;min-height:36px;font-size:12px;font-weight:600;padding:0 15px;color:var(--gold)}
+.buy{display:grid;gap:7px;margin:12px 0;font-size:12.5px}.buy div{display:grid;grid-template-columns:58px 56px 1fr 56px;align-items:center;gap:8px}.buy span:nth-child(2){color:var(--ink2)}.buy i{height:14px;border-radius:9px;background:linear-gradient(90deg,#8a4f28,#c8813a);display:block}.buy b{text-align:end;white-space:nowrap}
+.pt{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.5}.pt.ok,.pt.no{border-radius:12px;padding:7px 13px;background:#e6f5ec;color:#1c7a45}.pt.no{background:#fbeae8;color:#c2402e}.pt li{position:relative;padding:5px 0 5px 25px}.pt.ok li::before,.pt.no li::before{content:"✓";position:absolute;left:3px;font-weight:700}.pt.no li::before{content:"!";left:6px}
+.pt.num0{counter-reset:n;font-size:13px;line-height:1.7}.pt.num0 li{padding:11px 0 11px 34px;border-top:1px solid #f0f0f2}.pt.num0 li:first-child{border:0;padding-top:2px}.pt.num0 li::before{counter-increment:n;content:counter(n);position:absolute;left:0;margin-top:1px;width:22px;height:22px;border-radius:50%;background:var(--cream);color:var(--gold);font-size:12px;font-weight:700;display:grid;place-items:center}.pt.num0 b{display:block;font-size:13.5px;font-weight:600}.pt.num0 span{color:var(--ink2)}
+#learn table{margin:6px 0 12px;font-size:12.5px}#learn dl{margin:0;font-size:13px;line-height:1.7}#learn dt{font-weight:600;margin-top:10px}#learn dt:first-child{margin-top:0}#learn dd{margin:0;color:var(--ink2)}
+#learn .disc{font-size:12px;line-height:1.6;color:var(--ink3);margin:0 0 30px}
+#faq{margin:44px 0 30px}#learn details{border-bottom:1px solid var(--line)}#learn summary{gap:14px;justify-content:space-between;list-style:none;padding:19px 0;min-height:0;font-size:13.5px;font-weight:500;line-height:1.5}#learn summary::-webkit-details-marker{display:none}#learn summary::after{content:"▾";color:var(--gold);font-size:20px;line-height:1;transition:transform .2s}#learn details[open] summary::after{transform:rotate(180deg)}#learn details p{margin:-6px 0 18px}#faq .btn{margin-top:26px}
+</style>
+<section id="learn">
 @@LEARN@@
 </main>
 <div id="siteFooter"></div>
@@ -450,7 +470,7 @@ const ro=new ResizeObserver(()=>chart());ro.observe($('chart'));
 /* 帶著條件去回測頁：每月金額換算、年數取最接近又不超過的選項 */
 function histInfo(){const b=Math.max(1,Math.round(S.a.amt*FQ[S.a.freq][1]/12)),y=[1,3,5,10,15,20,25,30].filter(v=>v<=S.a.years).pop()||1;return[b,y]}
 // lang-ok: each language page is generated with its own link
-function drawHist(){const [b,y]=histInfo();$('ha').href='@@ZH@@/backtest.html?'+new URLSearchParams({budget:b,years:y});$('hn').textContent=«`用你的條件看：每月約 ${money(b)}，回看 ${y} 年。過去的表現不代表未來。`¦`Using your plan: about ${money(b)} a month over the past ${y} year${y>1?'s':''}. Past performance does not predict the future.`»}
+function drawHist(){const [b,y]=histInfo();$('ha').href='@@ZH@@/backtest.html?'+new URLSearchParams({budget:b,years:y})}
 /* ---------- 提問 ---------- */
 const API='https://proxy-three-mu-47.vercel.app/api/',sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);
 let said=[],fbk=false,asking=false,tsId=null,tsTok=null;
