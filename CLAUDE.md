@@ -41,6 +41,7 @@
 | `scripts/asset-template.html` | 資產頁範本（版面／HTML） |
 | `generate blog.py` | 文章產生器，**在根目錄**（不是 `scripts/`），搬走會壞 |
 | `posts.json` | 文章資料 |
+| `scripts/calc/` | DCA 計算機頁原稿（中英文寫在一起），用 `scripts/build-calculator.py` 產出 `dca-calculator.html` 與 `zh/dca-calculator.html`，產物不要手改 |
 
 **CI 產物，不要手改**（改了會被蓋掉）：`asset/`、`zh/`、`blog/`、`zh/blog/`，
 以及 `chrome.js` 與 `sitemap.xml` 裡由 CI 維護的區塊（`ZH_READY-*`、`FOOTER-ASSETS`、`ASSETS-START/END`、`BLOG-START/END`）。

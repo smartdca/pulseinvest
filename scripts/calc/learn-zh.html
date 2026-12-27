@@ -1,0 +1,81 @@
+<style>
+#learn{padding-top:4px}#learn h2{font-size:22px;margin:0 0 8px}#learn p{margin:0 0 10px}#learn .card>p:last-child,#learn .card>:last-child{margin-bottom:0}
+.lead{font-size:18px;line-height:1.55;font-weight:600}
+.src{font-size:13px;color:var(--ink2)}
+.jump{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 14px;padding:2px 18px;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}.jump a{flex:none;text-decoration:none;min-height:40px;font-size:14px;padding:0 15px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.buy{display:grid;gap:7px;margin:12px 0;font-size:14px}.buy div{display:grid;grid-template-columns:58px 56px 1fr 62px;align-items:center;gap:8px}.buy span:nth-child(2){color:var(--ink2)}.buy i{height:18px;border-radius:9px;background:linear-gradient(90deg,#8a4f28,#c8813a);display:block}.buy b{text-align:end;white-space:nowrap}
+.pt{list-style:none;margin:0;padding:0}.pt li{padding:9px 0 9px 32px;position:relative;border-top:1px solid #f0f0f2}.pt li:first-child{border:0}.pt li::before{content:"✓";position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--cream);color:var(--gold2);font-size:13px;font-weight:700;display:grid;place-items:center}.pt.no li::before{content:"!";background:#fbeae8;color:#b3392a}.pt.num{counter-reset:a}.pt.num li{counter-increment:a}.pt.num li::before{content:counter(a);background:var(--gold);color:#fff}
+.pt b{display:block}.pt span{color:var(--ink2);font-size:15px}
+#learn h3{font-size:17px;margin:14px 0 4px}
+#learn table{margin:6px 0 10px}#learn dl{margin:0}#learn dt{font-weight:700;margin-top:10px}#learn dd{margin:2px 0 0;color:var(--ink2);font-size:15px}
+#learn details{border-top:1px solid #f0f0f2}#learn details:first-of-type{border:0}#learn summary{gap:10px;justify-content:space-between;list-style:none;padding:7px 0;line-height:1.4}#learn summary::-webkit-details-marker{display:none}#learn summary::after{content:"＋";color:var(--gold2);font-weight:400}#learn details[open] summary::after{content:"－"}#learn details p{color:var(--ink2);margin:0 0 12px}
+</style>
+<section id="learn">
+<nav class="jump" aria-label="本頁內容" style="position:static;background:none;border:0"><a class="pill" href="#what">什麼是 DCA</a><a class="pill" href="#how">怎麼運作</a><a class="pill" href="#fit">適合我嗎</a><a class="pill" href="#ready">開始前準備</a><a class="pill" href="#table">試算表</a><a class="pill" href="#faq">常見問題</a></nav>
+
+<article class="card" id="what"><h2>什麼是 DCA（定期定額）？</h2>
+<p class="lead">DCA 就是固定一段時間，投入固定的金額，不管當時價格是高還是低。</p>
+<p>DCA 是英文 Dollar-Cost Averaging 的縮寫，在台灣通常叫「定期定額」。例如你決定每個月 5 號投入 $300，那就每個月 5 號都投 $300。漲了照投，跌了也照投。</p>
+<p>它不是某一檔股票，也不是某一種商品，而是一種<b>買的方法</b>。你可以用它買 ETF、股票、基金或加密貨幣。如果你的薪水每個月固定扣一筆去投資，其實你已經在做 DCA 了。</p>
+<p>它解決的是新手最頭痛的問題：「現在到底能不能買？」有了固定的時間和金額，你就不用每次重新猜。</p></article>
+
+<article class="card" id="how"><h2>實際怎麼運作？用買咖啡豆來看</h2>
+<p>假設你每個月固定拿 $100 買咖啡豆，連買 5 個月。豆子的價格會變，但你花的錢不變：</p>
+<div class="buy" role="img" aria-label="五個月各花 100 元買到的咖啡豆包數">
+<div><span>第 1 月</span><span>每包 $10</span><i style="width:50%"></i><b>10 包</b></div><div><span>第 2 月</span><span>每包 $8</span><i style="width:62.500%"></i><b>12.5 包</b></div><div><span>第 3 月</span><span>每包 $5</span><i style="width:100%"></i><b>20 包</b></div><div><span>第 4 月</span><span>每包 $8</span><i style="width:62.500%"></i><b>12.5 包</b></div><div><span>第 5 月</span><span>每包 $10</span><i style="width:50%"></i><b>10 包</b></div></div>
+<p>你總共花了 $500，買到 65 包，平均每包約 $7.69。最便宜的那個月，同樣的 $100 買到最多。</p>
+<p>價格回到 $10 時，65 包值 $650。也就是說，價格只是跌下去又回到原點，你還是多了 $150。</p>
+<h3>但不是每次都這麼順</h3>
+<p>如果價格一路從 $10 跌到 $5，沒有回來，同樣花 $500，最後只值約 $360。如果價格一路漲，分批買也會比第一天全部買來得少。DCA 讓買進的價格比較平均，但不會讓虧損消失。</p></article>
+
+<article class="card" id="fit"><h2>為什麼很多人用？什麼情況不適合？</h2>
+<h3>適合你，如果……</h3><ul class="pt"><li>你每個月有固定收入，想慢慢累積</li><li>你不想每天看盤，也不想猜高低點</li><li>這筆錢好幾年內都用不到</li><li>你知道過程中一定會遇到下跌，也願意繼續</li></ul>
+<h3>先等一等，如果……</h3><ul class="pt no"><li>這筆錢一兩年內就要用，例如頭期款或學費</li><li>你還有利息很高的債，例如信用卡循環利息</li><li>你還沒有緊急預備金</li><li>你想買的東西本身有問題。分批買一個不會回來的標的，一樣會賠</li></ul>
+<p class="src" style="margin-top:10px">DCA 不保證獲利，也不能避免虧損。參考：<a href="https://www.ml.com/articles/what-is-dollar-cost-averaging.html" target="_blank" rel="noopener">美林證券的 DCA 說明</a></p></article>
+
+<article class="card" id="lump"><h2>手上有一筆錢，要一次投入還是分批？</h2>
+<p>很多人以為分批一定比較好，其實不是。Vanguard 的研究發現，歷史上約三分之二的時候，一次投入的結果比分批好，因為錢越早進場，成長的時間越長。</p>
+<p>那為什麼還有人分批？因為剛投入就遇到大跌，很多人會受不了而賣掉。分批的好處是心理上比較撐得住。</p>
+<p><b>簡單分辨：</b>每個月從薪水拿出來投，那是定期定額，你沒有「一次投入」的選項，照時間投就好。只有手上突然多出一筆錢時，才需要想這個問題。</p>
+<p class="src">來源：<a href="https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf" target="_blank" rel="noopener">Vanguard 研究</a></p></article>
+
+<article class="card" id="ready"><h2>開始之前，先準備三件事</h2>
+<ul class="pt num"><li><b>留好緊急預備金</b><span>至少 3 到 6 個月的生活費。這樣急用時，不必在下跌時把投資賣掉。</span></li><li><b>看清楚費用</b><span>費用看起來很小，時間一長影響很大。美國證交會的例子是 10 萬美元放 20 年，每年收 1% 比每年收 0.25%，最後少了將近 3 萬美元。</span></li><li><b>想好這筆錢什麼時候要用</b><span>時間越長，越有機會等市場回來。時間很短的目標，波動小的方式可能比較合適。</span></li></ul>
+<p class="src" style="margin-top:10px">來源：<a href="https://dfpi.ca.gov/wp-content/uploads/2025/09/CaliforniaInvestorGuide_2025-EN.pdf" target="_blank" rel="noopener">加州金融保護局</a>、<a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated" target="_blank" rel="noopener">美國證交會費用公告</a>、<a href="https://www.investor.gov/sites/investorgov/files/2019-02/Beginners-Guide-to-Asset-Allocation.pdf" target="_blank" rel="noopener">美國證交會資產配置指南</a></p></article>
+
+<article class="card" id="mistakes"><h2>新手最常犯的 5 個錯誤</h2>
+<ul class="pt num"><li><b>一跌就停</b><span>下跌時同樣的錢買到更多。這時候停下來，就錯過了最便宜的那幾次。<a href="/zh/blog/amd-comeback.html" data-href="/blog/amd-comeback.html">看 AMD 的翻身故事</a></span></li><li><b>一直等更低的價格</b><span>抱著現金等，可能等到的是更高的價格。<a href="/zh/blog/dca-vs-buying-the-dip.html" data-href="/blog/dca-vs-buying-the-dip.html">定期定額 vs 逢低買進</a></span></li><li><b>看到別人賺就換</b><span>追著正在漲的跑，很容易買在高點。<a href="/zh/blog/dopamine-fomo.html" data-href="/blog/dopamine-fomo.html">為什麼忍不住追高</a></span></li><li><b>忘了通膨</b><span>20 年後的 $100，買不到今天 $100 的東西。<a href="/zh/blog/cpi-money-depreciation.html" data-href="/blog/cpi-money-depreciation.html">鈔票折舊的速度</a></span></li><li><b>每天盯著看</b><span>為十幾年設計的計畫，不需要每天照顧。看越多，越想亂動。<a href="/zh/blog/invest-less-live-more.html" data-href="/blog/invest-less-live-more.html">把時間留給更重要的人</a></span></li></ul></article>
+
+<article class="card" id="table"><h2>每月投多少，會變成多少？</h2>
+<p>從 0 開始，每月投入一次，假設每年報酬 7%，大約會變成：</p>
+<table><thead><tr><th>時間</th><th>每月 $100</th><th>每月 $300</th><th>每月 $500</th></tr></thead><tbody><tr><td>5 年</td><td>$7,200</td><td>$21,500</td><td>$35,800</td></tr><tr><td>10 年</td><td>$17,200</td><td>$51,600</td><td>$86,000</td></tr><tr><td>20 年</td><td>$51,000</td><td>$153,100</td><td>$255,200</td></tr><tr><td>30 年</td><td>$117,600</td><td>$352,800</td><td>$588,000</td></tr></tbody></table>
+<p>每月 $500 投 30 年，自己拿出來的是 $180,000，其他都是長出來的。</p>
+<h3>報酬不同，差多少？</h3><p>每月 $300，投 20 年，自己投入 $72,000：</p>
+<table><thead><tr><th>假設年報酬</th><th>4%</th><th>7%</th><th>10%</th></tr></thead><tbody><tr><td>大約變成</td><td>$109,500</td><td>$153,100</td><td>$217,200</td></tr></tbody></table>
+<p class="src">數字取整到百元，未扣除費用、稅和通膨。真實市場每年都不同，這是試算，不是預測。</p>
+<button class="btn" data-start style="width:100%">算算我自己的</button></article>
+
+<article class="card" id="words"><h2>看得懂這 8 個詞就夠了</h2>
+<dl><dt>本金</dt><dd>你自己拿出來投的錢，也就是杯子裡深色的那一層。</dd><dt>年報酬率</dt><dd>平均每年成長多少。7% 代表 $100 一年後變成 $107，也可能是負的。</dd><dt>複利</dt><dd>賺到的錢留在裡面，隔年一起成長。時間越久，效果越明顯。</dd><dt>通膨</dt><dd>東西越來越貴，同樣的錢買得越來越少。美國聯準會的長期目標是每年 2%。</dd><dt>波動</dt><dd>價格上上下下的幅度。波動大，不等於一定賠，但過程會比較難熬。</dd><dt>ETF</dt><dd>一次買進一籃子股票或債券，像股票一樣在市場上買賣。</dd><dt>費用率</dt><dd>基金每年從你的錢裡扣的管理費，不會另外寄帳單給你。</dd><dt>分散</dt><dd>不把錢全部放在同一個地方，其中一個出問題時，影響比較小。</dd></dl>
+<p class="src" style="margin-top:10px">參考：<a href="https://www.federalreserve.gov/faqs/economy_14400.htm" target="_blank" rel="noopener">美國聯準會</a>、<a href="https://investor.vanguard.com/investor-resources-education/etfs/what-is-an-etf?lang=en" target="_blank" rel="noopener">Vanguard：什麼是 ETF</a></p></article>
+
+<article class="card" id="faq"><h2>常見問題</h2>
+<details><summary>完全沒投資過，可以用這個計算機嗎？</summary><p>可以。你不需要開戶，也不用懂任何術語。回答 7 個問題就好，不知道的可以略過，我們會先用常見的數字幫你算。</p></details>
+<details><summary>DCA 是什麼意思？和定期定額一樣嗎？</summary><p>DCA 是 Dollar-Cost Averaging，意思是固定時間投入固定金額，中文就是定期定額。英文資料有時也用 DCA 指「把手上一大筆錢分幾次投入」，看文章時可以留意一下。</p></details>
+<details><summary>最少要多少錢才能開始？</summary><p>看你用的券商或平台，每家規定不同。金額小也沒關係，先養成習慣比較重要。你可以在計算機輸入自己負擔得起的數字，看看時間拉長後的差別。</p></details>
+<details><summary>每週投和每月投，哪個比較好？</summary><p>差別很小。同樣一年投 $6,000、投 20 年、假設每年 7%，每月投大約是 $255,200，每週投大約是 $254,700。選一個配合你發薪水、最容易持續的就好。</p></details>
+<details><summary>市場下跌的時候，要停下來嗎？</summary><p>定期定額的做法，就是漲跌都照原本的計畫投。下跌時同樣的錢會買到更多單位。但如果是因為生活費不夠，先顧好生活比較重要，之後再恢復。</p></details>
+<details><summary>定期定額會賠錢嗎？</summary><p>會。如果你買的東西長期下跌，分批買還是會虧損。定期定額能避免把錢全押在最高點，但不能保證賺錢。</p></details>
+<details><summary>年報酬率要填多少才合理？</summary><p>沒有人知道未來是多少。參考歷史，1928 到 2017 年，S&amp;P 500 含股息平均每年約 9.65%，但每年起伏很大。計算機提供 4%、7%、10% 三個選項，可以都試試，先看保守的那個。<a href="https://www.stern.nyu.edu/experience-stern/news/professor-aswath-damodaran-s-research-stock-market-returns-referenced-0" target="_blank" rel="noopener">來源：紐約大學 Stern 商學院</a></p></details>
+<details><summary>要投幾年才看得到效果？</summary><p>前面幾年主要是你自己投入的錢，成長不明顯。以每月 $500、每年 7% 來說，大約第 10 年後，一年長出來的錢才會接近你一年投入的錢。計算機會直接告訴你，你的計畫是第幾年。</p></details>
+<details><summary>中途會多一筆錢，可以算進去嗎？</summary><p>可以。定存到期、保險滿期、退休金或年終獎金都能加，選幾年後、多少錢，一次或每年都行，想加幾筆都可以。</p></details>
+<details><summary>中間想暫停幾年，可以算嗎？</summary><p>可以。算完之後，在結果頁的提問欄輸入「第 5 年停扣兩年」，就會馬上重算，讓你看到差多少。</p></details>
+<details><summary>有把通膨、費用和稅算進去嗎？</summary><p>預設沒有，先讓你看到最簡單的結果。在結果頁的「算得更細一點」可以打開通膨、每年費用、獲利稅和好壞情境。</p></details>
+<details><summary>杯子裡深色和淺色的咖啡是什麼？</summary><p>深色是你投入的錢，淺色是長出來的部分。有設目標時，滿杯就是達成目標；沒設目標時，一杯就是你投入的總額，看它最後長成幾杯。</p></details>
+<details><summary>計算公式是什麼？</summary><p>第一筆今天投入，之後照你選的頻率固定投入。每一筆錢都從投入那天開始，依你假設的年報酬每天成長，算到最後一天再全部加起來。我們拿標準的年金終值公式核對過，差距在 $2 以內。</p></details>
+<details><summary>計算結果準嗎？</summary><p>數學是準的，但報酬是假設的。真實市場有漲有跌，實際結果一定不同。把它當成規劃的參考，不是預測，也不是投資建議。</p></details>
+<details><summary>D咖是誰？我的資料會怎麼用？</summary><p>D咖是 DCAcafé 網頁專屬的 AI 實習客服。在這個計算機裡，D咖負責聽懂你想改什麼、回答定期定額的基本問題，也會附上按鈕讓你直接試算。金額全部由計算程式算出來。D咖不會推薦買什麼，也不預測漲跌；因為還是實習生，偶爾會聽錯，所以每次改了什麼都會列出來，也能復原。你在提問欄寫的問題和當時的條件會記錄下來，用來改進工具；其他答案只留在你的瀏覽器。</p></details>
+<details><summary>想先看看某個標的過去表現如何，可以嗎？</summary><p>可以，而且我們建議你這麼做。算完之後，在結果頁最下面按「看想買的標的」，就會帶著你剛剛的條件，到我們完整的歷史比較工具。股票、ETF、加密貨幣都能查，也能和其他標的放在一起比。先做足功課，再信心滿滿地開始 DCA。記得，過去的表現不代表未來。</p></details>
+<button class="btn" data-start style="width:100%;margin-top:12px">開始沖泡我的那一杯</button></article>
+<p class="disc">作者：Henry P. | DCAcafé<br>內容僅供參考，不構成投資建議</p>
+</section>

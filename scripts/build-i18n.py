@@ -51,6 +51,11 @@ ASSETDIR = os.path.join(ROOT, 'asset')
 #              會讓子孫的 sticky 全部失效，整頁會疊在一起）。
 ROOT_PAGES = ['board.html', 'index.html', 'trending.html', 'insights.html', 'privacy.html', 'about.html', 'learn.html',
               'backtest.html', 'brand.html', 'live.html', 'real-money.html', 'guide.html']
+# 自己有產生器的雙語頁(中文版不由這支產生)。目前:DCA 計算機,產生器是 scripts/build-calculator.py。
+# UNLISTED_PAGES:已上線但還沒公開,只讓語言鈕切得過去,不進 sitemap(IndexNow 也就不會通知)。
+# 要公開時:檔名移到 OWN_PAGES,並把 build-calculator.py 的 LISTED 改成 True 重新產生。
+OWN_PAGES = []
+UNLISTED_PAGES = ['dca-calculator.html']
 ZHDIR    = os.path.join(ROOT, 'zh', 'asset')
 CHROME   = os.path.join(ROOT, 'chrome.js')
 SITEMAP  = os.path.join(ROOT, 'sitemap.xml')
@@ -276,9 +281,9 @@ def main():
                 os.remove(os.path.join(ZHDIR, f))
                 changed.append('- zh/asset/' + f)
 
-    if update_chrome(names, done_roots):
+    if update_chrome(names, done_roots + OWN_PAGES + UNLISTED_PAGES):
         changed.append('chrome.js')
-    if update_sitemap(names, done_roots):
+    if update_sitemap(names, done_roots + OWN_PAGES):
         changed.append('sitemap.xml')
 
     # 平常靠 JS 才出現的內容(頁尾、隱私政策、文章列表等)也寫進原始碼

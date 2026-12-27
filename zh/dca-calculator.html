@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- 這支檔是 scripts/build-calculator.py 產生的,不要手改;原稿在 scripts/calc/ -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定期定額計算機（DCA）｜AI 陪你算未來會變多少 - DCAcafé</title>
+<meta name="description" content="免費的定期定額（DCA）計算機。回答 7 個簡單問題，看看定期投一點，10 年、20 年、30 年後會變多少。想改條件，直接跟 AI 說。附新手看得懂的完整說明。">
+<link rel="canonical" href="https://dcacafe.com/zh/dca-calculator.html">
+<link rel="alternate" hreflang="en" href="https://dcacafe.com/dca-calculator.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://dcacafe.com/zh/dca-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://dcacafe.com/dca-calculator.html">
+<link rel="icon" type="image/png" href="/IMG_9104.png">
+<link rel="apple-touch-icon" href="/IMG_9104.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dcacafe.com/zh/dca-calculator.html">
+<meta property="og:title" content="定期定額計算機：你的那一杯，會長多少？">
+<meta property="og:description" content="定期投一點，回答 7 個簡單問題，看你的咖啡杯慢慢裝滿。">
+<meta property="og:image" content="https://dcacafe.com/img/og-dca-calculator-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="DCAcafé">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="定期定額計算機：你的那一杯，會長多少？">
+<meta name="twitter:description" content="定期投一點，回答 7 個簡單問題，看你的咖啡杯慢慢裝滿。">
+<meta name="twitter:image" content="https://dcacafe.com/img/og-dca-calculator-zh.jpg">
+<script>if(!/\.html$/.test(location.pathname))try{history.replaceState(null,'',location.pathname.replace(/\/$/,'')+'.html'+location.search+location.hash)}catch(e){}window.DCA_LANG='zh';window.DCA_LANG_LOCKED=true;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1JDQB1HTQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z1JDQB1HTQ');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "定期定額計算機（DCA Calculator）", "alternateName": ["DCA 計算機", "定期定額試算"], "url": "https://dcacafe.com/zh/dca-calculator.html", "description": "免費的定期定額（DCA）計算機。回答 7 個簡單問題，看看定期投一點，10 年、20 年、30 年後會變多少。想改條件，直接跟 AI 說。附新手看得懂的完整說明。", "inLanguage": "zh-Hant", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "image": "https://dcacafe.com/img/og-dca-calculator-zh.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "@id": "https://dcacafe.com/#organization", "name": "DCAcafé", "url": "https://dcacafe.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hant", "url": "https://dcacafe.com/zh/dca-calculator.html", "mainEntity": [{"@type": "Question", "name": "完全沒投資過，可以用這個計算機嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。你不需要開戶，也不用懂任何術語。回答 7 個問題就好，不知道的可以略過，我們會先用常見的數字幫你算。"}}, {"@type": "Question", "name": "DCA 是什麼意思？和定期定額一樣嗎？", "acceptedAnswer": {"@type": "Answer", "text": "DCA 是 Dollar-Cost Averaging，意思是固定時間投入固定金額，中文就是定期定額。英文資料有時也用 DCA 指「把手上一大筆錢分幾次投入」，看文章時可以留意一下。"}}, {"@type": "Question", "name": "最少要多少錢才能開始？", "acceptedAnswer": {"@type": "Answer", "text": "看你用的券商或平台，每家規定不同。金額小也沒關係，先養成習慣比較重要。你可以在計算機輸入自己負擔得起的數字，看看時間拉長後的差別。"}}, {"@type": "Question", "name": "每週投和每月投，哪個比較好？", "acceptedAnswer": {"@type": "Answer", "text": "差別很小。同樣一年投 $6,000、投 20 年、假設每年 7%，每月投大約是 $255,200，每週投大約是 $254,700。選一個配合你發薪水、最容易持續的就好。"}}, {"@type": "Question", "name": "市場下跌的時候，要停下來嗎？", "acceptedAnswer": {"@type": "Answer", "text": "定期定額的做法，就是漲跌都照原本的計畫投。下跌時同樣的錢會買到更多單位。但如果是因為生活費不夠，先顧好生活比較重要，之後再恢復。"}}, {"@type": "Question", "name": "定期定額會賠錢嗎？", "acceptedAnswer": {"@type": "Answer", "text": "會。如果你買的東西長期下跌，分批買還是會虧損。定期定額能避免把錢全押在最高點，但不能保證賺錢。"}}, {"@type": "Question", "name": "年報酬率要填多少才合理？", "acceptedAnswer": {"@type": "Answer", "text": "沒有人知道未來是多少。參考歷史，1928 到 2017 年，S&P 500 含股息平均每年約 9.65%，但每年起伏很大。計算機提供 4%、7%、10% 三個選項，可以都試試，先看保守的那個。來源：紐約大學 Stern 商學院"}}, {"@type": "Question", "name": "要投幾年才看得到效果？", "acceptedAnswer": {"@type": "Answer", "text": "前面幾年主要是你自己投入的錢，成長不明顯。以每月 $500、每年 7% 來說，大約第 10 年後，一年長出來的錢才會接近你一年投入的錢。計算機會直接告訴你，你的計畫是第幾年。"}}, {"@type": "Question", "name": "中途會多一筆錢，可以算進去嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。定存到期、保險滿期、退休金或年終獎金都能加，選幾年後、多少錢，一次或每年都行，想加幾筆都可以。"}}, {"@type": "Question", "name": "中間想暫停幾年，可以算嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。算完之後，在結果頁的提問欄輸入「第 5 年停扣兩年」，就會馬上重算，讓你看到差多少。"}}, {"@type": "Question", "name": "有把通膨、費用和稅算進去嗎？", "acceptedAnswer": {"@type": "Answer", "text": "預設沒有，先讓你看到最簡單的結果。在結果頁的「算得更細一點」可以打開通膨、每年費用、獲利稅和好壞情境。"}}, {"@type": "Question", "name": "杯子裡深色和淺色的咖啡是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "深色是你投入的錢，淺色是長出來的部分。有設目標時，滿杯就是達成目標；沒設目標時，一杯就是你投入的總額，看它最後長成幾杯。"}}, {"@type": "Question", "name": "計算公式是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "第一筆今天投入，之後照你選的頻率固定投入。每一筆錢都從投入那天開始，依你假設的年報酬每天成長，算到最後一天再全部加起來。我們拿標準的年金終值公式核對過，差距在 $2 以內。"}}, {"@type": "Question", "name": "計算結果準嗎？", "acceptedAnswer": {"@type": "Answer", "text": "數學是準的，但報酬是假設的。真實市場有漲有跌，實際結果一定不同。把它當成規劃的參考，不是預測，也不是投資建議。"}}, {"@type": "Question", "name": "D咖是誰？我的資料會怎麼用？", "acceptedAnswer": {"@type": "Answer", "text": "D咖是 DCAcafé 網頁專屬的 AI 實習客服。在這個計算機裡，D咖負責聽懂你想改什麼、回答定期定額的基本問題，也會附上按鈕讓你直接試算。金額全部由計算程式算出來。D咖不會推薦買什麼，也不預測漲跌；因為還是實習生，偶爾會聽錯，所以每次改了什麼都會列出來，也能復原。你在提問欄寫的問題和當時的條件會記錄下來，用來改進工具；其他答案只留在你的瀏覽器。"}}, {"@type": "Question", "name": "想先看看某個標的過去表現如何，可以嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以，而且我們建議你這麼做。算完之後，在結果頁最下面按「看想買的標的」，就會帶著你剛剛的條件，到我們完整的歷史比較工具。股票、ETF、加密貨幣都能查，也能和其他標的放在一起比。先做足功課，再信心滿滿地開始 DCA。記得，過去的表現不代表未來。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DCAcafé", "item": "https://dcacafe.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "定期定額計算機", "item": "https://dcacafe.com/zh/dca-calculator.html"}]}</script>
+</head>
+<body>
+<style>
+/* 顏色全部集中在這裡，之後要做深色模式只換這一段 */
+:root{color-scheme:light;--bg:#fbfbfd;--card:#fff;--tile:#f5f5f7;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#8e8e93;--line:#e6e6ea;--gold:#c8813a;--gold2:#a5662a;--cream:#faf3e8;--btn:linear-gradient(160deg,#2b2620,#17130f);--grow:#b57242;--put:#4a220d;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.07)}
+main,main *,dialog,dialog *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:75px}html body #siteHeader nav{position:fixed;top:0;left:0;right:0;z-index:200;padding-top:calc(18px + env(safe-area-inset-top))}
+body{margin:0;padding-top:calc(69px + env(safe-area-inset-top,0px));background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang TC","Noto Sans TC",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:where(main,dialog) button,:where(main,dialog) input{font:inherit;color:inherit}:where(main,dialog) button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid #c8813a88;outline-offset:2px}
+.w{max-width:480px;margin:0 auto;padding:0 18px}
+.card{background:var(--card);border:1px solid #ececef;border-radius:24px;box-shadow:var(--sh);padding:20px;margin:0 0 16px;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;min-height:52px;padding:0 24px;font-weight:700;font-size:17px;background:var(--btn);color:#fff}
+.btn.sub{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;min-height:44px;padding:0 16px;background:var(--cream);color:var(--gold2);font-weight:700}
+.pill[aria-pressed=true]{background:var(--gold);color:#fff}
+.g{color:var(--ink2)}.nw{white-space:nowrap}
+.field{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:0 6px 0 18px;min-height:52px;background:var(--card)}
+.field:focus-within{border-color:var(--gold)}
+.field input{border:0;outline:0;background:none;flex:1;font-size:16px;width:100%;height:48px;padding:0}
+.field input::placeholder{color:var(--ink3)}
+h2{font-size:21px;line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+:where(main,dialog) a{color:var(--gold2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.hero{text-align:center;padding:12px 0 10px}.hero.r{padding:9px 0 9px}.hero.r .eye{display:none}.hero.r .h1{font-size:25px;margin:0;line-height:1.24}
+.eye{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
+h1,.h1{font-size:27px;color:var(--ink);line-height:1.2;letter-spacing:-.02em;margin:4px 0 0;font-weight:700}
+h1 em,.h1 em{font-style:normal;color:var(--gold);display:block}
+
+</style>
+<div id="siteHeader"></div>
+<main class="w">
+<style>
+#intro{text-align:center;padding:14px 0 18px}#intro h1{font-size:33px;line-height:1.2;margin:0}#intro h1 .eye{display:block;letter-spacing:.06em;font-size:14px;margin-bottom:8px}
+#intro .sub{margin:9px auto 0;font-size:16px;line-height:1.5;color:var(--ink2)}
+#im{display:block;margin:14px auto 0;padding:0;position:relative;width:190px;height:322px}#im .m{position:absolute;left:0;right:0;top:0;z-index:2}#im .c{position:absolute;left:20px;top:71px}
+#im .led{animation:led 1.6s ease-in-out infinite}@keyframes led{50%{fill:#ff8a2a;r:6px}}
+#im.on .m{animation:hum .09s linear infinite}@keyframes hum{50%{transform:translateY(1px)}}
+#intro .btn{width:100%;margin-top:14px;min-height:58px;font-size:19px}#intro .btn svg{margin-inline-end:9px}
+#from{background:var(--cream);color:var(--gold2);border-radius:20px;padding:9px 14px;margin:10px 0 0;text-align:center;font-weight:700;font-size:15px}#intro .free{font-size:14px;color:var(--ink2);margin:10px 0 0}
+</style>
+<p id="from" hidden></p>
+<section id="intro"><h1><span class="eye">定期定額計算機 DCA Calculator</span>定期投一點，<em>未來會變多少？</em></h1><p class="sub">不懂投資也沒關係。回答 7 個簡單問題，<br>看看你的錢會怎麼長大。</p><button id="im" data-start aria-label="開始沖泡"></button><button class="btn" data-start><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.300 6.800a8 8 0 1 0 11.400 0"/></svg>開始沖泡</button><p class="free">免費，不用註冊，每一題都能略過</p></section>
+<div class="hero r" id="hero" hidden><p class="h1" id="h1"></p></div>
+
+<style>
+#flow{padding-top:12px}#flow .card{margin-bottom:12px}#qc{padding:16px 18px}.hero:not([hidden])+style+#flow{padding-top:0}
+#stage{padding:10px 16px;overflow:hidden}
+.mini{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center}
+.mini .cup{height:172px;display:flex;align-items:flex-end;justify-content:center}
+.live{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.ans{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.ans button{font-size:12px;background:var(--tile);border-radius:99px;padding:0 9px;min-height:27px;color:var(--ink)}
+.prog{display:flex;gap:5px;margin-bottom:11px}.prog i{flex:1;height:5px;border-radius:9px;background:#ececef;transition:background .3s}.prog i.on{background:var(--gold)}
+.q{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:9px;margin:11px 0 9px}
+.opts .pill{min-height:46px;font-size:15px;padding:0 4px}
+.nav2{display:flex;gap:9px;margin-top:11px}.nav2 .btn{padding:0 18px;min-height:48px}
+@media(min-width:960px){#learn{width:720px;margin-left:calc(50% - 360px)}main.w{padding-top:26px}}
+.err{color:#b3392a;font-size:14px;margin:8px 4px 0}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:5px 7px 5px 18px;margin-top:7px;line-height:1.3}
+.row small{display:block;color:var(--ink2);font-size:13px}.row b.v{color:var(--gold2);font-size:17px}
+.x{width:40px;height:40px;border-radius:99px;background:var(--tile);font-size:18px;flex:none;color:var(--ink2)}
+.add{background:var(--tile);border-radius:20px;padding:14px;margin-top:12px}
+.add .two{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.add label{font-size:13px;color:var(--ink2);display:block}.add .field{min-height:46px;padding:0 14px;margin-top:3px}.add .field input{height:42px}
+</style>
+<section id="flow" hidden>
+<div class="card" id="stage"><div class="mini"><div class="cup" id="mcup"></div><div><div class="g" style="font-size:14px" id="ll"></div><div class="live" id="lv"></div><div class="g" style="font-size:13px" id="ls"></div><div class="ans" id="ans"></div></div></div></div>
+<div class="card" id="qc"></div>
+</section>
+
+<style>
+#rc{overflow:hidden;padding:12px 16px 14px;margin-bottom:10px}#sp{font-size:13px;margin-top:2px}#cups{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;position:relative}
+.one{display:grid;grid-template-columns:186px 1fr;gap:12px;align-items:center}
+.lab{position:absolute;left:176px;right:0}.lab i{display:block;width:26px;height:2px;margin-bottom:4px}.lab span{font-size:13px;color:var(--ink2);display:block;line-height:1.3}.lab b{font-size:23px;letter-spacing:-.03em;line-height:1.2}
+.cn{text-align:center;font-size:12px;color:var(--ink2);line-height:1.3;margin-top:3px}.cn b{display:block;color:var(--ink);font-size:16px;letter-spacing:-.02em}
+.cn button{white-space:nowrap;background:var(--tile);border-radius:99px;min-height:30px;padding:0 11px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.sum{border-top:1px solid #f0f0f2;margin-top:7px;padding-top:7px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sum>span{white-space:nowrap}#rc .sum b.sm{font-size:clamp(24px,7.700vw,30px)}.sum b{white-space:nowrap;font-size:clamp(28px,9.500vw,37px);letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.more{font-size:14px;color:var(--ink2);margin:8px 0 0;padding:0;list-style:none}.more li{display:flex;justify-content:space-between;padding:4px 0}.more b{color:var(--ink)}
+#cap{position:absolute;left:0;right:0;top:9px;text-align:center;font-weight:700;color:var(--gold2);z-index:2;transition:opacity .3s}
+.next{background:var(--cream);border-radius:20px;padding:8px;margin-top:8px;text-align:center}.two2{display:flex;gap:7px}
+.next p{margin:0 0 6px;font-weight:700;font-size:14px}
+.opt{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:start;border-radius:99px;min-height:62px;padding:8px 24px;margin-top:8px;background:var(--card);border:1px solid var(--line);line-height:1.35}
+.opt b{font-size:17px;display:block}.opt small{font-size:13px;color:var(--ink2)}.opt.on{background:var(--gold);color:#fff;border-color:var(--gold)}.opt.on small{color:#fff}.next .opt{flex:1;margin:0;min-height:54px;padding:5px 8px;justify-content:center;text-align:center;line-height:1.3}.next .opt b{font-size:15px}.next .opt small{font-size:12px}
+.acts{display:flex;gap:10px;margin:0 0 8px}.acts .btn{min-height:48px}.acts .btn:first-child{flex:1.9}.acts .btn.sub{flex:1;padding:0 8px;white-space:nowrap}.acts:has(#bk:not([hidden])) .btn{font-size:15px}
+.disc{text-align:center;font-size:12px;color:var(--ink3);margin:0 0 26px}
+#chart{display:block;width:100%;height:190px;touch-action:pan-y;margin-top:12px}
+.rd{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2);margin-top:4px}.rd b{color:var(--ink)}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 6px;scroll-padding:0 20px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.tc{flex:0 0 88%;scroll-snap-align:start;background:var(--tile);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start}.tc .k{font-size:13px;color:var(--gold2);font-weight:700}.tc .n{font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:2px 0 1px}.tc b{font-size:17px;line-height:1.4}.tc p{margin:4px 0 10px;font-size:15px;color:var(--ink2);flex:1}.tc a{font-size:13px;padding:6px 0}.tc .pill[aria-pressed=false]{background:var(--card);border:1px solid var(--line);}.tc .pill{min-height:42px;margin-bottom:4px;font-size:15px}
+.try{margin:0 0 12px}.two3{display:grid;grid-template-columns:96px 1fr 96px;align-items:end;text-align:center;gap:4px}.two3 small{display:block;color:var(--ink2);font-size:13px;margin-top:3px}.two3 b{font-size:17px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.tcup{width:82px;margin:0 auto;position:relative;padding-top:30px}.tm{position:absolute;left:0;top:0;z-index:1}.mid{align-self:center;font-size:14px;line-height:1.35}.mid b{display:block;font-size:20px;line-height:1.25}.mid .up{color:#1c7a45}.mid .dn{color:#b3392a}#tk{justify-content:center;gap:7px;margin-top:9px}#tk .pill{min-height:40px;font-size:13.500px;padding:0 10px}#ta button:disabled{opacity:.35;box-shadow:none}
+.dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:10px}.dots i{width:7px;height:7px;border-radius:9px;background:#d8d8dd;transition:.2s}.dots i.on{width:20px;background:var(--gold)}.dots button{width:44px;height:44px;border-radius:99px;font-size:20px;color:var(--ink2)}
+.tip{display:flex;gap:12px;padding:14px 0;border-top:1px solid #f0f0f2}.tip>i{font-style:normal;flex:none;width:26px;height:26px;border-radius:99px;background:var(--gold);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.tip b{display:block;line-height:1.4}.tip p{margin:3px 0;font-size:15px;color:var(--ink2)}.tip a{font-size:13px}
+.ex{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f0f0f2}.ex>div{flex:1;line-height:1.35}.ex small{color:var(--ink2);display:block}
+.sw{width:50px;height:30px;border-radius:99px;background:#d8d8dd;position:relative;flex:none;transition:background .2s}.sw::after{content:"";position:absolute;width:24px;height:24px;top:3px;left:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:left .2s}.sw[aria-checked=true]{background:var(--gold)}.sw[aria-checked=true]::after{left:23px}
+.ex .pc{width:84px;min-height:40px;padding:0 12px;gap:2px}.ex .pc input{height:36px;text-align:end}
+.say{border-radius:20px;padding:12px 16px;margin-top:10px;font-size:15px}.say.me{background:var(--tile);margin-inline-start:40px}.say.ai{background:var(--cream);margin-inline-end:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.chips .pill{min-height:40px;font-size:14px;padding:0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:end;padding:7px 2px;border-top:1px solid #f0f0f2}th:first-child,td:first-child{text-align:start}th{color:var(--ink2);font-weight:500}
+details summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+</style>
+<section id="res" hidden>
+<div class="card" id="rc"><div id="cap"></div><div id="cups"></div><div class="sum"><span class="g" style="font-size:14px;line-height:1.4"><span id="sy"></span><br><span style="font-size:12px" id="sr"></span></span><b id="sv"></b></div><div class="g" id="sp"></div><div id="nx"></div><ul class="more" id="sm"></ul></div>
+<div class="acts"><button class="btn" id="share">分享這一杯</button><button class="btn sub" id="edit">改條件</button><button class="btn sub" id="bk" hidden>↺ 上一步</button></div>
+<p class="disc">固定報酬試算，不是預測，也不構成投資建議</p>
+<div class="card"><h2 id="eh"></h2><div class="g" style="font-size:15px" id="et"></div><svg id="chart" role="img" aria-label="每年投入與成長"></svg><div class="rd"><b id="ry"></b><span>投入 <b id="ri"></b></span><span>總額 <b id="rv"></b></span></div><p class="g" style="font-size:13px;margin:6px 0 0">在圖上滑動，看每一年的數字。</p></div>
+<div class="card" id="tipc"><h2 style="margin-bottom:2px">內行人的沖泡秘訣</h2><p class="g" style="margin:0 0 8px;font-size:14px">一樣的錢，差別常在這些小事。點點看。</p><div id="tips"></div></div>
+<div class="card"><h2>還有想算的？問問 D咖</h2><form class="field" id="af"><input id="aq" autocomplete="off" placeholder="例如：第 5 年買房，停扣兩年"><button class="btn" style="min-height:40px;padding:0 18px;font-size:15px">送出</button></form><div class="chips" id="ac"></div><div id="al" aria-live="polite"></div><p class="g" style="font-size:13px;margin:10px 0 0">D咖是 AI 實習客服，負責聽懂你的話，金額由程式計算。D咖可能會聽錯，改了什麼會列出來，也能復原。問題會記錄下來改進工具，請不要輸入個人資料。</p></div>
+<div class="card"><h2>算得更細一點</h2><div id="exs"></div></div>
+<div class="card"><details><summary>逐年明細</summary><table><thead><tr><th>年</th><th>投入</th><th>成長</th><th>總額</th></tr></thead><tbody id="tb"></tbody></table></details></div>
+<div class="card" id="then"><h2>接下來呢？</h2><div class="next" style="margin:0;padding:0;background:none"><div class="two2"><button class="opt" id="again"><span><b>重新泡一杯</b><small>換個條件再算</small></span></button><a class="opt on" id="ha" target="_blank" rel="noopener" style="text-decoration:none"><span><b>看想買的標的</b><small>比比過去的表現</small></span></a></div></div><p class="g" style="font-size:13px;margin:10px 0 0;text-align:center" id="hn"></p></div>
+</section>
+
+<style>
+#learn{padding-top:4px}#learn h2{font-size:22px;margin:0 0 8px}#learn p{margin:0 0 10px}#learn .card>p:last-child,#learn .card>:last-child{margin-bottom:0}
+.lead{font-size:18px;line-height:1.55;font-weight:600}
+.src{font-size:13px;color:var(--ink2)}
+.jump{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 14px;padding:2px 18px;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}.jump a{flex:none;text-decoration:none;min-height:40px;font-size:14px;padding:0 15px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.buy{display:grid;gap:7px;margin:12px 0;font-size:14px}.buy div{display:grid;grid-template-columns:58px 56px 1fr 62px;align-items:center;gap:8px}.buy span:nth-child(2){color:var(--ink2)}.buy i{height:18px;border-radius:9px;background:linear-gradient(90deg,#8a4f28,#c8813a);display:block}.buy b{text-align:end;white-space:nowrap}
+.pt{list-style:none;margin:0;padding:0}.pt li{padding:9px 0 9px 32px;position:relative;border-top:1px solid #f0f0f2}.pt li:first-child{border:0}.pt li::before{content:"✓";position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--cream);color:var(--gold2);font-size:13px;font-weight:700;display:grid;place-items:center}.pt.no li::before{content:"!";background:#fbeae8;color:#b3392a}.pt.num{counter-reset:a}.pt.num li{counter-increment:a}.pt.num li::before{content:counter(a);background:var(--gold);color:#fff}
+.pt b{display:block}.pt span{color:var(--ink2);font-size:15px}
+#learn h3{font-size:17px;margin:14px 0 4px}
+#learn table{margin:6px 0 10px}#learn dl{margin:0}#learn dt{font-weight:700;margin-top:10px}#learn dd{margin:2px 0 0;color:var(--ink2);font-size:15px}
+#learn details{border-top:1px solid #f0f0f2}#learn details:first-of-type{border:0}#learn summary{gap:10px;justify-content:space-between;list-style:none;padding:7px 0;line-height:1.4}#learn summary::-webkit-details-marker{display:none}#learn summary::after{content:"＋";color:var(--gold2);font-weight:400}#learn details[open] summary::after{content:"－"}#learn details p{color:var(--ink2);margin:0 0 12px}
+</style>
+<section id="learn">
+<nav class="jump" aria-label="本頁內容" style="position:static;background:none;border:0"><a class="pill" href="#what">什麼是 DCA</a><a class="pill" href="#how">怎麼運作</a><a class="pill" href="#fit">適合我嗎</a><a class="pill" href="#ready">開始前準備</a><a class="pill" href="#table">試算表</a><a class="pill" href="#faq">常見問題</a></nav>
+
+<article class="card" id="what"><h2>什麼是 DCA（定期定額）？</h2>
+<p class="lead">DCA 就是固定一段時間，投入固定的金額，不管當時價格是高還是低。</p>
+<p>DCA 是英文 Dollar-Cost Averaging 的縮寫，在台灣通常叫「定期定額」。例如你決定每個月 5 號投入 $300，那就每個月 5 號都投 $300。漲了照投，跌了也照投。</p>
+<p>它不是某一檔股票，也不是某一種商品，而是一種<b>買的方法</b>。你可以用它買 ETF、股票、基金或加密貨幣。如果你的薪水每個月固定扣一筆去投資，其實你已經在做 DCA 了。</p>
+<p>它解決的是新手最頭痛的問題：「現在到底能不能買？」有了固定的時間和金額，你就不用每次重新猜。</p></article>
+
+<article class="card" id="how"><h2>實際怎麼運作？用買咖啡豆來看</h2>
+<p>假設你每個月固定拿 $100 買咖啡豆，連買 5 個月。豆子的價格會變，但你花的錢不變：</p>
+<div class="buy" role="img" aria-label="五個月各花 100 元買到的咖啡豆包數">
+<div><span>第 1 月</span><span>每包 $10</span><i style="width:50%"></i><b>10 包</b></div><div><span>第 2 月</span><span>每包 $8</span><i style="width:62.500%"></i><b>12.5 包</b></div><div><span>第 3 月</span><span>每包 $5</span><i style="width:100%"></i><b>20 包</b></div><div><span>第 4 月</span><span>每包 $8</span><i style="width:62.500%"></i><b>12.5 包</b></div><div><span>第 5 月</span><span>每包 $10</span><i style="width:50%"></i><b>10 包</b></div></div>
+<p>你總共花了 $500，買到 65 包，平均每包約 $7.69。最便宜的那個月，同樣的 $100 買到最多。</p>
+<p>價格回到 $10 時，65 包值 $650。也就是說，價格只是跌下去又回到原點，你還是多了 $150。</p>
+<h3>但不是每次都這麼順</h3>
+<p>如果價格一路從 $10 跌到 $5，沒有回來，同樣花 $500，最後只值約 $360。如果價格一路漲，分批買也會比第一天全部買來得少。DCA 讓買進的價格比較平均，但不會讓虧損消失。</p></article>
+
+<article class="card" id="fit"><h2>為什麼很多人用？什麼情況不適合？</h2>
+<h3>適合你，如果……</h3><ul class="pt"><li>你每個月有固定收入，想慢慢累積</li><li>你不想每天看盤，也不想猜高低點</li><li>這筆錢好幾年內都用不到</li><li>你知道過程中一定會遇到下跌，也願意繼續</li></ul>
+<h3>先等一等，如果……</h3><ul class="pt no"><li>這筆錢一兩年內就要用，例如頭期款或學費</li><li>你還有利息很高的債，例如信用卡循環利息</li><li>你還沒有緊急預備金</li><li>你想買的東西本身有問題。分批買一個不會回來的標的，一樣會賠</li></ul>
+<p class="src" style="margin-top:10px">DCA 不保證獲利，也不能避免虧損。參考：<a href="https://www.ml.com/articles/what-is-dollar-cost-averaging.html" target="_blank" rel="noopener">美林證券的 DCA 說明</a></p></article>
+
+<article class="card" id="lump"><h2>手上有一筆錢，要一次投入還是分批？</h2>
+<p>很多人以為分批一定比較好，其實不是。Vanguard 的研究發現，歷史上約三分之二的時候，一次投入的結果比分批好，因為錢越早進場，成長的時間越長。</p>
+<p>那為什麼還有人分批？因為剛投入就遇到大跌，很多人會受不了而賣掉。分批的好處是心理上比較撐得住。</p>
+<p><b>簡單分辨：</b>每個月從薪水拿出來投，那是定期定額，你沒有「一次投入」的選項，照時間投就好。只有手上突然多出一筆錢時，才需要想這個問題。</p>
+<p class="src">來源：<a href="https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf" target="_blank" rel="noopener">Vanguard 研究</a></p></article>
+
+<article class="card" id="ready"><h2>開始之前，先準備三件事</h2>
+<ul class="pt num"><li><b>留好緊急預備金</b><span>至少 3 到 6 個月的生活費。這樣急用時，不必在下跌時把投資賣掉。</span></li><li><b>看清楚費用</b><span>費用看起來很小，時間一長影響很大。美國證交會的例子是 10 萬美元放 20 年，每年收 1% 比每年收 0.25%，最後少了將近 3 萬美元。</span></li><li><b>想好這筆錢什麼時候要用</b><span>時間越長，越有機會等市場回來。時間很短的目標，波動小的方式可能比較合適。</span></li></ul>
+<p class="src" style="margin-top:10px">來源：<a href="https://dfpi.ca.gov/wp-content/uploads/2025/09/CaliforniaInvestorGuide_2025-EN.pdf" target="_blank" rel="noopener">加州金融保護局</a>、<a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated" target="_blank" rel="noopener">美國證交會費用公告</a>、<a href="https://www.investor.gov/sites/investorgov/files/2019-02/Beginners-Guide-to-Asset-Allocation.pdf" target="_blank" rel="noopener">美國證交會資產配置指南</a></p></article>
+
+<article class="card" id="mistakes"><h2>新手最常犯的 5 個錯誤</h2>
+<ul class="pt num"><li><b>一跌就停</b><span>下跌時同樣的錢買到更多。這時候停下來，就錯過了最便宜的那幾次。<a href="/zh/blog/amd-comeback.html" data-href="/blog/amd-comeback.html">看 AMD 的翻身故事</a></span></li><li><b>一直等更低的價格</b><span>抱著現金等，可能等到的是更高的價格。<a href="/zh/blog/dca-vs-buying-the-dip.html" data-href="/blog/dca-vs-buying-the-dip.html">定期定額 vs 逢低買進</a></span></li><li><b>看到別人賺就換</b><span>追著正在漲的跑，很容易買在高點。<a href="/zh/blog/dopamine-fomo.html" data-href="/blog/dopamine-fomo.html">為什麼忍不住追高</a></span></li><li><b>忘了通膨</b><span>20 年後的 $100，買不到今天 $100 的東西。<a href="/zh/blog/cpi-money-depreciation.html" data-href="/blog/cpi-money-depreciation.html">鈔票折舊的速度</a></span></li><li><b>每天盯著看</b><span>為十幾年設計的計畫，不需要每天照顧。看越多，越想亂動。<a href="/zh/blog/invest-less-live-more.html" data-href="/blog/invest-less-live-more.html">把時間留給更重要的人</a></span></li></ul></article>
+
+<article class="card" id="table"><h2>每月投多少，會變成多少？</h2>
+<p>從 0 開始，每月投入一次，假設每年報酬 7%，大約會變成：</p>
+<table><thead><tr><th>時間</th><th>每月 $100</th><th>每月 $300</th><th>每月 $500</th></tr></thead><tbody><tr><td>5 年</td><td>$7,200</td><td>$21,500</td><td>$35,800</td></tr><tr><td>10 年</td><td>$17,200</td><td>$51,600</td><td>$86,000</td></tr><tr><td>20 年</td><td>$51,000</td><td>$153,100</td><td>$255,200</td></tr><tr><td>30 年</td><td>$117,600</td><td>$352,800</td><td>$588,000</td></tr></tbody></table>
+<p>每月 $500 投 30 年，自己拿出來的是 $180,000，其他都是長出來的。</p>
+<h3>報酬不同，差多少？</h3><p>每月 $300，投 20 年，自己投入 $72,000：</p>
+<table><thead><tr><th>假設年報酬</th><th>4%</th><th>7%</th><th>10%</th></tr></thead><tbody><tr><td>大約變成</td><td>$109,500</td><td>$153,100</td><td>$217,200</td></tr></tbody></table>
+<p class="src">數字取整到百元，未扣除費用、稅和通膨。真實市場每年都不同，這是試算，不是預測。</p>
+<button class="btn" data-start style="width:100%">算算我自己的</button></article>
+
+<article class="card" id="words"><h2>看得懂這 8 個詞就夠了</h2>
+<dl><dt>本金</dt><dd>你自己拿出來投的錢，也就是杯子裡深色的那一層。</dd><dt>年報酬率</dt><dd>平均每年成長多少。7% 代表 $100 一年後變成 $107，也可能是負的。</dd><dt>複利</dt><dd>賺到的錢留在裡面，隔年一起成長。時間越久，效果越明顯。</dd><dt>通膨</dt><dd>東西越來越貴，同樣的錢買得越來越少。美國聯準會的長期目標是每年 2%。</dd><dt>波動</dt><dd>價格上上下下的幅度。波動大，不等於一定賠，但過程會比較難熬。</dd><dt>ETF</dt><dd>一次買進一籃子股票或債券，像股票一樣在市場上買賣。</dd><dt>費用率</dt><dd>基金每年從你的錢裡扣的管理費，不會另外寄帳單給你。</dd><dt>分散</dt><dd>不把錢全部放在同一個地方，其中一個出問題時，影響比較小。</dd></dl>
+<p class="src" style="margin-top:10px">參考：<a href="https://www.federalreserve.gov/faqs/economy_14400.htm" target="_blank" rel="noopener">美國聯準會</a>、<a href="https://investor.vanguard.com/investor-resources-education/etfs/what-is-an-etf?lang=en" target="_blank" rel="noopener">Vanguard：什麼是 ETF</a></p></article>
+
+<article class="card" id="faq"><h2>常見問題</h2>
+<details><summary>完全沒投資過，可以用這個計算機嗎？</summary><p>可以。你不需要開戶，也不用懂任何術語。回答 7 個問題就好，不知道的可以略過，我們會先用常見的數字幫你算。</p></details>
+<details><summary>DCA 是什麼意思？和定期定額一樣嗎？</summary><p>DCA 是 Dollar-Cost Averaging，意思是固定時間投入固定金額，中文就是定期定額。英文資料有時也用 DCA 指「把手上一大筆錢分幾次投入」，看文章時可以留意一下。</p></details>
+<details><summary>最少要多少錢才能開始？</summary><p>看你用的券商或平台，每家規定不同。金額小也沒關係，先養成習慣比較重要。你可以在計算機輸入自己負擔得起的數字，看看時間拉長後的差別。</p></details>
+<details><summary>每週投和每月投，哪個比較好？</summary><p>差別很小。同樣一年投 $6,000、投 20 年、假設每年 7%，每月投大約是 $255,200，每週投大約是 $254,700。選一個配合你發薪水、最容易持續的就好。</p></details>
+<details><summary>市場下跌的時候，要停下來嗎？</summary><p>定期定額的做法，就是漲跌都照原本的計畫投。下跌時同樣的錢會買到更多單位。但如果是因為生活費不夠，先顧好生活比較重要，之後再恢復。</p></details>
+<details><summary>定期定額會賠錢嗎？</summary><p>會。如果你買的東西長期下跌，分批買還是會虧損。定期定額能避免把錢全押在最高點，但不能保證賺錢。</p></details>
+<details><summary>年報酬率要填多少才合理？</summary><p>沒有人知道未來是多少。參考歷史，1928 到 2017 年，S&amp;P 500 含股息平均每年約 9.65%，但每年起伏很大。計算機提供 4%、7%、10% 三個選項，可以都試試，先看保守的那個。<a href="https://www.stern.nyu.edu/experience-stern/news/professor-aswath-damodaran-s-research-stock-market-returns-referenced-0" target="_blank" rel="noopener">來源：紐約大學 Stern 商學院</a></p></details>
+<details><summary>要投幾年才看得到效果？</summary><p>前面幾年主要是你自己投入的錢，成長不明顯。以每月 $500、每年 7% 來說，大約第 10 年後，一年長出來的錢才會接近你一年投入的錢。計算機會直接告訴你，你的計畫是第幾年。</p></details>
+<details><summary>中途會多一筆錢，可以算進去嗎？</summary><p>可以。定存到期、保險滿期、退休金或年終獎金都能加，選幾年後、多少錢，一次或每年都行，想加幾筆都可以。</p></details>
+<details><summary>中間想暫停幾年，可以算嗎？</summary><p>可以。算完之後，在結果頁的提問欄輸入「第 5 年停扣兩年」，就會馬上重算，讓你看到差多少。</p></details>
+<details><summary>有把通膨、費用和稅算進去嗎？</summary><p>預設沒有，先讓你看到最簡單的結果。在結果頁的「算得更細一點」可以打開通膨、每年費用、獲利稅和好壞情境。</p></details>
+<details><summary>杯子裡深色和淺色的咖啡是什麼？</summary><p>深色是你投入的錢，淺色是長出來的部分。有設目標時，滿杯就是達成目標；沒設目標時，一杯就是你投入的總額，看它最後長成幾杯。</p></details>
+<details><summary>計算公式是什麼？</summary><p>第一筆今天投入，之後照你選的頻率固定投入。每一筆錢都從投入那天開始，依你假設的年報酬每天成長，算到最後一天再全部加起來。我們拿標準的年金終值公式核對過，差距在 $2 以內。</p></details>
+<details><summary>計算結果準嗎？</summary><p>數學是準的，但報酬是假設的。真實市場有漲有跌，實際結果一定不同。把它當成規劃的參考，不是預測，也不是投資建議。</p></details>
+<details><summary>D咖是誰？我的資料會怎麼用？</summary><p>D咖是 DCAcafé 網頁專屬的 AI 實習客服。在這個計算機裡，D咖負責聽懂你想改什麼、回答定期定額的基本問題，也會附上按鈕讓你直接試算。金額全部由計算程式算出來。D咖不會推薦買什麼，也不預測漲跌；因為還是實習生，偶爾會聽錯，所以每次改了什麼都會列出來，也能復原。你在提問欄寫的問題和當時的條件會記錄下來，用來改進工具；其他答案只留在你的瀏覽器。</p></details>
+<details><summary>想先看看某個標的過去表現如何，可以嗎？</summary><p>可以，而且我們建議你這麼做。算完之後，在結果頁最下面按「看想買的標的」，就會帶著你剛剛的條件，到我們完整的歷史比較工具。股票、ETF、加密貨幣都能查，也能和其他標的放在一起比。先做足功課，再信心滿滿地開始 DCA。記得，過去的表現不代表未來。</p></details>
+<button class="btn" data-start style="width:100%;margin-top:12px">開始沖泡我的那一杯</button></article>
+<p class="disc">作者：Henry P. | DCAcafé<br>內容僅供參考，不構成投資建議</p>
+</section>
+
+</main>
+<div id="siteFooter"><!-- STATIC-FOOTER --><footer class="site-footer"><div class="site-footer-inner"><div class="footer-note">DCA Score 是由市場數據組成的分數，幫你看懂適合投入多少、什麼時候投入。它是用來思考的工具，不是買賣指令。</div><div class="footer-cols"><details class="fgroup"><summary>開始查看</summary><ul class="flist"><li><a href="/zh/index.html" data-href="/index.html">策略 DCA</a></li><li><a href="/zh/trending.html" data-href="/trending.html">人氣熱搜</a></li><li><a href="/zh/live.html" data-href="/live.html">市場月台 <span class="f-live">LIVE</span></a></li><li><details class="fsub"><summary>資產頁面</summary><ul><li><a href="/zh/asset/aapl.html" data-href="/asset/aapl.html">AAPL</a></li><li><a href="/zh/asset/adbe.html" data-href="/asset/adbe.html">ADBE</a></li><li><a href="/zh/asset/amd.html" data-href="/asset/amd.html">AMD</a></li><li><a href="/zh/asset/be.html" data-href="/asset/be.html">BE</a></li><li><a href="/zh/asset/btc.html" data-href="/asset/btc.html">BTC</a></li><li><a href="/zh/asset/coin.html" data-href="/asset/coin.html">COIN</a></li><li><a href="/zh/asset/cost.html" data-href="/asset/cost.html">COST</a></li><li><a href="/zh/asset/crm.html" data-href="/asset/crm.html">CRM</a></li><li><a href="/zh/asset/dis.html" data-href="/asset/dis.html">DIS</a></li><li><a href="/zh/asset/gld.html" data-href="/asset/gld.html">GLD</a></li><li><a href="/zh/asset/goog.html" data-href="/asset/goog.html">GOOG</a></li><li><a href="/zh/asset/intc.html" data-href="/asset/intc.html">INTC</a></li><li><a href="/zh/asset/intu.html" data-href="/asset/intu.html">INTU</a></li><li><a href="/zh/asset/meta.html" data-href="/asset/meta.html">META</a></li><li><a href="/zh/asset/msft.html" data-href="/asset/msft.html">MSFT</a></li><li><a href="/zh/asset/mstr.html" data-href="/asset/mstr.html">MSTR</a></li><li><a href="/zh/asset/mu.html" data-href="/asset/mu.html">MU</a></li><li><a href="/zh/asset/nbis.html" data-href="/asset/nbis.html">NBIS</a></li><li><a href="/zh/asset/nflx.html" data-href="/asset/nflx.html">NFLX</a></li><li><a href="/zh/asset/nke.html" data-href="/asset/nke.html">NKE</a></li><li><a href="/zh/asset/nvda.html" data-href="/asset/nvda.html">NVDA</a></li><li><a href="/zh/asset/orcl.html" data-href="/asset/orcl.html">ORCL</a></li><li><a href="/zh/asset/sndk.html" data-href="/asset/sndk.html">SNDK</a></li><li><a href="/zh/asset/tsla.html" data-href="/asset/tsla.html">TSLA</a></li><li><a href="/zh/asset/uber.html" data-href="/asset/uber.html">UBER</a></li><li><a href="/zh/asset/xle.html" data-href="/asset/xle.html">XLE</a></li></ul></details></li></ul></details><details class="fgroup"><summary>深入了解</summary><ul class="flist"><li><a href="/zh/backtest.html" data-href="/backtest.html">歷史回測</a></li><li><a href="/zh/learn.html" data-href="/learn.html">學習空間</a></li><li><a href="/zh/insights.html" data-href="/insights.html">投資見解</a></li><li><a href="/zh/real-money.html" data-href="/real-money.html">真實資金</a></li></ul></details><details class="fgroup"><summary>手機會員</summary><ul class="flist"><li><a href="/zh/guide.html" data-href="/guide.html#p1">一鍵加入</a></li><li><a href="/zh/guide.html" data-href="/guide.html#p2">自選清單</a></li><li><a href="/zh/guide.html" data-href="/guide.html#p3">策略管理</a></li></ul></details><details class="fgroup"><summary>關於 DCAcafé</summary><ul class="flist"><li><a href="/zh/about.html" data-href="/about.html">關於我們</a></li><li><a href="/zh/privacy.html" data-href="/privacy.html">隱私政策</a></li><li><a href="/zh/brand.html" data-href="/brand.html">品牌價值</a></li><li><a href="mailto:help@dcacafe.com">聯絡我們</a></li></ul></details></div><div class="footer-copy">© 2026 DCAcafé 版權所有</div><div class="footer-disclaimer">DCAcafé 僅供參考，不構成任何投資建議。所有投資決策風險由使用者自行承擔。過去績效不代表未來結果。市場數據來源：Yahoo Finance。站上各頁的計算所取的資料區間與取樣方式不完全相同，同一項數字在不同頁面可能會有小幅落差。DCAcafé 所提供之所有資料僅供參考之用，並非用於交易或投資決策之目的。</div></div></footer><!-- /STATIC-FOOTER --></div>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,480px);max-width:100%;max-height:94dvh;margin:auto auto 0;border-radius:28px 28px 0 0;overflow:auto}
+dialog::backdrop{background:#0007}
+dialog .in{padding:18px 18px 26px}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.dh b{font-size:20px}
+#si{display:block;margin:0 auto;width:206px;aspect-ratio:9/16;border-radius:24px;box-shadow:0 18px 40px #4a260d44;background:#33190b;-webkit-touch-callout:default}
+.seg{display:flex;background:#ececef;border-radius:99px;padding:4px;margin:14px 0 8px}.seg button{flex:1;min-height:44px;border-radius:99px;font-weight:600;color:var(--ink2)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0002}
+</style>
+<dialog id="sd"><div class="in"><div class="dh"><b>分享這一杯</b><button class="x" data-close aria-label="關閉">×</button></div><img id="si" alt="分享圖卡"><div class="seg"><button id="s0" aria-pressed="true">不露金額</button><button id="s1" aria-pressed="false">顯示金額</button></div><button class="btn" id="go" style="width:100%">分享給朋友</button><div style="display:flex;gap:9px;margin-top:9px"><button class="btn sub" id="sv2" style="flex:1;min-height:48px;padding:0 10px">存圖片</button><button class="btn sub" id="cp" style="flex:1;min-height:48px;padding:0 10px">複製連結</button></div><p class="g" id="sn" style="font-size:13px;text-align:center;margin:12px 0 0"></p></div></dialog>
+<dialog id="ed"><div class="in"><div class="dh"><b id="edt"></b><button class="x" data-close aria-label="關閉">×</button></div><div id="edb"></div></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=v=>'$'+Math.round(Math.max(0,v)).toLocaleString('en-US');
+const short=v=>v>=1e8?'$'+(v/1e8).toFixed(1)+'億':v>=1e4&&v%1000===0&&v%1e4===0?'$'+(v/1e4).toLocaleString('en-US')+' 萬':money(v);
+const fit=v=>v>=1e8?'$'+(v/1e8).toFixed(1)+' 億':v>=1e7?'$'+Math.round(v/1e4).toLocaleString('en-US')+' 萬':money(v);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FQ={d:['每天',365],w:['每週',52],bw:['每兩週',26],sm:['每半月',24],m:['每月',12],q:['每季',4],sa:['每半年',2],y:['每年',1]};
+const blank=()=>({on:false,step:0,done:false,edit:false,a:{start:0,amt:500,freq:'m',years:20,ret:7,goal:null},ok:{},lumps:[],steps:[],pause:null,cups:null,x:{inc:[0,3],infl:[0,2.5],fee:[0,.5],tax:[0,15],range:[0,2]}});
+let S=blank(),R=null,sel=null,raf=0;
+
+/* ---------- 計算 ---------- */
+const stepAmt=(v,y,i)=>{let f=0;for(const q of S.steps)if(y>=q.from){v=q.amt;f=q.from}return v*(1+i)**(y-f)};
+function sim(o={}){
+ const a={...S.a,...o},n=FQ[a.freq][1],Y=a.years,D=Math.round(Y*365),fee='fee' in o?o.fee:(S.x.fee[0]?S.x.fee[1]:0),inc='inc' in o?o.inc/100:S.x.inc[0]?S.x.inc[1]/100:0;
+ const g=((1+a.ret/100)*(1-fee/100))**(1/365),dep=new Float64Array(D+1),reg=new Float64Array(D+1);
+ for(let y=0;y<Y;y++)for(let k=0;k<n;k++){const t=y*365+Math.round(k*365/n);if(t>=D)continue;
+  if(S.pause&&t>=S.pause.from*365&&t<(S.pause.from+S.pause.len)*365)continue;reg[t]+=o.amt===1?(1+inc)**y:stepAmt(a.amt,y,inc)}
+ for(const l of (o.lumps||S.lumps))for(let y=l.from;y<=l.to;y++)if(y*365<=D)dep[y*365]+=l.amt;
+ const B=new Float64Array(D+1),I=new Float64Array(D+1),rg=[];let b=a.start,i=a.start;
+ for(let t=0;t<=D;t++){b+=reg[t]+dep[t];i+=reg[t]+dep[t];rg[Math.floor(t/365)]=(rg[Math.floor(t/365)]||0)+reg[t];B[t]=b;I[t]=i;if(t<D)b*=g}
+ return {B,I,D,Y,rg,final:B[D],inv:I[D]};
+}
+function compute(){
+ const r=sim();r.gain=r.final-r.inv;
+ r.yr=[];for(let y=1;y<=r.Y;y++){const e=y*365,s=(y-1)*365,inv=r.I[e]-(y===1?0:r.I[s]);r.yr.push({y,inv,gr:r.B[e]-(y===1?0:r.B[s])-inv,tot:r.B[e]})}
+ const c=r.yr.find(q=>r.rg[q.y-1]>0&&q.gr>r.rg[q.y-1]);r.cross=c?c.y:null;
+ return r;
+}
+const hit=g=>{for(let t=0;t<=R.D;t++)if(R.B[t]>=g)return t/365;return null};
+const yy=t=>{const y=Math.ceil(t-1e-9);return y<=0?'一開始':'第 '+y+' 年'};
+const nice=v=>{const k=10**Math.floor(Math.log10(v));for(const m of [1,1.5,2,2.5,3,4,5,6,8,10])if(m*k>=v)return m*k;return v};
+
+/* ---------- 聽懂文字 ---------- */
+function han(t){const d='零一二三四五六七八九';return t.replace(/兩/g,'二').replace(/([一二三四五六七八九])?十([一二三四五六七八九])?/g,(m,a,b)=>(a?d.indexOf(a):1)*10+(b?d.indexOf(b):0)).replace(/[零一二三四五六七八九]/g,c=>d.indexOf(c))}
+function num(t){t=han(t).replace(/[,，\s$＄]/g,'').replace(/1筆/g,'');const m=t.match(/(\d+(?:\.\d+)?)(億|千萬|百萬|十萬|萬|千|百|k|K|m|M)?(\d(?!\d))?/);if(!m)return null;
+ const u={億:1e8,千萬:1e7,百萬:1e6,十萬:1e5,萬:1e4,千:1e3,百:100,k:1e3,K:1e3,m:1e6,M:1e6}[m[2]]||1;return +m[1]*u+(m[3]&&u>=100?+m[3]*u/10:0)}
+const pctOf=t=>{const m=han(t).match(/(\d+(?:\.\d+)?)\s*[%％]/);return m?+m[1]:null};
+const KN={dep:'定存到期',ins:'保險滿期',pen:'退休金',bon:'年終獎金',house:'賣房',inh:'繼承',x:'額外資金'},kn=k=>KN[k]||KN.x;
+const KIND=[['定存','dep'],['保險','ins'],['保單','ins'],['退休','pen'],['年終','bon'],['獎金','bon'],['房','house'],['繼承','inh']];
+function lumpOf(t){t=han(t).replace(/\s/g,'');const nm=(KIND.find(k=>t.includes(k[0]))||[])[1]||'x';let m=t.match(/(\d+)年?(?:到|至|-|~|～)第?(\d+)年/),f,to,rest;
+ if(m){f=+m[1];to=+m[2];rest=t.slice(m.index+m[0].length)}else if((m=t.match(/(\d+)年/))){f=to=+m[1];rest=t.slice(m.index+m[0].length)}else if(/每年/.test(t)){f=1;to=S.a.years-1;rest=t.slice(t.indexOf('每年')+2)}else return null;
+ const amt=num(rest);return amt>0&&f<=to?{n:nm,from:f,to:Math.max(f,to),amt}:null}
+
+/* ---------- 咖啡杯 ---------- */
+let uid=0;
+const CANDLE='M8 164 L203 164 C208.8 164 211 166.2 211 172 L211 858 C211 863.8 208.8 866 203 866 L8 866 C2.2 866 0 863.8 0 858 L0 172 C0 166.2 2.2 164 8 164 Z M95 11 L119 11 C123.3 11 125 12.7 125 17 L125 1013 C125 1017.3 123.3 1019 119 1019 L95 1019 C90.7 1019 89 1017.3 89 1013 L89 17 C89 12.7 90.7 11 95 11 Z',DEE='M367.7563025210084 157.01680672268913Q450.10084033613447 157.01680672268913 506.8382352941177 174.59033613445382Q563.5756302521008 192.16386554621852 598.2205882352941 232.33193277310926Q632.8655462184875 272.5 648.9327731092437 341.2878151260504Q665.0 410.07563025210084 665.0 513.5084033613446Q665.0 616.9411764705883 648.9327731092437 685.7289915966387Q632.8655462184875 754.5168067226891 598.2205882352941 794.6848739495799Q563.5756302521008 834.8529411764706 506.8382352941177 852.4264705882354Q450.10084033613447 870.0 367.7563025210084 870.0Q288.42436974789916 870.0 222.14705882352942 866.9873949579833Q155.86974789915968 863.9747899159664 95.61764705882354 859.9579831932773L159.88655462184875 746.4831932773109Q198.04621848739495 748.4915966386554 250.76680672268907 749.9978991596638Q303.4873949579832 751.5042016806723 367.7563025210084 751.5042016806723Q418.9705882352941 751.5042016806723 448.59453781512605 730.9180672268908Q478.218487394958 710.3319327731092 490.77100840336135 658.1134453781513Q503.3235294117647 605.8949579831933 503.3235294117647 513.5084033613446Q503.3235294117647 421.1218487394958 490.77100840336135 368.9033613445378Q478.218487394958 316.6848739495798 448.59453781512605 295.5966386554622Q418.9705882352941 274.50840336134456 367.7563025210084 274.50840336134456Q306.5 274.50840336134456 258.29831932773106 275.0105042016807Q210.0966386554622 275.51260504201684 163.9033613445378 275.51260504201684L95.61764705882354 167.0588235294117Q155.86974789915968 163.0420168067227 221.64495798319328 160.0294117647059Q287.4201680672269 157.01680672268913 367.7563025210084 157.01680672268913ZM249.26050420168067 167.0588235294117V859.9579831932773H95.61764705882354V167.0588235294117Z';
+function geo(w,h){const T=h*.13,B=h*.965,wt=w*.9,wb=w*.62,s=w/190,th=3*s,cx=w/2,W=y=>wb+(wt-wb)*(B-y)/(B-T)-2*th,base=B-5*s,full=T+(base-T)*.1,A=(a,b)=>(W(a)+W(b))/2*(b-a),AF=A(full,base);
+ const lev=p=>{if(p<=0)return base;let lo=T,hi=base;for(let i=0;i<34;i++){const m=(lo+hi)/2;A(m,base)>AF*p?lo=m:hi=m}return lo};return{w,h,T,B,wt,wb,s,th,cx,W,base,full,lev}}
+function cupSvg(w,h,dark){
+ const k='c'+(++uid),q=geo(w,h),{T,B,wt,wb,s,th,cx,W,base,full}=q,x=(y,d)=>cx+d*W(y)/2,o=(y,d)=>cx+d*(W(y)/2+th),r=16*s,ry=wt*.05;
+ const sk=dark?'#fff':'#a8957f',gl=dark?.075:.35;
+ const inner=`M${x(T,-1)} ${T}L${x(base-r,-1)} ${base-r}Q${x(base,-1)} ${base} ${x(base,-1)+r} ${base}H${x(base,1)-r}Q${x(base,1)} ${base} ${x(base-r,1)} ${base-r}L${x(T,1)} ${T}Z`;
+ const wall=`M${o(T,-1)} ${T}L${o(B-r,-1)} ${B-r}Q${o(B,-1)} ${B} ${o(B,-1)+r+2} ${B}H${o(B,1)-r-2}Q${o(B,1)} ${B} ${o(B-r,1)} ${B-r}L${o(T,1)} ${T}`;
+ const a=wt/2+4*s,t0=T-h*.085,e=wt/2+2,z=h/372;
+ const drip=(X,ln,wd,le)=>{const y=T+2;return `<path d="M${X-wd*1.5} ${y-3}C${X-wd*.6} ${y+4} ${X-wd*.55} ${y+12*z} ${X-wd*.5+le*.8} ${y+ln*.7}C${X-wd*.75+le} ${y+ln*.9} ${X-wd*.7+le} ${y+ln+wd*.6} ${X+le} ${y+ln+wd*.6}C${X+wd*.7+le} ${y+ln+wd*.6} ${X+wd*.75+le} ${y+ln*.9} ${X+wd*.5+le*.8} ${y+ln*.7}C${X+wd*.55} ${y+12*z} ${X+wd*.6} ${y+4} ${X+wd*1.5} ${y-3}Z" fill="url(#${k}dr)"/>`};
+ const by=T+(B-T)*.52,R=(W(by)+2*th)*.37,sc=R*1.48/1008;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible;display:block" data-w="${w}" data-h="${h}"><defs>
+<linearGradient id="${k}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5673a"/><stop offset=".5" stop-color="#8a4f28"/><stop offset="1" stop-color="#733d1b"/></linearGradient>
+<linearGradient id="${k}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a220d"/><stop offset=".4" stop-color="#32160a"/><stop offset="1" stop-color="#170903"/></linearGradient>
+<linearGradient id="${k}s"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".15" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+<linearGradient id="${k}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?'#fff':'#d9cdbf'}" stop-opacity="${dark?.42:.8}"/><stop offset="1" stop-color="${dark?'#fff':'#efe7dd'}" stop-opacity="${dark?.12:.65}"/></linearGradient>
+<linearGradient id="${k}dr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57242"/><stop offset="1" stop-color="#7a411d"/></linearGradient>
+<linearGradient id="${k}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c987"/><stop offset=".3" stop-color="#a86a2c"/><stop offset=".55" stop-color="#5f3610"/><stop offset=".78" stop-color="#c98a45"/><stop offset="1" stop-color="#6d3f14"/></linearGradient>
+<radialGradient id="${k}w" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbf6ee"/><stop offset="1" stop-color="#dccfbd"/></radialGradient>
+<radialGradient id="${k}h"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="${k}g"><stop offset=".74" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="${k}k"><path d="${inner}"/></clipPath><clipPath id="${k}d"><rect x="252" y="0" width="600" height="1025"/></clipPath></defs>
+<ellipse cx="${cx}" cy="${B+4*s}" rx="${wb*.72}" ry="${10*s}" fill="url(#${k}h)"/>
+<path d="${wall}Z" fill="${dark?'#fff':'#e9dfd3'}" fill-opacity="${gl}"/>
+<g clip-path="url(#${k}k)"><rect class="up" x="0" width="${w}" fill="url(#${k}c)"/><path class="lo" fill="url(#${k}e)"/><path class="ln" fill="none" stroke="#ffe3b8" stroke-width="${Math.max(1.4,2.2*s)}"/><rect class="sd" x="${x(T,-1)}" width="${W(T)}" fill="url(#${k}s)"/></g>
+<g class="dr" display="none"><ellipse class="rp" cx="${cx}" fill="none" stroke="#c98a45" stroke-width="${1.4*s}"/><rect class="st" fill="#3a190a" rx="${1.6*s}"/><path class="dp" d="M0 ${-9*s}C${1.5*s} ${-4*s} ${4.6*s} ${-1*s} ${4.6*s} ${2.4*s}A${4.6*s} ${4.6*s} 0 0 1 ${-4.6*s} ${2.4*s}C${-4.6*s} ${-1*s} ${-1.5*s} ${-4*s} 0 ${-9*s}Z" fill="#3a190a"/></g>
+<ellipse class="sf" cx="${cx}" stroke="#ffd08a" stroke-width="${Math.max(1.2,2*s)}"/>
+<ellipse class="fl" cx="${cx}" cy="${full}" rx="${W(full)/2}" ry="${ry*.9}" fill="none" stroke="${sk}" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="${wall}" fill="none" stroke="${sk}" stroke-opacity=".8" stroke-width="${Math.max(1.3,2*s)}"/>
+<path d="M${x(T+30*z,-1)+9*s} ${T+30*z}L${x(B-50*z,-1)+9*s} ${B-50*z}" stroke="#fff" stroke-opacity=".3" stroke-width="${5*s}" stroke-linecap="round"/>
+<g class="ov" display="none"><g class="ds">${drip(cx-e+7*z,150*z,13*z,17*z)+drip(cx-e*.45,46*z,11*z,2)+drip(cx+e*.28,64*z,12*z,-2)+drip(cx+e-8*z,196*z,14*z,-22*z)}</g><g class="dm"><path d="M${cx-e} ${T+2}C${cx-e*.8} ${T-20*z} ${cx-e*.3} ${T-25*z} ${cx} ${T-24*z}S${cx+e*.85} ${T-20*z} ${cx+e} ${T+2}C${cx+e*.7} ${T+17*z} ${cx-e*.7} ${T+17*z} ${cx-e} ${T+2}Z" fill="#b57242"/><path d="M${cx-e*.8} ${T-5*z}C${cx-e*.6} ${T-18*z} ${cx-e*.2} ${T-20*z} ${cx+e*.1} ${T-19*z}" fill="none" stroke="#ffe0b5" stroke-opacity=".7" stroke-width="${3*z}" stroke-linecap="round"/></g>${[[-1.1,-26,4],[1.08,-20,5],[-.7,-50,3],[.95,-52,3],[1.14,24,3.2]].map(d=>`<circle class="sp" cx="${cx+e*d[0]}" cy="${T+d[1]*z}" r="${d[2]*z}" fill="#b57242"/>`).join('')}</g>
+<g class="lid"><path d="M${cx-a*.86} ${t0+6*s}Q${cx-a*.86} ${t0} ${cx-a*.8} ${t0}H${cx+a*.8}Q${cx+a*.86} ${t0} ${cx+a*.86} ${t0+6*s}L${cx+a*.95} ${T-5*s}H${cx-a*.95}Z" fill="url(#${k}l)" stroke="${sk}" stroke-opacity=".7" stroke-width="1.3"/><rect x="${cx-a}" y="${T-6*s}" width="${2*a}" height="${11*s}" rx="${5.5*s}" fill="#f6eadb" fill-opacity="${dark?.5:.85}" stroke="${sk}" stroke-opacity=".85" stroke-width="1.3"/></g>
+<g class="bd"><circle cx="${cx}" cy="${by+R*.09}" r="${R*1.24}" fill="url(#${k}g)"/><circle cx="${cx}" cy="${by}" r="${R}" fill="url(#${k}b)"/><circle cx="${cx}" cy="${by}" r="${R*.96}" fill="none" stroke="#ffe2b0" stroke-opacity=".5" stroke-width="${R*.02}"/><circle cx="${cx}" cy="${by}" r="${R*.875}" fill="url(#${k}w)"/><g transform="translate(${cx-315*sc} ${by-515*sc}) scale(${sc})"><path d="${CANDLE}" fill="#17160D"/><path d="${DEE}" fill="#C5801A" clip-path="url(#${k}d)"/></g><circle class="gl" cx="${cx}" cy="${by}" r="${R*1.05}" fill="none" stroke="#ffcf7a" stroke-width="${R*.12}" opacity="0"/></g></svg>`;
+}
+/* p 咖啡高度 0–1，l 本金線，ov 溢出 0–1，lid 蓋子 0 拿開–1 蓋上 */
+function setCup(sv,p,l,ov=0,lid=1){
+ const q=geo(+sv.dataset.w,+sv.dataset.h),{T,s,cx,W,h,w}=q,f=c=>sv.querySelector('.'+c),at=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+ const top=ov>0?T+1:q.lev(Math.min(1,p)),lp=Math.min(l,p),mid=q.lev(lp),x0=cx-W(mid)/2-6,x1=cx+W(mid)/2+6,dip=9*s;
+ at(f('up'),{y:top,height:Math.max(0,q.B-top)});at(f('lo'),{d:p-lp>.012?`M${x0} ${mid}Q${cx} ${mid+dip} ${x1} ${mid}V${q.B+9}H${x0}Z`:`M${x0} ${mid}H${x1}V${q.B+9}H${x0}Z`,opacity:lp>0?1:0});
+ at(f('ln'),{d:`M${x0} ${mid}Q${cx} ${mid+dip} ${x1} ${mid}`,opacity:lp>.01&&p-lp>.012?1:0});
+ at(f('sd'),{y:top,height:Math.max(0,q.base-top)});
+ at(f('sf'),{cy:top,rx:W(top)/2,ry:q.wt*.05*.9,opacity:p>.004&&!ov?1:0,fill:p-lp>.012?'#b57a4a':'#5a2e14'});
+ at(f('fl'),{opacity:p<.985&&!ov&&lid?1:0});
+ at(f('ov'),{display:ov>0?'inline':'none'});
+ if(ov>0){at(f('ds'),{transform:`translate(0 ${T}) scale(1 ${ov}) translate(0 ${-T})`});const d=Math.min(1,ov*3);at(f('dm'),{transform:`translate(0 ${T+8*s}) scale(1 ${d}) translate(0 ${-T-8*s})`});sv.querySelectorAll('.sp').forEach(e=>at(e,{opacity:d}))}
+ const L=ov>0?Math.min(1,ov*2.4):0,u=(1-lid);
+ at(f('lid'),{transform:`translate(${w*.13*L} ${-h*.155*L-u*h*.3}) rotate(${13*L} ${cx} ${T})`,opacity:lid<=0?0:Math.min(1,lid*1.5)});
+}
+/* 咖啡機與滴漏 */
+const MH=88;
+const machSvg=(w,k='m'+(++uid))=>`<svg width="${w}" height="${w*MH/190}" viewBox="0 0 190 ${MH}" style="display:block;overflow:visible"><defs><linearGradient id="${k}A" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4038"/><stop offset=".25" stop-color="#2b2620"/><stop offset="1" stop-color="#17130f"/></linearGradient><linearGradient id="${k}B"><stop offset="0" stop-color="#8d8a86"/><stop offset=".3" stop-color="#f4f2ef"/><stop offset=".55" stop-color="#b9b5b0"/><stop offset="1" stop-color="#77736e"/></linearGradient><linearGradient id="${k}C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3a45c"/><stop offset="1" stop-color="#a5662a"/></linearGradient></defs>
+<rect x="8" y="0" width="174" height="46" rx="15" fill="url(#${k}A)"/><path d="M22 4.500H168" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/><rect x="8" y="41" width="174" height="5" rx="2.500" fill="url(#${k}C)"/><image href="${LOGOW}" x="54" y="11" width="82" height="21.700"/><circle class="led" cx="163" cy="22" r="4" fill="#ffc067"/><circle cx="27" cy="22" r="8" fill="url(#${k}B)"/><path d="M27 16V22" stroke="#4a4038" stroke-width="2" stroke-linecap="round"/>
+<path d="M68 46H122L117 59H73Z" fill="url(#${k}B)"/><rect x="62" y="59" width="66" height="11" rx="4" fill="url(#${k}B)"/><path d="M128 61H170Q177 61 177 65T170 69H128Z" fill="#5a2e14"/><path d="M132 63H168" stroke="#fff" stroke-opacity=".25" stroke-width="1.500" stroke-linecap="round"/><path d="M84 70H106L100 80V${MH-1}H90V80Z" fill="url(#${k}B)"/></svg>`;
+/* y0 出水口、y1 液面、k: 0 關 1 滴 2 流 */
+function drip(sv,y0,y1,k,t){const f=c=>sv.querySelector('.'+c),g=f('dr');if(!k||y1<=y0){g.setAttribute('display','none');return}g.setAttribute('display','inline');
+ const q=geo(+sv.dataset.w,+sv.dataset.h),T=520,u=(t%T)/T,s=q.s,rp=f('rp'),st=f('st'),dp=f('dp'),set=(e,o)=>{for(const a in o)e.setAttribute(a,o[a])};
+ const w=(3.4+Math.sin(t/60)*.5)*s;set(st,{x:q.cx-w/2,y:y0,width:w,height:y1-y0,opacity:k===2?1:0});
+ set(dp,{transform:`translate(${q.cx} ${y0+4*s+(y1-y0-4*s)*u*u})`,opacity:k===1?1:0});
+ const z=k===2?(t%300)/300:u<.55?u/.55:1;set(rp,{cy:y1,rx:q.W(Math.min(y1,q.base))*.42*z,ry:q.wt*.02*z,opacity:(1-z)*.9})}
+let mr=0,mlv=0;
+/* 每一題只要有回答就滴，略過不滴；滴多少看那一題的答案大小 */
+const lg=(v,m)=>Math.min(1,Math.log10(1+v/50)/Math.log10(1+m/50));
+const lvl=()=>{const o=S.ok,a=S.a;let p=0;if(o.start&&a.start>0)p+=.04+.13*lg(a.start,1e6);if(o.amt&&a.amt>0)p+=.04+.13*lg(a.amt,1e5);if(o.freq)p+=.035+.09*Math.log(FQ[a.freq][1])/Math.log(365);if(o.years)p+=.03+.13*Math.min(1,a.years/40);for(const l of S.lumps)p+=.02+.05*lg(l.amt*(l.to-l.from+1),1e6);if(o.ret&&a.ret>0)p+=.02+.1*Math.min(1,a.ret/15);if(o.goal&&a.goal)p+=.02+.06*lg(a.goal,1e7);return Math.min(.93,p)};
+function pour(anim){cancelAnimationFrame(mr);const a=mlv,b=lvl(),q=geo(+mini.dataset.w,+mini.dataset.h),y0=q.h*.045;mlv=b;if(!anim||calm||b<=a){setCup(mini,b,b,0,0);drip(mini,0,0,0);return}
+ const t0=performance.now(),D=750+Math.min(2600,(b-a)*9000),flow=b-a>.13;(function f(n){const t=Math.max(0,n-t0),e=Math.min(1,Math.max(0,(t-380)/(D-380))),v=a+(b-a)*e;setCup(mini,v,v,0,0);drip(mini,y0,v>.004?q.lev(v):q.base,t>=D?0:flow&&t>520&&t<D-300?2:1,t);if(t<D)mr=requestAnimationFrame(f)})(t0)}
+
+/* ---------- 問題 ---------- */
+const Q=[
+ {k:'start',q:'一開始會先投入多少？',h:'第一天先放進去的錢，從 0 開始也可以。',o:[0,1000,5000,10000],f:v=>v?short(v):'$0',ph:'自己輸入，例如 3 萬',s:v=>'起始 '+money(v),d:0,mn:0,mx:1e9},
+ {k:'amt',q:'之後每次投入多少？',h:'每次固定投入的金額。',o:[100,300,500,1000],f:short,ph:'自己輸入，例如 800',s:v=>'每次 '+money(v),d:500,mn:0,mx:1e8},
+ {k:'freq',q:'多久投入一次？',h:'多數人會配合發薪水的日子。',o:['w','bw','m'],m:['d','sm','q','sa','y'],f:v=>FQ[v][0],s:v=>FQ[v][0],d:'m'},
+ {k:'years',q:'打算持續投入幾年？',h:'想想什麼時候會用到這筆錢。',o:[5,10,20,30],f:v=>v+' 年',ph:'自己輸入，例如「投到 60 歲」',s:v=>v+' 年',d:20,mn:1,mx:60},
+ {k:'lumps',q:'中途還會有別的錢進來嗎？',h:'知道的就加，可以加很多筆，沒有就略過。',s:()=>S.lumps.length?S.lumps.length+' 筆額外資金':'沒有額外資金'},
+ {k:'ret',q:'假設每年報酬多少？',h:'這是假設，不是預測。先抓保守一點也很好。',o:[4,7,10],f:v=>v+'%',ph:'自己輸入，例如 6%',s:v=>'每年 '+v+'%',d:7,mn:0,mx:30},
+ {k:'goal',q:'有想達到的金額嗎？',h:'有目標，滿杯就是達成目標。沒有也可以略過。',o:[100000,300000,500000,1000000],f:short,ph:'自己輸入，例如 80 萬',s:v=>v?'目標 '+short(v):'沒有目標',d:null,mn:1,mx:1e11}];
+let mini,addK=null,ageGoal=null,moreF=false,busy=false;
+function drawLive(){R=compute();$('ll').textContent=S.step>0||S.edit?S.a.years+' 年後大約有':'例如每月投 $500，20 年後';tween($('lv'),R.final);$('ls').textContent='假設每年 '+S.a.ret+'%'+(Q.slice(0,S.step).some(q=>!S.ok[q.k]&&!['lumps','goal'].includes(q.k))?'，略過的先用常見數字算':'，等等都能改');
+ $('ans').innerHTML=Q.map((q,i)=>S.ok[q.k]?`<button data-go="${i}">${esc(q.s(S.a[q.k]))}</button>`:'').join('')}
+const tw=new WeakMap;
+function tween(el,to,ms=500){const from=tw.get(el)??0;tw.set(el,to);if(calm||from===to){el.textContent=money(to);return}const t0=performance.now();(function f(t){if(tw.get(el)!==to)return;const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-(1-p)**3;el.textContent=money(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+function drawQ(){const i=S.step,q=Q[i],v=S.a[q.k];sel=null;ageGoal=null;
+ let h=`<div class="prog" aria-hidden="true">${Q.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="q">${q.q}</div><div class="g" style="font-size:15px">${q.h}</div>`;
+ if(q.k==='lumps'){
+  h+=`<div class="chips">${['dep','ins','pen','bon','x'].map(n=>`<button class="pill" data-add="${n}">＋ ${n==='x'?'其他':kn(n)}</button>`).join('')}</div><div id="addb"></div><div>${S.lumps.map((l,j)=>`<div class="row"><div style="flex:1"><b>${kn(l.n)}</b><small>${l.from===l.to?l.from+' 年後，一次':l.from+' 到 '+l.to+' 年後，每年'}</small></div><b class="v">${money(l.amt)}</b><button class="x" data-del="${j}" aria-label="刪除">×</button></div>`).join('')}</div>
+  <form class="field" id="qf" style="margin-top:12px"><input id="qi" autocomplete="off" placeholder="或直接說「3 到 8 年後，每年 5 千」"><button class="pill">加入</button></form>`;
+ }else{
+  const os=q.m&&(moreF||q.m.includes(v))?[...q.o,...q.m]:q.o;
+  h+=`<div class="opts">${os.map(o=>`<button class="pill" data-o="${o}" aria-pressed="${!!S.ok[q.k]&&o===v}">${q.f(o)}</button>`).join('')}${q.m&&os.length===q.o.length?'<button class="pill" data-more style="background:var(--tile);color:var(--ink)">其他</button>':''}</div>`;
+  if(q.ph)h+=`<form class="field" id="qf"><input id="qi" autocomplete="off" placeholder="${q.ph}" value="${S.ok[q.k]&&v!=null&&!q.o.includes(v)?v:''}"><button class="pill">確定</button></form>`;
+ }
+ const last=i===Q.length-1;
+ h+=`<div class="err" id="qe" role="alert" hidden></div><div class="nav2">${i&&!S.edit?'<button class="btn sub" data-back>上一題</button>':''}<button class="btn sub" style="flex:1" data-skip>${q.k==='lumps'&&S.lumps.length?'':'略過'}</button></div>`;
+ $('qc').innerHTML=h;const sk=$('qc').querySelector('[data-skip]');
+ if(q.k==='lumps'&&S.lumps.length){sk.textContent=S.edit?'更新結果':'下一題';sk.className='btn'}
+ else if(S.edit||S.ok[q.k]){sk.textContent=S.edit?'不改了':last?'開始沖泡':'下一題';sk.className='btn'}
+ else if(last)sk.textContent='略過，直接沖泡';
+ const f=$('qf');if(f)f.onsubmit=e=>{e.preventDefault();typed($('qi').value)};
+ $('hero').hidden=true;
+}
+const bad=t=>{const e=$('ae')||$('qe');e.textContent=t;e.hidden=false};
+function typed(t){const q=Q[S.step];if(!t.trim()){bad('先輸入內容，或按略過。');return}
+ if(q.k==='lumps'){const l=lumpOf(t);if(!l){bad('沒看懂，試試「5 年後，2 萬」或「3 到 8 年後，每年 5 千」。');return}addLump(l);return}
+ if(q.k==='years'){const m=han(t).match(/(\d+)\s*歲/);if(m&&ageGoal===null){ageGoal=+m[1];$('qi').value='';$('qi').placeholder='你現在幾歲？';bad('投到 '+ageGoal+' 歲。你現在幾歲？');$('qi').focus();return}
+  if(ageGoal!==null){const n=num(t),y=ageGoal-n;if(!(y>=1&&y<=60)){bad('年齡好像不太對，再確認一下。');return}pick(Math.round(y));return}}
+ let v=num(t);if(v==null){bad('沒看懂，請輸入數字。');return}if(q.k==='years')v=Math.round(v);
+ if(v<q.mn||v>q.mx){bad(q.k==='years'?'請輸入 1 到 60 年。':q.k==='ret'?'請輸入 0% 到 30%。':'這個金額超出範圍了。');return}pick(v)}
+function addLump(l){if(l.from>S.a.years){bad(`你打算投 ${S.a.years} 年，這筆錢在那之後才進來。`);return}l.to=Math.min(l.to,S.a.years);S.lumps.push(l);S.lumps.sort((a,b)=>a.from-b.from);S.ok.lumps=1;S.cups=null;addK=null;drawLive();drawQ();pour(true)}
+function pick(v){if(busy)return;const q=Q[S.step];if(q.k==='goal'&&v!==S.a.goal)S.cups=null;S.a[q.k]=v;S.ok[q.k]=1;if(q.k==='years'){S.lumps=S.lumps.filter(l=>l.from<=v);S.lumps.forEach(l=>l.to=Math.min(l.to,v))}
+ $('qc').querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===String(v)));go()}
+function go(){busy=true;setTimeout(()=>{busy=false;if(S.edit||S.step===Q.length-1){finish();return}S.step++;moreF=false;drawLive();drawQ();pour(true);scrollTo({top:0})},S.edit?120:200)}
+$('qc').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset,q=Q[S.step];
+ if('o' in d)pick(q.k==='freq'?d.o:+d.o);
+ else if('more' in d){moreF=true;drawQ()}
+ else if('back' in d){S.step--;drawQ();pour(false)}
+ else if('skip' in d){if(!S.edit&&!S.ok[q.k]&&q.k!=='lumps'){S.a[q.k]=q.d;if(q.k==='goal')S.cups=null}go()}
+ else if('del' in d){S.lumps.splice(+d.del,1);drawLive();drawQ();pour(false)}
+ else if('add' in d){addK=d.add;const yr=addK==='bon';$('addb').innerHTML=`<form class="add" id="adf"><b>${kn(addK)}</b><div class="two"><label>幾年後${yr?'開始':''}<span class="field"><input id="ay" inputmode="numeric" value="${yr?1:Math.min(5,S.a.years)}"></span></label><label>多少錢<span class="field"><input id="aa" placeholder="例如 2 萬"></span></label></div><div class="two"><button type="button" class="pill" id="a1" aria-pressed="${!yr}">一次</button><button type="button" class="pill" id="a2" aria-pressed="${yr}">每年都有</button></div><label id="atl" style="margin-top:9px" ${yr?'':'hidden'}>到幾年後<span class="field"><input id="at" inputmode="numeric" value="${Math.max(1,S.a.years-1)}"></span></label><div class="err" id="ae" role="alert" hidden></div><div class="nav2"><button type="button" class="btn sub" id="ax">取消</button><button class="btn" style="flex:1">加進去</button></div></form>`;
+  const m=y=>{$('a1').setAttribute('aria-pressed',!y);$('a2').setAttribute('aria-pressed',y);$('atl').hidden=!y};const hs=[...$('qc').children].filter(c=>c!==$('addb')&&!c.matches('.prog,.q'));hs.forEach(c=>c.hidden=true);$('ax').onclick=()=>drawQ();$('a1').onclick=()=>m(false);$('a2').onclick=()=>m(true);$('aa').focus();
+  $('adf').onsubmit=ev=>{ev.preventDefault();const f=num($('ay').value),amt=num($('aa').value),many=$('a2').getAttribute('aria-pressed')==='true',t=many?num($('at').value):f;if(f==null||!(amt>0)||t==null||t<f){bad('年份或金額再確認一下。');return}addLump({n:addK,from:Math.round(f),to:Math.round(t),amt})}}
+};
+$('ans').onclick=e=>{const b=e.target.closest('[data-go]');if(b&&!busy){S.step=+b.dataset.go;drawQ();pour(false)}};
+
+/* ---------- 結果 ---------- */
+function finish(){S.edit=false;if(S.a.start+S.a.amt+S.lumps.reduce((s,l)=>s+l.amt,0)<=0){S.done=false;S.step=1;show();bad('至少要投入一筆錢，才泡得出咖啡。');return}S.done=true;show(true)}
+function plan(){ /* 每個杯子裝哪一段錢 */
+ const g=S.a.goal;let cs;
+ if(g){if(!S.cups||S.cups[0].g!==g)S.cups=[{n:'',g}];cs=S.cups.map(c=>({...c}))}
+ else{const m=R.final/R.inv,n=Math.min(6,Math.max(1,Math.ceil(m-.02)));cs=Array.from({length:n},()=>({g:R.inv}))}
+ let a=0;for(const c of cs){c.a=a;a+=c.g}
+ const ex=R.final-a,last=cs[cs.length-1];
+ return{cs,tot:a,ex,over:!!g&&ex>a*.005,full:!!g&&Math.abs(ex)<=a*.005,last,m:R.final/R.inv}}
+let hist=[],P,svs=[],ic=null,going=false;
+/* 按下咖啡機：亮燈、震動、滴一滴，再接到第一題 */
+function start(){if(going)return;const go2=()=>{going=false;S.on=true;show();scrollTo({top:0})};if(S.on){S=blank();$('al').innerHTML='';show()}scrollTo({top:0});if(calm){go2();return}going=true;$('im').classList.add('on');const t0=performance.now();(function f(n){const t=Math.max(0,n-t0),v=Math.max(0,t-450)/9000;setCup(ic,v,v,0,0);drip(ic,14,v>.004?geo(150,250).lev(v):geo(150,250).base,t>120?1:0,t);if(t<1150)requestAnimationFrame(f);else go2()})(t0)}
+document.querySelectorAll('[data-start]').forEach(b=>b.onclick=start);
+const reach=()=>{const need=(P.tot-R.final)/sim({amt:1,start:0,lumps:[]}).final;let y=null;for(let t=S.a.years+1;t<=60;t++)if(sim({years:t}).final>=P.tot){y=t;break}return[need,y]};
+const cupN=i=>`第 ${i} 杯`;
+const pc=v=>{const n=v*100;return n>=99.5&&n<100?'99%':n<1&&n>0?'不到 1%':Math.round(n)+'%'};
+function title(){const y=S.a.years,c=P.cs,n=c.length;
+ if(!S.a.goal)return['你投入 1 杯，',P.m>=1.05?`長成 ${P.m.toFixed(1)} 杯。`:'成長才剛開始。'];
+ if(P.over)return n>1?[`${n} 杯都滿了，`,'還是裝不下！']:[yy(hit(P.tot))+'滿杯，','裝不下了！'];
+ if(P.full)return[y+' 年後，',n>1?`${n} 杯都滿了！`:'剛好滿杯！'];
+ const f=c.filter(q=>R.final>=q.a+q.g).length,q=c[f]||P.last;
+ return n>1&&f?[`滿了 ${f} 杯，`,`第 ${f+1} 杯 ${pc((R.final-q.a)/q.g)}。`]:[y+' 年後，',R.final/c[0].g<.01?'這杯還不到 1% 滿。':`這杯會有 ${pc(R.final/c[0].g)} 滿。`]}
+function show(anim){if(!S.on||(S.step===0&&!S.done&&!S.edit))hist=[];bk();
+ if(S.done)S.on=true;$('intro').hidden=S.on;$('flow').hidden=S.done||!S.on;$('res').hidden=!S.done;$('learn').hidden=$('siteFooter').hidden=S.on&&!S.done;if(S.on&&!S.done)$('from').hidden=true;cancelAnimationFrame(raf);
+ if(!S.on){$('hero').hidden=true;if(!$('im').firstChild){$('im').innerHTML=`<span class="m">${machSvg(190)}</span><span class="c">${cupSvg(150,250)}</span>`;ic=$('im').querySelector('[data-w]')}setCup(ic,0,0,0,0);drip(ic,0,0,0);$('im').classList.remove('on');return}
+ if(!S.done){drawLive();if(!mini){$('mcup').innerHTML=`<div style="position:relative;padding-top:29px"><div style="position:absolute;top:0;left:0">${machSvg(80)}</div>${cupSvg(80,142)}</div>`;mini=$('mcup').querySelector('[data-w]');setCup(mini,0,0,0,0)}drawQ();pour(!!anim);return}
+ R=compute();P=plan();$('sv').classList.toggle('sm',R.final>=1e6);drawRes(anim);drawMore();if(anim)scrollTo({top:0,behavior:calm?'auto':'smooth'})}
+const fillAt=(v,inv,c)=>[Math.min(1,Math.max(0,(v-c.a)/c.g)),Math.min(1,Math.max(0,(inv-c.a)/c.g))];
+function drawRes(anim){
+ const n=P.cs.length,[w,h]=n===1?(P.over?[142,258]:[158,288]):n===2?(P.over?[116,210]:S.a.goal?[126,228]:[148,270]):n===3?(P.over?[96,172]:[100,182]):[66,118],box=$('cups');
+ const tt=title(),setT=()=>{$('h1').innerHTML=esc(tt[0])+'<em>'+esc(tt[1])+'</em>'};$('hero').hidden=false;
+ if(n===1&&S.a.goal)box.innerHTML=`<div style="width:100%;position:relative;padding-top:${P.over?34:0}px">${cupSvg(w,h)}<div id="labs"></div></div>`;
+ else if(n===1)box.innerHTML=`<div>${cupSvg(w,h)}</div>`;
+ else box.innerHTML=P.cs.map((c,i)=>{const got=Math.min(c.g,Math.max(0,R.final-c.a)),t=hit(c.a+c.g);return `<div style="width:${w}px;padding-top:${P.over?(n>3?14:26):0}px;${n>3?'margin:0 16px':''}">${cupSvg(w,h)}<div class="cn">${S.a.goal?`<button data-cup="${i}">${esc(c.n||cupN(i+1))}${n>3?'':' ✎'}</button>${n>3?'':`<b>${money(got)}</b>`}${t!=null?(n>3?'':yy(t)+'滿杯'):(n>3?'':'目標 '+short(c.g))}`:''}</div></div>`}).join('')+(!S.a.goal&&P.m>6.02?`<div style="width:100%;text-align:center;font-weight:700;color:var(--gold2)">還有 ${(P.m-6).toFixed(1)} 杯，畫不下了</div>`:'');
+ svs=[...box.querySelectorAll('svg[data-w]')];
+ if(n===1&&S.a.goal){const q=geo(w,h),pad=P.over?34:0,[p,l]=fillAt(R.final,R.inv,P.cs[0]),yf=q.lev(1),yt=q.lev(p),ym=q.lev(Math.min(l,p));let ps;
+  if(P.over)ps=[[yf-6,'#a8957f','你的目標',fit(P.tot)],[yf+58,'#b57242','滿杯的時候',yy(hit(P.tot))],[yf+122,'#b57242','滿出來的',fit(P.ex)]];
+  else{ps=[[yf,'#a8957f','滿杯是你的目標',fit(P.tot)],[(yt+ym)/2-26,'#b57242','咖啡自己長的',fit(R.gain)],[ym+10,'#4a220d','你投入的',fit(R.inv)]];
+   ps[1][0]=Math.max(ps[1][0],ps[0][0]+62);ps[2][0]=Math.max(ps[2][0],ps[1][0]+62);const mx=h-54;if(ps[2][0]>mx){ps[2][0]=mx;ps[1][0]=Math.min(ps[1][0],mx-62);ps[0][0]=Math.min(ps[0][0],mx-124)}}
+  $('labs').innerHTML=ps.map(a=>`<div class="lab" style="top:${a[0]+pad}px"><i style="background:${a[1]}"></i><span>${a[2]}</span><b>${a[3]}</b></div>`).join('')}
+ $('sy').textContent=S.a.years+' 年後大約有';$('sr').textContent='假設每年 '+S.a.ret+'%';
+ $('sp').textContent=[n===1&&S.a.goal&&!P.over?'':`投入 ${fit(R.inv)}，長出 ${fit(R.gain)}`,S.x.infl[0]?`換成今天的錢約 ${fit(R.final/(1+S.x.infl[1]/100)**R.Y)}`:''].filter(Boolean).join('；');const ls=[];
+ if(S.x.infl[0])ls.push([`換成今天的錢（通膨 ${S.x.infl[1]}%）`,money(R.final/(1+S.x.infl[1]/100)**R.Y)]);
+ if(S.x.tax[0])ls.push([`扣掉 ${S.x.tax[1]}% 獲利稅後`,money(R.final-Math.max(0,R.gain)*S.x.tax[1]/100)]);
+ if(S.x.range[0]){const d=S.x.range[1],a=Math.max(0,S.a.ret-d),b=S.a.ret+d;ls.push([`報酬 ${a}% 時`,money(sim({ret:a}).final)],[`報酬 ${b}% 時`,money(sim({ret:b}).final)])}
+ $('sm').innerHTML=ls.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join('');
+ let nx='';const op=(k,v,b,m,on)=>`<button class="opt ${on?'on':''}" data-n="${k}" data-v="${v}"><span><b>${b}</b><small>${m}</small></span></button>`,box2=(p,a)=>`<div class="next"><p>${p}</p><div class="two2">${a}</div></div>`;
+ if(P.over){const ng=nice(R.final),q=Math.min(1,P.ex/P.last.g);nx=box2('多出來的，要怎麼裝？',(n<6?op('add',0,'再加一杯',`第 ${n+1} 杯已經 ${pc(q)}`,1):'')+op('big',ng,'換大杯',`目標 ${short(ng)}，${pc(R.final/ng)} 滿`))}
+ else if(P.full)nx=box2('目標達成。還有別的目標嗎？',op('add',0,'再加一杯','給下一個目標',1));
+ else if(S.a.goal){const [need,y]=reach();
+  if(need>0&&isFinite(need))nx=box2('想滿杯？可以這樣試',op('amt',Math.ceil(S.a.amt+need),`${FQ[S.a.freq][0]}多投 ${fit(Math.ceil(need))}`,`一樣 ${S.a.years} 年滿杯`,1)+(y?op('yr',y,`多投 ${y-S.a.years} 年`,`金額不變，第 ${y} 年滿杯`):''))}
+ else nx=box2('有想達到的金額嗎？',op('goal',0,'加上目標','看看這杯會有多滿',1));
+ $('nx').innerHTML=nx;
+ const end=()=>{svs.forEach((s,i)=>{const [p,l]=fillAt(R.final,R.inv,P.cs[i]);setCup(s,p,l,P.over&&i===n-1?1:0,1);drip(s,0,0,0)});$('cap').style.opacity=0;setT();tw.set($('sv'),R.final);$('sv').textContent=R.final>=1e8?fit(R.final):money(R.final);$('nx').style.opacity=1;if($('labs'))$('labs').style.opacity=1;$('cups').style.marginTop=0;const m=$('mach');if(m)m.remove()};
+ if(!anim||calm){end();return}
+ /* 沖泡：咖啡機滴入本金，機器離開，咖啡自己繼續長，裝不下就溢出 */
+ $('h1').innerHTML='正在沖泡<em>你的那一杯。</em>';$('nx').style.opacity=0;$('nx').style.transition='opacity .5s';if($('labs')){$('labs').style.opacity=0;$('labs').style.transition='opacity .6s'}$('cap').style.opacity=1;
+ const mh=w*MH/190,q0=geo(w,h),cu=$('cups');cu.style.transition='none';cu.style.marginTop=(mh+(P.over?0:22))+'px';
+ const M=document.createElement('div');M.id='mach';M.innerHTML=machSvg(w);M.style.cssText='position:absolute;left:0;top:0;z-index:3;transition:transform .28s,opacity .5s';box.append(M);
+ const at=i=>{const a=svs[i].getBoundingClientRect(),b=box.getBoundingClientRect();return[a.left-b.left,a.top-b.top+h*.045-mh]};let ci=0,[mx,my]=at(0);M.style.transform=`translate(${mx}px,${my-70}px)`;M.style.opacity=0;M.getBoundingClientRect();M.style.transform=`translate(${mx}px,${my}px)`;M.style.opacity=1;
+ svs.forEach(s=>setCup(s,0,0,0,0));$('sv').textContent='$0';
+ const ez=t=>t<.5?2*t*t:1-(-2*t+2)**2/2,B0=400,A=B0+3600,W1=1000,G=2400,O=P.over?900:0,t0=performance.now();let ph=0;
+ (function f(now){const t=Math.max(0,now-t0);let v,ov=0,lid=0,k=0;
+  if(t<A){const u=Math.max(0,t-B0)/(A-B0);v=R.inv*(u<.3?u/.3*.05:u<.86?.05+.92*ez((u-.3)/.56):.97+.03*(u-.86)/.14);k=t<B0?0:u<.3||u>.86?1:2;if(ph!==1){ph=1;$('cap').textContent='滴入你投入的錢'}}
+  else if(t<A+W1){v=R.inv;lid=ez(Math.max(0,(t-A-350)/(W1-350)));if(ph!==2){ph=2;$('cap').textContent='咖啡機停了⋯⋯';M.style.transform=`translate(${mx}px,${my-80}px)`;M.style.opacity=0}}
+  else{lid=1;v=R.inv+(R.final-R.inv)*ez(Math.min(1,(t-A-W1)/G));if(ph!==3){ph=3;$('cap').textContent='咖啡自己繼續長'}}
+  const inv=Math.min(v,R.inv);if(O&&v>=P.tot)ov=Math.min(1,Math.max(.02,(v-P.tot)/P.ex*.5+Math.max(0,t-A-W1-G)/O*.5));
+  if(ph===1){let i=P.cs.findIndex(c=>v<c.a+c.g);if(i<0)i=n-1;if(i!==ci){ci=i;[mx,my]=at(i);M.style.transform=`translate(${mx}px,${my}px)`}}
+  svs.forEach((s,i)=>{const [p,l]=fillAt(v,inv,P.cs[i]);setCup(s,p,l,i===n-1&&ph>1?ov:0,lid);if(ph===1&&i===ci)drip(s,h*.045,p>.004?q0.lev(p):q0.base,k,t);else drip(s,0,0,0)});
+  $('sv').textContent=v>=1e8?fit(v):money(v);
+  if(t<A+W1+G+O)raf=requestAnimationFrame(f);else{cu.style.transition='margin .6s';end();svs.forEach((s,i)=>{if(R.final>=P.cs[i].a+P.cs[i].g*.995)s.querySelector('.gl').animate([{opacity:0},{opacity:.9},{opacity:0}],{duration:900,delay:i*160})})}
+ })(t0)}
+$('nx').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.dataset.n,v=+b.dataset.v;if(k!=='goal')keep();
+ if(k==='add')S.cups.push({n:'',g:S.cups[S.cups.length-1].g});
+ else if(k==='big'){S.a.goal=v;S.cups=null}else if(k==='amt'){const d=v-S.a.amt;S.steps.forEach(q=>q.amt+=d);S.a.amt=v;S.ok.amt=1}else if(k==='yr'){S.a.years=v;S.ok.years=1}
+ else{S.edit=true;S.done=false;S.step=6;show();scrollTo({top:0});return}
+ show(true)};
+$('cups').onclick=e=>{const b=e.target.closest('[data-cup]');if(!b)return;const i=+b.dataset.cup,c=S.cups[i];$('edt').textContent=cupN(i+1);
+ $('edb').innerHTML=`<form id="cf"><label class="g">名字<span class="field"><input id="cn" maxlength="8" value="${esc(c.n||cupN(i+1))}"></span></label><div class="chips">${['退休','買房','環遊世界','孩子教育','換車'].map(t=>`<button type="button" class="pill" data-t="${t}">${t}</button>`).join('')}</div><label class="g" style="display:block;margin-top:14px">目標金額<span class="field"><input id="cg" value="${c.g}"></span></label><div class="err" id="ce" hidden></div><div class="nav2">${i?'<button type="button" class="btn sub" id="cd">拿掉這杯</button>':''}<button class="btn" style="flex:1">完成</button></div></form>`;
+ $('cf').onclick=ev=>{if(ev.target.dataset.t)$('cn').value=ev.target.dataset.t;if(ev.target.id==='cd'){S.cups.splice(i,1);$('ed').close();show()}};
+ $('cf').onsubmit=ev=>{ev.preventDefault();const g=num($('cg').value);if(!(g>0)){$('ce').hidden=false;$('ce').textContent='目標金額再確認一下。';return}{const v=$('cn').value.trim();c.n=v===cupN(i+1)?'':v}c.g=g;if(!i)S.a.goal=g;$('ed').close();show()};$('ed').showModal()};
+$('edit').onclick=()=>{$('edt').textContent='要改哪一題？';$('edb').innerHTML=Q.map((q,i)=>`<button class="opt" data-i="${i}"><span><small>${q.q}</small><b>${esc(q.s(S.a[q.k]))}</b></span><span>›</span></button>`).join('')+S.steps.map((q,i)=>`<button class="opt" data-i="s${i}"><span><small>中途改金額</small><b>第 ${q.from} 年起每次 ${money(q.amt)}，點這裡取消</b></span><span>×</span></button>`).join('')+(S.pause?`<button class="opt" data-i="p"><span><small>暫停投入</small><b>第 ${S.pause.from} 年起停 ${S.pause.len} 年，點這裡取消</b></span><span>×</span></button>`:'');
+ $('edb').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;$('edb').onclick=null;$('ed').close();if(b.dataset.i==='p'){S.pause=null;show();return}if(b.dataset.i[0]==='s'){S.steps.splice(+b.dataset.i.slice(1),1);show();return}S.edit=true;S.done=false;S.step=+b.dataset.i;show();scrollTo({top:0})};$('ed').showModal()};
+$('again').onclick=()=>{S=blank();S.on=true;$('al').innerHTML='';tw.delete($('lv'));show();scrollTo({top:0})};
+
+/* ---------- 說明、建議、進階 ---------- */
+let cy=null;
+function drawMore(){
+ const r=R,c=r.cross,reg=c?r.rg[c-1]:0;
+ $('eh').textContent=c?`預計第 ${c} 年起，成長會超過每年的定期投入`:r.gain/r.final>.5?'超過一半，是長出來的':'主要還是靠你投入，成長才剛開始';
+ $('et').textContent=c?`那一年你定期投入 ${money(reg)}，成長約 ${money(r.yr[c-1].gr)}。越後面，差距拉得越開。`:`總共投入 ${money(r.inv)}，成長 ${money(r.gain)}，佔 ${pc(Math.max(0,r.gain)/r.final)}。${r.Y<30?'時間拉長，成長的部分會越來越多。':''}`;
+ cy=null;chart();
+ drawTips();drawHist();
+ $('tb').innerHTML=r.yr.map(q=>`<tr><td>${q.y}</td><td>${money(q.inv)}</td><td>${q.gr<0?'-':''}${money(Math.abs(q.gr))}</td><td>${money(q.tot)}</td></tr>`).join('');
+ $('exs').innerHTML=[['inc','每年調高投入','例如跟著加薪一起調'],['infl','扣掉通膨','看看換成今天的錢是多少'],['fee','加入每年費用','基金內扣或平台費'],['tax','估算獲利稅','最後對總獲利算一次'],['range','看好壞情境','報酬高一點和低一點時']].map(a=>`<div class="ex"><div><b>${a[1]}</b><small>${a[2]}</small></div>${S.x[a[0]][0]?`<span class="field pc"><input id="x_${a[0]}" inputmode="decimal" aria-label="${a[1]}" value="${S.x[a[0]][1]}">%</span>`:''}<button class="sw" role="switch" aria-checked="${!!S.x[a[0]][0]}" aria-label="${a[1]}" data-x="${a[0]}"></button></div>`).join('')}
+/* 方法建議：每條都有來源，依這次的結果算分數，挑最相關的五條 */
+const SRC={sec:['美國證交會投資人公告','https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated'],vg:['Vanguard 研究','https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf'],aa:['美國證交會資產配置指南','https://www.investor.gov/sites/investorgov/files/2019-02/Beginners-Guide-to-Asset-Allocation.pdf'],smt:['芝加哥大學 Save More Tomorrow 研究','https://www.chicagobooth.edu/review/2013/september/retirement-savings'],dam:['紐約大學 Stern 商學院','https://www.stern.nyu.edu/experience-stern/news/professor-aswath-damodaran-s-research-stock-market-returns-referenced-0'],ms:['Morningstar Mind the Gap 研究','https://www.morningstar.com/en-us/business/insights/research/mind-the-gap'],fed:['美國聯準會','https://www.federalreserve.gov/faqs/economy_14400.htm'],inv:['美國證交會 Investor.gov','https://www.investor.gov/investing-basics'],df:['加州金融保護局投資指南','https://dfpi.ca.gov/wp-content/uploads/2025/09/CaliforniaInvestorGuide_2025-EN.pdf']};
+function tipList(){const r=R,Y=r.Y,g=Math.max(1,r.gain),L=[],add=(s,k,n,t,p,src,act)=>L.push({s,k,n,t,p,src,act}),of=(o)=>r.final-sim(o).final,full=v=>S.a.goal?`這杯從 ${pc(r.final/P.tot)} 變成 ${pc(v/P.tot)} 滿。`:'';
+ const fee=of({fee:(S.x.fee[0]?S.x.fee[1]:0)+1});if(fee>1)add(20+fee/g*100,'費用','少 '+money(fee),'每年多 1% 費用，就會少這麼多',`差不多是你成長部分的 ${pc(fee/g)}。挑選工具時，先看每年收多少費用。`,'sec','fee');
+ if(S.lumps.length||S.a.start>0){const b=S.lumps.reduce((m,l)=>l.amt>m.amt?l:m,{amt:0});add(S.lumps.length?62:26,'額外資金','約 2/3',(S.lumps.length?`${kn(b.n)}進來時，`:'起始的錢，')+'不一定要分批','歷史上約三分之二的時候，一次投入的結果比分批好。但剛投入就遇到下跌，也會比較難受。','vg')}
+ if(Y<=5)add(90,'時間',Y+' 年','這筆錢很快要用，先想清楚能不能承受下跌','時間越短，越沒有機會等市場回來。短期目標，波動小的方式可能比較合適。','aa');
+ if(!S.x.inc[0]&&S.a.amt>0&&Y>=3){const v=sim({inc:3}).final;add(S.a.goal&&!P.over&&!P.full?80:34+Math.min(20,Y/2),'加薪時','多 '+money(v-r.final),'每年把投入調高 3%',`${full(v)}研究中，事先約定加薪就多存的員工，存錢比例從 3.5% 升到 13.6%。`,'smt','inc')}
+ if(S.a.ret>=9){const v=sim({ret:7}).final;add(85,'報酬假設',S.a.ret+'%',S.a.ret>=10?'這個假設偏樂觀':'這個假設接近歷史平均',`1928 到 2017 年，S&P 500 含股息平均每年約 9.65%。如果只有 7%，結果會是 ${money(v)}。`,'dam','r7')}
+ if(Y>=8){const d=of({ret:Math.max(0,S.a.ret-1.2)});if(d>1)add(S.pause?75:40+Math.min(15,Y/3),'不要進進出出','少 '+money(d),'追高殺低的代價','近十年，基金投資人因為進出的時機和金額，每年平均比基金本身少賺約 1.2 個百分點。放到你的計畫，大約就是這麼多。','ms','gap')}
+ if(!S.x.infl[0]&&Y>=8){const v=r.final/1.02**Y;add(38+Math.min(25,Y*.6),'通膨','≈ '+money(v),`${Y} 年後的錢，換成今天的價值`,'用每年 2% 通膨換算，這也是美國聯準會的長期目標。訂目標時，記得留一點空間。','fed','infl')}
+ if(Y>=8){const d=of({years:Y-1,lumps:S.lumps.map(l=>({...l,from:Math.max(0,l.from-1),to:Math.max(0,l.to-1)}))});if(d>1)add(30+(r.cross?Math.min(18,(Y-r.cross)):0),'早點開始','少 '+money(d),'晚一年開始，差這麼多','包含那一年少投的錢，和它少掉的成長。越早開始，複利的影響越大。','inv','early')}
+ if(P.over){const t=hit(P.tot);if(t>0)add(78,'快到目標時',yy(t),'接近滿杯時，重新看一次風險','目標快到了，能等市場回來的時間也變短。可以想想，要不要調整能承受的波動。','aa')}
+ if(S.pause||Y<=5||FQ[S.a.freq][1]*S.a.amt>r.inv/Y*1.0&&!S.lumps.length&&S.a.start===0)add(S.pause?82:24,'預備金','3–6 個月','先留一筆生活費，計畫才不會中斷','急用時不必把投資拿出來，也比較不會在下跌時被迫停扣。','df');
+ return L.sort((a,b)=>b.s-a.s).slice(0,5)}
+/* 試調：兩個杯子並排，左邊原本、右邊調整後；不會動到上面的結果，按「用這樣重新沖泡」才套用 */
+const TRY={inc:'每年調高 3%',r7:'報酬改用 7%',infl:'扣 2% 通膨',fee:'多 1% 費用',gap:'每年少賺 1.2%',early:'晚一年開始'};
+let W={},TF=1,tc=[],cur=null,tr=0,TL=[];
+function tryIt(w=W){const o={ret:Math.max(0,(w.r7?7:S.a.ret)-(w.gap?1.2:0)),fee:(S.x.fee[0]?S.x.fee[1]:0)+(w.fee?1:0)};if(w.inc)o.inc=3;if(w.early&&S.a.years>1){o.years=S.a.years-1;o.lumps=S.lumps.map(l=>({...l,from:Math.max(0,l.from-1),to:Math.max(0,l.to-1)}))}const q=sim(o),d=w.infl?1.02**S.a.years:1;return{v:q.final/d,i:q.inv/d}}
+function drawTips(){TL=tipList();W={};cancelAnimationFrame(tr);const acts=TL.filter(t=>t.act).map(t=>t.act),b={v:R.final,i:R.inv};$('tipc').hidden=!TL.length;
+ const top=Math.max(b.v,...acts.map(k=>tryIt({[k]:1}).v))*1.05,g=P.tot;TF=S.a.goal&&g>=top&&g<=top*2.2?g:top;
+ $('tips').innerHTML=(acts.length?`<div class="try"><div class="two3"><div><div class="tcup">${cupSvg(82,146)}</div><small>原本</small><b>${fit(b.v)}</b></div><div class="mid" id="df" aria-live="polite"></div><div><div class="tcup"><div class="tm">${machSvg(82)}</div>${cupSvg(82,146)}</div><small>調整後</small><b id="tv">${fit(b.v)}</b></div></div>
+ <div class="chips" id="tk">${acts.map(k=>`<button class="pill" data-act="${k}" aria-pressed="false">${TRY[k]}</button>`).join('')}</div><div class="nav2" id="ta"><button class="btn sub" data-reset disabled>還原</button><button class="btn" data-use disabled style="flex:1">用這樣重新沖泡</button></div></div>`:'')+`<div class="car" id="car" tabindex="0" aria-label="沖泡秘訣">${TL.map(t=>`<div class="tc"><span class="k">${t.k}</span><span class="n">${t.n}</span><b>${esc(t.t)}</b><p>${esc(t.p)}</p>${t.act?`<button class="pill" data-act="${t.act}" aria-pressed="false">加進去看看</button>`:''}<a href="${SRC[t.src][1]}" target="_blank" rel="noopener">來源：${SRC[t.src][0]}</a></div>`).join('')}</div><div class="dots"><button data-mv="-1" aria-label="上一條">‹</button>${TL.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}<button data-mv="1" aria-label="下一條">›</button></div>`;
+ tc=[...$('tips').querySelectorAll('.tcup [data-w]')];cur={...b};if(tc.length){tc.forEach(c=>{setCup(c,b.v/TF,b.i/TF,0,1);if(TF!==g)c.querySelector('.fl').style.display='none'});setCup(tc[1],b.v/TF,b.i/TF,0,0);$('df').innerHTML='<span class="g">點下面，<br>看差多少</span>'}
+ const c=$('car'),Wd=()=>c.children.length>1?c.children[1].offsetLeft-c.children[0].offsetLeft:1,ix=()=>c.scrollLeft+c.clientWidth>=c.scrollWidth-4?TL.length-1:Math.round(c.scrollLeft/Wd()),to=i=>c.scrollTo({left:i*Wd(),behavior:calm?'auto':'smooth'});
+ c.onscroll=()=>{const i=ix();$('tips').querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',i===j))};
+ const mv=d=>{const i=ix()+d;to(i<0?TL.length-1:i>=TL.length?0:i)};
+ c.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();mv(e.key==='ArrowRight'?1:-1)}};
+ $('tips').onclick=e=>{const q=e.target.closest('button');if(!q)return;const k=q.dataset.act;if(q.dataset.mv)mv(+q.dataset.mv);else if(k){W[k]=W[k]?0:1;if(q.closest('#tk'))to(TL.findIndex(t=>t.act===k));sync()}else if('reset' in q.dataset){W={};sync()}else if('use' in q.dataset)useTry()}}
+function sync(){const on=Object.keys(W).filter(k=>W[k]);$('tips').querySelectorAll('[data-act]').forEach(b=>{const y=!!W[b.dataset.act];b.setAttribute('aria-pressed',y);if(b.closest('.tc'))b.textContent=y?'✓ 已加入，再按取消':'加進去看看'});$('ta').querySelectorAll('button').forEach(b=>b.disabled=!on.length);
+ const n=tryIt(),d=n.v-R.final;$('df').innerHTML=on.length?`<b class="${d>=0?'up':'dn'}">${d>=0?'多':'少'}<br>${fit(Math.abs(d))}</b><span class="g">${d>=0?'+':'−'}${Math.abs(d/R.final*100).toFixed(Math.abs(d/R.final)<.1?1:0)}%</span>`:'<span class="g">點下面，<br>看差多少</span>';
+ const y=$('tips').querySelector('.try').getBoundingClientRect();if(y.top<56||y.top>innerHeight*.45)scrollBy({top:y.top-64,behavior:calm?'auto':'smooth'});
+ cancelAnimationFrame(tr);const a={...cur},c=tc[1],q=geo(82,146),t0=performance.now(),D=calm?1:1300;(function f(m){const t=Math.max(0,m-t0),e=Math.min(1,t/D),z=e<.5?2*e*e:1-(-2*e+2)**2/2;cur={v:a.v+(n.v-a.v)*z,i:a.i+(n.i-a.i)*z};setCup(c,cur.v/TF,cur.i/TF,0,0);drip(c,q.h*.045,q.lev(cur.v/TF),e<.95&&n.v>a.v+1?2:0,t);$('tv').textContent=fit(cur.v);if(e<1)tr=requestAnimationFrame(f)})(t0)}
+/* 每次改變結果前先留一份，右上角可以回到上一步 */
+const keep=()=>{hist.push(JSON.stringify(S));if(hist.length>20)hist.shift();bk()};
+function bk(){$('bk').hidden=!hist.length||!S.done}
+$('bk').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());show();bk();scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+function useTry(){keep();if(W.r7)S.a.ret=7;if(W.gap)S.a.ret=Math.max(0,+(S.a.ret-1.2).toFixed(1));if(W.inc)S.x.inc=[1,3];if(W.fee)S.x.fee=[1,(S.x.fee[0]?S.x.fee[1]:0)+1];if(W.infl)S.x.infl=[1,2];if(W.early&&S.a.years>1){S.a.years--;S.lumps.forEach(l=>{l.from=Math.max(0,l.from-1);l.to=Math.max(0,l.to-1)})}show(true)}
+$('exs').onclick=e=>{const k=e.target.dataset.x;if(k){S.x[k][0]=S.x[k][0]?0:1;show()}};
+$('exs').onchange=e=>{const k=e.target.id.slice(2),v=parseFloat(e.target.value);if(v>=0&&v<=(k==='tax'?100:k==='range'?10:20))S.x[k][1]=v;show()};
+function chart(){if(!R||!S.done)return;const s=$('chart'),w=s.clientWidth,h=190;if(!w)return;const mx=R.final*1.08,N=Math.max(60,R.Y*4),X=t=>8+t/R.D*(w-24),Y=v=>h-22-v/mx*(h-36);let a='',b='';for(let i=0;i<=N;i++){const t=Math.round(i/N*R.D);a+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(R.B[t]).toFixed(1);b+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(R.I[t]).toFixed(1)}
+ const y=cy??R.cross??R.Y,t=y*365,e=`L${X(R.D)} ${h-22}L${X(0)} ${h-22}Z`,tk=[...new Set([0,Math.round(R.Y/2),R.Y])];
+ s.innerHTML=`<path d="${a+e}" fill="#e9c39a" opacity=".75"/><path d="${b+e}" fill="#5a2e14"/><path d="${a}" fill="none" stroke="#c8813a" stroke-width="2.5"/><path d="M${X(t)} ${Y(R.B[t])}V${h-22}" stroke="#1d1d1f" stroke-opacity=".5" stroke-dasharray="3 4"/><circle cx="${X(t)}" cy="${Y(R.B[t])}" r="6" fill="#c8813a" stroke="#fff" stroke-width="2.5"/>${tk.map(q=>`<text x="${X(q*365)}" y="${h-5}" font-size="12" fill="#6e6e73" text-anchor="${q===0?'start':q===R.Y?'end':'middle'}">${q?'第 '+q+' 年':'現在'}</text>`).join('')}`;
+ $('ry').textContent=y?'第 '+y+' 年':'現在';$('ri').textContent=money(R.I[t]);$('rv').textContent=money(R.B[t])}
+const mv=e=>{const r=$('chart').getBoundingClientRect();cy=Math.min(R.Y,Math.max(0,Math.round((e.clientX-r.left-8)/(r.width-24)*R.Y)));chart()};
+$('chart').onpointerdown=mv;$('chart').onpointermove=e=>{if(e.pointerType!=='mouse'||e.buttons)mv(e)};
+const ro=new ResizeObserver(()=>chart());ro.observe($('chart'));
+
+/* 帶著條件去回測頁：每月金額換算、年數取最接近又不超過的選項 */
+function histInfo(){const b=Math.max(1,Math.round(S.a.amt*FQ[S.a.freq][1]/12)),y=[1,3,5,10,15,20,25,30].filter(v=>v<=S.a.years).pop()||1;return[b,y]}
+// lang-ok: each language page is generated with its own link
+function drawHist(){const [b,y]=histInfo();$('ha').href='/zh/backtest.html?'+new URLSearchParams({budget:b,years:y});$('hn').textContent=`用你的條件看：每月約 ${money(b)}，回看 ${y} 年。過去的表現不代表未來。`}
+/* ---------- 提問 ---------- */
+const API='https://proxy-three-mu-47.vercel.app/api/',sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+let said=[],fbk=false,asking=false,tsId=null,tsTok=null;
+const ev=(n,p)=>{try{if(typeof gtag==='function')gtag('event',n,p||{})}catch{}};
+/* 安全驗證：第一次點輸入框才載入；通行碼只能用一次，每題都拿新的 */
+function tsLoad(){if(window.turnstile||$('tsjs'))return;const s=document.createElement('script');s.id='tsjs';s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;document.head.append(s)}
+async function tsGet(){tsLoad();const t0=Date.now(),nap=()=>new Promise(r=>setTimeout(r,150));while(!window.turnstile&&Date.now()-t0<9000)await nap();if(!window.turnstile)return null;
+ if(tsId===null)tsId=turnstile.render('#ts',{sitekey:'0x4AAAAAAD5ffempNdQrGMYm',callback:t=>{tsTok=t},'expired-callback':()=>{tsTok=null},'error-callback':()=>{tsTok=null}});else if(!tsTok)try{turnstile.reset(tsId)}catch{}
+ while(!tsTok&&Date.now()-t0<12000)await nap();const t=tsTok;tsTok=null;return t}
+$('aq').addEventListener('focus',tsLoad);
+const cond=()=>({start:S.a.start,amt:S.a.amt,freq:S.a.freq,years:S.a.years,ret:S.a.ret,goal:S.a.goal,lumps:S.lumps.length,inv:Math.round(R.inv),final:Math.round(R.final)});
+const logIt=(question,answer,type,changes,email)=>{try{fetch(API+'sheets?table=chat-log',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({source:'calc',question,answer,type,changes:changes?.length?JSON.stringify(changes):'',ctx:JSON.stringify(cond()),lang:'zh',sessionId:sid,email})}).catch(()=>{})}catch{}};
+const day=()=>new Date().toISOString().slice(0,10);
+function quota(add){let q={};try{q=JSON.parse(localStorage.getItem('dca_calc_ai')||'{}')}catch{}if(q.d!==day())q={d:day(),n:0};if(add){q.n++;try{localStorage.setItem('dca_calc_ai',JSON.stringify(q))}catch{}}return q.n}
+/* 把聽懂的條件套進去，回傳「改了什麼」。文字由程式產生，不用 AI 的說法，免得說的和改的不一樣 */
+function apply(list){const o=[],late=y=>o.push(`第 ${y} 年已經超過你打算投的 ${S.a.years} 年，這項沒有加進去`);
+ const yr=v=>{S.a.years=v;S.ok.years=1;S.lumps=S.lumps.filter(l=>l.from<=v);S.lumps.forEach(l=>l.to=Math.min(l.to,v));S.steps=S.steps.filter(q=>q.from<v);if(S.pause&&S.pause.from>=v)S.pause=null};
+ for(const c of [...list].sort((a,b)=>(b.k==='years')-(a.k==='years')))switch(c.k){
+  case'start':S.a.start=c.v;S.ok.start=1;o.push(`起始金額 ${money(c.v)}`);break;
+  case'amt':S.a.amt=c.v;S.ok.amt=1;o.push(`每次投入 ${money(c.v)}`);break;
+  case'amtAdd':S.a.amt=Math.max(0,S.a.amt+c.v);S.steps.forEach(q=>q.amt=Math.max(0,q.amt+c.v));S.ok.amt=1;o.push(`每次投入 ${money(S.a.amt)}`);break;
+  case'freq':S.a.freq=c.v;S.ok.freq=1;o.push(`改成${FQ[c.v][0]}投入`);break;
+  case'years':yr(c.v);o.push(`總共投 ${c.v} 年`);break;
+  case'ret':S.a.ret=c.v;S.ok.ret=1;o.push(`假設每年報酬 ${c.v}%`);break;
+  case'goal':S.a.goal=c.v;S.ok.goal=1;S.cups=null;o.push(`目標 ${money(c.v)}`);break;
+  case'lump':if(c.from>S.a.years){late(c.from);break}{const l={n:'x',from:c.from,to:Math.min(c.to,S.a.years),amt:c.v};S.lumps.push(l);S.lumps.sort((a,b)=>a.from-b.from);S.ok.lumps=1;o.push(l.from===l.to?`${l.from} 年後多一筆 ${money(l.amt)}`:`${l.from} 到 ${l.to} 年後，每年多一筆 ${money(l.amt)}`)}break;
+  case'amtFrom':if(c.from>=S.a.years){late(c.from);break}if(c.from===0){S.a.amt=c.v;S.ok.amt=1}else{S.steps=S.steps.filter(q=>q.from!==c.from);S.steps.push({from:c.from,amt:c.v});S.steps.sort((a,b)=>a.from-b.from)}o.push(`第 ${c.from} 年起，每次投入 ${money(c.v)}`);break;
+  case'pause':if(c.from>=S.a.years){late(c.from);break}S.pause={from:c.from,len:c.years};o.push(`第 ${c.from} 年起停 ${dur(c.years)}`);break;
+  case'inc':S.x.inc=[1,c.v];o.push(`每年把投入調高 ${c.v}%`);break;
+  case'infl':S.x.infl=[1,c.v];o.push(`用 ${c.v}% 通膨換算成今天的錢`);break;
+  case'fee':S.x.fee=[1,c.v];o.push(`每年費用 ${c.v}%`);break;
+  case'tax':S.x.tax=[1,c.v];o.push(`獲利稅 ${c.v}%`);break}
+ return o}
+const dur=y=>y<1?Math.round(y*12)+' 個月':+y.toFixed(1)+' 年'+(y===1?'':'');
+const say=(c,h)=>{$('al').insertAdjacentHTML('beforeend',`<div class="say ${c}">${h}</div>`);return $('al').lastElementChild};
+function mail(box,q){const f=document.createElement('form');f.className='field';f.style.cssText='min-height:46px;margin-top:9px;background:#fff';f.innerHTML='<input type="email" autocomplete="email" aria-label="Email" placeholder="想收到回覆？留 Email"><button class="pill" style="min-height:36px;font-size:14px">送出</button>';box.append(f);
+ f.onsubmit=e=>{e.preventDefault();const i=f.firstChild,v=i.value.trim();if(!v||!i.checkValidity()){i.focus();return}logIt(q,'','reply','',v);f.outerHTML='<div style="margin-top:8px;font-weight:700">✓ 收到了，會寄信回你</div>'}}
+function result(q,list,lead){const was=JSON.stringify(S),old=R.final,gone=S.x.infl[0]+S.x.tax[0],o=apply(list);show();const d=R.final-old;let h=lead?esc(lead)+'<br>':'';h+=o.map(t=>'✓ '+esc(t)).join('<br>');
+ h+='<br><b>'+(Math.abs(d)<1?(S.x.infl[0]+S.x.tax[0]!==gone||list.some(c=>['infl','tax','goal'].includes(c.k))?'結果卡片已經更新':'結果沒有變'):`${S.a.years} 年後 ${money(R.final)}（${d>0?'+':'−'}${money(Math.abs(d))}）`)+'</b>';
+ const b=say('ai',h+'<br><button class="pill" style="min-height:40px;margin-top:8px;background:#fff">復原</button>'),u=b.querySelector('button');u.onclick=()=>{S=JSON.parse(was);show();u.textContent='已復原';u.disabled=true};return o.join(' / ')}
+/* AI 回答下面的方法按鈕：AI 只說要出現哪幾種，文字與金額在這裡用當下的條件算 */
+function way(k){const g=S.a.goal&&R.final<P.tot,[need,y]=g?reach():[0,null],add=g&&isFinite(need)?Math.ceil(need):Math.max(10,nice(S.a.amt*.15)),f=FQ[S.a.freq][0];
+ if(k==='more'&&S.a.amt+S.steps.length>0)return[`${f}多投 ${fit(add)}`,[{k:'amtAdd',v:add}]];
+ if(k==='longer'){const t=g?y:Math.min(60,S.a.years+5);return t&&t>S.a.years?[`多投 ${t-S.a.years} 年`,[{k:'years',v:t}]]:null}
+ if(k==='goal'&&g){const m=10**Math.floor(Math.log10(R.final)-1),v=Math.floor(R.final/m)*m;return v>0?[`目標改成 ${short(v)}`,[{k:'goal',v}]]:null}
+ if(k==='inc'&&!S.x.inc[0])return['每年調高 3%',[{k:'inc',v:3}]];
+ if(k==='infl'&&!S.x.infl[0])return['扣掉 2.5% 通膨',[{k:'infl',v:2.5}]];
+ if(k==='fee'&&!S.x.fee[0])return['加上 0.5% 費用',[{k:'fee',v:.5}]];
+ if(k==='lowret'){const v=S.a.ret>4?4:Math.max(0,S.a.ret-2);return v<S.a.ret?[`用 ${v}% 報酬看看`,[{k:'ret',v}]]:null}
+ if(k==='pause'&&!S.pause&&S.a.years>2)return['停一年看差多少',[{k:'pause',from:1,years:1}]];
+ return null}
+function ways(box,ks){const w=ks.map(k=>[k,way(k)]).filter(q=>q[1]);if(!w.length)return;box.insertAdjacentHTML('beforeend',`<div class="chips" style="margin-top:9px">${w.map(([k,q])=>`<button class="pill" data-w="${k}" style="background:var(--gold);color:#fff">${esc(q[0])}</button>`).join('')}</div><div class="g" style="font-size:13px;margin-top:6px">按下去，馬上看結果，也能復原</div>`);
+ box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const q=way(b.dataset.w);if(!q){b.disabled=true;b.style.opacity=.4;return}b.textContent=q[0];ev('calc_way',{way:b.dataset.w});say('me',esc(q[0]));logIt(q[0],result(q[0],q[1]),'way',q[1]);$('al').lastElementChild.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})})}
+const CH=[['第 5 年停扣兩年',[{k:'pause',from:5,years:2}]],['每年多投 3%',[{k:'inc',v:3}]],['扣掉通膨',[{k:'infl',v:2.5}]],['我想給意見',null]];
+$('ac').innerHTML=CH.map((c,i)=>`<button class="pill" data-c="${i}">${c[0]}</button>`).join('');
+$('ac').onclick=e=>{const i=e.target.dataset.c;if(i==null||asking)return;const [t,c]=CH[i];if(c){say('me',esc(t));logIt(t,result(t,c),'chip',c);return}fbk=true;$('aq').placeholder='寫下你的意見或想要的功能';$('aq').focus()};
+$('af').onsubmit=e=>{e.preventDefault();const t=$('aq').value.trim();if(t&&!asking){$('aq').value='';ask(t)}};
+async function ask(t){say('me',esc(t));ev('calc_ask');
+ if(fbk){fbk=false;$('aq').placeholder='例如：3 年後每月只能投 300';logIt(t,'','feedback');mail(say('ai','謝謝！意見已經記下來了。'),t);return}
+ const wait=say('ai','⋯⋯');wait.setAttribute('aria-busy','true');asking=true;let r=null;
+ if(quota()<15)try{for(let i=0;i<2&&!r;i++){const tok=await tsGet();if(!tok)break;const q=await fetch(API+'buddy',{method:'POST',headers:{'Content-Type':'application/json','x-turnstile-token':tok},body:JSON.stringify({mode:'calc',message:t,history:said.slice(-4),lang:'zh',ctx:cond()})});if(q.ok)r=await q.json();else if(q.status!==403)break}}catch{}
+ asking=false;wait.remove();
+ if(!r){mail(say('ai','D咖現在忙不過來。你的問題已經記下來了。'),t);logIt(t,'','missed');return}
+ quota(1);said.push({role:'user',text:t},{role:'assistant',text:r.reply});
+ if(r.type==='change'&&r.changes?.length){logIt(t,result(t,r.changes),'change',r.changes);return}
+ const b=say('ai',esc(r.reply));if(r.show)ways(b,r.show);if(r.type==='feedback')mail(b,t);logIt(t,r.reply,r.type)}
+/* ---------- 分享圖卡 ---------- */
+let amtOn=false;
+const img=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const LOGOW='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzkxOSIgaGVpZ2h0PSIxMDM0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMCAtNSAzOTE5IDEwMzQiPgo8dGl0bGU+RENBY2Fmw6k8L3RpdGxlPgo8cGF0aCBpZD0iY2FuZGxlIiBmaWxsPSIjRkZGRkZGIiBkPSJNOCAxNjQgTDIwMyAxNjQgQzIwOC44IDE2NCAyMTEgMTY2LjIgMjExIDE3MiBMMjExIDg1OCBDMjExIDg2My44IDIwOC44IDg2NiAyMDMgODY2IEw4IDg2NiBDMi4yIDg2NiAwIDg2My44IDAgODU4IEwwIDE3MiBDMCAxNjYuMiAyLjIgMTY0IDggMTY0IFogTTk1IDExIEwxMTkgMTEgQzEyMy4zIDExIDEyNSAxMi43IDEyNSAxNyBMMTI1IDEwMTMgQzEyNSAxMDE3LjMgMTIzLjMgMTAxOSAxMTkgMTAxOSBMOTUgMTAxOSBDOTAuNyAxMDE5IDg5IDEwMTcuMyA4OSAxMDEzIEw4OSAxNyBDODkgMTIuNyA5MC43IDExIDk1IDExIFoiLz4KPGNsaXBQYXRoIGlkPSJkY2xpcCI+PHJlY3QgeD0iMjUyIiB5PSIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjEwMjUiLz48L2NsaXBQYXRoPgo8cGF0aCBpZD0iRCIgZmlsbD0iI0M1ODAxQSIgY2xpcC1wYXRoPSJ1cmwoI2RjbGlwKSIgZD0iTTM2Ny43NTYzMDI1MjEwMDg0IDE1Ny4wMTY4MDY3MjI2ODkxM1E0NTAuMTAwODQwMzM2MTM0NDcgMTU3LjAxNjgwNjcyMjY4OTEzIDUwNi44MzgyMzUyOTQxMTc3IDE3NC41OTAzMzYxMzQ0NTM4MlE1NjMuNTc1NjMwMjUyMTAwOCAxOTIuMTYzODY1NTQ2MjE4NTIgNTk4LjIyMDU4ODIzNTI5NDEgMjMyLjMzMTkzMjc3MzEwOTI2UTYzMi44NjU1NDYyMTg0ODc1IDI3Mi41IDY0OC45MzI3NzMxMDkyNDM3IDM0MS4yODc4MTUxMjYwNTA0UTY2NS4wIDQxMC4wNzU2MzAyNTIxMDA4NCA2NjUuMCA1MTMuNTA4NDAzMzYxMzQ0NlE2NjUuMCA2MTYuOTQxMTc2NDcwNTg4MyA2NDguOTMyNzczMTA5MjQzNyA2ODUuNzI4OTkxNTk2NjM4N1E2MzIuODY1NTQ2MjE4NDg3NSA3NTQuNTE2ODA2NzIyNjg5MSA1OTguMjIwNTg4MjM1Mjk0MSA3OTQuNjg0ODczOTQ5NTc5OVE1NjMuNTc1NjMwMjUyMTAwOCA4MzQuODUyOTQxMTc2NDcwNiA1MDYuODM4MjM1Mjk0MTE3NyA4NTIuNDI2NDcwNTg4MjM1NFE0NTAuMTAwODQwMzM2MTM0NDcgODcwLjAgMzY3Ljc1NjMwMjUyMTAwODQgODcwLjBRMjg4LjQyNDM2OTc0Nzg5OTE2IDg3MC4wIDIyMi4xNDcwNTg4MjM1Mjk0MiA4NjYuOTg3Mzk0OTU3OTgzM1ExNTUuODY5NzQ3ODk5MTU5NjggODYzLjk3NDc4OTkxNTk2NjQgOTUuNjE3NjQ3MDU4ODIzNTQgODU5Ljk1Nzk4MzE5MzI3NzNMMTU5Ljg4NjU1NDYyMTg0ODc1IDc0Ni40ODMxOTMyNzczMTA5UTE5OC4wNDYyMTg0ODczOTQ5NSA3NDguNDkxNTk2NjM4NjU1NCAyNTAuNzY2ODA2NzIyNjg5MDcgNzQ5Ljk5Nzg5OTE1OTY2MzhRMzAzLjQ4NzM5NDk1Nzk4MzIgNzUxLjUwNDIwMTY4MDY3MjMgMzY3Ljc1NjMwMjUyMTAwODQgNzUxLjUwNDIwMTY4MDY3MjNRNDE4Ljk3MDU4ODIzNTI5NDEgNzUxLjUwNDIwMTY4MDY3MjMgNDQ4LjU5NDUzNzgxNTEyNjA1IDczMC45MTgwNjcyMjY4OTA4UTQ3OC4yMTg0ODczOTQ5NTggNzEwLjMzMTkzMjc3MzEwOTIgNDkwLjc3MTAwODQwMzM2MTM1IDY1OC4xMTM0NDUzNzgxNTEzUTUwMy4zMjM1Mjk0MTE3NjQ3IDYwNS44OTQ5NTc5ODMxOTMzIDUwMy4zMjM1Mjk0MTE3NjQ3IDUxMy41MDg0MDMzNjEzNDQ2UTUwMy4zMjM1Mjk0MTE3NjQ3IDQyMS4xMjE4NDg3Mzk0OTU4IDQ5MC43NzEwMDg0MDMzNjEzNSAzNjguOTAzMzYxMzQ0NTM3OFE0NzguMjE4NDg3Mzk0OTU4IDMxNi42ODQ4NzM5NDk1Nzk4IDQ0OC41OTQ1Mzc4MTUxMjYwNSAyOTUuNTk2NjM4NjU1NDYyMlE0MTguOTcwNTg4MjM1Mjk0MSAyNzQuNTA4NDAzMzYxMzQ0NTYgMzY3Ljc1NjMwMjUyMTAwODQgMjc0LjUwODQwMzM2MTM0NDU2UTMwNi41IDI3NC41MDg0MDMzNjEzNDQ1NiAyNTguMjk4MzE5MzI3NzMxMDYgMjc1LjAxMDUwNDIwMTY4MDdRMjEwLjA5NjYzODY1NTQ2MjIgMjc1LjUxMjYwNTA0MjAxNjg0IDE2My45MDMzNjEzNDQ1Mzc4IDI3NS41MTI2MDUwNDIwMTY4NEw5NS42MTc2NDcwNTg4MjM1NCAxNjcuMDU4ODIzNTI5NDExN1ExNTUuODY5NzQ3ODk5MTU5NjggMTYzLjA0MjAxNjgwNjcyMjcgMjIxLjY0NDk1Nzk4MzE5MzI4IDE2MC4wMjk0MTE3NjQ3MDU5UTI4Ny40MjAxNjgwNjcyMjY5IDE1Ny4wMTY4MDY3MjI2ODkxMyAzNjcuNzU2MzAyNTIxMDA4NCAxNTcuMDE2ODA2NzIyNjg5MTNaTTI0OS4yNjA1MDQyMDE2ODA2NyAxNjcuMDU4ODIzNTI5NDExN1Y4NTkuOTU3OTgzMTkzMjc3M0g5NS42MTc2NDcwNTg4MjM1NFYxNjcuMDU4ODIzNTI5NDExN1oiLz4KPHBhdGggaWQ9IkMiIGZpbGw9IiNDNTgwMUEiIGQ9Ik0xMDUwLjIzMTA5MjQzNjk3NSAxNjAuMFExMDk5LjQzNjk3NDc4OTkxNiAxNjAuMCAxMTM0LjA4MTkzMjc3MzEwOTIgMTYyLjUxMDUwNDIwMTY4MDY1UTExNjguNzI2ODkwNzU2MzAyNSAxNjUuMDIxMDA4NDAzMzYxMyAxMTk3Ljg0ODczOTQ5NTc5ODMgMTcwLjA0MjAxNjgwNjcyMjY0UTEyMjYuOTcwNTg4MjM1Mjk0MSAxNzUuMDYzMDI1MjEwMDg0IDEyNTguMTAwODQwMzM2MTM0MyAxODQuMTAwODQwMzM2MTM0NEwxMjQ2LjA1MDQyMDE2ODA2NzQgMjk2LjU3MTQyODU3MTQyODU2UTEyMTIuOTExNzY0NzA1ODgyNCAyOTQuNTYzMDI1MjEwMDg0IDExODUuMjk2MjE4NDg3Mzk1IDI5My41NTg4MjM1Mjk0MTE3UTExNTcuNjgwNjcyMjY4OTA3NSAyOTIuNTU0NjIxODQ4NzM5NDMgMTEyNi4wNDgzMTkzMjc3MzEgMjkyLjA1MjUyMTAwODQwMzNRMTA5NC40MTU5NjYzODY1NTQ2IDI5MS41NTA0MjAxNjgwNjcxNSAxMDUwLjIzMTA5MjQzNjk3NSAyOTEuNTUwNDIwMTY4MDY3MTVROTk5LjAxNjgwNjcyMjY4OTEgMjkxLjU1MDQyMDE2ODA2NzE1IDk3MC4zOTcwNTg4MjM1Mjk1IDMxMS42MzQ0NTM3ODE1MTI1NVE5NDEuNzc3MzEwOTI0MzY5OCAzMzEuNzE4NDg3Mzk0OTU3OTUgOTI5LjcyNjg5MDc1NjMwMjUgMzgxLjQyNjQ3MDU4ODIzNTI1UTkxNy42NzY0NzA1ODgyMzUyIDQzMS4xMzQ0NTM3ODE1MTI1NSA5MTcuNjc2NDcwNTg4MjM1MiA1MTguNVE5MTcuNjc2NDcwNTg4MjM1MiA2MDUuODY1NTQ2MjE4NDg3MyA5MjkuNzI2ODkwNzU2MzAyNSA2NTUuNTczNTI5NDExNzY0NlE5NDEuNzc3MzEwOTI0MzY5OCA3MDUuMjgxNTEyNjA1MDQyIDk3MC4zOTcwNTg4MjM1Mjk1IDcyNS4zNjU1NDYyMTg0ODc1UTk5OS4wMTY4MDY3MjI2ODkxIDc0NS40NDk1Nzk4MzE5MzI3IDEwNTAuMjMxMDkyNDM2OTc1IDc0NS40NDk1Nzk4MzE5MzI3UTExMTkuNTIxMDA4NDAzMzYxMyA3NDUuNDQ5NTc5ODMxOTMyNyAxMTY2LjcxODQ4NzM5NDk1OCA3NDMuNDQxMTc2NDcwNTg4M1ExMjEzLjkxNTk2NjM4NjU1NDYgNzQxLjQzMjc3MzEwOTI0MzcgMTI2MC4xMDkyNDM2OTc0NzkgNzM2LjQxMTc2NDcwNTg4MjNMMTI3My4xNjM4NjU1NDYyMTg0IDg0OC44ODIzNTI5NDExNzY1UTEyMjQuOTYyMTg0ODczOTQ5NiA4NjMuOTQ1Mzc4MTUxMjYwNSAxMTc0Ljc1MjEwMDg0MDMzNiA4NzAuNDcyNjg5MDc1NjMwMlExMTI0LjU0MjAxNjgwNjcyMjYgODc3LjAgMTA1MC4yMzEwOTI0MzY5NzUgODc3LjBROTQyLjc4MTUxMjYwNTA0MiA4NzcuMCA4NzguMDEwNTA0MjAxNjgwOCA4NDIuMzU1MDQyMDE2ODA2N1E4MTMuMjM5NDk1Nzk4MzE5NCA4MDcuNzEwMDg0MDMzNjEzNCA3ODQuNjE5NzQ3ODk5MTU5NiA3MjkuMzgyMzUyOTQxMTc2NFE3NTYuMCA2NTEuMDU0NjIxODQ4NzM5NCA3NTYuMCA1MTguNVE3NTYuMCAzODUuOTQ1Mzc4MTUxMjYwNDYgNzg0LjYxOTc0Nzg5OTE1OTYgMzA3LjYxNzY0NzA1ODgyMzVRODEzLjIzOTQ5NTc5ODMxOTQgMjI5LjI4OTkxNTk2NjM4NjUgODc4LjAxMDUwNDIwMTY4MDggMTk0LjY0NDk1Nzk4MzE5MzI1UTk0Mi43ODE1MTI2MDUwNDIgMTYwLjAgMTA1MC4yMzEwOTI0MzY5NzUgMTYwLjBaIi8+PHBhdGggaWQ9IkEiIGZpbGw9IiNDNTgwMUEiIGQ9Ik0xNzM1LjY3NjQ3MDU4ODIzNTQgMTcwLjEwMDg0MDMzNjEzNDRRMTc1NC43NTYzMDI1MjEwMDg0IDE3MC4xMDA4NDAzMzYxMzQ0IDE3NjkuMzE3MjI2ODkwNzU2MyAxODEuMTQ3MDU4ODIzNTI5NFExNzgzLjg3ODE1MTI2MDUwNDIgMTkyLjE5MzI3NzMxMDkyNDM3IDE3ODguODk5MTU5NjYzODY1NSAyMTAuMjY4OTA3NTYzMDI1MkwxOTg5LjczOTQ5NTc5ODMxOTIgODYzLjBIMTgzMy4wODQwMzM2MTM0NDU0TDE2OTEuNDkxNTk2NjM4NjU1NCAzNTMuODY5NzQ3ODk5MTU5N1ExNjg3LjQ3NDc4OTkxNTk2NjMgMzM2Ljc5ODMxOTMyNzczMTA2IDE2ODMuNDU3OTgzMTkzMjc3NCAzMTkuMjI0Nzg5OTE1OTY2MzdRMTY3OS40NDExNzY0NzA1ODgzIDMwMS42NTEyNjA1MDQyMDE3IDE2NzYuNDI4NTcxNDI4NTcxNiAyODUuNTg0MDMzNjEzNDQ1NEgxNjQ5LjMxNTEyNjA1MDQyUTE2NDYuMzAyNTIxMDA4NDAzMyAzMDEuNjUxMjYwNTA0MjAxNyAxNjQyLjc4NzgxNTEyNjA1MDQgMzE5LjIyNDc4OTkxNTk2NjM3UTE2MzkuMjczMTA5MjQzNjk3NSAzMzYuNzk4MzE5MzI3NzMxMDYgMTYzNC4yNTIxMDA4NDAzMzYyIDM1My44Njk3NDc4OTkxNTk3TDE0OTIuNjU5NjYzODY1NTQ2MiA4NjMuMEgxMzM1LjBMMTUzNi44NDQ1Mzc4MTUxMjYgMjEwLjI2ODkwNzU2MzAyNTJRMTU0MS44NjU1NDYyMTg0ODc1IDE5Mi4xOTMyNzczMTA5MjQzNyAxNTU2LjQyNjQ3MDU4ODIzNTQgMTgxLjE0NzA1ODgyMzUyOTRRMTU3MC45ODczOTQ5NTc5ODMzIDE3MC4xMDA4NDAzMzYxMzQ0IDE1OTAuMDY3MjI2ODkwNzU2MyAxNzAuMTAwODQwMzM2MTM0NFpNMTg0Mi4xMjE4NDg3Mzk0OTU4IDU2NC43NTIxMDA4NDAzMzYyVjY4MC4yMzUyOTQxMTc2NDcxSDE0ODIuNjE3NjQ3MDU4ODIzNFY1NjQuNzUyMTAwODQwMzM2MloiLz4KPHBhdGggaWQ9ImMiIGZpbGw9IiNGRkZGRkYiIGQ9Ik0yMzAyLjE0MzEzNzI1NDkwMiAzNTguMDAwMDAwMDAwMDAwMDZRMjMyNC40NDUwOTgwMzkyMTU3IDM1OC4wMDAwMDAwMDAwMDAwNiAyMzUwLjgwMTk2MDc4NDMxMzUgMzYwLjAyNzQ1MDk4MDM5MjI1UTIzNzcuMTU4ODIzNTI5NDExNiAzNjIuMDU0OTAxOTYwNzg0NCAyNDA1LjU0MzEzNzI1NDkwMiAzNjcuMTIzNTI5NDExNzY0NzZRMjQzMy45Mjc0NTA5ODAzOTIgMzcyLjE5MjE1Njg2Mjc0NTE1IDI0NTcuMjQzMTM3MjU0OTAxNyAzODAuMzAxOTYwNzg0MzEzOEwyNDQ3LjEwNTg4MjM1Mjk0MSA0MjkuOTc0NTA5ODAzOTIxNjVRMjQxNS42ODAzOTIxNTY4NjI2IDQyNS45MTk2MDc4NDMxMzczIDIzNzguMTcyNTQ5MDE5NjA3NyA0MjQuMzk5MDE5NjA3ODQzMjNRMjM0MC42NjQ3MDU4ODIzNTMgNDIyLjg3ODQzMTM3MjU0OTEgMjMxNS4zMjE1Njg2Mjc0NTEgNDIyLjg3ODQzMTM3MjU0OTFRMjI1My40ODQzMTM3MjU0OSA0MjIuODc4NDMxMzcyNTQ5MSAyMjE3LjQ5NzA1ODgyMzUyOSA0MzkuNjA0OTAxOTYwNzg0MzNRMjE4MS41MDk4MDM5MjE1Njg2IDQ1Ni4zMzEzNzI1NDkwMTk2NSAyMTY1LjI5MDE5NjA3ODQzMSA0OTguOTA3ODQzMTM3MjU0OTNRMjE0OS4wNzA1ODgyMzUyOTQgNTQxLjQ4NDMxMzcyNTQ5MDIgMjE0OS4wNzA1ODgyMzUyOTQgNjE2LjVRMjE0OS4wNzA1ODgyMzUyOTQgNjkxLjUxNTY4NjI3NDUwOTggMjE2NS4yOTAxOTYwNzg0MzEgNzM0LjA5MjE1Njg2Mjc0NTFRMjE4MS41MDk4MDM5MjE1Njg2IDc3Ni42Njg2Mjc0NTA5ODA1IDIyMTcuNDk3MDU4ODIzNTI5IDc5My45MDE5NjA3ODQzMTM4UTIyNTMuNDg0MzEzNzI1NDkgODExLjEzNTI5NDExNzY0NyAyMzE1LjMyMTU2ODYyNzQ1MSA4MTEuMTM1Mjk0MTE3NjQ3UTIzMjkuNTEzNzI1NDkwMTk2IDgxMS4xMzUyOTQxMTc2NDcgMjM1My44NDMxMzcyNTQ5MDIgODEwLjEyMTU2ODYyNzQ1MVEyMzc4LjE3MjU0OTAxOTYwNzcgODA5LjEwNzg0MzEzNzI1NDkgMjQwNi4wNSA4MDYuNTczNTI5NDExNzY0OFEyNDMzLjkyNzQ1MDk4MDM5MiA4MDQuMDM5MjE1Njg2Mjc0NiAyNDU5LjI3MDU4ODIzNTI5NCA3OTkuOTg0MzEzNzI1NDkwMkwyNDY3LjM4MDM5MjE1Njg2MyA4NTAuNjcwNTg4MjM1Mjk0MlEyNDMwLjg4NjI3NDUwOTgwNCA4NjIuODM1Mjk0MTE3NjQ3MSAyMzg3LjI5NjA3ODQzMTM3MjcgODY4LjkxNzY0NzA1ODgyMzZRMjM0My43MDU4ODIzNTI5NDE0IDg3NS4wIDIzMDIuMTQzMTM3MjU0OTAyIDg3NS4wUTIyMTYuOTkwMTk2MDc4NDMxNCA4NzUuMCAyMTY1Ljc5NzA1ODgyMzUyOTQgODQ5LjY1Njg2Mjc0NTA5ODFRMjExNC42MDM5MjE1Njg2Mjc0IDgyNC4zMTM3MjU0OTAxOTYxIDIwOTIuMzAxOTYwNzg0MzEzNSA3NjcuNTQ1MDk4MDM5MjE1NlEyMDcwLjAgNzEwLjc3NjQ3MDU4ODIzNTMgMjA3MC4wIDYxNi41UTIwNzAuMCA1MjEuMjA5ODAzOTIxNTY4NyAyMDkyLjgwODgyMzUyOTQxMTcgNDY0LjQ0MTE3NjQ3MDU4ODNRMjExNS42MTc2NDcwNTg4MjM0IDQwNy42NzI1NDkwMTk2MDc5IDIxNjYuODEwNzg0MzEzNzI1NCAzODIuODM2Mjc0NTA5ODAzOTZRMjIxOC4wMDM5MjE1Njg2Mjc0IDM1OC4wMDAwMDAwMDAwMDAwNiAyMzAyLjE0MzEzNzI1NDkwMiAzNTguMDAwMDAwMDAwMDAwMDZaIi8+CjxwYXRoIGlkPSJhIiBmaWxsPSIjRkZGRkZGIiBkPSJNMjgxOS41IDM2Mi4wNTQ5MDE5NjA3ODQzUTI4NzIuMjEzNzI1NDkwMTk2MyAzNjIuMDU0OTAxOTYwNzg0MyAyOTA4LjcwNzg0MzEzNzI1NSAzNzYuNzUzOTIxNTY4NjI3NDVRMjk0NS4yMDE5NjA3ODQzMTQgMzkxLjQ1Mjk0MTE3NjQ3MDYgMjk2My45NTU4ODIzNTI5NDE0IDQyNC45MDU4ODIzNTI5NDExNVEyOTgyLjcwOTgwMzkyMTU2OSA0NTguMzU4ODIzNTI5NDExOCAyOTgyLjcwOTgwMzkyMTU2OSA1MTYuMTQxMTc2NDcwNTg4MlY4NjYuODkwMTk2MDc4NDMxNEgyOTIzLjkxMzcyNTQ5MDE5NkwyOTExLjc0OTAxOTYwNzg0MzQgNzU5LjQzNTI5NDExNzY0N0wyOTA2LjY4MDM5MjE1Njg2MyA3NDkuMjk4MDM5MjE1Njg2MlY1MTYuMTQxMTc2NDcwNTg4MlEyOTA2LjY4MDM5MjE1Njg2MyA0NzAuNTIzNTI5NDExNzY0NyAyODg1LjM5MjE1Njg2Mjc0NTcgNDQ4LjcyODQzMTM3MjU0OTA0UTI4NjQuMTAzOTIxNTY4NjI4IDQyNi45MzMzMzMzMzMzMzMzNCAyODA0LjI5NDExNzY0NzA1OSA0MjYuOTMzMzMzMzMzMzMzMzRRMjc2Mi43MzEzNzI1NDkwMiA0MjYuOTMzMzMzMzMzMzMzMzQgMjcwNC40NDIxNTY4NjI3NDU0IDQzMC45ODgyMzUyOTQxMTc2NlEyNjQ2LjE1Mjk0MTE3NjQ3MSA0MzUuMDQzMTM3MjU0OTAyIDI1ODkuMzg0MzEzNzI1NDkwMyA0NDAuMTExNzY0NzA1ODgyMzZMMjU4Mi4yODgyMzUyOTQxMTggMzg0LjM1Njg2Mjc0NTA5ODA2UTI2MTYuNzU0OTAxOTYwNzg0NSAzNzguMjc0NTA5ODAzOTIxNiAyNjU2LjI5MDE5NjA3ODQzMTYgMzczLjIwNTg4MjM1Mjk0MTJRMjY5NS44MjU0OTAxOTYwNzg2IDM2OC4xMzcyNTQ5MDE5NjA4IDI3MzguNDAxOTYwNzg0MzE0IDM2NS4wOTYwNzg0MzEzNzI2UTI3ODAuOTc4NDMxMzcyNTQ5IDM2Mi4wNTQ5MDE5NjA3ODQzIDI4MTkuNSAzNjIuMDU0OTAxOTYwNzg0M1pNMjk0Ni4yMTU2ODYyNzQ1MSA1NjQuOCAyOTQ1LjIwMTk2MDc4NDMxNCA2MjEuNTY4NjI3NDUwOTgwMyAyNzA1Ljk2Mjc0NTA5ODAzOTIgNjIyLjU4MjM1Mjk0MTE3NjVRMjY2OS40Njg2Mjc0NTA5ODA0IDYyMy41OTYwNzg0MzEzNzI2IDI2NTMuNzU1ODgyMzUyOTQxNiA2NDIuMzVRMjYzOC4wNDMxMzcyNTQ5MDI0IDY2MS4xMDM5MjE1Njg2Mjc1IDI2MzguMDQzMTM3MjU0OTAyNCA2OTQuNTU2ODYyNzQ1MDk4VjczMi4wNjQ3MDU4ODIzNTI5UTI2MzguMDQzMTM3MjU0OTAyNCA3NzIuNjEzNzI1NDkwMTk2MSAyNjU3LjMwMzkyMTU2ODYyNzYgNzkxLjM2NzY0NzA1ODgyMzVRMjY3Ni41NjQ3MDU4ODIzNTMzIDgxMC4xMjE1Njg2Mjc0NTEgMjcxOS4xNDExNzY0NzA1ODg2IDgxMC4xMjE1Njg2Mjc0NTFRMjc0OS41NTI5NDExNzY0NzEgODEwLjEyMTU2ODYyNzQ1MSAyNzg3LjA2MDc4NDMxMzcyNiA3OTguOTcwNTg4MjM1Mjk0MVEyODI0LjU2ODYyNzQ1MDk4MSA3ODcuODE5NjA3ODQzMTM3MiAyODYyLjA3NjQ3MDU4ODIzNTcgNzY1LjAxMDc4NDMxMzcyNTVRMjg5OS41ODQzMTM3MjU0OTA2IDc0Mi4yMDE5NjA3ODQzMTM4IDI5MjguOTgyMzUyOTQxMTc2NSA3MDguNzQ5MDE5NjA3ODQzMVY3NjYuNTMxMzcyNTQ5MDE5NlEyOTE3LjgzMTM3MjU0OTAxOTggNzgwLjcyMzUyOTQxMTc2NDcgMjg5Ni4wMzYyNzQ1MDk4MDQgNzk5LjQ3NzQ1MDk4MDM5MjJRMjg3NC4yNDExNzY0NzA1ODg1IDgxOC4yMzEzNzI1NDkwMTk2IDI4NDQuODQzMTM3MjU0OTAyIDgzNS40NjQ3MDU4ODIzNTNRMjgxNS40NDUwOTgwMzkyMTU3IDg1Mi42OTgwMzkyMTU2ODYyIDI3NzkuOTY0NzA1ODgyMzUzIDg2My44NDkwMTk2MDc4NDNRMjc0NC40ODQzMTM3MjU0OSA4NzUuMCAyNzA0Ljk0OTAxOTYwNzg0MyA4NzUuMFEyNjYyLjM3MjU0OTAxOTYwOCA4NzUuMCAyNjI5LjQyNjQ3MDU4ODIzNSA4NTkuNzk0MTE3NjQ3MDU4OFEyNTk2LjQ4MDM5MjE1Njg2MjggODQ0LjU4ODIzNTI5NDExNzcgMjU3OC43NDAxOTYwNzg0MzE0IDgxNC4xNzY0NzA1ODgyMzU0UTI1NjEuMCA3ODMuNzY0NzA1ODgyMzUyOSAyNTYxLjAgNzQwLjE3NDUwOTgwMzkyMTVWNjg1LjQzMzMzMzMzMzMzMzRRMjU2MS4wIDYyNy42NTA5ODAzOTIxNTY4IDI1OTUuOTczNTI5NDExNzY0NSA1OTYuMjI1NDkwMTk2MDc4NVEyNjMwLjk0NzA1ODgyMzUyOTUgNTY0LjggMjY5My43OTgwMzkyMTU2ODY1IDU2NC44WiIvPgo8cGF0aCBpZD0iZiIgZmlsbD0iI0ZGRkZGRiIgZD0iTTMzMDguMTE1Njg2Mjc0NTA5NyAxMzkuMTcyNTQ5MDE5NjA3OVEzMzI0LjMzNTI5NDExNzY0NyAxMzkuMTcyNTQ5MDE5NjA3OSAzMzQ4LjY2NDcwNTg4MjM1MyAxMzkuNjc5NDExNzY0NzA1OTVRMzM3Mi45OTQxMTc2NDcwNTkgMTQwLjE4NjI3NDUwOTgwMzk4IDMzOTguODQ0MTE3NjQ3MDU4NyAxNDEuMjAwMDAwMDAwMDAwMDVRMzQyNC42OTQxMTc2NDcwNTg2IDE0Mi4yMTM3MjU0OTAxOTYxIDM0NDMuOTU0OTAxOTYwNzg0NCAxNDUuMjU0OTAxOTYwNzg0M0wzNDM3Ljg3MjU0OTAxOTYwNzUgMjAxLjAwOTgwMzkyMTU2ODYySDMzMzQuNDcyNTQ5MDE5NjA4UTMyODMuNzg2Mjc0NTA5ODAzNyAyMDEuMDA5ODAzOTIxNTY4NjIgMzI2My4wMDQ5MDE5NjA3ODQgMjIxLjI4NDMxMzcyNTQ5MDIyUTMyNDIuMjIzNTI5NDExNzY0NSAyNDEuNTU4ODIzNTI5NDExODIgMzI0Mi4yMjM1Mjk0MTE3NjQ1IDI4OS4yMDM5MjE1Njg2Mjc1Vjg2NS4wSDMxNjcuMjA3ODQzMTM3MjU0N1YyODIuMTA3ODQzMTM3MjU0OVEzMTY3LjIwNzg0MzEzNzI1NDcgMjM1LjQ3NjQ3MDU4ODIzNTMyIDMxODAuODkzMTM3MjU0OTAyIDIwNC4wNTA5ODAzOTIxNTY4N1EzMTk0LjU3ODQzMTM3MjU0OSAxNzIuNjI1NDkwMTk2MDc4NDMgMzIyNS40OTcwNTg4MjM1MjkgMTU1Ljg5OTAxOTYwNzg0MzE3UTMyNTYuNDE1Njg2Mjc0NTEgMTM5LjE3MjU0OTAxOTYwNzkgMzMwOC4xMTU2ODYyNzQ1MDk3IDEzOS4xNzI1NDkwMTk2MDc5Wk0zNDA0LjQxOTYwNzg0MzEzNzMgMzcyLjMyOTQxMTc2NDcwNTlWNDMyLjEzOTIxNTY4NjI3NDU1SDMwNzguMFYzNzcuMzk4MDM5MjE1Njg2M0wzMTcyLjI3NjQ3MDU4ODIzNSAzNzIuMzI5NDExNzY0NzA1OVoiLz4KPHBhdGggaWQ9ImUiIGZpbGw9IiNGRkZGRkYiIGQ9Ik0zNjkwLjAxOTYwNzg0MzEzNzIgMzU3LjAwMDAwMDAwMDAwMDA2UTM3OTkuNTAxOTYwNzg0MzEzMyAzNTcuMDAwMDAwMDAwMDAwMDYgMzg0OS4xNzQ1MDk4MDM5MjEgMzk2LjUzNTI5NDExNzY0NzE0UTM4OTguODQ3MDU4ODIzNTI5IDQzNi4wNzA1ODgyMzUyOTQxNyAzODk4Ljg0NzA1ODgyMzUyOSA1MTQuMTI3NDUwOTgwMzkyM1EzODk5Ljg2MDc4NDMxMzcyNSA1ODAuMDE5NjA3ODQzMTM3MiAzODcyLjQ5MDE5NjA3ODQzMSA2MTYuNTEzNzI1NDkwMTk2MVEzODQ1LjExOTYwNzg0MzEzNyA2NTMuMDA3ODQzMTM3MjU0OSAzNzgzLjI4MjM1Mjk0MTE3NiA2NTMuMDA3ODQzMTM3MjU0OUgzNDk2LjM5ODAzOTIxNTY4NlY1OTMuMTk4MDM5MjE1Njg2M0gzNzY1LjAzNTI5NDExNzY0N1EzODAwLjUxNTY4NjI3NDUxIDU5My4xOTgwMzkyMTU2ODYzIDM4MTIuMTczNTI5NDExNzY0MyA1NjkuODgyMzUyOTQxMTc2NlEzODIzLjgzMTM3MjU0OTAxOTMgNTQ2LjU2NjY2NjY2NjY2NjcgMzgyMy44MzEzNzI1NDkwMTkzIDUxNS4xNDExNzY0NzA1ODgzUTM4MjIuODE3NjQ3MDU4ODIzMiA0NjQuNDU0OTAxOTYwNzg0MzUgMzc5Mi45MTI3NDUwOTgwMzkgNDQzLjE2NjY2NjY2NjY2Njc0UTM3NjMuMDA3ODQzMTM3MjU1IDQyMS44Nzg0MzEzNzI1NDkxIDM2OTQuMDc0NTA5ODAzOTIxNSA0MjEuODc4NDMxMzcyNTQ5MVEzNjM3LjMwNTg4MjM1Mjk0MSA0MjEuODc4NDMxMzcyNTQ5MSAzNjA0Ljg2NjY2NjY2NjY2NjMgNDM4LjYwNDkwMTk2MDc4NDMzUTM1NzIuNDI3NDUwOTgwMzkxOCA0NTUuMzMxMzcyNTQ5MDE5NjUgMzU1OC43NDIxNTY4NjI3NDUgNDk2LjM4NzI1NDkwMTk2MDgzUTM1NDUuMDU2ODYyNzQ1MDk4IDUzNy40NDMxMzcyNTQ5MDIgMzU0NS4wNTY4NjI3NDUwOTggNjA5LjQxNzY0NzA1ODgyMzZRMzU0NS4wNTY4NjI3NDUwOTggNjkwLjUxNTY4NjI3NDUwOTggMzU2MS43ODMzMzMzMzMzMzMzIDczMy41OTkwMTk2MDc4NDMyUTM1NzguNTA5ODAzOTIxNTY4NiA3NzYuNjgyMzUyOTQxMTc2NSAzNjE0LjQ5NzA1ODgyMzUyOSA3OTMuNDA4ODIzNTI5NDExOFEzNjUwLjQ4NDMxMzcyNTQ5IDgxMC4xMzUyOTQxMTc2NDcgMzcwOS4yODAzOTIxNTY4NjI1IDgxMC4xMzUyOTQxMTc2NDdRMzc1MC44NDMxMzcyNTQ5MDE2IDgxMC4xMzUyOTQxMTc2NDcgMzc5Ni45Njc2NDcwNTg4MjMzIDgwNi4wODAzOTIxNTY4NjI4UTM4NDMuMDkyMTU2ODYyNzQ1IDgwMi4wMjU0OTAxOTYwNzg1IDM4NzkuNTg2Mjc0NTA5ODA0IDc5Ny45NzA1ODgyMzUyOTQxTDM4ODcuNjk2MDc4NDMxMzcyNCA4NDguNjU2ODYyNzQ1MDk4MVEzODY1LjM5NDExNzY0NzA1ODUgODU2Ljc2NjY2NjY2NjY2NjcgMzgzMS45NDExNzY0NzA1ODgzIDg2Mi4zNDIxNTY4NjI3NDUxUTM3OTguNDg4MjM1Mjk0MTE3NyA4NjcuOTE3NjQ3MDU4ODIzNiAzNzYzLjAwNzg0MzEzNzI1NSA4NzAuOTU4ODIzNTI5NDExOFEzNzI3LjUyNzQ1MDk4MDM5MiA4NzQuMCAzNjk5LjE0MzEzNzI1NDkwMiA4NzQuMFEzNjE2LjAxNzY0NzA1ODgyMzUgODc0LjAgMzU2NC44MjQ1MDk4MDM5MjE1IDg0OC4xNTAwMDAwMDAwMDAxUTM1MTMuNjMxMzcyNTQ5MDE5NSA4MjIuMzAwMDAwMDAwMDAwMSAzNDkwLjMxNTY4NjI3NDUxIDc2NS4wMjQ1MDk4MDM5MjE1UTM0NjcuMCA3MDcuNzQ5MDE5NjA3ODQzMSAzNDY3LjAgNjE0LjQ4NjI3NDUwOTgwMzlRMzQ2Ny4wIDUxNy4xNjg2Mjc0NTA5ODA1IDM0OTAuMzE1Njg2Mjc0NTEgNDYwLjkwNjg2Mjc0NTA5ODFRMzUxMy42MzEzNzI1NDkwMTk1IDQwNC42NDUwOTgwMzkyMTU3IDM1NjIuNzk3MDU4ODIzNTI5NCAzODAuODIyNTQ5MDE5NjA3OVEzNjExLjk2Mjc0NTA5ODAzOSAzNTcuMDAwMDAwMDAwMDAwMDYgMzY5MC4wMTk2MDc4NDMxMzcyIDM1Ny4wMDAwMDAwMDAwMDAwNloiLz4KPHBhdGggaWQ9ImFycm93IiBmaWxsPSIjQzU4MDFBIiBkPSJNMzQ5MyAzMDkgQzM1ODUgMjkyIDM2ODUgMjMyIDM3NTMgMTA4IEwzNzMzIDY3IEwzODg5IDUgTDM4NzcgMTY2IEwzODM4IDE1MCBDMzc2NSAyNDIgMzY0NSAzMDYgMzQ5MyAzMTcgWiIvPgo8L3N2Zz4=';
+function line(){const n=P.cs.length;if(!S.a.goal)return[`${P.m.toFixed(1)} 杯`,'我投入 1 杯，會長成'];if(P.over)return['裝不下！',(n>1?n+' 杯都滿了':'我的這杯'+yy(hit(P.tot))+'就滿了')];if(P.full)return['滿杯！',n>1?n+' 杯都滿了':S.a.years+' 年後，我的這杯'];const f=P.cs.filter(q=>R.final>=q.a+q.g).length,q=P.cs[f]||P.last;return[pc((R.final-q.a)/q.g)+' 滿',n>1&&f?`滿了 ${f} 杯，第 ${f+1} 杯`:S.a.years+' 年後，我的這杯']}
+async function card(){const C=document.createElement('canvas'),W=1080,H=1920;C.width=W;C.height=H;const g=C.getContext('2d'),ff='-apple-system,"SF Pro Display","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif';
+ g.fillStyle='#140a05';g.fillRect(0,0,W,H);const bg=g.createRadialGradient(W/2,H*.5,60,W/2,H*.5,H*.62);bg.addColorStop(0,'#7a4720');bg.addColorStop(.55,'#33190b');bg.addColorStop(1,'#140a05');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const tx=(t,y,s,c,w=600)=>{g.textAlign='center';let z=s;do{g.font=`${w} ${z}px ${ff}`;z-=4}while(g.measureText(t).width>W-120&&z>20);g.fillStyle=c;g.fillText(t,W/2,y)};
+ try{const l=await img(LOGOW);g.drawImage(l,W/2-160,96,320,320*1034/3919)}catch{}
+ const [big,sub]=line();tx(sub,300,52,'#e7cdb0',500);const gd=g.createLinearGradient(0,320,0,530);gd.addColorStop(0,'#fff');gd.addColorStop(1,'#ffc67f');tx(big,506,200,gd,800);
+ const n=P.cs.length,per=n<=3?n:3,rows=Math.ceil(n/per),cw=n===1?550:n===2?430:n===3?310:270,ch=cw*1.79,top=n===1?610:n===2?700:n===3?780:620,gap=n===1?0:20,box=document.createElement('div');
+ for(let i=0;i<n;i++){box.innerHTML=cupSvg(cw,ch,true);const s=box.firstChild,[p,l]=fillAt(R.final,R.inv,P.cs[i]),ov=P.over&&i===n-1?1:0;setCup(s,p,l,ov,1);const M=cw*.35;s.setAttribute('viewBox',`${-M} ${-M} ${cw+2*M} ${ch+2*M}`);s.setAttribute('width',cw+2*M);s.setAttribute('height',ch+2*M);
+  const im=await img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s))),r=Math.floor(i/per),k=r===rows-1?n-r*per:per,x=W/2-(k*cw+(k-1)*gap)/2+(i%per)*(cw+gap);g.drawImage(im,x-M,top+r*(ch+10)-M)}
+ if(amtOn)tx(`${S.a.years} 年後約 ${money(R.final)}`+(S.a.goal?`，目標 ${money(P.tot)}`:''),1630,46,'#fff',700);
+ tx(S.a.goal?'你的那一杯，會多滿？':'你的那一杯，會長多少？',1715,62,'#fff',800);tx('dcacafe.com/dca-calculator',1785,42,'#ffc987',600);tx(`假設每年固定 ${S.a.ret}% 的試算，不是預測`,1850,30,'#b89f88',400);
+ return C.toDataURL('image/png')}
+async function drawShare(){$('sn').textContent=amtOn?'圖片和連結會帶著你的金額，朋友打開就能直接改。':'圖片和連結都不會露出你的金額。';$('s0').setAttribute('aria-pressed',!amtOn);$('s1').setAttribute('aria-pressed',amtOn);try{$('si').src=await card()}catch(e){$('si').alt='圖卡沒有成功產生'}}
+$('share').onclick=()=>{cancelAnimationFrame(raf);drawRes(false);$('sd').showModal();drawShare()};$('s0').onclick=()=>{amtOn=false;drawShare()};$('s1').onclick=()=>{amtOn=true;drawShare()};
+/* 分享連結：不露金額時只帶「幾年、滿幾成」；露金額時帶全部條件，朋友打開就能直接改 */
+const b64=s=>btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb=s=>atob(s.replace(/-/g,'+').replace(/_/g,'/'));
+function link(){const u=location.origin+location.pathname;if(!amtOn)return u+'#f='+(S.a.goal?'g'+Math.round(R.final/P.cs[0].g*100):'m'+Math.round(P.m*10))+'y'+S.a.years;
+ const x=S.x,v=k=>x[k][0]?x[k][1]:0;return u+'#c='+b64(JSON.stringify([S.a.start,S.a.amt,S.a.freq,S.a.years,S.a.ret,S.a.goal||0,S.lumps.map(l=>[l.from,l.to,l.amt]),S.steps.map(q=>[q.from,q.amt]),S.pause?[S.pause.from,S.pause.len]:0,v('inc'),v('infl'),v('fee'),v('tax')]))}
+function readLink(){const h=location.hash;let m=h.match(/^#f=([gm])(\d{1,6})y(\d{1,2})$/);
+ if(m){const n=+m[2],y=+m[3];$('from').textContent=m[1]==='g'?(n>=100?`朋友的這一杯，${y} 年後滿杯。你的呢？`:`朋友的這一杯，${y} 年後 ${n}% 滿。你的呢？`):`朋友投入 1 杯，${y} 年後長成 ${(n/10).toFixed(1)} 杯。你的呢？`;$('from').hidden=false;ev('calc_open_shared',{kind:'hidden'});return null}
+ m=h.match(/^#c=([\w-]{8,2000})$/);if(!m)return null;
+ try{const a=JSON.parse(unb(m[1])),n=(v,lo,hi)=>{v=Number(v);if(!(v>=lo&&v<=hi))throw 0;return v},s=blank();s.on=s.done=true;s.a={start:n(a[0],0,1e9),amt:n(a[1],0,1e8),freq:FQ[a[2]]?a[2]:'m',years:Math.round(n(a[3],1,60)),ret:n(a[4],0,30),goal:n(a[5],0,1e11)||null};for(const k in s.a)s.ok[k]=1;
+  s.lumps=(a[6]||[]).slice(0,40).map(l=>({n:'x',from:Math.round(n(l[0],0,60)),to:Math.round(n(l[1],0,60)),amt:n(l[2],0,1e10)}));s.steps=(a[7]||[]).slice(0,20).map(q=>({from:Math.round(n(q[0],0,60)),amt:n(q[1],0,1e8)}));if(a[8])s.pause={from:n(a[8][0],0,60),len:n(a[8][1],0,60)};
+  ['inc','infl','fee','tax'].forEach((k,i)=>{const v=n(a[9+i]||0,0,100);if(v)s.x[k]=[1,v]});if(s.a.start+s.a.amt+s.lumps.length<=0)return null;
+  $('from').textContent='這是朋友分享的試算。按「改條件」，換成你自己的。';$('from').hidden=false;ev('calc_open_shared',{kind:'full'});return s}catch{return null}}
+const words=()=>{const [b,s]=line();return `${s} ${b}${amtOn?`（約 ${money(R.final)}）`:''}。你的那一杯呢？`};
+let file=null;const touch=matchMedia('(pointer:coarse)').matches,canFile=()=>{try{return !!file&&navigator.canShare&&navigator.canShare({files:[file]})}catch{return false}};
+function save(){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=o,2200)};
+async function copy(){const u=link();try{await navigator.clipboard.writeText(words()+' '+u);return true}catch{const i=document.createElement('textarea');i.value=words()+' '+u;$('sd').append(i);i.select();let k=false;try{k=document.execCommand('copy')}catch{}i.remove();return k}}
+$('go').onclick=async()=>{ev('calc_share',{method:'share',amount:amtOn});if(navigator.share){const d={text:words(),url:link()};if(canFile())d.files=[file];try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}flash($('go'),await copy()?'已複製，貼給朋友吧':'請長按圖片分享')};
+$('sv2').onclick=async()=>{if(!file)return;ev('calc_share',{method:'image',amount:amtOn});if(touch&&canFile()){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}save()};
+$('cp').onclick=async()=>{ev('calc_share',{method:'copy',amount:amtOn});flash($('cp'),await copy()?'已複製':'沒有複製成功')};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
+
+/* 重新整理或切換語言時，回到原本那一杯；換分頁或關掉就清空 */
+const KEY='dca_calc_state',keepS=()=>{try{S.on?sessionStorage.setItem(KEY,JSON.stringify(S)):sessionStorage.removeItem(KEY)}catch{}};
+addEventListener('pagehide',keepS);document.addEventListener('visibilitychange',()=>{if(document.hidden)keepS()});
+{let d=readLink();if(d)history.replaceState(null,'',location.pathname+location.search);else if(!location.hash.startsWith('#f='))try{const o=JSON.parse(sessionStorage.getItem(KEY)||'null');if(o&&o.a&&FQ[o.a.freq]&&o.x&&Array.isArray(o.steps))d=Object.assign(blank(),o,{edit:false})}catch{}
+ if(d)S=d;try{show()}catch(e){S=blank();show()}}
+$('ha').addEventListener('click',()=>ev('calc_backtest'));
+}
+</script>
+<div id="ts" style="position:absolute;width:0;height:0;overflow:hidden"></div>
+<script src="/chrome.js?v=99"></script>
+<script src="/js/pull-refresh.js?v=99"></script>
+</body>
+</html>

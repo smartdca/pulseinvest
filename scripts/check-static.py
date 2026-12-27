@@ -16,6 +16,7 @@ RULES = [
     ('insights.html', 3000, 30), ('zh/insights.html', 1500, 30),
     ('index.html', 4000, 40), ('zh/index.html', 1800, 40),
     ('learn.html', 8000, 20), ('zh/learn.html', 3000, 20),
+    ('dca-calculator.html', 4000, 40), ('zh/dca-calculator.html', 2000, 40),
     ('trending.html', 1400, 55), ('zh/trending.html', 800, 55),
     ('brand.html', 3000, 20), ('zh/brand.html', 1200, 20),
     ('asset/*.html', 4000, 25), ('zh/asset/*.html', 1500, 25),
