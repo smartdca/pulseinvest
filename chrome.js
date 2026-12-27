@@ -95,6 +95,7 @@
     '/guide.html',
   /* ZH_READY-ASSETS-END */
   /* ZH_READY-BLOG-START */
+    '/blog/rich-get-richer-in-crises.html',
     '/blog/santa-claus-rally.html',
     '/blog/cowen-dynamic-dca.html',
     '/blog/amd-comeback.html',
