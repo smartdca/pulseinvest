@@ -200,7 +200,7 @@
       footerInsights: 'Insights', footerPrivacy: 'Privacy Policy',
       /* ══ 頁尾網站地圖(2026-09-01改版)══ */
       fgStart:'Get started', fgLearn:'Go deeper', fgMember:'Mobile members', fgAbout:'About DCAcaf\u00e9',
-      fStrategy:'Strategy DCA', fBacktest:'Backtest', fTrending:'Trending', fLive:'ST. STATION <span class="f-live">LIVE</span>', fAssets:'Asset pages',
+      fCalc:'DCA Calculator', fStrategy:'Strategy DCA', fBacktest:'Backtest', fTrending:'Trending', fLive:'ST. STATION <span class="f-live">LIVE</span>', fAssets:'Asset pages',
       fLearn:'Learning Space', fInsightsLink:'Insights', fReal:'Real Money',
       fWatchlist:'Watchlist', fInstall:'Add to Home Screen', fStratMgmt:'Strategy management',
       fPrivacy:'Privacy Policy', fAbout:'About us', fValues:'Brand Value', fContact:'Contact us',
@@ -216,7 +216,7 @@
       footerInsights: '\u6295\u8cc7\u898b\u89e3', footerPrivacy: '\u96b1\u79c1\u653f\u7b56',
       /* ══ 頁尾網站地圖(2026-09-01改版)══ */
       fgStart:'\u958b\u59cb\u67e5\u770b', fgLearn:'\u6df1\u5165\u4e86\u89e3', fgMember:'\u624b\u6a5f\u6703\u54e1', fgAbout:'\u95dc\u65bc DCAcaf\u00e9',
-      fStrategy:'\u7b56\u7565 DCA', fBacktest:'\u6b77\u53f2\u56de\u6e2c', fTrending:'\u4eba\u6c23\u71b1\u641c', fLive:'\u5e02\u5834\u6708\u53f0 <span class="f-live">LIVE</span>', fAssets:'\u8cc7\u7522\u9801\u9762',
+      fCalc:'定期定額', fStrategy:'\u7b56\u7565 DCA', fBacktest:'\u6b77\u53f2\u56de\u6e2c', fTrending:'\u4eba\u6c23\u71b1\u641c', fLive:'\u5e02\u5834\u6708\u53f0 <span class="f-live">LIVE</span>', fAssets:'\u8cc7\u7522\u9801\u9762',
       fLearn:'\u5b78\u7fd2\u7a7a\u9593', fInsightsLink:'\u6295\u8cc7\u898b\u89e3', fReal:'\u771f\u5be6\u8cc7\u91d1',
       fWatchlist:'\u81ea\u9078\u6e05\u55ae', fInstall:'\u4e00\u9375\u52a0\u5165', fStratMgmt:'\u7b56\u7565\u7ba1\u7406',
       fPrivacy:'\u96b1\u79c1\u653f\u7b56', fAbout:'\u95dc\u65bc\u6211\u5011', fValues:'\u54c1\u724c\u50f9\u503c', fContact:'\u806f\u7d61\u6211\u5011',
@@ -387,6 +387,7 @@
     + '</button>'
     + '<div class="nav-menu-panel"><div class="nav-menu-inner">'
     + '<div class="nav-menu-col"><div class="nav-menu-heading" id="t-navmenu-explore"></div>'
+    + '<a class="nav-menu-link" href="' + fhref('/dca-calculator.html') + '" id="t-navmenu-calc"></a>'
     + '<a class="nav-menu-link" href="' + fhref('/trending.html') + '" id="t-navmenu-trending"></a>'
     + '<a class="nav-menu-link" href="' + fhref('/insights.html') + '" id="t-navmenu-insights"></a>'
     /* 回測已經是獨立頁面,原本這裡還停在拆頁前的 /index.html#backtest */
@@ -480,6 +481,7 @@
 
     /* ① 開始查看 */
     + '<details class="fgroup"><summary id="t-fg-start"></summary><ul class="flist">'
+    +   li('/dca-calculator.html', 't-f-calc')
     +   li('/index.html', 't-f-strategy')
     +   li('/trending.html', 't-f-trending')
     +   li('/live.html', 't-f-live')   /* 即時看板:英文 ST. STATION LIVE、中文 市場月台 LIVE,LIVE 紅色小一號 */
@@ -558,7 +560,7 @@
       if (document.getElementById('dcaFooterCounterJs')) return;
       var sc = document.createElement('script');
       sc.id = 'dcaFooterCounterJs';
-      sc.src = '/js/footer-counter.js?v=100';
+      sc.src = '/js/footer-counter.js?v=101';
       document.head.appendChild(sc);
     };
     if ('IntersectionObserver' in window) {
@@ -577,6 +579,7 @@
     set('t-footer-note', t.footerNote);
     set('t-fg-start', t.fgStart);   set('t-fg-learn', t.fgLearn);
     set('t-fg-member', t.fgMember); set('t-fg-about', t.fgAbout);
+    set('t-f-calc', t.fCalc);
     set('t-f-strategy', t.fStrategy);   set('t-f-backtest', t.fBacktest);
     set('t-f-trending', t.fTrending);
     set('t-f-live', t.fLive, true);
@@ -604,6 +607,7 @@
     set('t-navmenu-insights', t.navInsights);
     set('t-navmenu-contact', t.navContact);
     set('t-navmenu-backtest', t.navBacktest);
+    set('t-navmenu-calc', t.fCalc);
     set('t-navmenu-learn', t.navLearn);
     set('t-navmenu-real', t.navReal);
     set('t-navmenu-brand', t.navBrand);
@@ -633,7 +637,7 @@
     var loadInstall = function (cb) {
       if (window.__dcaInstallModal) { cb(); return; }
       var sc = document.createElement('script');
-      sc.src = '/js/install-modal.js?v=100';
+      sc.src = '/js/install-modal.js?v=101';
       sc.onload = cb;
       document.head.appendChild(sc);
     };

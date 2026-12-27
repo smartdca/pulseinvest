@@ -281,7 +281,7 @@ def static_footer(lang):
     asset_list = ''.join('<li><a href="%s">%s</a></li>' % (href(h), html.escape(n)) for n, h in assets)
     out = ('<!-- STATIC-FOOTER --><footer class="site-footer"><div class="site-footer-inner">'
            '<div class="footer-note">%s</div><div class="footer-cols">' % html.escape(t['footerNote'])
-           + group('fgStart', [li('/index.html', 'fStrategy'), li('/trending.html', 'fTrending'), li('/live.html', 'fLive'),
+           + group('fgStart', [li('/dca-calculator.html', 'fCalc'), li('/index.html', 'fStrategy'), li('/trending.html', 'fTrending'), li('/live.html', 'fLive'),
                                '<li><details class="fsub"><summary>%s</summary><ul>%s</ul></details></li>' % (t['fAssets'], asset_list)])
            + group('fgLearn', [li('/backtest.html', 'fBacktest'), li('/learn.html', 'fLearn'),
                                li('/insights.html', 'fInsightsLink'), li('/real-money.html', 'fReal')])

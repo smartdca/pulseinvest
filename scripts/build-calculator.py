@@ -26,13 +26,13 @@ MARK = re.compile(r'«([^«»¦]*)¦([^«»¦]*)»')
 
 HEAD = {
     'en': {
-        'title': 'DCA Calculator with AI | DCAcafé',
+        'title': 'DCA Calculator | Project Your Investment Growth | DCAcafé',
         'desc': 'Free DCA calculator. Answer 7 easy questions and see what investing a little regularly could become in 10, 20 or 30 years. AI helps you adjust the plan.',
         'og': 'DCA Calculator: what could your cup become?',
         'ogd': 'Invest a little, regularly. Answer 7 easy questions and watch your cup fill up.',
     },
     'zh': {
-        'title': '定期定額計算機（DCA）｜AI 陪你算未來會變多少 - DCAcafé',
+        'title': '定期定額計算機｜試算長期投資累積成果 | DCAcafé',
         'desc': '免費的定期定額（DCA）計算機。回答 7 個簡單問題，看看定期投一點，10 年、20 年、30 年後會變多少。想改條件，直接跟 AI 說。附新手看得懂的完整說明。',
         'og': '定期定額計算機：你的那一杯，會長多少？',
         'ogd': '定期投一點，回答 7 個簡單問題，看你的咖啡杯慢慢裝滿。',

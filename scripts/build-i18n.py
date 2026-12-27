@@ -54,8 +54,8 @@ ROOT_PAGES = ['board.html', 'index.html', 'trending.html', 'insights.html', 'pri
 # 自己有產生器的雙語頁(中文版不由這支產生)。目前:DCA 計算機,產生器是 scripts/build-calculator.py。
 # UNLISTED_PAGES:已上線但還沒公開,只讓語言鈕切得過去,不進 sitemap(IndexNow 也就不會通知)。
 # 要公開時:檔名移到 OWN_PAGES,並把 build-calculator.py 的 LISTED 改成 True 重新產生。
-OWN_PAGES = []
-UNLISTED_PAGES = ['dca-calculator.html']
+OWN_PAGES = ['dca-calculator.html']
+UNLISTED_PAGES = []
 ZHDIR    = os.path.join(ROOT, 'zh', 'asset')
 CHROME   = os.path.join(ROOT, 'chrome.js')
 SITEMAP  = os.path.join(ROOT, 'sitemap.xml')
