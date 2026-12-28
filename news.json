@@ -1,82 +1,64 @@
 {
- "updated": "2026-12-28T11:02:44Z",
+ "updated": "2026-12-28T15:32:42Z",
  "items": {
   "LOW": {
-   "en": "A security firm reported that code on the Lowe's online store may be designed to capture payment card information entered by shoppers at checkout. The report, dated December 27, identified the skimming code on the retailer's website.",
-   "zh": "一家資安公司報告指出，Lowe's 線上商店的程式碼可能用來竊取顧客結帳時輸入的支付卡資料，該報告於 12 月 27 日公布。",
+   "en": "A security firm reported finding code on Lowe's online store that may be designed to capture payment card information at checkout, according to the report. The report describes the code as a potential skimming tool.",
+   "zh": "據資安公司報告，Lowe's 官網疑似存在程式碼，可能用於結帳時竊取付款卡資訊，屬於潛在的刷卡側錄風險。",
    "date": "2026-12-26",
    "kind": "company"
   },
   "EWT": {
-   "en": "Reuters reported that US stocks faltered in one session on worries about chip stocks, which weigh heavily on Taiwan's market, while the dollar rose after US strikes on Cuban military targets.",
-   "zh": "路透報導指出，美股在單一交易時段因晶片股疑慮而走弱，晶片股在台股占比高；同時美國對古巴軍事目標發動打擊後，美元走升。",
+   "en": "Reuters reported that US stocks dipped on worries about chipmakers, while the dollar strengthened after the US attack on Cuba, adding a geopolitical backdrop to the trading session.",
+   "zh": "路透報導，美股因晶片股疑慮而下挫，美國攻擊古巴後美元走強，市場同時增添地緣政治因素。",
    "date": "2026-12-28",
    "kind": "market"
   },
   "CRM": {
-   "en": "Salesforce is reportedly in talks to buy Noma Security, an AI security startup, for roughly US$1.6 to 1.7 billion, according to the report. The deal would add protection for data, AI supply chains and AI applications to its push to secure AI workflows.",
-   "zh": "據報導，Salesforce 洽談以約 16 億至 17 億美元收購 AI 安全新創 Noma Security，以加強資料、AI 供應鏈與 AI 應用的防護。",
-   "date": "2026-12-27",
+   "en": "According to a report, Salesforce agreed to acquire AI security firm Noma Security to bolster protection for AI workflows, while expanding its Geminiforce tie-up with Google Cloud's Gemini agent platform.",
+   "zh": "報導指出，Salesforce 同意收購 AI 安全公司 Noma Security，以加強 AI 工作流程的防護，並擴大與 Google Cloud Gemini 代理平台的合作。",
+   "date": "2026-12-23",
    "kind": "company"
   },
   "CDNS": {
-   "en": "Cadence Design Systems fell 13.9% to $277.71 on Tuesday, December 22, its worst single-day drop since December 2008, erasing roughly $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026.",
-   "zh": "益華電腦股價 12 月 22 日大跌 13.9%，收在 277.71 美元，為 2008 年 12 月以來單日最大跌幅，市值約蒸發 120 億美元，起因為美國國會通過《2026 年出口管制現代化法》。",
+   "en": "Cadence Design Systems fell 13.9% to $277.71 on Tuesday, December 22, its worst single-day drop since December 2008, after Congress passed the Export Controls Modernization Act of 2026. The selloff erased roughly $12 billion in market value, according to a report.",
+   "zh": "益華電腦股價 12 月 22 日重挫 13.9%，收在 277.71 美元，為 2008 年 12 月以來最大單日跌幅。據報導，國會通過《2026 年出口管制現代化法》後，市值蒸發約 120 億美元。",
    "date": "2026-12-23",
    "kind": "company"
   },
   "HBAR-USD": {
-   "en": "Bitcoin and gold dropped after the U.S. launched a military strike on Cuba, according to a market report. Traders reacted to the geopolitical event as crypto and precious metals fell together.",
-   "zh": "據報導，美國對古巴發動軍事打擊後，比特幣與黃金價格同步下跌，投資人對地緣政治風險的疑慮升高，加密貨幣市場隨之走弱。",
-   "date": "2026-12-28",
-   "kind": "market"
-  },
-  "INDA": {
-   "en": "Reuters reported the rupee hit a one-month low against the dollar, as a firm greenback and waning foreign equity inflows weighed on the currency, a move tied to Indian stock flows.",
-   "zh": "路透社報導，印度盧比兌美元跌至一個月低點，美元走強加上外資流入印度股市的力道減弱，壓低了盧比匯率。",
-   "date": "2026-12-28",
-   "kind": "market"
-  },
-  "EWY": {
-   "en": "SK Hynix has started producing HBM4E, its next-generation high-bandwidth memory chip, as its rivalry with Samsung Electronics intensifies, Reuters reported. Both are major holdings in South Korea's stock market.",
-   "zh": "SK 海力士開始量產 HBM4E 次世代高頻寬記憶體，與三星電子的競爭持續加劇，路透社報導。兩家公司都是南韓股市的主要權值股。",
-   "date": "2026-12-26",
+   "en": "Bitcoin, the largest crypto asset, slipped below $48,500 after President Trump cleared the way for new curbs on China chip sales, according to the report. The decline spanned the broader digital asset market.",
+   "zh": "比特幣跌破 48,500 美元，報導指川普總統已為對中國晶片出口限制鋪路，比特幣為市值最大的加密貨幣。",
+   "date": "2026-12-27",
    "kind": "market"
   },
   "KLAC": {
-   "en": "Congress passed the Export Controls Modernization Act of 2026 on December 21, tightening China export rules for advanced chip tools, including the inspection and metrology equipment central to KLA's product lineup, according to a report.",
-   "zh": "美國國會於 12 月 21 日通過《2026 年出口管制現代化法》，收緊對中國的先進晶片設備出口規定，涵蓋 KLA 產品線核心的檢測與量測設備。",
+   "en": "A report says Congress's December 21 passage of the Export Controls Modernization Act of 2026 imposes new China export limits on KLA's inspection and metrology tools, a central part of its product line, while China remains a key market for the company.",
+   "zh": "報導指出，美國國會 12 月 21 日通過《2026 年出口管制現代化法》，KLA 的檢測與量測設備將面臨中國出口新限制，而中國仍是該公司的重要市場。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "ETN": {
-   "en": "Eaton shares closed at $329.44 on December 22, down 2.25% from the prior session and falling more steeply than the broader market, according to a Zacks trading report.",
-   "zh": "依 Zacks 報導，伊頓股價 12 月 22 日收在 329.44 美元，較前一交易日下跌 2.25%，跌幅大於大盤。",
+   "en": "Eaton (ETN) closed at $329.44 on December 22, down 2.25% from the previous session, a steeper drop than the broader market, according to a market recap of the day's trading.",
+   "zh": "伊頓 (ETN) 股價 12 月 22 日收在 329.44 美元，較前一交易日下跌 2.25 %，跌幅大於大盤，依市場盤勢報導。",
    "date": "2026-12-22",
    "kind": "company"
   },
-  "FICO": {
-   "en": "A report says Fair Isaac's stock has fallen more than it did in 2008, even as the company posted record profits. It cites a 99-cent rival and a freeze on mortgage score prices as pressure on the scoring engine behind those earnings.",
-   "zh": "報導指出，FICO 股價跌幅超過 2008 年，即使獲利創下歷史新高；一家 99 美分的競爭對手，加上抵押貸款評分價格凍結，讓市場質疑支撐獲利的評分引擎是否已經停滯。",
-   "date": "2026-12-22",
-   "kind": "company"
-  },
-  "NOW": {
-   "en": "ServiceNow faces a new securities class action alleging misleading disclosures about AI native subscription changes. The complaint says early customer renewals tied to its AI tier distorted reported growth metrics.",
-   "zh": "ServiceNow 遭投資人提出新的證券集體訴訟，指控其 AI 原生訂閱方案的相關揭露有誤導之嫌。訴狀指出，與 AI 方案綁定的早期客戶續約扭曲了財報中的成長數據。",
-   "date": "2026-12-22",
-   "kind": "company"
+  "URA": {
+   "en": "Reuters reports that Russia's state nuclear company Rosatom has begun the start-up process for Turkey's Akkuyu nuclear power plant, a major new reactor project in the country.",
+   "zh": "路透社報導，俄羅斯國營原子能公司 Rosatom 已開始啟動土耳其的 Akkuyu 核電廠，為該國核能發電的重要進展。",
+   "date": "2026-12-28",
+   "kind": "market"
   },
   "LEO-USD": {
-   "en": "Bitcoin and gold dropped after a news report said the United States had launched a military strike on Cuba, with the move hitting crypto markets alongside traditional safe-haven assets.",
-   "zh": "根據新聞報導，美國對古巴發動軍事打擊後，比特幣與黃金價格同步下跌，加密貨幣市場與傳統避險資產的走勢一併轉弱。",
+   "en": "Defunct exchange Mt. Gox moved about $1.6 billion in bitcoin, ending six months of inactivity, according to reports. The transfer drew attention across crypto markets, where bitcoin had been trading below $50,000.",
+   "zh": "據報導，停止營運的交易所 Mt. Gox 轉移約 16 億美元比特幣，結束六個月的沉寂，消息引發加密貨幣市場關注。",
    "date": "2026-12-28",
    "kind": "market"
   },
   "DOGE-USD": {
-   "en": "Bitcoin slipped below $48,500 as, according to the report, President Trump cleared the way for new curbs on advanced chip sales to China, a development that weighed on the broader crypto market.",
-   "zh": "比特幣跌破 48,500 美元，報導指出川普政府已為新一輪對中國晶片出口限制鋪路，加密貨幣市場氣氛隨之轉弱。",
-   "date": "2026-12-27",
+   "en": "Strategy paused its Bitcoin purchases and raised $300 million through common stock sales. It used the proceeds to repurchase $243 million of its STRC preferred shares and added $57.4 million to its cash balance.",
+   "zh": "Strategy 暫停買進比特幣，並以普通股募資 3 億美元。資金用於買回 2.43 億美元 STRC 特別股，另有 5,740 萬美元加入現金餘額。",
+   "date": "2026-12-28",
    "kind": "market"
   }
  }
