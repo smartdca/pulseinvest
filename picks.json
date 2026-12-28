@@ -1,35 +1,35 @@
 {
-  "updated": "2026-12-27T08:13:11Z",
-  "updated_display": "Dec 27, 2026",
+  "updated": "2026-12-28T02:18:02Z",
+  "updated_display": "Dec 28, 2026",
   "vix": 14.82,
   "featured": {
     "pool": "bluechip",
     "label_en": "Blue Chip",
     "label_zh": "藍籌股",
-    "ticker": "KLAC",
-    "companyName": "KLA Corporation",
-    "price": "138.60",
+    "ticker": "LOW",
+    "companyName": "Lowe's Companies, Inc.",
+    "price": "219.40",
     "currency": "USD",
-    "rsi": 45.0,
-    "prsi": 0.301,
-    "prsi_pct": 30,
-    "drawdown": -54.1,
-    "score": 72.8,
+    "rsi": 26.6,
+    "prsi": 0.085,
+    "prsi_pct": 8,
+    "drawdown": -23.7,
+    "score": 76.0,
     "score_source": "official",
     "lights": {
       "ma200w": "green",
-      "rsi": "yellow",
-      "dd": "green",
+      "rsi": "green",
+      "dd": "yellow",
       "vix": "red",
       "pfcf": "green"
     },
-    "multiplier": 1.26,
+    "multiplier": 1.32,
     "blackSwan": false,
     "has_ma": true,
     "has_pfcf": true,
     "blurb": {
-      "en": "KLAC is 54.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 72.8.",
-      "zh": "KLAC 距 52 週高點 54.1%，RSI 百分位 30%。DCA Score：72.8。"
+      "en": "LOW is 23.7% below its 52-week high, with RSI at the 8th percentile. DCA Score: 76.0.",
+      "zh": "LOW 距 52 週高點 23.7%，RSI 百分位 8%。DCA Score：76.0。"
     }
   },
   "picks": [
@@ -157,30 +157,30 @@
       "pool": "crypto",
       "label_en": "Crypto",
       "label_zh": "加密貨幣",
-      "ticker": "LEO-USD",
-      "companyName": "UNUS SED LEO USD",
-      "price": "8.8958",
+      "ticker": "ADA-USD",
+      "companyName": "Cardano USD",
+      "price": "0.1238",
       "currency": "USD",
-      "rsi": 14.1,
-      "prsi": 0.007,
-      "prsi_pct": 1,
-      "drawdown": -14.2,
-      "score": 67.9,
+      "rsi": 50.1,
+      "prsi": 0.536,
+      "prsi_pct": 54,
+      "drawdown": -70.6,
+      "score": 67.6,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
-        "rsi": "green",
-        "dd": "red",
+        "rsi": "yellow",
+        "dd": "green",
         "vix": "red",
         "pfcf": null
       },
-      "multiplier": 1.16,
+      "multiplier": 1.15,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "LEO-USD is 14.2% below its 52-week high, with RSI at the 1th percentile. DCA Score: 67.9.",
-        "zh": "LEO-USD 距 52 週高點 14.2%，RSI 百分位 1%。DCA Score：67.9。"
+        "en": "ADA-USD is 70.6% below its 52-week high, with RSI at the 54th percentile. DCA Score: 67.6.",
+        "zh": "ADA-USD 距 52 週高點 70.6%，RSI 百分位 54%。DCA Score：67.6。"
       }
     }
   ],
@@ -312,30 +312,30 @@
         "pool": "bluechip",
         "label_en": "Blue Chip",
         "label_zh": "藍籌股",
-        "ticker": "LOW",
-        "companyName": "Lowe's Companies, Inc.",
-        "price": "219.40",
+        "ticker": "KLAC",
+        "companyName": "KLA Corporation",
+        "price": "138.60",
         "currency": "USD",
-        "rsi": 26.6,
-        "prsi": 0.085,
-        "prsi_pct": 8,
-        "drawdown": -23.7,
-        "score": 76.0,
+        "rsi": 45.0,
+        "prsi": 0.301,
+        "prsi_pct": 30,
+        "drawdown": -54.1,
+        "score": 72.8,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
-          "rsi": "green",
-          "dd": "yellow",
+          "rsi": "yellow",
+          "dd": "green",
           "vix": "red",
           "pfcf": "green"
         },
-        "multiplier": 1.32,
+        "multiplier": 1.26,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": true,
         "blurb": {
-          "en": "LOW is 23.7% below its 52-week high, with RSI at the 8th percentile. DCA Score: 76.0.",
-          "zh": "LOW 距 52 週高點 23.7%，RSI 百分位 8%。DCA Score：76.0。"
+          "en": "KLAC is 54.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 72.8.",
+          "zh": "KLAC 距 52 週高點 54.1%，RSI 百分位 30%。DCA Score：72.8。"
         }
       },
       {
@@ -558,15 +558,45 @@
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
+        "ticker": "ADA-USD",
+        "companyName": "Cardano USD",
+        "price": "0.1238",
+        "currency": "USD",
+        "rsi": 50.1,
+        "prsi": 0.536,
+        "prsi_pct": 54,
+        "drawdown": -70.6,
+        "score": 67.6,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "green",
+          "rsi": "yellow",
+          "dd": "green",
+          "vix": "red",
+          "pfcf": null
+        },
+        "multiplier": 1.15,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": false,
+        "blurb": {
+          "en": "ADA-USD is 70.6% below its 52-week high, with RSI at the 54th percentile. DCA Score: 67.6.",
+          "zh": "ADA-USD 距 52 週高點 70.6%，RSI 百分位 54%。DCA Score：67.6。"
+        }
+      },
+      {
+        "pool": "crypto",
+        "label_en": "Crypto",
+        "label_zh": "加密貨幣",
         "ticker": "LEO-USD",
         "companyName": "UNUS SED LEO USD",
-        "price": "8.8958",
+        "price": "8.9418",
         "currency": "USD",
-        "rsi": 14.1,
-        "prsi": 0.007,
+        "rsi": 16.9,
+        "prsi": 0.013,
         "prsi_pct": 1,
-        "drawdown": -14.2,
-        "score": 67.9,
+        "drawdown": -13.8,
+        "score": 67.1,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -575,13 +605,13 @@
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.16,
+        "multiplier": 1.14,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "LEO-USD is 14.2% below its 52-week high, with RSI at the 1th percentile. DCA Score: 67.9.",
-          "zh": "LEO-USD 距 52 週高點 14.2%，RSI 百分位 1%。DCA Score：67.9。"
+          "en": "LEO-USD is 13.8% below its 52-week high, with RSI at the 1th percentile. DCA Score: 67.1.",
+          "zh": "LEO-USD 距 52 週高點 13.8%，RSI 百分位 1%。DCA Score：67.1。"
         }
       },
       {
@@ -590,13 +620,13 @@
         "label_zh": "加密貨幣",
         "ticker": "DOGE-USD",
         "companyName": "Dogecoin USD",
-        "price": "0.0488",
+        "price": "0.0478",
         "currency": "USD",
-        "rsi": 52.5,
-        "prsi": 0.614,
-        "prsi_pct": 61,
-        "drawdown": -67.8,
-        "score": 65.6,
+        "rsi": 49.8,
+        "prsi": 0.559,
+        "prsi_pct": 56,
+        "drawdown": -68.5,
+        "score": 67.2,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -605,48 +635,22 @@
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.11,
+        "multiplier": 1.14,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "DOGE-USD is 67.8% below its 52-week high, with RSI at the 61th percentile. DCA Score: 65.6.",
-          "zh": "DOGE-USD 距 52 週高點 67.8%，RSI 百分位 61%。DCA Score：65.6。"
-        }
-      },
-      {
-        "pool": "crypto",
-        "label_en": "Crypto",
-        "label_zh": "加密貨幣",
-        "ticker": "ADA-USD",
-        "companyName": "Cardano USD",
-        "price": "0.1274",
-        "currency": "USD",
-        "rsi": 54.1,
-        "prsi": 0.616,
-        "prsi_pct": 62,
-        "drawdown": -69.8,
-        "score": 65.1,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "red",
-          "dd": "green",
-          "vix": "red",
-          "pfcf": null
-        },
-        "multiplier": 1.1,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": false,
-        "blurb": {
-          "en": "ADA-USD is 69.8% below its 52-week high, with RSI at the 62th percentile. DCA Score: 65.1.",
-          "zh": "ADA-USD 距 52 週高點 69.8%，RSI 百分位 62%。DCA Score：65.1。"
+          "en": "DOGE-USD is 68.5% below its 52-week high, with RSI at the 56th percentile. DCA Score: 67.2.",
+          "zh": "DOGE-USD 距 52 週高點 68.5%，RSI 百分位 56%。DCA Score：67.2。"
         }
       }
     ]
   },
   "featured_history": [
+    {
+      "t": "LOW",
+      "d": "2026-12-28"
+    },
     {
       "t": "KLAC",
       "d": "2026-12-27"
@@ -698,10 +702,6 @@
     {
       "t": "NOW",
       "d": "2026-12-15"
-    },
-    {
-      "t": "NVDA",
-      "d": "2026-12-14"
     }
   ],
   "tw": {
@@ -710,13 +710,13 @@
     "label_zh": "台股",
     "ticker": "7769.TW",
     "companyName": "鴻勁",
-    "price": "2450.00",
+    "price": "2365.00",
     "currency": "TWD",
-    "rsi": 23.0,
-    "prsi": 0.028,
-    "prsi_pct": 3,
-    "drawdown": -70.3,
-    "score": 81.0,
+    "rsi": 27.0,
+    "prsi": 0.047,
+    "prsi_pct": 5,
+    "drawdown": -71.4,
+    "score": 80.2,
     "score_source": "official",
     "lights": {
       "ma200w": null,
@@ -725,25 +725,25 @@
       "vix": "red",
       "pfcf": null
     },
-    "multiplier": 1.42,
+    "multiplier": 1.4,
     "blackSwan": false,
     "has_ma": false,
     "has_pfcf": false,
     "blurb": {
-      "en": "7769.TW is 70.3% below its 52-week high, with RSI at the 3th percentile. DCA Score: 81.0.",
-      "zh": "7769.TW 距 52 週高點 70.3%，RSI 百分位 3%。DCA Score：81.0。"
+      "en": "7769.TW is 71.4% below its 52-week high, with RSI at the 5th percentile. DCA Score: 80.2.",
+      "zh": "7769.TW 距 52 週高點 71.4%，RSI 百分位 5%。DCA Score：80.2。"
     }
   },
   "tw_recent": [
     "7769.TW",
     "7769.TW",
-    "2368.TW",
-    "2368.TW",
-    "2368.TW",
-    "2368.TW",
-    "00939.TW",
-    "00939.TW",
     "7769.TW",
+    "2368.TW",
+    "2368.TW",
+    "2368.TW",
+    "2368.TW",
+    "00939.TW",
+    "00939.TW",
     "7769.TW",
     "7769.TW"
   ]
