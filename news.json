@@ -1,82 +1,70 @@
 {
- "updated": "2026-12-29T11:02:42Z",
+ "updated": "2026-12-29T15:32:45Z",
  "items": {
   "NOW": {
-   "en": "A securities class action lawsuit has been filed against ServiceNow alleging misleading disclosures about AI native subscription changes. The complaint, as reported, says early customer renewals tied to its AI tier distorted reported growth metrics and masked underlying trends.",
-   "zh": "ServiceNow 遭提起證券集體訴訟，訴狀指稱其有關 AI 原生訂閱變動的揭露具有誤導性。訴狀稱，客戶提前續約與 AI 方案相關，扭曲了財報成長數字。",
+   "en": "A new securities class action accuses ServiceNow of misleading investors about AI-native subscription changes. The complaint says early customer renewals tied to its AI tier distorted reported growth metrics and masked underlying trends.",
+   "zh": "一件新的證券集體訴訟指控 ServiceNow 對 AI 原生訂閱變動的揭露有誤導投資人之嫌。訴狀稱，與其 AI 方案相關的早期客戶續約，扭曲了財報成長數字並掩蓋實際趨勢。",
    "date": "2026-12-22",
    "kind": "company"
   },
-  "EWT": {
-   "en": "Reuters reported that world stocks came under pressure and the dollar gained after the US strike on Cuba, as investors reacted to the military action and its possible effect on global markets.",
-   "zh": "路透報導，美國對古巴發動打擊後，全球股市承壓、美元走強，投資人擔憂軍事行動可能衝擊全球市場。",
-   "date": "2026-12-28",
-   "kind": "market"
-  },
   "CRM": {
-   "en": "According to the report, Salesforce agreed to acquire Noma Security, an AI security firm, to strengthen protection for AI workflows. The move comes alongside a Geminiforce integration linking Salesforce, Slack, Tableau and Google Workspace with Google Cloud's Gemini agent platform.",
-   "zh": "報導指出，Salesforce 同意收購 AI 安全新創 Noma Security，以強化 AI 工作流程的防護，並推出結合 Google Cloud Gemini 代理平台的 Geminiforce 整合功能。",
+   "en": "Salesforce has agreed to buy AI security firm Noma Security, according to a report, alongside a new Geminiforce integration with Google Cloud's Gemini agent platform. Reports put the deal at roughly $1.6 billion to $1.7 billion.",
+   "zh": "據報導，Salesforce 同意收購 AI 安全公司 Noma Security，交易金額約 16 億至 17 億美元；同時推出與 Google Cloud Gemini 代理平台整合的 Geminiforce 功能。",
    "date": "2026-12-23",
    "kind": "company"
   },
   "CDNS": {
-   "en": "Cadence Design Systems shares fell 13.9% to $277.71 on December 22, their worst single-day drop since December 2008, erasing about $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026, according to a report.",
-   "zh": "據報導，益華電腦（CDNS）股價 12 月 22 日下跌 13.9%，收在 277.71 美元，為 2008 年 12 月以來最大單日跌幅，因美國國會通過 2026 年出口管制現代化法案，市值蒸發約 120 億美元。",
+   "en": "Cadence Design Systems fell 13.9% to $277.71 on Tuesday, December 22, its worst single-day drop since December 2008, according to a report. The selloff erased roughly $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026.",
+   "zh": "益華電腦 CDNS 12 月 22 日收盤下跌 13.9%，收在 277.71 美元，為 2008 年 12 月以來單日最大跌幅。據報導，國會通過 2026 年出口管制現代化法案後，市值約蒸發 120 億美元。",
    "date": "2026-12-23",
    "kind": "company"
   },
   "LTC-USD": {
-   "en": "US spot Bitcoin ETFs took in $449 million over three days, extending a Christmas recovery. CoinShares' James Butterfill said 2026 withdrawals equal just 13% of the net inflows the funds drew in their first two years.",
-   "zh": "美國現貨比特幣 ETF 三日淨流入 4.49 億美元，延續聖誕節後的回升。CoinShares 的 James Butterfill 表示，2026 年的贖回金額僅約為該類基金頭兩年淨流入的 13%。",
+   "en": "A report on crypto's 2026 market winners and losers says buybacks and privacy propelled Hyperliquid, Pump.fun, Zcash and Monero, while Bitcoin, XRP and the Trump-linked WLFI struggled through the year.",
+   "zh": "加密貨幣市場 2026 年贏家與輸家出爐，回購與隱私概念推動 Hyperliquid、Pump.fun、Zcash 與 Monero 上漲，比特幣、XRP 與川普相關的 WLFI 全年表現疲弱。",
    "date": "2026-12-29",
    "kind": "market"
   },
   "INDA": {
-   "en": "Indian shares opened muted on Monday as attacks on two tankers near the Strait of Hormuz lifted oil prices, according to a Reuters report on early trading.",
-   "zh": "路透社報導，印度股市週一開盤表現平淡，因霍爾木茲海峽附近兩艘油輪遭攻擊，國際油價隨之上漲，市場早盤交易相對謹慎。",
-   "date": "2026-12-28",
-   "kind": "market"
-  },
-  "EWY": {
-   "en": "A South Korean lawmaker said hackers breached Samsung Electronics' systems by infiltrating a vendor, according to a report. Samsung is one of the largest stocks in South Korea's equity market.",
-   "zh": "據報導，韓國國會議員表示，駭客入侵供應商後突破三星電子系統。三星是南韓股市權值最高的股票之一。",
+   "en": "Indian shares opened muted in early trading on Tuesday as tanker attacks in the Strait of Hormuz pushed oil prices higher, Reuters reported, adding pressure on a major oil importer.",
+   "zh": "印度股市開盤走勢平淡，霍爾木茲海峽油輪遭襲推升油價，路透社報導，對印度這樣的主要油品進口國構成壓力。",
    "date": "2026-12-28",
    "kind": "market"
   },
   "LOW": {
-   "en": "A security firm reported finding a potential skimming code on Lowe's website that could be designed to capture payment card information at the checkout, according to the report.",
-   "zh": "一家資安公司報告，在 Lowe's 網站上發現疑似用於在結帳時盜取付款卡資訊的程式碼，可能影響線上購物的消費者。",
+   "en": "A security firm reported finding code on the Lowe's online store that may be designed to capture payment card information during checkout, according to the findings it published. The report describes the code as potential skimming activity rather than a confirmed breach.",
+   "zh": "資安公司表示在 Lowe's 線上商店發現疑似竊取付款卡資訊的程式碼，可能在結帳時擷取顧客資料。報告指出這屬於潛在的盜刷程式，尚未確認為資料外洩事件。",
    "date": "2026-12-26",
    "kind": "company"
   },
   "UBER": {
-   "en": "Uber Technologies has received its first fleet of Lucid robotaxis and plans to launch them in the first quarter of 2027, a step in its autonomous vehicle push.",
-   "zh": "Uber 已收到首批 Lucid robotaxi 車輛，計畫於 2027 年第一季推出服務，是其自駕車布局的重要一步。",
+   "en": "Uber Technologies said it has taken delivery of its first fleet of Lucid robotaxis, with a launch planned for the first quarter of 2027 as it expands its autonomous ride-hailing offering.",
+   "zh": "Uber 表示已接收首批 Lucid robotaxi 車隊，計畫於 2027 年第一季推出服務，擴展自動駕駛叫車業務。",
    "date": "2026-12-26",
    "kind": "company"
   },
   "FICO": {
-   "en": "A report says FICO's stock is having a worse year than it did in 2008, even as the company posted its best profits ever. Investors are weighing a 99-cent rival and a freeze on mortgage score prices.",
-   "zh": "報導指出，FICO 股價表現比 2008 年還差，儘管公司創下歷來最高獲利。投資人正關注一家售價 99 美分的競爭對手，以及抵押貸款評分價格遭凍結的影響。",
-   "date": "2026-12-22",
+   "en": "Fair Isaac, owner of the FICO credit score, closed December 24 about 64% below its highest close of the past year, according to a report, even though its free cash flow rose 40% in the year to September.",
+   "zh": "Fair Isaac（FICO 信用評分的母公司）12 月 24 日收盤價較一年內最高收盤價低約 64%，報導指出其自由現金流在截至 9 月的一年內成長 40%。",
+   "date": "2026-12-28",
    "kind": "company"
   },
   "SYK": {
-   "en": "A securities class action lawsuit has been filed in federal court against Stryker Corporation and certain of its top officials, according to the report dated December 23, 2026. The report gives no details of the allegations.",
-   "zh": "美國聯邦法院有證券集體訴訟案，起訴史賽克及其部分高階主管，報導未說明指控內容。",
+   "en": "A securities class action lawsuit has been filed in federal court against Stryker Corporation and certain of its top officials, according to the report. The filing was reported on December 23 and is a shareholder claim against the medical device maker.",
+   "zh": "報導指出，美國聯邦法院已有證券集體訴訟案件，對史賽克公司及其部分高階主管提出，屬股東提起的求償訴訟。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "LEO-USD": {
-   "en": "Bitcoin held near $48,500 as US strikes on Cuba weighed on stocks, according to the report, while the US dollar stayed near a 21-month high. Traders faced possible short liquidations around $49,000 amid geopolitical uncertainty.",
-   "zh": "比特幣在美國對古巴發動軍事打擊後，於 48,500 美元附近震盪，股市承壓，美元逼近 21 個月高點。報導指出，交易者面臨 49,000 美元附近的空頭清算風險。",
-   "date": "2026-12-28",
+   "en": "Bitcoin ETFs took in $449 million over three days around Christmas, extending a recovery, according to CoinShares analyst James Butterfill. He said 2026 withdrawals equal just 13% of the net inflows US spot Bitcoin ETFs drew in their first two years.",
+   "zh": "美國比特幣 ETF 聖誕前後三日淨流入 4.49 億美元，延續回升走勢。CoinShares 分析師 Butterfill 表示，2026 年的贖回金額僅為美國現貨比特幣 ETF 前兩年淨流入的 13%。",
+   "date": "2026-12-29",
    "kind": "market"
   },
   "ADA-USD": {
-   "en": "Cardano is asking ADA voters to update its constitution, the rulebook for on-chain governance, ahead of a major network upgrade. The proposal is put to a vote of ADA holders, who use the token to take part in the network's governance decisions.",
-   "zh": "Cardano 要求 ADA 持有人投票更新其憲法，也就是鏈上治理的規則，為重大網路升級做準備。ADA 持有人可透過代幣參與網路治理決策。",
-   "date": "2026-12-25",
+   "en": "Bitcoin spot ETFs extended their post-Christmas recovery with $449 million in three-day inflows. CoinShares analyst James Butterfill said 2026 withdrawals equal only 13% of net inflows US spot Bitcoin ETFs drew in their first two years.",
+   "zh": "比特幣現貨 ETF 聖誕後持續回升，三日淨流入 4.49 億美元。CoinShares 的 James Butterfill 指出，2026 年的贖回金額，僅占美國比特幣現貨 ETF 前兩年淨流入的 13%。",
+   "date": "2026-12-29",
    "kind": "market"
   }
  }
