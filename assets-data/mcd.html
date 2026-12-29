@@ -1,0 +1,194 @@
+<!--EN-HEAD  英文版 head 文案。每支必改。 -->
+<title>MCD (McDonald’s) DCA Score｜Smarter Dollar-Cost Averaging - DCAcafé</title>
+<meta name="description" content="McDonald’s (MCD) DCA Score turns drawdown, the 200-week average, RSI and market fear into one 0–100 reading, so your dollar-cost averaging leans in when the market offers a better entry. Live charts and data, free to try.">
+<link rel="canonical" href="https://dcacafe.com/asset/mcd.html">
+<!-- ▼▼ 中英雙網址：中文版由 scripts/build-i18n.py 自動產生，不要手改 /zh 底下的檔 ▼▼ -->
+<link rel="alternate" hreflang="en" href="https://dcacafe.com/asset/mcd.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://dcacafe.com/zh/asset/mcd.html">
+<link rel="alternate" hreflang="x-default" href="https://dcacafe.com/asset/mcd.html">
+<!-- ▼▼ 複製到別支資產時「每支必改」:canonical / og:url / 以及下面 title+description+og+twitter 內的代號與公司名。分享(og/twitter)一律英文;標題一律不放分數(靜態會過期)。og:image 共用首頁圖(不用改) ▼▼ -->
+<meta property="og:url" content="https://dcacafe.com/asset/mcd.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DCAcafé">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="McDonald’s (MCD) · DCA Score | Smarter dollar-cost averaging - DCAcafé">
+<meta property="og:description" content="DCAcafé turns McDonald’s drawdown, 200-week trend, RSI and market fear into a single 0–100 DCA Score — so your dollar-cost averaging leans in when the market offers a better entry. Live charts and data, free to try.">
+<meta property="og:image" content="https://dcacafe.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="McDonald’s (MCD) · DCA Score | Smarter dollar-cost averaging - DCAcafé">
+<meta name="twitter:description" content="McDonald’s drawdown, 200-week trend, RSI and market fear in a single 0–100 DCA Score — so your dollar-cost averaging leans in when the market offers a better entry.">
+<meta name="twitter:image" content="https://dcacafe.com/og-image.png">
+<!-- ▲▲ 每支必改結束 ▲▲ -->
+<!--/EN-HEAD-->
+
+<!--ZH-HEAD  中文版 head 文案。這段在英文版是註解，不會輸出；
+     scripts/build-i18n.py 會把它換進 /zh 版的 head。改中文文案只改這裡。
+<title>MCD 麥當勞 DCA Score｜定期定額加碼訊號與關鍵指標 - DCAcafé</title>
+<meta name="description" content="麥當勞（MCD）的 DCA Score 把回撤、200 週均線、RSI 與市場恐慌整合成 0–100 的單一讀數，讓定期定額在市場出現較好進場點時加重。即時圖表與數據，免費試用。">
+<meta property="og:title" content="麥當勞 McDonald’s（MCD）· DCA Score｜更聰明的定期定額 - DCAcafé">
+<meta property="og:description" content="DCAcafé 把麥當勞的回撤、200 週趨勢、RSI 與市場恐慌整合成單一的 0–100 DCA Score，讓定期定額在市場出現較好進場點時加重。即時圖表與數據，免費試用。">
+<meta name="twitter:title" content="麥當勞 McDonald’s（MCD）· DCA Score｜更聰明的定期定額 - DCAcafé">
+<meta name="twitter:description" content="麥當勞的回撤、200 週趨勢、RSI 與市場恐慌，整合成單一的 0–100 DCA Score，讓定期定額在市場出現較好進場點時加重。">
+ZH-HEAD-->
+
+<!--ASSET  這一支的專屬資料。COPY.asset 的內容，語法就是 JS 物件。 -->
+  /* ─────────────── MCD 專屬 ─────────────── */
+  asset: {
+    ticker:'MCD', logo:'M', logoDomain:null, updatedAt:null,
+    company:{zh:'麥當勞 · NYSE', en:'McDonald’s Corporation · NYSE'},
+    price:'$288.92', change:{ txt:'+1.11 (+0.38%)', dir:'up' },
+    score:62, tier:'B',
+
+    /* 介紹區(每支獨立生成，不走句庫)。9 段:各段 lead + body。
+       主軸 Henry 定調:「便宜，是最難守的招牌」——美國客人嫌不夠便宜、中國對手更便宜,兩個市場同一個故事;大麥克指數自成一段。 */
+    intro:{ zh:[
+      { lead:'這是誰。', body:'{T} 是麥當勞（McDonald’s），全世界最大的連鎖餐飲品牌之一。麥當勞兄弟 1940 年在加州開了第一家店，雷．克洛克（Ray Kroc）1955 年加入後，把它變成一套可以複製到全世界的系統。2026 年 9 月 30 日，全球共有 46,554 家店，約 95% 由加盟主經營。所以你在櫃檯付的錢，大部分不是麥當勞公司的營收，它收的是租金和權利金。' },
+      { lead:'它的脾氣。', body:'{T} 一向被當成防守型股票：日子難過時，大家還是要吃飯，而且會改吃便宜的。2008 年金融海嘯，道瓊 30 檔成分股只有兩檔全年上漲，麥當勞是其中一檔，另一檔是沃爾瑪。但防守不等於不會跌。2026 年 2 月股價到過 341.75 美元的高點，9 月 23 日投資人日當天單日下跌 4.8%，收在 238.34 美元，比高點低了約三成。大家以為最穩的股票，照樣會考驗耐心。' },
+      { lead:'真正的挑戰。', body:'便宜，是最難守的招牌。麥當勞靠便宜起家，可是食材、人工和租金一路墊高，菜單也跟著漲價，最在意價錢的客人就先離開。2026 年第三季，美國同店銷售下滑 0.2%：來客變少，靠每筆消費金額變高，才補回大部分。漲價撐得住帳面，卻留不住人。執行長在 2026 年 11 月 4 日的法說會上承認，給低收入客人的入門價位還沒做到滿意；公司正在約 1,900 家店測試新的超值組合，計畫 2027 年初推向全美。難就難在，公司同時預期 2027 年食材與包材成本會有中個位數百分比的漲幅。價格壓低，加盟主的利潤變薄；價格拉高，客人走掉。這條線要年年重新拿捏，沒有一勞永逸的答案。' },
+      { lead:'中國：店變多，生意變淡。', body:'同一道難題，在中國換了一種樣子。2026 年 9 月底，麥當勞在中國有 8,395 家店，一年多了 893 家，是美國以外最多的市場，目標是 2028 年底達到 1 萬家。但 2026 年第三季中國同店銷售是負成長，公司說當地的景氣和消費環境仍有挑戰，外送平台縮減補貼也讓來客變少。在美國，它要煩惱自己不夠便宜；在中國，則有人比它更便宜。長江商學院 2026 年 11 月的文章提到，肯德基在中國近 1.4 萬家店，本土漢堡品牌塔斯汀約 1 萬家。有兩點要一起看：麥當勞只持有中國事業 48% 的股份，獲利按比例認列；而且同一季中國的餐廳營運改善，貢獻的獲利反而比一年前多。店開得多、客人變少、獲利還在增加，這三件事能並存多久，才是重點。' },
+      { lead:'它其實像房東。', body:'麥當勞賣漢堡，但賺錢的方式更像房東。2025 年加盟收入約 165 億美元，其中租金約 104 億、權利金約 60 億，租金比權利金還多。2025 年底，在它合併報表的市場裡，餐廳用地約 56%、建築約 80% 是自己的。加盟主付的租金多半跟著營業額走，還有最低金額，所以生意差一點，公司照樣有錢進來。2026 年第三季就是例子：全球同店銷售只成長 1.5%，營業利益仍成長 7%。這套模式讓獲利很穩，代價是店面生意變差時，先痛的是加盟主，財報要晚一點才看得出來。' },
+      { lead:'大麥克指數。', body:'很少有商品像大麥克這樣，被拿來量各國的錢值多少。《經濟學人》從 1986 年起，比較同一顆漢堡在各國的價格，2026 年滿 40 年。2026 年 7 月，美國一顆 6.22 美元，瑞士約 9.04 美元，台灣 78 元台幣，約 2.42 美元。照這把尺算，台幣比美元便宜約 61%。它只是粗略的比較，各地工資和房租不同，不能拿來預測匯率。不過它說明了一件事：麥當勞的菜單，連著每個地方的物價和薪水。所以它的來客數，也常被當成一般人荷包鬆緊的溫度計。' },
+      { lead:'接下來看什麼。', body:'看三件事。一是美國的來客數，不是只看同店銷售：銷售可以靠漲價撐，人有沒有回來才是真的。二是中國的同店銷售能不能轉正，還是只靠開新店往上堆。三是展店進度：全球 5 萬家店的目標，原本訂在 2027 年底，2026 年改成 2028 年底。每一季財報都能拿這三項來對照。' },
+      { lead:'所以交給工具。', kw:true, body:'這種熟悉的品牌最容易讓人憑感覺：路過看到排隊就覺得穩，看到漲價新聞又覺得不行。一家店的人潮，說明不了全球四萬多家店。與其靠印象，不如把判斷交給 <span class="kw">DCA Score</span>。它只讀價格位置、回撤深度、買氣強弱、估值與市場恐慌程度，分數低就照原計畫投入，分數高時才依分數提高加碼幅度，系統給的倍數永遠不低於 1.0。' },
+      { lead:'專屬提醒。', body:'{T} 在 2026 年 9 月宣布季度股息調高 4%，到每股 1.93 美元，連續 50 年調升。紀錄很長，但過去調升不保證以後也會。另外，它長期借錢買回自家股票，2026 年 9 月底長期債務約 398 億美元，利率走高時，利息負擔會慢慢變重。' } ],
+      en:[
+      { lead:'Who it is.', body:"{T} is McDonald’s, one of the biggest restaurant chains on the planet. The McDonald brothers opened their first restaurant in California in 1940. Ray Kroc came on board in 1955 and turned it into a system that could be copied almost anywhere. On 30 September 2026 there were 46,554 restaurants worldwide, and about 95% of them were run by franchisees. So most of what you pay at the counter never shows up as McDonald’s own revenue. What the company collects is rent and royalties." },
+      { lead:'Its temper.', body:"{T} has long been treated as a defensive stock: when times are hard, people still eat, and they trade down to something cheaper. In 2008, only two of the 30 stocks in the Dow finished the year higher. McDonald’s was one, Walmart the other. But defensive doesn’t mean it can’t fall. The shares peaked at $341.75 in February 2026. On 23 September 2026, the day of its investor event, they dropped 4.8% to close at $238.34, about 30% below that peak. Even the stock everyone thinks of as steady can test your patience." },
+      { lead:'The real challenge.', body:"Cheap is the hardest promise to keep. McDonald’s made its name on low prices, but as food, wages and rent climbed, so did the menu, and the customers who watch every dollar were the first to go. In the third quarter of 2026, comparable sales in the US slipped 0.2%: fewer people came in, and bigger checks made up most of the gap. Higher prices can hold up the numbers. They can’t bring people back. On the 4 November 2026 earnings call, the CEO said the company still wasn’t happy with what it offers low-income customers at the entry level. It was testing new value bundles in about 1,900 restaurants, with a nationwide launch planned for early 2027. The catch is that the company also expects food and paper costs to rise by a mid-single-digit percentage in 2027. Keep prices low and franchisees earn less. Push them up and customers walk. That balance has to be struck again every year, and no single menu settles it for good." },
+      { lead:'China: more restaurants, softer sales.', body:"In China the same problem looks different. At the end of September 2026 McDonald’s had 8,395 restaurants there, 893 more than a year earlier. It’s the company’s biggest market outside the US, and the goal is 10,000 by the end of 2028. Yet comparable sales in China fell in the third quarter of 2026. The company pointed to a tough economy and cautious consumers, and to delivery platforms cutting back the subsidies that had been bringing in orders. In the US, the worry is that McDonald’s isn’t cheap enough. In China, someone else is cheaper. A November 2026 article from the Cheung Kong Graduate School of Business put KFC at nearly 14,000 restaurants in China and Tastien, a homegrown burger chain, at about 10,000. Two things belong next to that. McDonald’s owns only 48% of the China business, so it books only its share of the profit. And in that same quarter, better-run restaurants meant China contributed more profit than a year earlier. More restaurants, weaker sales and rising profit can sit side by side for a while. How long is the real question." },
+      { lead:'It works like a landlord.', body:"McDonald’s sells burgers, but it makes money more like a landlord. Of roughly $16.5 billion in franchise revenue in 2025, about $10.4 billion was rent and about $6.0 billion was royalties. Rent was the bigger piece. At the end of 2025 it owned about 56% of the land and about 80% of the buildings for restaurants in its consolidated markets. Franchisees mostly pay rent as a share of sales, with a minimum, so money keeps coming in even when business slows a little. The third quarter of 2026 shows it: global comparable sales grew just 1.5%, while operating income grew 7%. That makes profit steady. The flip side is that when restaurants struggle, franchisees feel it first, and the company’s results show it later." },
+      { lead:'The Big Mac index.', body:"Few products get used to measure what money is worth. The Big Mac does. Since 1986 The Economist has compared the price of the same burger around the world, and in 2026 the index turned 40. In July 2026 a Big Mac cost $6.22 in the US, about $9.04 in Switzerland, and NT$78 in Taiwan, or about $2.42. By that yardstick the Taiwan dollar was about 61% undervalued against the US dollar. It’s a rough comparison. Wages and rents differ from place to place, and it can’t tell you where a currency is going. But it does show how closely a McDonald’s menu is tied to local prices and paychecks, which is why its customer traffic is often read as a gauge of how ordinary households are doing." },
+      { lead:'What to watch.', body:"Three things. First, US guest counts, not just comparable sales. Price increases can prop up sales, but only guest counts tell you whether people are coming back. Second, whether comparable sales in China turn positive, or whether growth there comes only from opening more restaurants. Third, the pace of openings. The goal of 50,000 restaurants worldwide was set for the end of 2027, and in 2026 it was moved to the end of 2028. Every quarterly report lets you check all three." },
+      { lead:'So let the tool decide.', kw:true, body:"With a brand this familiar, it’s easy to go by feel. You pass a long line and it seems safe; you read about another price increase and it doesn’t. But one busy restaurant says very little about more than 46,000 of them. Rather than go by impressions, hand the call to <span class='kw'>DCA Score</span>. It reads only price position, drawdown depth, buying strength, valuation and market fear: low score, keep the original plan; a higher one scales the add-on up, and the multiple it gives is never below 1.0." },
+      { lead:'One thing to know.', body:"In September 2026 {T} raised its quarterly dividend 4% to $1.93 a share, its 50th straight year of increases. That’s a long record, but past raises don’t guarantee future ones. It has also spent years borrowing to buy back its own shares. Long-term debt was about $39.8 billion at the end of September 2026, so when interest rates rise, the cost of carrying it gradually goes up." } ]
+    },
+
+    /* 五因子當下落點:color 決定顯示哪組 label/note;num/aux 為當下數值(雙語 aux)。 */
+    factors:{
+      ma:  { color:'green', num:'+1%', aux:{zh:'貼近長期均線，低於歷來多數時候', en:'close to its long-term average, below most of its history'} },
+      rsi: { color:'red',   num:'60',    aux:{zh:'買氣偏強，高於歷來多數時候', en:'on the strong side, above most of its history'} },
+      dd:  { color:'amber', num:'−15%', aux:{zh:'在歷來回落的中段', en:'mid-range among its past pullbacks'} },
+      vix: { color:'red',   num:'15.8',  aux:{zh:'市場平靜，低於近 15 年多數時候', en:'calm, below most of the past 15 years'} },
+      pfcf:{ color:'green', num:'27',  aux:{zh:'比歷來多數時候便宜', en:'cheaper than most of its history'} }
+    },
+    /* 圖表當下落點色(磁鐵/掃描用的是 pctFav 即時算，這裡僅備援語意) */
+
+    /* 基本數據 */
+    idData:[
+      { lbl:{zh:'資產類型', en:'Asset type'}, val:{zh:'美股 · 個股', en:'US equity · single stock'} },
+      { lbl:{zh:'代號', en:'Ticker'}, val:{zh:'MCD', en:'MCD'} },
+      { lbl:{zh:'產業', en:'Sector'}, val:{zh:'非必需消費 · 餐飲', en:'Consumer discretionary · restaurants'} },
+      { lbl:{zh:'交易所', en:'Exchange'}, val:{zh:'NYSE（美國）', en:'NYSE (US)'} },
+      { lbl:{zh:'計價幣別', en:'Currency'}, val:{zh:'USD 美元', en:'USD'} },
+      { lbl:{zh:'規模', en:'Size'}, val:{zh:'大型股（千億美元等級）', en:'Large-cap (hundred-billion tier)'} }
+    ],
+    earn:[
+      { top:{zh:'公司整體值多少', en:'What the whole company is worth'}, v:{zh:'2,039', en:'204'}, u:{zh:'億美元', en:'B USD'}, note:{zh:'規模越大通常越穩健。', en:'Bigger size usually means steadier.'} },
+      { top:{zh:'本益比 P/E', en:'P/E ratio'}, v:'22.9', u:{zh:'倍', en:'×'}, note:{zh:'市場願意為它每賺 1 元付的價格。', en:'What the market pays per 1 of earnings.'} },
+      { top:{zh:'每股盈餘 EPS', en:'Earnings per share'}, v:'12.64', u:{zh:'美元', en:'USD'}, g:'+8%', gUp:true, note:{zh:'每股一年賺多少，年增約 8%。', en:'What each share earns a year, up about 8%.'} },
+      { top:{zh:'年營收', en:'Annual revenue'}, v:{zh:'278', en:'27.8'}, u:{zh:'億美元', en:'B USD'}, g:'+6%', gUp:true, note:{zh:'一整年做多少生意，年增約 6%。', en:'Business done in a year, up about 6%.'} },
+      { top:{zh:'淨利率', en:'Net margin'}, v:'32.4', u:{zh:'%', en:'%'}, note:{zh:'每 100 元營收，最後留下約 32 元。', en:'About 32 of every 100 in revenue is left as profit.'} }
+    ],
+    risk:[
+      { top:{zh:'殖利率', en:'Dividend yield'}, v:'2.60', u:{zh:'%', en:'%'}, note:{zh:'每年配息占股價的比例。', en:'Yearly dividend as a share of the price.'} },
+      { top:{zh:'52 週最高', en:'52-week high'}, v:'$341', c:'var(--up)', note:{zh:'過去一年股價的最高點。', en:'The highest price over the past year.'} },
+      { top:{zh:'52 週最低', en:'52-week low'}, v:'$231', c:'var(--down)', note:{zh:'過去一年股價的最低點。', en:'The lowest price over the past year.'} },
+      { top:{zh:'毛利率', en:'Gross margin'}, v:'—', note:{zh:'這家公司的財報沒有單獨列出毛利。', en:'This company does not report gross profit separately in its filings.'} }
+    ],
+
+    /* FAQ(資產專屬，4 題，中英;主詞守系統、不下指令) */
+    faq:[
+      { q:{zh:'DCAcafé 對 {T} 的分數，是投資建議嗎？', en:'Is DCAcafé’s score for {T} investment advice?'},
+        a:{zh:'不是。DCAcafé 是一個數據工具，幫你思考 {T} 的投入時機與金額分配，所有決策都是你自己做的。過去表現不代表未來結果。',
+           en:'No. DCAcafé is a data tool that helps you think through the timing and sizing of investing in {T}; every decision is your own. Past performance doesn’t indicate future results.'} },
+      { q:{zh:'{T} 的數據來自哪裡？', en:'Where does {T}’s data come from?'},
+        a:{zh:'{T} 的股價與 RSI 來自 Yahoo Finance 公開 API，VIX 來自 CBOE，估值數據來自公開財報資料。資料每日更新一次。',
+           en:'{T}’s price and RSI come from Yahoo Finance’s public API, VIX from CBOE, and valuation from public financial filings. Data is refreshed once daily.'} },
+      { q:{zh:'{T} 現在的「加碼倍數」是什麼意思？', en:'What does {T}’s “add-on multiple” mean?'},
+        a:{zh:'當 {T} 的 DCA Score 達 60 分以上，系統會算出超過基本預算的對應投入金額。分數越高、對應上限越高，最高到基本預算的 1.8 倍。這是系統算出的當期上限，不是規定——你可以自行調整。',
+           en:'When {T}’s DCA Score reaches 60 or above, the system computes an amount beyond your base budget. The higher the score, the higher the matching cap — up to 1.8× the base. It’s the system’s cap for the period, not a rule; you can adjust it yourself.'} },
+      { q:{zh:'為什麼 {T} 對應的加碼金額會變動？', en:'Why does {T}’s add-on amount change?'},
+        a:{zh:'因為市場條件在變。系統每次都會重新讀取 {T} 的 RSI、回撤與 VIX 來計算。這正是重點：讓投入金額跟著市場調整，而不是反過來。',
+           en:'Because market conditions change. Each time, the system re-reads {T}’s RSI, drawdown and VIX to compute it. That’s the whole point: let the amount follow the market, not the other way around.'} }
+    ]
+  },
+
+  /* ─────────────── SEO 層 ─────────────── */
+  seo: {
+    /* title 單組;用「訊號/指標」不用「建議」 */
+    title:{ zh:'MCD 麥當勞 DCA Score｜定期定額加碼訊號與關鍵指標 - DCAcafé',
+            en:'MCD DCA Score｜Dollar-Cost-Averaging Signals & Key Indicators - DCAcafé' },
+    /* h1 單組;含關鍵詞，「建議」改「訊號/指標」 */
+    h1:{ zh:'MCD（麥當勞）DCA Score 與定期定額加碼訊號',
+         en:'MCD DCA Score and dollar-cost-averaging signals' },
+    /* description 四套(中英各四)。每支自己寫，descPick 挑其中一套上線。
+       主詞守系統、不下指令 */
+    description:{ zh:[
+      'MCD 麥當勞的 DCA Score 每個交易日更新。這頁把回撤、200 週長期均線、RSI、估值與市場恐慌整合成一個 0–100 讀數，分數越高、系統對應的定期定額加碼幅度越大。附股價與分數走勢圖、五因子拆解，以及美國來客數、中國展店與大麥克指數的重點整理。',
+      '看 MCD 麥當勞的 DCA Score 落在哪裡。系統讀取股價回撤、相對 200 週均線的位置、RSI 買賣力道與市場恐慌，換算成定期定額的加碼訊號，回撤越深、分數越高，對應加碼幅度隨之提高。含互動圖表與關鍵指標。',
+      'MCD 麥當勞 DCA Score，一頁看懂定期定額該用多少力道。回撤、長期均線、RSI、VIX 與估值五個訊號合成分數，系統依分數對應加碼幅度，最高到基本預算的 1.8 倍。附歷史加碼熱區圖。',
+      '追蹤麥當勞的 DCA Score。它靠租金與權利金賺錢，股價卻不是只漲不跌；系統把回撤幅度、相對 200 週均線的偏離、RSI、估值與市場恐慌轉成 0–100 讀數，對應定期定額加碼幅度。含五因子拆解與完整歷史圖表。' ],
+      en:[
+      'McDonald’s DCA Score is updated every trading day. Drawdown, the 200-week average, RSI, valuation and market fear become one 0–100 reading; the higher the score, the larger the matching dollar-cost-averaging add-on. Charts, a five-factor breakdown, and notes on US traffic, China and the Big Mac index.',
+      'See where McDonald’s DCA Score sits. The system reads price drawdown, position against the 200-week average, RSI and market fear, then turns them into a dollar-cost-averaging add-on signal; the deeper the drawdown, the higher the score and matching add-on. Interactive charts and key indicators included.',
+      'MCD DCA Score: see at a glance how hard your dollar-cost averaging should lean. Drawdown, the long-term average, RSI, VIX and valuation combine into the score, and the system matches an add-on cap up to 1.8× the base budget. Historical add-on heat-map included.',
+      'Track McDonald’s DCA Score. It earns its money from rent and royalties, but the stock still has its falls; the system turns drawdown, deviation from the 200-week average, RSI, valuation and market fear into a 0–100 reading that scales the dollar-cost-averaging add-on. Five-factor breakdown and full-history chart included.' ] },
+    /* pick:此頁挑第幾套 description */
+    descPick:0,
+    alt:{
+      bean:  {zh:'MCD DCA Score 咖啡豆分數視覺', en:'MCD DCA Score coffee-bean gauge'},
+      chartA:{zh:'MCD 股價與 DCA Score 走勢圖', en:'MCD price and DCA Score chart'},
+      chartB:{zh:'MCD 回撤／偏離幅度與 DCA Score 對照圖', en:'MCD drawdown/deviation vs. DCA Score chart'}
+    },
+    ogImage:'https://dcacafe.com/og-image.png'
+  }
+};
+<!--/ASSET-->
+
+<!--STATIC  給不執行 JS 的 AI 爬蟲讀的英文靜態內容。
+     生成時直接嵌進 asset/mcd.html 的原始 HTML。
+     只寫「不會變動」的內容；即時數字（分數、股價、漲跌幅）範本裡留「—」給 JS 填。
+@H1@
+MCD DCA Score and dollar-cost-averaging signals
+@LOGO@
+M
+@TICKER@
+MCD
+@COMPANY@
+McDonald’s Corporation · NYSE
+@INTRO_EYEBROW@
+Explore MCD
+@INTRO_BODY@
+      <p><span class="lead">Who it is.</span>MCD is McDonald’s, one of the biggest restaurant chains on the planet. The McDonald brothers opened their first restaurant in California in 1940. Ray Kroc came on board in 1955 and turned it into a system that could be copied almost anywhere. On 30 September 2026 there were 46,554 restaurants worldwide, and about 95% of them were run by franchisees. So most of what you pay at the counter never shows up as McDonald’s own revenue. What the company collects is rent and royalties.</p>
+      <p><span class="lead">Its temper.</span>MCD has long been treated as a defensive stock: when times are hard, people still eat, and they trade down to something cheaper. In 2008, only two of the 30 stocks in the Dow finished the year higher. McDonald’s was one, Walmart the other. But defensive doesn’t mean it can’t fall. The shares peaked at $341.75 in February 2026. On 23 September 2026, the day of its investor event, they dropped 4.8% to close at $238.34, about 30% below that peak. Even the stock everyone thinks of as steady can test your patience.</p>
+      <p><span class="lead">The real challenge.</span>Cheap is the hardest promise to keep. McDonald’s made its name on low prices, but as food, wages and rent climbed, so did the menu, and the customers who watch every dollar were the first to go. In the third quarter of 2026, comparable sales in the US slipped 0.2%: fewer people came in, and bigger checks made up most of the gap. Higher prices can hold up the numbers. They can’t bring people back. On the 4 November 2026 earnings call, the CEO said the company still wasn’t happy with what it offers low-income customers at the entry level. It was testing new value bundles in about 1,900 restaurants, with a nationwide launch planned for early 2027. The catch is that the company also expects food and paper costs to rise by a mid-single-digit percentage in 2027. Keep prices low and franchisees earn less. Push them up and customers walk. That balance has to be struck again every year, and no single menu settles it for good.</p>
+      <p><span class="lead">China: more restaurants, softer sales.</span>In China the same problem looks different. At the end of September 2026 McDonald’s had 8,395 restaurants there, 893 more than a year earlier. It’s the company’s biggest market outside the US, and the goal is 10,000 by the end of 2028. Yet comparable sales in China fell in the third quarter of 2026. The company pointed to a tough economy and cautious consumers, and to delivery platforms cutting back the subsidies that had been bringing in orders. In the US, the worry is that McDonald’s isn’t cheap enough. In China, someone else is cheaper. A November 2026 article from the Cheung Kong Graduate School of Business put KFC at nearly 14,000 restaurants in China and Tastien, a homegrown burger chain, at about 10,000. Two things belong next to that. McDonald’s owns only 48% of the China business, so it books only its share of the profit. And in that same quarter, better-run restaurants meant China contributed more profit than a year earlier. More restaurants, weaker sales and rising profit can sit side by side for a while. How long is the real question.</p>
+      <p><span class="lead">It works like a landlord.</span>McDonald’s sells burgers, but it makes money more like a landlord. Of roughly $16.5 billion in franchise revenue in 2025, about $10.4 billion was rent and about $6.0 billion was royalties. Rent was the bigger piece. At the end of 2025 it owned about 56% of the land and about 80% of the buildings for restaurants in its consolidated markets. Franchisees mostly pay rent as a share of sales, with a minimum, so money keeps coming in even when business slows a little. The third quarter of 2026 shows it: global comparable sales grew just 1.5%, while operating income grew 7%. That makes profit steady. The flip side is that when restaurants struggle, franchisees feel it first, and the company’s results show it later.</p>
+      <p><span class="lead">The Big Mac index.</span>Few products get used to measure what money is worth. The Big Mac does. Since 1986 The Economist has compared the price of the same burger around the world, and in 2026 the index turned 40. In July 2026 a Big Mac cost $6.22 in the US, about $9.04 in Switzerland, and NT$78 in Taiwan, or about $2.42. By that yardstick the Taiwan dollar was about 61% undervalued against the US dollar. It’s a rough comparison. Wages and rents differ from place to place, and it can’t tell you where a currency is going. But it does show how closely a McDonald’s menu is tied to local prices and paychecks, which is why its customer traffic is often read as a gauge of how ordinary households are doing.</p>
+      <p><span class="lead">What to watch.</span>Three things. First, US guest counts, not just comparable sales. Price increases can prop up sales, but only guest counts tell you whether people are coming back. Second, whether comparable sales in China turn positive, or whether growth there comes only from opening more restaurants. Third, the pace of openings. The goal of 50,000 restaurants worldwide was set for the end of 2027, and in 2026 it was moved to the end of 2028. Every quarterly report lets you check all three.</p>
+      <p><span class="lead">So let the tool decide.</span>With a brand this familiar, it’s easy to go by feel. You pass a long line and it seems safe; you read about another price increase and it doesn’t. But one busy restaurant says very little about more than 46,000 of them. Rather than go by impressions, hand the call to <span class="kw">DCA Score</span>. It reads only price position, drawdown depth, buying strength, valuation and market fear: low score, keep the original plan; a higher one scales the add-on up, and the multiple it gives is never below 1.0.</p>
+      <p><span class="lead">One thing to know.</span>In September 2026 MCD raised its quarterly dividend 4% to $1.93 a share, its 50th straight year of increases. That’s a long record, but past raises don’t guarantee future ones. It has also spent years borrowing to buy back its own shares. Long-term debt was about $39.8 billion at the end of September 2026, so when interest rates rise, the cost of carrying it gradually goes up.</p>
+@CHART_BODY@
+      <p>MCD price since its listing, with the DCA Score line on top — at a glance you can see how far it has run, and how hard the market has knocked it down along the way. Both lines are already stacked for you.</p>
+      <p>For a closer look, <span class="kw">tap “hot zones”</span> to bring up the add-on bands. Every lit band is a moment the score said “you could buy a little more” — the darker the colour, the rarer that spot.</p>
+      <p>Then use the period buttons above to pull back across its whole history or zoom into the recent stretch. Price shows you the moves; the score shows you the timing.</p>
+@FAQ_ITEMS@
+      <div class="faq-item">
+        <button class="faq-q">Is DCAcafé’s score for MCD investment advice?<span class="faq-chev">▾</span></button>
+        <div class="faq-a"><p>No. DCAcafé is a data tool that helps you think through the timing and sizing of investing in MCD; every decision is your own. Past performance doesn’t indicate future results.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Where does MCD’s data come from?<span class="faq-chev">▾</span></button>
+        <div class="faq-a"><p>MCD’s price and RSI come from Yahoo Finance’s public API, VIX from CBOE, and valuation from public financial filings. Data is refreshed once daily.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What does MCD’s “add-on multiple” mean?<span class="faq-chev">▾</span></button>
+        <div class="faq-a"><p>When MCD’s DCA Score reaches 60 or above, the system computes an amount beyond your base budget. The higher the score, the higher the matching cap — up to 1.8× the base. It’s the system’s cap for the period, not a rule; you can adjust it yourself.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Why does MCD’s add-on amount change?<span class="faq-chev">▾</span></button>
+        <div class="faq-a"><p>Because market conditions change. Each time, the system re-reads MCD’s RSI, drawdown and VIX to compute it. That’s the whole point: let the amount follow the market, not the other way around.</p></div>
+      </div>
+STATIC-->

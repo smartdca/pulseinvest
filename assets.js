@@ -26,7 +26,19 @@
    ══════════════════════════════════════════════════════════════ */
 window.DCA_ASSETS = [
   /* 本週新資產。 */
-  { ticker:'MSTR', duel:true, domain:'strategy.com',
+  { ticker:'MCD', duel:true, domain:'mcdonalds.com',
+    /* ── 對比卡主角素材:MCD vs SPY ─────────────────────
+       徽章:logo/mcd.png(紅底 #DA291C + 金色拱門 #FFC72C,320x320 滿版方形;拱門取自 npm 套件 simple-icons 向量檔)。
+       wordmark:McDonald's 官方字樣(Henry 提供的黑字圖,描成向量、去掉 ® 後上黑色),貼滿畫布。
+       VS 圖由母圖換色(紅 #DA291C),scripts/duel-vs-recolor.py --color --dark-floor 1.0。
+       ──────────────────────────────────────────────── */
+    duelVs:'img/duel-vs-mcd-spy.png',
+    duelLogo:'/logo/mcd.png',
+    duelWordmark:'img/duel-wordmark-mcd.png',
+    duelWmFit:{ m:'none' },
+    name:{ zh:'麥當勞', en:'McDonald\u2019s' }, cat:'value' },
+
+  { ticker:'MSTR', domain:'strategy.com',
     /* ── 對比卡主角素材:MSTR vs SPY ─────────────────────
        徽章:logo/mstr.png(Strategy 官方頭像:橘底 #FA660F + 黑色 Strategy 字樣與 ₿,320x320;Henry 提供的官方素材)。
        wordmark:Strategy 官方橘色字樣向量檔(含 ₿ 符號),橘 #FA660F,貼滿畫布。
@@ -288,6 +300,7 @@ window.DCA_LOGO_IMG = {
   COIN: '/logo/coin.png',
   ORCL: '/logo/orcl.png',
   MSTR: '/logo/mstr.png',
+  MCD:  '/logo/mcd.png',
   QQQ: '/logo/qqq.png',
   /* 每週主角:熱搜卡、相關卡、資產頁頂部的 Logo 一律用對決卡確認過的同一張徽章,
      不交給 Brandfetch 自動查(GOOG 查到的是 Alphabet 字樣,跟確認過的 G 不一致)。
