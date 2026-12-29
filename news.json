@@ -1,63 +1,81 @@
 {
- "updated": "2026-12-28T15:32:42Z",
+ "updated": "2026-12-29T02:32:45Z",
  "items": {
-  "LOW": {
-   "en": "A security firm reported finding code on Lowe's online store that may be designed to capture payment card information at checkout, according to the report. The report describes the code as a potential skimming tool.",
-   "zh": "據資安公司報告，Lowe's 官網疑似存在程式碼，可能用於結帳時竊取付款卡資訊，屬於潛在的刷卡側錄風險。",
-   "date": "2026-12-26",
+  "NOW": {
+   "en": "A securities class action lawsuit filed against ServiceNow alleges its disclosures about AI-native subscription changes were misleading. The complaint claims early customer renewals tied to its AI tier distorted reported growth metrics, according to the report.",
+   "zh": "ServiceNow 遭股東提出證券集體訴訟，指控其有關 AI 原生訂閱變更的揭露具誤導性。訴狀稱，客戶提前續約與 AI 方案相關，扭曲了公司公布的成長數據。",
+   "date": "2026-12-22",
    "kind": "company"
   },
-  "EWT": {
-   "en": "Reuters reported that US stocks dipped on worries about chipmakers, while the dollar strengthened after the US attack on Cuba, adding a geopolitical backdrop to the trading session.",
-   "zh": "路透報導，美股因晶片股疑慮而下挫，美國攻擊古巴後美元走強，市場同時增添地緣政治因素。",
-   "date": "2026-12-28",
-   "kind": "market"
-  },
   "CRM": {
-   "en": "According to a report, Salesforce agreed to acquire AI security firm Noma Security to bolster protection for AI workflows, while expanding its Geminiforce tie-up with Google Cloud's Gemini agent platform.",
-   "zh": "報導指出，Salesforce 同意收購 AI 安全公司 Noma Security，以加強 AI 工作流程的防護，並擴大與 Google Cloud Gemini 代理平台的合作。",
+   "en": "Salesforce agreed to acquire Noma Security Inc to strengthen protection for its AI workflows, as reported in coverage of its AI push. A new Geminiforce integration with Google Cloud's Gemini agent platform links Salesforce, Slack, Tableau and Google Workspace.",
+   "zh": "Salesforce 同意收購 Noma Security，強化 AI 工作流程的安全防護；另推出與 Google Cloud 的 Gemini 代理平台整合的 Geminiforce。",
    "date": "2026-12-23",
    "kind": "company"
   },
   "CDNS": {
-   "en": "Cadence Design Systems fell 13.9% to $277.71 on Tuesday, December 22, its worst single-day drop since December 2008, after Congress passed the Export Controls Modernization Act of 2026. The selloff erased roughly $12 billion in market value, according to a report.",
-   "zh": "益華電腦股價 12 月 22 日重挫 13.9%，收在 277.71 美元，為 2008 年 12 月以來最大單日跌幅。據報導，國會通過《2026 年出口管制現代化法》後，市值蒸發約 120 億美元。",
+   "en": "Cadence Design Systems fell 13.9% to $277.71 on Tuesday, December 22, its worst single-day drop since December 2008, erasing about $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026, according to a report.",
+   "zh": "益華電腦 12 月 22 日股價大跌 13.9% 至 277.71 美元，為 2008 年 12 月以來最差單日跌幅，報導指出國會通過 2026 年出口管制現代化法案後，市值蒸發約 120 億美元。",
    "date": "2026-12-23",
    "kind": "company"
   },
-  "HBAR-USD": {
-   "en": "Bitcoin, the largest crypto asset, slipped below $48,500 after President Trump cleared the way for new curbs on China chip sales, according to the report. The decline spanned the broader digital asset market.",
-   "zh": "比特幣跌破 48,500 美元，報導指川普總統已為對中國晶片出口限制鋪路，比特幣為市值最大的加密貨幣。",
-   "date": "2026-12-27",
+  "LEO-USD": {
+   "en": "Coinbase confirmed a Christmas Day exploit in which a deposit-processing bug led to theft of corporate cash, but said attackers did not access its systems or customer accounts and user funds are safe.",
+   "zh": "Coinbase 確認聖誕節遭駭，因存款處理漏洞導致公司資金遭竊，但表示攻擊者未入侵系統或客戶帳戶，用戶資金仍安全。",
+   "date": "2026-12-25",
    "kind": "market"
   },
-  "KLAC": {
-   "en": "A report says Congress's December 21 passage of the Export Controls Modernization Act of 2026 imposes new China export limits on KLA's inspection and metrology tools, a central part of its product line, while China remains a key market for the company.",
-   "zh": "報導指出，美國國會 12 月 21 日通過《2026 年出口管制現代化法》，KLA 的檢測與量測設備將面臨中國出口新限制，而中國仍是該公司的重要市場。",
-   "date": "2026-12-22",
+  "EWT": {
+   "en": "According to Reuters, Donald Trump described Taiwan as part of China in a social media post, a statement that bears directly on the island whose stock market EWT tracks.",
+   "zh": "路透報導，川普在社群媒體貼文中稱臺灣是中國的一部分，此說法直接牽涉 EWT 所追蹤的臺灣股市。",
+   "date": "2026-12-28",
+   "kind": "market"
+  },
+  "EWY": {
+   "en": "Hackers breached Samsung Electronics' internal systems by infiltrating one of its vendors, according to a report citing a lawmaker. Samsung is one of the largest companies in South Korea's stock market.",
+   "zh": "據報導引述一名議員說法，駭客透過入侵三星電子的一家供應商，闖入其內部系統，三星是南韓股市的重要權值股。",
+   "date": "2026-12-28",
+   "kind": "market"
+  },
+  "LOW": {
+   "en": "According to a security firm's report, code on Lowe's online store may be designed to capture payment card information entered at checkout. The firm identified the code, which the report describes as a potential skimming tool on the retailer's website.",
+   "zh": "根據一家資安公司的報告，Lowe's 線上商店中的程式碼可能被設計用來在結帳時側錄信用卡資訊。該公司指出，此程式碼疑似為網站上的側錄工具。",
+   "date": "2026-12-26",
    "kind": "company"
   },
-  "ETN": {
-   "en": "Eaton (ETN) closed at $329.44 on December 22, down 2.25% from the previous session, a steeper drop than the broader market, according to a market recap of the day's trading.",
-   "zh": "伊頓 (ETN) 股價 12 月 22 日收在 329.44 美元，較前一交易日下跌 2.25 %，跌幅大於大盤，依市場盤勢報導。",
+  "UBER": {
+   "en": "A bellwether trial in the multidistrict litigation over passenger sexual assault claims against Uber is scheduled to begin January 11, 2027, according to a report on the case.",
+   "zh": "Uber 乘客性侵指控的多地區訴訟中，一場標竿審判預定於 2027 年 1 月 11 日開庭，報導指出。",
+   "date": "2026-12-28",
+   "kind": "company"
+  },
+  "FICO": {
+   "en": "According to a report, Fair Isaac (FICO) shares closed on Dec 24 about 64% below their highest close of the past year, even though its free cash flow rose 40% in the year to September.",
+   "zh": "根據報導，FICO 股價在 12 月 24 日收盤時，較過去一年最高收盤價低約 64%，但截至 9 月的一年內，其自由現金流卻增加 40%。",
+   "date": "2026-12-28",
+   "kind": "company"
+  },
+  "SYK": {
+   "en": "A securities class action lawsuit has been filed in federal court against Stryker Corporation and certain of its top officials, according to a news report published December 23.",
+   "zh": "據報導，美國醫材大廠 Stryker 遭提出證券集體訴訟，訴訟已在聯邦法院對該公司及部分高階主管提起。",
    "date": "2026-12-22",
    "kind": "company"
   },
   "URA": {
-   "en": "Reuters reports that Russia's state nuclear company Rosatom has begun the start-up process for Turkey's Akkuyu nuclear power plant, a major new reactor project in the country.",
-   "zh": "路透社報導，俄羅斯國營原子能公司 Rosatom 已開始啟動土耳其的 Akkuyu 核電廠，為該國核能發電的重要進展。",
-   "date": "2026-12-28",
-   "kind": "market"
-  },
-  "LEO-USD": {
-   "en": "Defunct exchange Mt. Gox moved about $1.6 billion in bitcoin, ending six months of inactivity, according to reports. The transfer drew attention across crypto markets, where bitcoin had been trading below $50,000.",
-   "zh": "據報導，停止營運的交易所 Mt. Gox 轉移約 16 億美元比特幣，結束六個月的沉寂，消息引發加密貨幣市場關注。",
+   "en": "Russia's state-owned nuclear company Rosatom has begun the start-up process at Turkey's Akkuyu nuclear power plant, a project it is building, according to a Reuters report published Monday, December 28, 2026.",
+   "zh": "俄羅斯國家原子能公司 Rosatom 已開始土耳其阿庫尤核電廠的啟動程序，路透社報導指出，該電廠由俄方承建。",
    "date": "2026-12-28",
    "kind": "market"
   },
   "DOGE-USD": {
-   "en": "Strategy paused its Bitcoin purchases and raised $300 million through common stock sales. It used the proceeds to repurchase $243 million of its STRC preferred shares and added $57.4 million to its cash balance.",
-   "zh": "Strategy 暫停買進比特幣，並以普通股募資 3 億美元。資金用於買回 2.43 億美元 STRC 特別股，另有 5,740 萬美元加入現金餘額。",
+   "en": "According to reports, defunct exchange Mt. Gox moved about $1.6 billion in bitcoin, ending six months of inactivity, a transfer that weighed on Bitcoin's price as it retreated from two-week highs.",
+   "zh": "據報導，已停止營運的交易所 Mt. Gox 轉移約 16 億美元比特幣，結束六個月的沉寂，比特幣價格也隨之從兩週高點回落。",
+   "date": "2026-12-28",
+   "kind": "market"
+  },
+  "AVAX-USD": {
+   "en": "Bitcoin held near $48,500 as US strikes on Cuba weighed on stocks, according to the report. The US dollar stayed close to a 21-month high, and traders faced potential short liquidations around $49,000 amid geopolitical uncertainty.",
+   "zh": "據報導，比特幣在 48.5K 美元附近震盪，美國對古巴的軍事行動拖累股市。美元接近 21 個月高點，交易員面臨 49,000 美元附近的空單平倉風險。",
    "date": "2026-12-28",
    "kind": "market"
   }
