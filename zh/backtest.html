@@ -71,6 +71,16 @@
 #btBoot .btboot-msg{font-size:14px;color:#a5a29a;font-weight:600;letter-spacing:.3px;}
 </style>
 <link rel="stylesheet" href="/css/web.css?v=102">
+<style>
+/* 主標題用 h1（給搜尋引擎看的層級），長相要跟 .page-hero h2 完全一樣：
+   數值取自 main.css 與 web.css 的 .page-hero h2，不要在這裡自創一套。
+   不寫進共用檔，因為洞察頁的 .page-hero 裡本來就有自己的 h1，會被一起改到。 */
+.page-hero h1{font-family:var(--font-sans);font-size:30px;font-weight:650;line-height:1.18;letter-spacing:-.6px;margin-bottom:10px;color:var(--ink);}
+.page-hero h1 em{font-style:normal;color:var(--accent);}
+@media (min-width:960px){
+  .page-hero h1{font-size:76px;line-height:1.08;letter-spacing:-2.4px;margin-bottom:28px;}
+}
+</style>
 
 <!-- 回測圖表 hover/觸控準星:這段原本住在 index.html 的 inline <style>(第 161–180 行),
      不在 main.css 也不在 web.css——手機(觸控拖曳)、桌機(滑鼠移過)共用同一套視覺與定位機制,
@@ -424,7 +434,7 @@ html body #siteHeader nav{
   <div id="btPanel" class="show">
     <div class="page-hero">
       <div class="page-hero-tag" id="t-bttag">Backtest</div>
-      <h2 id="t-bth1">See how Smart DCA<br><em>would have performed.</em></h2>
+      <h1 id="t-bth1">See how Smart DCA<br><em>would have performed.</em></h1>
       <p id="t-btsub">Pick any ticker and compare Smart DCA against a benchmark over its full historical data. No guessing — just numbers.</p>
       <div class="page-disc" id="t-btdisc">Not investment advice · Past ≠ Future</div>
     </div>

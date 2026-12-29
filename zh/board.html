@@ -278,6 +278,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #info[hidden]{display:none}
 #info b{color:#fff;display:block;margin-bottom:2px}
 #info p{margin:0 0 6px}#info p:last-child{margin:0}
+#info h1{font-size:1.5em;margin:.83em 0}   /* the board page: its main title keeps the size of a section title */
+#pgT{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* page title for screen readers and search engines */
 .sa-only{display:none}html.standalone .sa-only{display:block}
 /* sponsor: settings banner, info section, loading screen */
 #adBanner{display:flex;align-items:center;gap:10px;flex:none;height:64px;padding:0 16px 0 18px;border-radius:22px;text-decoration:none;color:#fff;
@@ -481,7 +483,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
     <input id="qin" type="text" data-i18n-ph="search" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" data-i18n-aria="search">
     <button id="infoBtn" class="glass" type="button" aria-expanded="false" aria-controls="info" data-i18n-aria="infoT">i</button>
   </div>
-  <div id="info" hidden><b data-i18n="infoT"></b><div id="seoInfo"><h2 data-zh="免費即時股票與加密貨幣看板">免費即時股票與加密貨幣看板</h2>
+  <div id="info" hidden><b data-i18n="infoT"></b><div id="seoInfo"><h1 data-zh="免費即時股票與加密貨幣看板">免費即時股票與加密貨幣看板</h1>
 <p data-zh="免費線上股票與加密貨幣行情看板，顯示你選的資產的即時價格、24 小時漲跌、7 日走勢與 DCA Score。Beta 測試期間完全免費。">免費線上股票與加密貨幣行情看板，顯示你選的資產的即時價格、24 小時漲跌、7 日走勢與 DCA Score。Beta 測試期間完全免費。</p>
 <h3 data-zh="自選代碼，追蹤行情">自選代碼，追蹤行情</h3>
 <p data-zh="輸入任何股票、ETF 或加密貨幣代碼，看板就跟著它走。這是一個線上股票行情看板，也是加密貨幣價格顯示器。">輸入任何股票、ETF 或加密貨幣代碼，看板就跟著它走。這是一個線上股票行情看板，也是加密貨幣價格顯示器。</p>
@@ -492,7 +494,7 @@ body.tone-gray #grain,body.tone-graykeep #grain{opacity:.04}
 <p data-zh="<b>支援哪些資產？</b>美股、ETF 與主要加密貨幣。"><b>支援哪些資產？</b>美股、ETF 與主要加密貨幣。</p>
 <p data-zh="<b>價格什麼時候更新？</b>股票與 ETF 的價格依各市場的正常交易時段更新，休市期間顯示上一次收盤價。加密貨幣全天更新。"><b>價格什麼時候更新？</b>股票與 ETF 的價格依各市場的正常交易時段更新，休市期間顯示上一次收盤價。加密貨幣全天更新。</p>
 <p data-zh="<b>要安裝嗎？</b>不用，在瀏覽器裡直接使用。"><b>要安裝嗎？</b>不用，在瀏覽器裡直接使用。</p>
-<p data-zh="<b>DCA Score 是什麼？</b>定期定額的參考分數，不是買賣訊號。"><b>DCA Score 是什麼？</b>定期定額的參考分數，不是買賣訊號。</p></div><p class="sa-only"><a id="inSafari" data-i18n="saLink"></a></p><p><a id="homeLink" target="_blank" rel="noopener" data-i18n="home"></a></p>
+<p data-zh="<b>DCA Score 是什麼？</b>定期定額的參考分數，不是買賣訊號。"><b>DCA Score 是什麼？</b>定期定額的參考分數，不是買賣訊號。</p></div><p class="sa-only"><a id="inSafari" data-i18n="saLink"></a></p><p><a id="homeLink" href="/zh/index.html" data-href="/index.html" target="_blank" rel="noopener" data-i18n="home">DCAcafé</a></p>
     <div id="infoAd"><b data-i18n="sponsor"></b><img alt="" class="lg"><p class="d1"></p><p class="d2"></p><a class="go" target="_blank" rel="sponsored noopener"></a><p class="note" data-i18n="affNote"></p></div>
     <p id="sponsorUs"><a id="sponsorUsA" target="_blank" rel="noopener" href="mailto:help@dcacafe.com?subject=Sponsor%20this%20train">Sponsor this train → help@dcacafe.com</a></p></div>
   <div id="qdrop" role="listbox"></div>
