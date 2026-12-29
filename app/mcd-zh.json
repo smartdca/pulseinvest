@@ -1,0 +1,23 @@
+{
+  "id": "/zh/asset/mcd.html",
+  "name": "MCD",
+  "short_name": "MCD",
+  "lang": "zh-Hant",
+  "start_url": "/zh/asset/mcd.html",
+  "scope": "/zh/asset/mcd.html",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#c8813a",
+  "icons": [
+    {
+      "src": "/app/mcd.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/mcd-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
