@@ -293,13 +293,52 @@ def render_blocks(blocks, prefix):
     return html
 
 # ── Related articles (3 per article: same tag first, then shared tickers, then newest) ──
-def related_posts(post, n=3):
-    mine = set(post.get("tickers", []))
-    def score(q):
-        return (2 if q["tag_en"] == post["tag_en"] else 0) + len(mine & set(q.get("tickers", [])))
-    others = [q for q in posts if q["slug"] != post["slug"]]
-    others.sort(key=lambda q: (score(q), q["date"]), reverse=True)
-    return others[:n]
+# 只照這個順序挑，新文章每篇都會連到，舊文章可能一個連結都分不到，搜尋引擎較難看出它重要。
+# 所以先照相關度挑好，再把「已經很多人連」的格子讓給連結不到 RELATED_MIN 個的文章，
+# 每次只換相關度損失最小的那一格。加上洞察頁的列表，每篇至少有 RELATED_MIN + 1 個站內連結。
+RELATED_MIN = 2
+_related = {}
+
+def _related_score(p, q):
+    shared = set(p.get("tickers") or []) & set(q.get("tickers") or [])
+    return (2 if q["tag_en"] == p["tag_en"] else 0) + len(shared)
+
+def _pick_related(n=3):
+    by = {p["slug"]: p for p in posts}
+    order = lambda p: (lambda q: (_related_score(p, q), q["date"]))
+    picks = {p["slug"]: [q["slug"] for q in sorted((q for q in posts if q is not p), key=order(p), reverse=True)[:n]]
+             for p in posts}
+    count = {s: 0 for s in by}
+    for chosen in picks.values():
+        for s in chosen:
+            count[s] += 1
+    while True:
+        best = None
+        for q in posts:
+            if count[q["slug"]] >= RELATED_MIN:
+                continue
+            for p in posts:
+                if p is q or q["slug"] in picks[p["slug"]]:
+                    continue
+                for old in picks[p["slug"]]:
+                    if count[old] <= RELATED_MIN:
+                        continue
+                    new_score = _related_score(p, q)
+                    key = (new_score - _related_score(p, by[old]), new_score, count[old], q["date"], p["date"], p["slug"])
+                    if best is None or key > best[0]:
+                        best = (key, p["slug"], old, q["slug"])
+        if best is None:
+            break
+        _, p, old, q = best
+        picks[p][picks[p].index(old)] = q
+        count[old] -= 1
+        count[q] += 1
+    return {s: sorted((by[x] for x in chosen), key=order(by[s]), reverse=True) for s, chosen in picks.items()}
+
+def related_posts(post):
+    if not _related:
+        _related.update(_pick_related())
+    return _related[post["slug"]]
 
 def related_html(post, lang):
     items = ""

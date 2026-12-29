@@ -62,6 +62,11 @@ brep('if(new URLSearchParams(location.search).has("board")){', 'if(true){')
 # the "i" text: what the page is, in plain words (also read by search engines). Chinese lives in data-zh and is baked in by build-i18n.
 SEO = open(os.path.join(TEST, 'board-info.html'), encoding='utf-8').read().strip()
 brep('<p data-i18n="info1"></p><p data-i18n="info2"></p>', SEO)
+# one main title per page: the board's is in the text above, so the station's (hidden, for search engines) stays out
+t = re.search(r'<h1 id="pgT".*?</h1>\n', b_out)
+if not t:
+    sys.exit('live-sync (board): the station title <h1 id="pgT"> was not found; nothing written')
+brep(t.group(0), '')
 open(os.path.join(ROOT, 'board.html'), 'w', encoding='utf-8').write(b_out)
 
 # pictures Live needs: train designs and the floor tile pictures

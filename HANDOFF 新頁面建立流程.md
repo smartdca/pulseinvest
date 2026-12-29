@@ -18,6 +18,7 @@
 
 ### 頁面 head
 - `<title>`、`description`、`canonical`
+- 內文剛好一個 `<h1>`（頁面主標題，中英文都要在原始碼裡讀得到）；其他段落標題用 `<h2>`
 - `hreflang`（`en`、`zh-Hant`、`x-default`）
 - Open Graph／Twitter 分享標籤與 `og-image`
 - `apple-touch-icon`、favicon

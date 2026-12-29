@@ -62,6 +62,16 @@ ZH-HEAD-->
      main.css 與 web.css 裡，這支頁面不再另外寫任何 CSS。 -->
 <link rel="stylesheet" href="/css/main.css?v=102">
 <link rel="stylesheet" href="/css/web.css?v=102">
+<style>
+/* 主標題用 h1（給搜尋引擎看的層級），長相要跟 .page-hero h2 完全一樣：
+   數值取自 main.css 與 web.css 的 .page-hero h2，不要在這裡自創一套。
+   不寫進共用檔，因為洞察頁的 .page-hero 裡本來就有自己的 h1，會被一起改到。 */
+.page-hero h1{font-family:var(--font-sans);font-size:30px;font-weight:650;line-height:1.18;letter-spacing:-.6px;margin-bottom:10px;color:var(--ink);}
+.page-hero h1 em{font-style:normal;color:var(--accent);}
+@media (min-width:960px){
+  .page-hero h1{font-size:76px;line-height:1.08;letter-spacing:-2.4px;margin-bottom:28px;}
+}
+</style>
 
 <style>
 /* ── 這一頁專屬,只有五行,原因寫在下面 ──────────────────────────
@@ -130,7 +140,7 @@ html body #siteHeader nav{
   <div id="learnPanel" class="show">
     <div class="page-hero learn-hero">
       <div class="page-hero-tag" id="t-learntag">DCA 101 · Smart Guide</div>
-      <h2 id="t-learnh1">4 easy steps to<br><em>invest like a pro.</em></h2>
+      <h1 id="t-learnh1">4 easy steps to<br><em>invest like a pro.</em></h1>
       <p id="t-learnsub">No finance degree required — start whenever you're ready.</p>
       <div class="page-disc" id="t-learndisc">Not investment advice · Past ≠ Future</div>
     </div>

@@ -5,7 +5,7 @@
 把同一份中文直接寫進靜態 HTML;JS 執行時換上的是同樣的字,訪客看到的畫面不變。
 
 文字來源:
-  guide.html       每個元素自己的 data-zh 屬性
+  guide / board / live   每個元素自己的 data-zh 屬性
   index / learn / brand / real-money   scripts/page-zh-copy.js 從頁內 JS 讀出 { id: 中文 }
 讀不到中文、或一個元素都對不上,就丟出例外讓建置停下來。
 """
@@ -18,7 +18,7 @@ import tempfile
 from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = ('board.html', 'index.html', 'learn.html', 'brand.html', 'guide.html', 'real-money.html')
+PAGES = ('board.html', 'live.html', 'index.html', 'learn.html', 'brand.html', 'guide.html', 'real-money.html')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
         'meta', 'source', 'track', 'wbr'}
 
@@ -215,12 +215,12 @@ def apply(name, zh_html, en_src):
     zh_html = zh_nav_links(zh_html)
     head, body = _body_split(zh_html)
 
-    if name in ('guide.html', 'board.html'):
+    if name in ('guide.html', 'board.html', 'live.html'):
         p = _Finder(body, want_attr='data-zh')
         p.feed(body)
         p.close()
         if not p.found:
-            raise RuntimeError('guide.html:找不到 data-zh 元素')
+            raise RuntimeError('%s:找不到 data-zh 元素' % name)
         # data-zh 的值經過 HTML 屬性解碼,就是 JS 換上的 innerHTML
         body, n = _replace(body, p.found, lambda k: k[1])
     else:
