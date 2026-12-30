@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-30T02:17:32Z",
+  "updated": "2026-12-30T09:04:36Z",
   "updated_display": "Dec 30, 2026",
-  "vix": 15.55,
+  "vix": 15.84,
   "featured": {
     "pool": "growth",
     "label_en": "Growth",
     "label_zh": "成長股",
     "ticker": "INTU",
     "companyName": "Intuit Inc.",
-    "price": "279.92",
+    "price": "277.85",
     "currency": "USD",
-    "rsi": 56.6,
-    "prsi": 0.551,
-    "prsi_pct": 55,
-    "drawdown": -58.6,
-    "score": 81.4,
+    "rsi": 43.5,
+    "prsi": 0.288,
+    "prsi_pct": 29,
+    "drawdown": -58.8,
+    "score": 81.7,
     "score_source": "official",
     "lights": {
       "ma200w": "green",
@@ -28,8 +28,8 @@
     "has_ma": true,
     "has_pfcf": true,
     "blurb": {
-      "en": "INTU is 58.6% below its 52-week high, with RSI at the 55th percentile. DCA Score: 81.4.",
-      "zh": "INTU 距 52 週高點 58.6%，RSI 百分位 55%。DCA Score：81.4。"
+      "en": "INTU is 58.8% below its 52-week high, with RSI at the 29th percentile. DCA Score: 81.7.",
+      "zh": "INTU 距 52 週高點 58.8%，RSI 百分位 29%。DCA Score：81.7。"
     }
   },
   "picks": [
@@ -39,13 +39,13 @@
       "label_zh": "大盤指數",
       "ticker": "INDA",
       "companyName": "iShares MSCI India ETF",
-      "price": "51.74",
+      "price": "51.54",
       "currency": "USD",
-      "rsi": 34.0,
-      "prsi": 0.14,
-      "prsi_pct": 14,
-      "drawdown": -5.2,
-      "score": 60.5,
+      "rsi": 27.9,
+      "prsi": 0.064,
+      "prsi_pct": 6,
+      "drawdown": -5.5,
+      "score": 60.9,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
@@ -54,13 +54,13 @@
         "vix": "red",
         "pfcf": null
       },
-      "multiplier": 1.01,
+      "multiplier": 1.02,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "INDA is 5.2% below its 52-week high, with RSI at the 14th percentile. DCA Score: 60.5.",
-        "zh": "INDA 距 52 週高點 5.2%，RSI 百分位 14%。DCA Score：60.5。"
+        "en": "INDA is 5.5% below its 52-week high, with RSI at the 6th percentile. DCA Score: 60.9.",
+        "zh": "INDA 距 52 週高點 5.5%，RSI 百分位 6%。DCA Score：60.9。"
       }
     },
     {
@@ -69,42 +69,12 @@
       "label_zh": "藍籌股",
       "ticker": "CRM",
       "companyName": "Salesforce, Inc.",
-      "price": "156.03",
+      "price": "156.29",
       "currency": "USD",
-      "rsi": 20.7,
-      "prsi": 0.031,
-      "prsi_pct": 3,
-      "drawdown": -41.4,
-      "score": 84.5,
-      "score_source": "official",
-      "lights": {
-        "ma200w": "green",
-        "rsi": "green",
-        "dd": "green",
-        "vix": "red",
-        "pfcf": "green"
-      },
-      "multiplier": 1.49,
-      "blackSwan": false,
-      "has_ma": true,
-      "has_pfcf": true,
-      "blurb": {
-        "en": "CRM is 41.4% below its 52-week high, with RSI at the 3th percentile. DCA Score: 84.5.",
-        "zh": "CRM 距 52 週高點 41.4%，RSI 百分位 3%。DCA Score：84.5。"
-      }
-    },
-    {
-      "pool": "growth",
-      "label_en": "Growth",
-      "label_zh": "成長股",
-      "ticker": "CDNS",
-      "companyName": "Cadence Design Systems, Inc.",
-      "price": "278.42",
-      "currency": "USD",
-      "rsi": 45.1,
-      "prsi": 0.297,
-      "prsi_pct": 30,
-      "drawdown": -33.1,
+      "rsi": 14.6,
+      "prsi": 0.011,
+      "prsi_pct": 1,
+      "drawdown": -41.3,
       "score": 84.8,
       "score_source": "official",
       "lights": {
@@ -119,8 +89,38 @@
       "has_ma": true,
       "has_pfcf": true,
       "blurb": {
-        "en": "CDNS is 33.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 84.8.",
-        "zh": "CDNS 距 52 週高點 33.1%，RSI 百分位 30%。DCA Score：84.8。"
+        "en": "CRM is 41.3% below its 52-week high, with RSI at the 1th percentile. DCA Score: 84.8.",
+        "zh": "CRM 距 52 週高點 41.3%，RSI 百分位 1%。DCA Score：84.8。"
+      }
+    },
+    {
+      "pool": "growth",
+      "label_en": "Growth",
+      "label_zh": "成長股",
+      "ticker": "CDNS",
+      "companyName": "Cadence Design Systems, Inc.",
+      "price": "279.02",
+      "currency": "USD",
+      "rsi": 36.5,
+      "prsi": 0.164,
+      "prsi_pct": 16,
+      "drawdown": -33.0,
+      "score": 85.1,
+      "score_source": "official",
+      "lights": {
+        "ma200w": "green",
+        "rsi": "green",
+        "dd": "green",
+        "vix": "red",
+        "pfcf": "green"
+      },
+      "multiplier": 1.5,
+      "blackSwan": false,
+      "has_ma": true,
+      "has_pfcf": true,
+      "blurb": {
+        "en": "CDNS is 33.0% below its 52-week high, with RSI at the 16th percentile. DCA Score: 85.1.",
+        "zh": "CDNS 距 52 週高點 33.0%，RSI 百分位 16%。DCA Score：85.1。"
       }
     },
     {
@@ -129,13 +129,13 @@
       "label_zh": "實物資產",
       "ticker": "SLV",
       "companyName": "iShares Silver Trust",
-      "price": "37.72",
+      "price": "37.08",
       "currency": "USD",
-      "rsi": 37.2,
-      "prsi": 0.225,
-      "prsi_pct": 22,
-      "drawdown": -64.3,
-      "score": 78.7,
+      "rsi": 35.8,
+      "prsi": 0.203,
+      "prsi_pct": 20,
+      "drawdown": -64.9,
+      "score": 79.1,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
@@ -144,43 +144,43 @@
         "vix": "red",
         "pfcf": null
       },
-      "multiplier": 1.37,
+      "multiplier": 1.38,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "SLV is 64.3% below its 52-week high, with RSI at the 22th percentile. DCA Score: 78.7.",
-        "zh": "SLV 距 52 週高點 64.3%，RSI 百分位 22%。DCA Score：78.7。"
+        "en": "SLV is 64.9% below its 52-week high, with RSI at the 20th percentile. DCA Score: 79.1.",
+        "zh": "SLV 距 52 週高點 64.9%，RSI 百分位 20%。DCA Score：79.1。"
       }
     },
     {
       "pool": "crypto",
       "label_en": "Crypto",
       "label_zh": "加密貨幣",
-      "ticker": "LTC-USD",
-      "companyName": "Litecoin USD",
-      "price": "39.39",
+      "ticker": "AVAX-USD",
+      "companyName": "Avalanche USD",
+      "price": "5.6180",
       "currency": "USD",
-      "rsi": 44.0,
-      "prsi": 0.379,
-      "prsi_pct": 38,
-      "drawdown": -53.1,
-      "score": 68.5,
+      "rsi": 48.4,
+      "prsi": 0.517,
+      "prsi_pct": 52,
+      "drawdown": -61.9,
+      "score": 67.4,
       "score_source": "official",
       "lights": {
         "ma200w": "green",
         "rsi": "yellow",
-        "dd": "yellow",
+        "dd": "green",
         "vix": "red",
         "pfcf": null
       },
-      "multiplier": 1.17,
+      "multiplier": 1.15,
       "blackSwan": false,
       "has_ma": true,
       "has_pfcf": false,
       "blurb": {
-        "en": "LTC-USD is 53.1% below its 52-week high, with RSI at the 38th percentile. DCA Score: 68.5.",
-        "zh": "LTC-USD 距 52 週高點 53.1%，RSI 百分位 38%。DCA Score：68.5。"
+        "en": "AVAX-USD is 61.9% below its 52-week high, with RSI at the 52th percentile. DCA Score: 67.4.",
+        "zh": "AVAX-USD 距 52 週高點 61.9%，RSI 百分位 52%。DCA Score：67.4。"
       }
     }
   ],
@@ -192,13 +192,13 @@
         "label_zh": "大盤指數",
         "ticker": "INDA",
         "companyName": "iShares MSCI India ETF",
-        "price": "51.74",
+        "price": "51.54",
         "currency": "USD",
-        "rsi": 34.0,
-        "prsi": 0.14,
-        "prsi_pct": 14,
-        "drawdown": -5.2,
-        "score": 60.5,
+        "rsi": 27.9,
+        "prsi": 0.064,
+        "prsi_pct": 6,
+        "drawdown": -5.5,
+        "score": 60.9,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -207,13 +207,13 @@
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.01,
+        "multiplier": 1.02,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "INDA is 5.2% below its 52-week high, with RSI at the 14th percentile. DCA Score: 60.5.",
-          "zh": "INDA 距 52 週高點 5.2%，RSI 百分位 14%。DCA Score：60.5。"
+          "en": "INDA is 5.5% below its 52-week high, with RSI at the 6th percentile. DCA Score: 60.9.",
+          "zh": "INDA 距 52 週高點 5.5%，RSI 百分位 6%。DCA Score：60.9。"
         }
       },
       {
@@ -222,13 +222,13 @@
         "label_zh": "大盤指數",
         "ticker": "EWT",
         "companyName": "iShares MSCI Taiwan ETF",
-        "price": "75.88",
+        "price": "76.59",
         "currency": "USD",
-        "rsi": 37.7,
-        "prsi": 0.18,
-        "prsi_pct": 18,
-        "drawdown": -35.7,
-        "score": 60.3,
+        "rsi": 36.9,
+        "prsi": 0.167,
+        "prsi_pct": 17,
+        "drawdown": -35.1,
+        "score": 60.6,
         "score_source": "official",
         "lights": {
           "ma200w": "yellow",
@@ -242,8 +242,8 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "EWT is 35.7% below its 52-week high, with RSI at the 18th percentile. DCA Score: 60.3.",
-          "zh": "EWT 距 52 週高點 35.7%，RSI 百分位 18%。DCA Score：60.3。"
+          "en": "EWT is 35.1% below its 52-week high, with RSI at the 17th percentile. DCA Score: 60.6.",
+          "zh": "EWT 距 52 週高點 35.1%，RSI 百分位 17%。DCA Score：60.6。"
         }
       },
       {
@@ -252,13 +252,13 @@
         "label_zh": "大盤指數",
         "ticker": "EWY",
         "companyName": "iShares MSCI South Korea ETF",
-        "price": "124.96",
+        "price": "124.86",
         "currency": "USD",
-        "rsi": 34.3,
-        "prsi": 0.145,
-        "prsi_pct": 14,
+        "rsi": 31.6,
+        "prsi": 0.108,
+        "prsi_pct": 11,
         "drawdown": -43.0,
-        "score": 54.8,
+        "score": 55.1,
         "score_source": "official",
         "lights": {
           "ma200w": "red",
@@ -272,8 +272,8 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "EWY is 43.0% below its 52-week high, with RSI at the 14th percentile. DCA Score: 54.8.",
-          "zh": "EWY 距 52 週高點 43.0%，RSI 百分位 14%。DCA Score：54.8。"
+          "en": "EWY is 43.0% below its 52-week high, with RSI at the 11th percentile. DCA Score: 55.1.",
+          "zh": "EWY 距 52 週高點 43.0%，RSI 百分位 11%。DCA Score：55.1。"
         }
       }
     ],
@@ -284,104 +284,12 @@
         "label_zh": "藍籌股",
         "ticker": "CRM",
         "companyName": "Salesforce, Inc.",
-        "price": "156.03",
+        "price": "156.29",
         "currency": "USD",
-        "rsi": 20.7,
-        "prsi": 0.031,
-        "prsi_pct": 3,
-        "drawdown": -41.4,
-        "score": 84.5,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "green",
-          "dd": "green",
-          "vix": "red",
-          "pfcf": "green"
-        },
-        "multiplier": 1.49,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": true,
-        "blurb": {
-          "en": "CRM is 41.4% below its 52-week high, with RSI at the 3th percentile. DCA Score: 84.5.",
-          "zh": "CRM 距 52 週高點 41.4%，RSI 百分位 3%。DCA Score：84.5。"
-        }
-      },
-      {
-        "pool": "bluechip",
-        "label_en": "Blue Chip",
-        "label_zh": "藍籌股",
-        "ticker": "UBER",
-        "companyName": "Uber Technologies, Inc.",
-        "price": "60.86",
-        "currency": "USD",
-        "rsi": 36.5,
-        "prsi": 0.22,
-        "prsi_pct": 22,
-        "drawdown": -30.5,
-        "score": 76.4,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "green",
-          "dd": "yellow",
-          "vix": "red",
-          "pfcf": "green"
-        },
-        "multiplier": 1.33,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": true,
-        "blurb": {
-          "en": "UBER is 30.5% below its 52-week high, with RSI at the 22th percentile. DCA Score: 76.4.",
-          "zh": "UBER 距 52 週高點 30.5%，RSI 百分位 22%。DCA Score：76.4。"
-        }
-      },
-      {
-        "pool": "bluechip",
-        "label_en": "Blue Chip",
-        "label_zh": "藍籌股",
-        "ticker": "HD",
-        "companyName": "The Home Depot, Inc.",
-        "price": "331.55",
-        "currency": "USD",
-        "rsi": 26.4,
-        "prsi": 0.081,
-        "prsi_pct": 8,
-        "drawdown": -15.2,
-        "score": 71.6,
-        "score_source": "official",
-        "lights": {
-          "ma200w": "green",
-          "rsi": "green",
-          "dd": "yellow",
-          "vix": "red",
-          "pfcf": "green"
-        },
-        "multiplier": 1.23,
-        "blackSwan": false,
-        "has_ma": true,
-        "has_pfcf": true,
-        "blurb": {
-          "en": "HD is 15.2% below its 52-week high, with RSI at the 8th percentile. DCA Score: 71.6.",
-          "zh": "HD 距 52 週高點 15.2%，RSI 百分位 8%。DCA Score：71.6。"
-        }
-      }
-    ],
-    "growth": [
-      {
-        "pool": "growth",
-        "label_en": "Growth",
-        "label_zh": "成長股",
-        "ticker": "CDNS",
-        "companyName": "Cadence Design Systems, Inc.",
-        "price": "278.42",
-        "currency": "USD",
-        "rsi": 45.1,
-        "prsi": 0.297,
-        "prsi_pct": 30,
-        "drawdown": -33.1,
+        "rsi": 14.6,
+        "prsi": 0.011,
+        "prsi_pct": 1,
+        "drawdown": -41.3,
         "score": 84.8,
         "score_source": "official",
         "lights": {
@@ -396,8 +304,100 @@
         "has_ma": true,
         "has_pfcf": true,
         "blurb": {
-          "en": "CDNS is 33.1% below its 52-week high, with RSI at the 30th percentile. DCA Score: 84.8.",
-          "zh": "CDNS 距 52 週高點 33.1%，RSI 百分位 30%。DCA Score：84.8。"
+          "en": "CRM is 41.3% below its 52-week high, with RSI at the 1th percentile. DCA Score: 84.8.",
+          "zh": "CRM 距 52 週高點 41.3%，RSI 百分位 1%。DCA Score：84.8。"
+        }
+      },
+      {
+        "pool": "bluechip",
+        "label_en": "Blue Chip",
+        "label_zh": "藍籌股",
+        "ticker": "UBER",
+        "companyName": "Uber Technologies, Inc.",
+        "price": "58.86",
+        "currency": "USD",
+        "rsi": 34.9,
+        "prsi": 0.192,
+        "prsi_pct": 19,
+        "drawdown": -32.8,
+        "score": 76.7,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "green",
+          "rsi": "green",
+          "dd": "yellow",
+          "vix": "red",
+          "pfcf": "green"
+        },
+        "multiplier": 1.33,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": true,
+        "blurb": {
+          "en": "UBER is 32.8% below its 52-week high, with RSI at the 19th percentile. DCA Score: 76.7.",
+          "zh": "UBER 距 52 週高點 32.8%，RSI 百分位 19%。DCA Score：76.7。"
+        }
+      },
+      {
+        "pool": "bluechip",
+        "label_en": "Blue Chip",
+        "label_zh": "藍籌股",
+        "ticker": "HD",
+        "companyName": "The Home Depot, Inc.",
+        "price": "330.36",
+        "currency": "USD",
+        "rsi": 28.1,
+        "prsi": 0.095,
+        "prsi_pct": 10,
+        "drawdown": -15.5,
+        "score": 71.9,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "green",
+          "rsi": "green",
+          "dd": "yellow",
+          "vix": "red",
+          "pfcf": "green"
+        },
+        "multiplier": 1.24,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": true,
+        "blurb": {
+          "en": "HD is 15.5% below its 52-week high, with RSI at the 10th percentile. DCA Score: 71.9.",
+          "zh": "HD 距 52 週高點 15.5%，RSI 百分位 10%。DCA Score：71.9。"
+        }
+      }
+    ],
+    "growth": [
+      {
+        "pool": "growth",
+        "label_en": "Growth",
+        "label_zh": "成長股",
+        "ticker": "CDNS",
+        "companyName": "Cadence Design Systems, Inc.",
+        "price": "279.02",
+        "currency": "USD",
+        "rsi": 36.5,
+        "prsi": 0.164,
+        "prsi_pct": 16,
+        "drawdown": -33.0,
+        "score": 85.1,
+        "score_source": "official",
+        "lights": {
+          "ma200w": "green",
+          "rsi": "green",
+          "dd": "green",
+          "vix": "red",
+          "pfcf": "green"
+        },
+        "multiplier": 1.5,
+        "blackSwan": false,
+        "has_ma": true,
+        "has_pfcf": true,
+        "blurb": {
+          "en": "CDNS is 33.0% below its 52-week high, with RSI at the 16th percentile. DCA Score: 85.1.",
+          "zh": "CDNS 距 52 週高點 33.0%，RSI 百分位 16%。DCA Score：85.1。"
         }
       },
       {
@@ -406,13 +406,13 @@
         "label_zh": "成長股",
         "ticker": "NOW",
         "companyName": "ServiceNow, Inc.",
-        "price": "79.62",
+        "price": "80.25",
         "currency": "USD",
-        "rsi": 42.6,
-        "prsi": 0.274,
-        "prsi_pct": 27,
-        "drawdown": -49.9,
-        "score": 81.8,
+        "rsi": 37.8,
+        "prsi": 0.176,
+        "prsi_pct": 18,
+        "drawdown": -49.5,
+        "score": 82.0,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -426,8 +426,8 @@
         "has_ma": true,
         "has_pfcf": true,
         "blurb": {
-          "en": "NOW is 49.9% below its 52-week high, with RSI at the 27th percentile. DCA Score: 81.8.",
-          "zh": "NOW 距 52 週高點 49.9%，RSI 百分位 27%。DCA Score：81.8。"
+          "en": "NOW is 49.5% below its 52-week high, with RSI at the 18th percentile. DCA Score: 82.0.",
+          "zh": "NOW 距 52 週高點 49.5%，RSI 百分位 18%。DCA Score：82.0。"
         }
       },
       {
@@ -436,13 +436,13 @@
         "label_zh": "成長股",
         "ticker": "FICO",
         "companyName": "Fair Isaac Corporation",
-        "price": "640.40",
+        "price": "629.72",
         "currency": "USD",
-        "rsi": 46.6,
-        "prsi": 0.332,
+        "rsi": 46.2,
+        "prsi": 0.326,
         "prsi_pct": 33,
-        "drawdown": -63.9,
-        "score": 81.1,
+        "drawdown": -64.5,
+        "score": 81.4,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -451,13 +451,13 @@
           "vix": "red",
           "pfcf": "green"
         },
-        "multiplier": 1.42,
+        "multiplier": 1.43,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": true,
         "blurb": {
-          "en": "FICO is 63.9% below its 52-week high, with RSI at the 33th percentile. DCA Score: 81.1.",
-          "zh": "FICO 距 52 週高點 63.9%，RSI 百分位 33%。DCA Score：81.1。"
+          "en": "FICO is 64.5% below its 52-week high, with RSI at the 33th percentile. DCA Score: 81.4.",
+          "zh": "FICO 距 52 週高點 64.5%，RSI 百分位 33%。DCA Score：81.4。"
         }
       }
     ],
@@ -468,13 +468,13 @@
         "label_zh": "實物資產",
         "ticker": "SLV",
         "companyName": "iShares Silver Trust",
-        "price": "37.72",
+        "price": "37.08",
         "currency": "USD",
-        "rsi": 37.2,
-        "prsi": 0.225,
-        "prsi_pct": 22,
-        "drawdown": -64.3,
-        "score": 78.7,
+        "rsi": 35.8,
+        "prsi": 0.203,
+        "prsi_pct": 20,
+        "drawdown": -64.9,
+        "score": 79.1,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -483,13 +483,13 @@
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.37,
+        "multiplier": 1.38,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "SLV is 64.3% below its 52-week high, with RSI at the 22th percentile. DCA Score: 78.7.",
-          "zh": "SLV 距 52 週高點 64.3%，RSI 百分位 22%。DCA Score：78.7。"
+          "en": "SLV is 64.9% below its 52-week high, with RSI at the 20th percentile. DCA Score: 79.1.",
+          "zh": "SLV 距 52 週高點 64.9%，RSI 百分位 20%。DCA Score：79.1。"
         }
       },
       {
@@ -498,13 +498,13 @@
         "label_zh": "實物資產",
         "ticker": "GLD",
         "companyName": "SPDR Gold Shares",
-        "price": "329.02",
+        "price": "324.24",
         "currency": "USD",
-        "rsi": 35.6,
-        "prsi": 0.154,
-        "prsi_pct": 15,
-        "drawdown": -33.7,
-        "score": 73.0,
+        "rsi": 33.9,
+        "prsi": 0.131,
+        "prsi_pct": 13,
+        "drawdown": -34.6,
+        "score": 73.3,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -513,13 +513,13 @@
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.26,
+        "multiplier": 1.27,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "GLD is 33.7% below its 52-week high, with RSI at the 15th percentile. DCA Score: 73.0.",
-          "zh": "GLD 距 52 週高點 33.7%，RSI 百分位 15%。DCA Score：73.0。"
+          "en": "GLD is 34.6% below its 52-week high, with RSI at the 13th percentile. DCA Score: 73.3.",
+          "zh": "GLD 距 52 週高點 34.6%，RSI 百分位 13%。DCA Score：73.3。"
         }
       },
       {
@@ -528,13 +528,13 @@
         "label_zh": "實物資產",
         "ticker": "URA",
         "companyName": "Global X Uranium ETF",
-        "price": "30.42",
+        "price": "30.13",
         "currency": "USD",
-        "rsi": 57.8,
-        "prsi": 0.653,
-        "prsi_pct": 65,
-        "drawdown": -50.8,
-        "score": 69.8,
+        "rsi": 53.8,
+        "prsi": 0.569,
+        "prsi_pct": 57,
+        "drawdown": -51.3,
+        "score": 70.1,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -548,8 +548,8 @@
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "URA is 50.8% below its 52-week high, with RSI at the 65th percentile. DCA Score: 69.8.",
-          "zh": "URA 距 52 週高點 50.8%，RSI 百分位 65%。DCA Score：69.8。"
+          "en": "URA is 51.3% below its 52-week high, with RSI at the 57th percentile. DCA Score: 70.1.",
+          "zh": "URA 距 52 週高點 51.3%，RSI 百分位 57%。DCA Score：70.1。"
         }
       }
     ],
@@ -558,30 +558,30 @@
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "LTC-USD",
-        "companyName": "Litecoin USD",
-        "price": "39.39",
+        "ticker": "AVAX-USD",
+        "companyName": "Avalanche USD",
+        "price": "5.6180",
         "currency": "USD",
-        "rsi": 44.0,
-        "prsi": 0.379,
-        "prsi_pct": 38,
-        "drawdown": -53.1,
-        "score": 68.5,
+        "rsi": 48.4,
+        "prsi": 0.517,
+        "prsi_pct": 52,
+        "drawdown": -61.9,
+        "score": 67.4,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
           "rsi": "yellow",
-          "dd": "yellow",
+          "dd": "green",
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.17,
+        "multiplier": 1.15,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "LTC-USD is 53.1% below its 52-week high, with RSI at the 38th percentile. DCA Score: 68.5.",
-          "zh": "LTC-USD 距 52 週高點 53.1%，RSI 百分位 38%。DCA Score：68.5。"
+          "en": "AVAX-USD is 61.9% below its 52-week high, with RSI at the 52th percentile. DCA Score: 67.4.",
+          "zh": "AVAX-USD 距 52 週高點 61.9%，RSI 百分位 52%。DCA Score：67.4。"
         }
       },
       {
@@ -590,13 +590,13 @@
         "label_zh": "加密貨幣",
         "ticker": "ADA-USD",
         "companyName": "Cardano USD",
-        "price": "0.1221",
+        "price": "0.1249",
         "currency": "USD",
-        "rsi": 53.0,
-        "prsi": 0.594,
-        "prsi_pct": 59,
-        "drawdown": -71.1,
-        "score": 67.2,
+        "rsi": 55.2,
+        "prsi": 0.64,
+        "prsi_pct": 64,
+        "drawdown": -70.4,
+        "score": 66.2,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
@@ -605,43 +605,43 @@
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.14,
+        "multiplier": 1.12,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "ADA-USD is 71.1% below its 52-week high, with RSI at the 59th percentile. DCA Score: 67.2.",
-          "zh": "ADA-USD 距 52 週高點 71.1%，RSI 百分位 59%。DCA Score：67.2。"
+          "en": "ADA-USD is 70.4% below its 52-week high, with RSI at the 64th percentile. DCA Score: 66.2.",
+          "zh": "ADA-USD 距 52 週高點 70.4%，RSI 百分位 64%。DCA Score：66.2。"
         }
       },
       {
         "pool": "crypto",
         "label_en": "Crypto",
         "label_zh": "加密貨幣",
-        "ticker": "HBAR-USD",
-        "companyName": "Hedera USD",
-        "price": "0.0445",
+        "ticker": "LTC-USD",
+        "companyName": "Litecoin USD",
+        "price": "39.92",
         "currency": "USD",
-        "rsi": 48.6,
-        "prsi": 0.526,
-        "prsi_pct": 53,
-        "drawdown": -66.2,
-        "score": 67.0,
+        "rsi": 48.4,
+        "prsi": 0.469,
+        "prsi_pct": 47,
+        "drawdown": -52.5,
+        "score": 66.3,
         "score_source": "official",
         "lights": {
           "ma200w": "green",
           "rsi": "yellow",
-          "dd": "green",
+          "dd": "yellow",
           "vix": "red",
           "pfcf": null
         },
-        "multiplier": 1.14,
+        "multiplier": 1.13,
         "blackSwan": false,
         "has_ma": true,
         "has_pfcf": false,
         "blurb": {
-          "en": "HBAR-USD is 66.2% below its 52-week high, with RSI at the 53th percentile. DCA Score: 67.0.",
-          "zh": "HBAR-USD 距 52 週高點 66.2%，RSI 百分位 53%。DCA Score：67.0。"
+          "en": "LTC-USD is 52.5% below its 52-week high, with RSI at the 47th percentile. DCA Score: 66.3.",
+          "zh": "LTC-USD 距 52 週高點 52.5%，RSI 百分位 47%。DCA Score：66.3。"
         }
       }
     ]
@@ -710,13 +710,13 @@
     "label_zh": "台股",
     "ticker": "2368.TW",
     "companyName": "金像電",
-    "price": "610.00",
+    "price": "622.00",
     "currency": "TWD",
-    "rsi": 35.0,
-    "prsi": 0.136,
-    "prsi_pct": 14,
-    "drawdown": -59.2,
-    "score": 84.5,
+    "rsi": 35.9,
+    "prsi": 0.152,
+    "prsi_pct": 15,
+    "drawdown": -58.4,
+    "score": 83.9,
     "score_source": "official",
     "lights": {
       "ma200w": "green",
@@ -725,16 +725,17 @@
       "vix": "red",
       "pfcf": null
     },
-    "multiplier": 1.49,
+    "multiplier": 1.48,
     "blackSwan": false,
     "has_ma": true,
     "has_pfcf": false,
     "blurb": {
-      "en": "2368.TW is 59.2% below its 52-week high, with RSI at the 14th percentile. DCA Score: 84.5.",
-      "zh": "2368.TW 距 52 週高點 59.2%，RSI 百分位 14%。DCA Score：84.5。"
+      "en": "2368.TW is 58.4% below its 52-week high, with RSI at the 15th percentile. DCA Score: 83.9.",
+      "zh": "2368.TW 距 52 週高點 58.4%，RSI 百分位 15%。DCA Score：83.9。"
     }
   },
   "tw_recent": [
+    "2368.TW",
     "2368.TW",
     "5880.TW",
     "2886.TW",
@@ -742,7 +743,6 @@
     "7769.TW",
     "7769.TW",
     "7769.TW",
-    "2368.TW",
     "2368.TW",
     "2368.TW",
     "2368.TW"
