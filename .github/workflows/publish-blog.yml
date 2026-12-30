@@ -10,6 +10,8 @@ on:
     paths:
       - 'posts.json'
       - 'generate blog.py'
+      - 'timeline.json'
+      - 'scripts/timeline.py'
 
   workflow_dispatch:
 

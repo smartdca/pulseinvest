@@ -9,6 +9,7 @@ Reads posts.json and generates:
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 try:
@@ -24,6 +25,10 @@ BLOG_DIR = ROOT / "blog"
 BLOG_DIR.mkdir(exist_ok=True)
 ZH_BLOG_DIR = ROOT / "zh" / "blog"
 ZH_BLOG_DIR.mkdir(parents=True, exist_ok=True)
+
+# 項目時間軸（posts.json 的 "timeline": true）：卡片資料在 timeline.json，版面在 scripts/timeline.py
+sys.path.insert(0, str(ROOT / "scripts"))
+import timeline  # noqa: E402
 
 # ── Homepage-card thumbnails ──────────────────────────────────────────────
 # The full hero image (often 150-450KB, sized for a full-width in-article
@@ -80,6 +85,13 @@ for p in _scheduled:
 # Sort newest first
 posts.sort(key=lambda p: p["date"], reverse=True)
 
+# 有項目時間軸的文章：卡片有新的公開更新時，「內容更新於」、dateModified、sitemap 一起跟著走
+for p in posts:
+    if p.get("timeline"):
+        _last = timeline.last_public(_today)
+        if _last > p.get("updated", p["date"]):
+            p["updated"] = _last
+
 # ── Shared CSS ─────────────────────────────────────────────────────────────
 SHARED_CSS = """
 :root{--bg:#fbfbfd;--bg2:#f5f5f7;--surface:#fff;--border:#e6e6ea;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#9a9a9f;--accent:#c8813a;--al:#faf3e8;--green:#1c7a45;--gl:#e6f5ec;--font-sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',Arial,sans-serif;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);--sh-lg:0 4px 12px rgba(0,0,0,.05),0 16px 48px rgba(0,0,0,.08);}
@@ -130,6 +142,8 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .related-title{display:block;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);}
 .related-sub{display:block;font-size:13px;line-height:1.5;color:var(--ink3);margin-top:3px;}
 .related-item:hover .related-title{color:var(--accent);}
+.related-fixed{border-bottom:0;}
+.related-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:980px;background:var(--al);color:#a8651f;font-size:11px;font-weight:600;line-height:1.5;vertical-align:1px;white-space:nowrap;}
 .source-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 .article-footer{margin-top:42px;padding-top:29px;border-top:1px solid var(--border);}
 .disclaimer{margin-top:20px;font-size:11px;color:var(--ink3);line-height:1.6;font-family:var(--font-sans);}
@@ -306,7 +320,8 @@ def _related_score(p, q):
 def _pick_related(n=3):
     by = {p["slug"]: p for p in posts}
     order = lambda p: (lambda q: (_related_score(p, q), q["date"]))
-    picks = {p["slug"]: [q["slug"] for q in sorted((q for q in posts if q is not p), key=order(p), reverse=True)[:n]]
+    pool = [q for q in posts if not q.get("timeline")]  # 有項目時間軸的那篇另外固定一列，見 timeline_row
+    picks = {p["slug"]: [q["slug"] for q in sorted((q for q in pool if q is not p), key=order(p), reverse=True)[:n]]
              for p in posts}
     count = {s: 0 for s in by}
     for chosen in picks.values():
@@ -314,7 +329,7 @@ def _pick_related(n=3):
             count[s] += 1
     while True:
         best = None
-        for q in posts:
+        for q in pool:
             if count[q["slug"]] >= RELATED_MIN:
                 continue
             for p in posts:
@@ -340,6 +355,17 @@ def related_posts(post):
         _related.update(_pick_related())
     return _related[post["slug"]]
 
+def timeline_row(post, lang):
+    """延伸閱讀最下面固定一列，直接連到項目時間軸。那篇還沒到發布日，或就是它自己，都不顯示。"""
+    t = next((p for p in posts if p.get("timeline") and p is not post), None)
+    if not t:
+        return ""
+    path = "/blog/%s.html#timeline" % t["slug"]
+    title, tag, sub = (("DCAcafé 項目時間軸", "每週更新", "從 Day 1 開始，看這個網站怎麼一步一步做出來。") if lang == "zh" else
+                       ("The DCAcafé build log", "Updated weekly", "See how this site came together, one step at a time, from Day 1."))
+    return ('<a class="related-item related-fixed" href="%s" data-href="%s"><span class="related-title">%s<span class="related-tag">%s</span></span>'
+            '<span class="related-sub">%s</span></a>\n' % (("/zh" + path) if lang == "zh" else path, path, title, tag, sub))
+
 def related_html(post, lang):
     items = ""
     for q in related_posts(post):
@@ -350,7 +376,7 @@ def related_html(post, lang):
         items += ('<a class="related-item" href="%s" data-href="%s"><span class="related-title">%s</span>'
                   '<span class="related-sub">%s</span></a>\n' % (href, path, title, tease))
     head = "延伸閱讀" if lang == "zh" else "Keep reading"
-    return '<div class="related-posts" role="region" aria-label="%s"><h2 class="related-head">%s</h2>\n%s</div>' % (head, head, items)
+    return '<div class="related-posts" role="region" aria-label="%s"><h2 class="related-head">%s</h2>\n%s</div>' % (head, head, items + timeline_row(post, lang))
 
 # ── 搜尋說明（description／og／twitter／結構化資料）─────────────────────────
 # posts.json 的 desc_en／desc_zh（選填）只給搜尋引擎與分享預覽用，頁面上看不到；
@@ -548,7 +574,7 @@ for post in posts:
     <div class="zh-content article-body">
 {body_zh if lang == 'zh' else ''}
     </div>
-    {related_html(post, lang)}
+    {timeline.section(lang, posts, _today) if post.get('timeline') else ''}{related_html(post, lang)}
     {ticker_row_html}
     <div class="article-footer">
       <p class="disclaimer" id="articleDisclaimer">This article is for informational purposes only and does not constitute financial or investment advice. Past performance is not indicative of future results. · {post['hero_image_credit']}</p>
@@ -612,7 +638,7 @@ const zh={{
   footerPrivacy:'隱私政策',
   footerCopy:'© 2026 DCAcafé 版權所有',
   footerDisclaimer:'DCAcafé 僅供參考，不構成任何投資建議。所有投資決策風險由使用者自行承擔。過去績效不代表未來結果。市場數據來源：Yahoo Finance。',
-  articleDisclaimer:'本文僅供參考，不構成任何財務或投資建議。過去表現不代表未來結果。· 照片來源：André François McKenzie / Unsplash',
+  articleDisclaimer:'本文僅供參考，不構成任何財務或投資建議。過去表現不代表未來結果。{'· 照片來源：André François McKenzie / Unsplash' if post['hero_image_credit'] else ''}',
   scoreInfo:'什麼是 DCA Score？<a href="/zh/brand.html#what-is-dca-score" style="color:#e6b673;text-decoration:underline;">看完整說明 →</a>',
 }};
 const en={{

@@ -9474,5 +9474,470 @@
         "content": "資料來源：<a href=\"https://youtu.be/a2vfElquo-s\" target=\"_blank\" rel=\"noopener\">邦妮區塊鏈〈為什麼每次金融危機，有錢人反而更快更有錢？看懂下一次美國救市的投資機會〉</a>。聯準會〈Wealth Inequality and COVID-19〉（2021 年 8 月）；美國勞工統計局 2026 年 11 月 CPI；Morgan Stanley AI 債務發行預估（2026 年 6 月，路透社報導）；路透社 AI 債務利差分析（2026 年 12 月）；Oracle 2027 會計年度第二季財報（2026 年 12 月 14 日）；DatacenterDynamics：Apollo 與高盛 440 億美元 SpaceX GPU 融資；Brookings：矽谷銀行倒閉後聯準會的措施。本文為教育用途，不構成投資建議。"
       }
     ]
+  },
+  {
+    "slug": "building-dcacafe",
+    "date": "2027-01-03",
+    "category_en": "Inside DCAcafé",
+    "category_zh": "DCAcafé 幕後",
+    "tag_en": "Behind the Scenes",
+    "tag_zh": "幕後",
+    "read_time": 9,
+    "tickers": [],
+    "hero_image": "img/blog-building-dcacafe-hero.jpg",
+    "hero_image_credit": "",
+    "timeline": true,
+    "title_en": "This Year-End Review Has No Ending",
+    "title_zh": "這篇年終回顧，沒有結尾",
+    "subtitle_en": "We only meant to list what we did in 2026. By the time the list was done, we had made up our minds about something else.",
+    "subtitle_zh": "本來只想列一張清單，看看 2026 年做了些什麼。沒想到列完之後，我們多做了一個決定。",
+    "desc_en": "I can't code and I don't own a computer. How we built DCAcafé on one phone with AI, what we got wrong, and a build log with new entries every week.",
+    "desc_zh": "不會寫程式，也沒有電腦，只用一支手機和 AI 把 DCAcafé 做了出來。從兩個人每次下單都在猶豫說起，寫第一版想錯了什麼、1,490 次手動上傳、分數停了 20 小時，還有自己每天自動定期定額之後的心情。文末是一張一張的項目卡片，每週更新。",
+    "teaser_en": "I can't code. I don't own a computer. We built a whole investing site on one phone, and uploaded files to it by hand 1,490 times. Then we sat down to write a normal year-end review.",
+    "teaser_zh": "不會寫程式，也沒有電腦，整個網站是用一支手機做出來的，光是手動上傳就傳了 1,490 次。然後我們坐下來，想寫一篇普通的年終回顧。",
+    "body_en": [
+      {
+        "type": "p",
+        "content": "On the night of December 30, 2026, we sat down to list everything we had done on DCAcafé that year. Which pages we made, which features we added, what we changed. Write it all down, add a few thoughts at the end, and you have a perfectly normal year-end review."
+      },
+      {
+        "type": "p",
+        "content": "The list kept going until past four in the morning, and it came to more than two hundred things. The site first went live on May 20, 2026. That made 225 days, and we had changed something on 165 of them."
+      },
+      {
+        "type": "p",
+        "content": "And all two hundred-plus of them, from start to finish, were done on a phone."
+      },
+      {
+        "type": "p",
+        "content": "Looking at that list, adding a few closing thoughts suddenly felt like a waste. Some of this needed to be told from the beginning."
+      },
+      {
+        "type": "h2",
+        "content": "Two people, second-guessing every order"
+      },
+      {
+        "type": "p",
+        "content": "My wife and I both have busy jobs. We don't have much time to watch the market, let alone study it every day. So we agreed to set aside part of our pay each month to invest. We started the way a lot of people do: pick a few stocks and some crypto, buy low, sell high. We didn't make any money."
+      },
+      {
+        "type": "p",
+        "content": "Then we learned about dollar-cost averaging, and it suited us both much better. But knowing about DCA is one thing. Actually placing the order is another."
+      },
+      {
+        "type": "p",
+        "content": "\"Isn't it too expensive?\" \"Wait a bit, it might drop more.\" Tesla dipped, we bought, and we felt pretty good about it. Then it dipped again. That's when we found out there is no lowest price, only lower."
+      },
+      {
+        "type": "p",
+        "content": "We had already decided how much to invest each month. Yet every time we had to place the order, we couldn't help thinking it over again. Our regular plan kept turning into a gut call."
+      },
+      {
+        "type": "p",
+        "content": "Around that time, everyone was starting to use AI. So we wondered: could AI help us build a tool that keeps us on our own plan, so we don't have to decide all over again every time? Ideally, it would even place the orders. Then the two of us could stop agonizing over when to buy and whether to wait."
+      },
+      {
+        "type": "p",
+        "content": "That's how DCAcafé began."
+      },
+      {
+        "type": "h2",
+        "content": "No computer. Just a phone and AI."
+      },
+      {
+        "type": "p",
+        "content": "One thing you should know first: I can't code, and I don't own a computer. DCAcafé was built on a phone, going back and forth with AI, one small piece at a time. Looking at designs, editing text, adjusting features, putting files on the site: all of it happened on that one little screen. Staring at code on my phone, I sometimes had no idea what I had just changed."
+      },
+      {
+        "type": "p",
+        "content": "Looking back, I can hardly believe it myself. Without AI, there's no way this could have happened."
+      },
+      {
+        "type": "p",
+        "content": "Plenty of people have probably wondered whether AI could help them build their own tool or website, so we want to share this part too. The answer is yes, it can. It just isn't as easy as it sounds."
+      },
+      {
+        "type": "p",
+        "content": "We tried quite a few AIs at the start. Before the site was even live, we found that many steps still had to be done by hand, or learned first. It didn't get any easier after launch. From May to the end of September, I uploaded files to the site by hand, from my phone, 1,490 times. The busiest day had 69 uploads."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-building-dcacafe-uploads-en.jpg",
+        "alt": "Manual uploads per day, May 20 to September 28, 2026"
+      },
+      {
+        "type": "p",
+        "content": "No single AI can do everything, either. We ended up using Claude for most of it, which probably won't surprise anyone. It really is more of an all-rounder. Even the first draft of this article came from us talking and Claude putting it in order. Then ChatGPT gave it a polish."
+      },
+      {
+        "type": "p",
+        "content": "The other AIs are still part of the team. We often ask several of them the same thing, compare the answers, and then decide for ourselves. Each one has its job, too: Gemini for images, ChatGPT for writing, Grok for checking that things are right, Muse for Meta's social platforms. They all have their strengths."
+      },
+      {
+        "type": "p",
+        "content": "One day we might write a separate piece about the AI tools we use. If you'd like to read it, tap Like at the bottom of the screen and let us know."
+      },
+      {
+        "type": "h2",
+        "content": "We got the first version wrong"
+      },
+      {
+        "type": "p",
+        "content": "When the site first went live, it wasn't called DCAcafé. It was PulseInvest, a name that AI came up with. The home page said: \"Stop buying the same amount every month. Let the data tell you when to go bigger — and when to ease back.\""
+      },
+      {
+        "type": "image",
+        "src": "img/blog-building-dcacafe-v1-en.jpg",
+        "alt": "The first version of the home page, May 20, 2026"
+      },
+      {
+        "type": "p",
+        "content": "We also designed a \"cash reserve.\" The idea was to hold some money back while the market was doing well, then put it in after a big drop. Sounds smart, right?"
+      },
+      {
+        "type": "p",
+        "content": "But little by little, we realized this design had brought back the very problem we set out to solve. The same amount of money naturally buys less when prices are high, and more when prices are low. If we still had to judge when to invest less and when to dip into the reserve, weren't we right back to making a new decision with every order?"
+      },
+      {
+        "type": "p",
+        "content": "So on May 30, \"invest less\" and the cash reserve both came out. From that day on, the rule was simple: when the score is low, stick to your plan; when the score is high, put in a little more. On June 4, the line on the home page changed too, and the site officially became DCAcafé."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-building-dcacafe-now-en.jpg",
+        "alt": "The tagline that replaced it on June 4, 2026"
+      },
+      {
+        "type": "h2",
+        "content": "Buying the asset, not the price"
+      },
+      {
+        "type": "p",
+        "content": "Once that clicked, our view of DCA became very simple: you're buying the asset, not the price. Put in a little every month, keep putting it into something you believe in for the long run, and what builds up over time is how much of it you own."
+      },
+      {
+        "type": "p",
+        "content": "Of course, someone will ask: how do you know it will go up? We don't, and nobody can promise that it will. What you can do is your homework first. Make sure the asset itself has room to grow over the long run, then use the <a href=\"/backtest.html\">backtest</a> to see what would have happened if you had kept investing for the past 10 or 20 years. The past isn't the future, but it's firmer ground than pure gut feeling."
+      },
+      {
+        "type": "p",
+        "content": "And if you pick the wrong one? That's a different conversation. If an asset really does keep falling, the thing to look at again is your original judgment of it, not whether you're buying low enough. If you got it wrong, admit it, and move your DCA to something better."
+      },
+      {
+        "type": "p",
+        "content": "DCA doesn't mean you never have to think. It just saves your effort for what really matters, so you're not guessing the market all over again before every order."
+      },
+      {
+        "type": "h2",
+        "content": "The big and small things of running a site"
+      },
+      {
+        "type": "p",
+        "content": "Most of those two hundred-plus entries are small. Change a button, add a line of explanation, notice something looks off and fix it again. But a few of them have stuck with us."
+      },
+      {
+        "type": "p",
+        "content": "<strong>We sent in our bank statement six times.</strong> We never wanted these rules to be just numbers on a website. We wanted to run them with our own money and let everyone see how it goes, so we applied for a brokerage account. We use Alpaca. It has an API, so a program can place the orders, and it charges no commission on US stocks. That helps a lot when you invest every day, because each order is tiny. If every one of them came with a fee, it wouldn't be worth it."
+      },
+      {
+        "type": "p",
+        "content": "What we didn't expect was getting stuck on proof of address, sending in one statement after another. We signed up in July. The first automatic order finally went through on October 20."
+      },
+      {
+        "type": "p",
+        "content": "<strong>DCA Score went offline for about 20 hours.</strong> On November 17, it suddenly stopped loading, and it wasn't fixed until the next day. Three automatic orders were due in that window. All three failed, and we didn't make them up afterward. The score affects how much money actually goes in, so it can't be allowed to go offline. From then on, every update gets checked before it goes out, and the score itself gets checked every hour."
+      },
+      {
+        "type": "p",
+        "content": "<strong>We built it, then took it down.</strong> The virtual account was finished in July and removed in December. We had an account with real money by then, so we didn't need it. There was also a tool that placed orders automatically. The prototype was done in a day, and that same day we decided against it, because it was too complicated for beginners. Sometimes building a feature isn't the hard part. Deciding not to is."
+      },
+      {
+        "type": "p",
+        "content": "<strong>Even the coffee bean took a lot of tries.</strong> We wanted a mascot for the site. One version looked like a chocolate egg. Another had a crack that was too flat. Nothing looked quite right. After a lot of back and forth, it finally became the bean that waves at you on the home page."
+      },
+      {
+        "type": "h2",
+        "content": "We almost forgot we were investing"
+      },
+      {
+        "type": "p",
+        "content": "The site has picked up a pile of features, and we really do invest by these rules ourselves. Since October 20, apart from the three orders we missed while the score was offline, it has bought automatically every trading day. Each asset starts at $1, with a little more when the score is high. How much goes in each day, and the multiplier behind it, is all public on the <a href=\"/real-money.html\">Real Money</a> page, crypto fees included."
+      },
+      {
+        "type": "p",
+        "content": "The biggest change over that time has been how we feel. When a stock dropped, our first thought used to be: should we wait a bit longer? Later on, a drop sometimes even made us a little happy. As long as our reasons for holding it long term haven't changed, the same money simply buys more."
+      },
+      {
+        "type": "p",
+        "content": "Sometimes a trade notification pops up on my phone, and only then do we remember: oh right, it just bought again. We had almost forgotten we were doing this."
+      },
+      {
+        "type": "image",
+        "src": "img/blog-building-dcacafe-filled.jpg",
+        "alt": "Three trade notifications on a phone"
+      },
+      {
+        "type": "pullquote",
+        "content": "The best DCA plan <em>is the one you almost forget is running.</em>"
+      },
+      {
+        "type": "p",
+        "content": "That's pretty much what we wanted from the start. Easy DCA, without watching the market every day or worrying about what it's up to. Investing goes back to being a small part of life, and that feels really good."
+      },
+      {
+        "type": "p",
+        "content": "Of course, the daily amounts are small and it hasn't been long, so the gains and losses don't prove anything yet. But there's one thing we're sure of: not having to make a new decision with every order makes a real difference."
+      },
+      {
+        "type": "p",
+        "content": "We hope this tool can help more long-term DCA investors worry a little less and <a href=\"/blog/invest-less-live-more.html\">save their time for the people who matter</a>."
+      },
+      {
+        "type": "h2",
+        "content": "Why there's no ending"
+      },
+      {
+        "type": "p",
+        "content": "This is where a summary should go. But then we thought about those two hundred-plus things: the ones we built, got wrong, redid, and finally took down. Lined up in order, they say more about how DCAcafé came to be than any introduction we could write."
+      },
+      {
+        "type": "p",
+        "content": "Stopping at December 31 felt like a shame. The site is still being built, the features are still changing, and there will be new ideas, new attempts, and probably new mistakes."
+      },
+      {
+        "type": "p",
+        "content": "So we decided this article doesn't get an ending. The record stays right here, and once a week we'll add what we did, what we changed, and what we decided not to do after all."
+      },
+      {
+        "type": "p",
+        "content": "Every card below is something that really happened. It starts on Day 1, and the further you swipe, the newer it gets. This isn't a finished report. It's a record that's still in progress."
+      },
+      {
+        "type": "p",
+        "content": "Come back any time and see how far we've got. See you at the next update."
+      }
+    ],
+    "body_zh": [
+      {
+        "type": "p",
+        "content": "2026 年 12 月 30 日晚上，我們想把 DCAcafé 這一年做過的事整理成一張清單。做了哪些頁面、加了哪些功能、改過什麼，一件一件列出來，最後再補上一段感想，應該就是一篇很標準的年終回顧。"
+      },
+      {
+        "type": "p",
+        "content": "沒想到，這張清單一路列到凌晨四點多，最後竟然超過兩百件。從 2026 年 5 月 20 日網站第一次上線算起，一共 225 天，其中有 165 天，網站都有改動。"
+      },
+      {
+        "type": "p",
+        "content": "而這兩百多件事，從頭到尾，都是用一支手機完成的。"
+      },
+      {
+        "type": "p",
+        "content": "看著這張清單，我們突然覺得，只寫一段感想好像有點可惜。有些事情，應該從頭說起。"
+      },
+      {
+        "type": "h2",
+        "content": "兩個人，每次下單都在猶豫"
+      },
+      {
+        "type": "p",
+        "content": "我和太太平常都忙著工作，沒有太多時間盯盤，更沒有時間每天研究市場。所以我們約好，每個月從薪水裡拿出一筆錢投資。一開始的想法跟很多人一樣：挑幾檔股票和加密貨幣，低的時候買，高的時候賣。結果也沒賺到錢。"
+      },
+      {
+        "type": "p",
+        "content": "後來學到定期定額，兩個人都覺得這個方法比較適合我們。可是，知道定期定額是一回事，真的到了下單那一刻，又是另一回事。"
+      },
+      {
+        "type": "p",
+        "content": "「是不是太貴了？」「再等一下，說不定還會跌。」特斯拉跌了一點，我們買了，心裡還挺開心。沒想到接著又跌，這才發現，原來沒有最低，只有更低。"
+      },
+      {
+        "type": "p",
+        "content": "明明早就決定好每個月要投多少錢，真的要下單時，卻又忍不住重新考慮一次。說好的定期定額，最後還是變成憑感覺。"
+      },
+      {
+        "type": "p",
+        "content": "剛好那時候大家都開始用 AI，我們就想，能不能靠 AI 做一個工具，幫我們照著原本的計畫走，不用每次都重新判斷？最好連下單都能自動完成。這樣兩個人就不用再為了什麼時候買、要不要再等等而煩惱。"
+      },
+      {
+        "type": "p",
+        "content": "DCAcafé，就是這樣開始的。"
+      },
+      {
+        "type": "h2",
+        "content": "沒有電腦，只有一支手機和 AI"
+      },
+      {
+        "type": "p",
+        "content": "先說一件事：我不會寫程式，也沒有電腦。DCAcafé 就是拿著一支手機，跟 AI 一來一往，慢慢做出來的。看設計圖、改文字、調整功能，再把檔案放上網站，全部都在那個小小的畫面裡完成。看著手機螢幕上的程式碼，有時候連自己都不知道剛剛改了什麼。"
+      },
+      {
+        "type": "p",
+        "content": "回頭看，自己都覺得不可思議。沒有 AI，這件事根本不可能發生。"
+      },
+      {
+        "type": "p",
+        "content": "應該也有不少人想過，能不能靠 AI 做出自己的工具或網站？所以這段過程也想分享一下。答案是：做得到，只是沒有想像中那麼簡單。"
+      },
+      {
+        "type": "p",
+        "content": "一開始我們試過好幾種 AI。網站還沒上線，就發現很多步驟還是得自己動手，不然就是要先花時間學會怎麼操作。上線以後也沒有比較輕鬆，光是把改好的檔案放上網站，從 5 月到 9 月底，就用手機手動上傳了 1,490 次。最多的一天，傳了 69 次。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-building-dcacafe-uploads-zh.jpg",
+        "alt": "2026 年 5 月 20 日到 9 月 28 日，每天手動上傳的次數"
+      },
+      {
+        "type": "p",
+        "content": "也不是每一個 AI 都能包辦所有事情。最後我們主要用 Claude，應該很多人不意外，它真的算是比較全能的。就連這篇文章的初稿，也是我們用說的，再讓它整理出來，然後請 ChatGPT 幫忙潤過。"
+      },
+      {
+        "type": "p",
+        "content": "其他 AI 也一直都有參與。很多時候，我們會先問過不同 AI 的意見，拿來比較、整理，最後再自己決定怎麼做。有些內容也各有分工：圖片找 Gemini，文字找 ChatGPT，確認內容對不對找 Grok，Meta 的社群找 Muse，各有各的長處。"
+      },
+      {
+        "type": "p",
+        "content": "之後有機會，也許會另外寫一篇 AI 工具的分享。有興趣的話，按一下畫面下方的「讚」，讓我們知道。"
+      },
+      {
+        "type": "h2",
+        "content": "第一版就想錯了"
+      },
+      {
+        "type": "p",
+        "content": "網站剛上線時，其實還不叫 DCAcafé，叫 PulseInvest，這個名字也是 AI 取的。當時首頁上寫著：「別每個月都投一樣的錢。讓數據告訴你什麼時候該多投、什麼時候該少投。」"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-building-dcacafe-v1-zh.jpg",
+        "alt": "2026 年 5 月 20 日，網站第一版的首頁"
+      },
+      {
+        "type": "p",
+        "content": "我們還設計了一個「備用金」，想法是行情好的時候先把錢留下來，等市場跌深了，再拿出來投。聽起來很聰明，對吧？"
+      },
+      {
+        "type": "p",
+        "content": "但後來我們慢慢發現，這個設計其實把原本想解決的問題，又帶回來了。同樣一筆錢，價格高的時候，買到的數量自然比較少；價格低的時候，自然就買到比較多。如果還要判斷什麼時候少投、什麼時候把備用金拿出來，不就又回到每次下單都要重新做決定的老問題了嗎？"
+      },
+      {
+        "type": "p",
+        "content": "於是 5 月 30 日，我們把「少投」和備用金一起拿掉。規則從那天開始變得很簡單：分數低，照原本的計畫投；分數高，就多投一點。6 月 4 日，首頁那句話也跟著換掉，網站正式改名叫 DCAcafé。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-building-dcacafe-now-zh.jpg",
+        "alt": "2026 年 6 月 4 日換上的首頁標語"
+      },
+      {
+        "type": "h2",
+        "content": "買的是資產，不是價格"
+      },
+      {
+        "type": "p",
+        "content": "想通之後，我們對定期定額的看法變得很簡單：買的是資產，不是價格。每個月拿出一點錢，持續投入自己看好的長期標的，時間久了，累積的是數量。"
+      },
+      {
+        "type": "p",
+        "content": "當然，一定有人會問：你怎麼知道它以後會漲？我們不知道，也沒有人能保證。能做的是先做好功課，確認這項資產本身有長期成長的空間，再用<a href=\"/zh/backtest.html\">歷史回測</a>看看，如果過去 10 年、20 年都照著投，結果會是什麼樣子。過去不代表未來，但至少比完全憑感覺踏實一點。"
+      },
+      {
+        "type": "p",
+        "content": "那如果選錯了呢？這又是另一個話題了。如果一項資產真的一直跌，該重新檢視的，是當初對它的判斷，而不是一直糾結買得夠不夠低。看錯了就承認，換一檔更好的來定期定額。"
+      },
+      {
+        "type": "p",
+        "content": "定期定額也不是什麼都不用想，只是把力氣留給真正重要的地方，不用每次下單前都重新猜一次市場。"
+      },
+      {
+        "type": "h2",
+        "content": "經營網站的大小事"
+      },
+      {
+        "type": "p",
+        "content": "回頭看那兩百多件紀錄，大部分其實都是小事。改一個按鈕、補一句說明，或是發現哪裡不太對，又重新改一次。不過有幾件事，想起來還是印象很深。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>銀行對帳單，傳了六次。</strong>我們一直希望這套規則不只是網站上的數字，而是真的拿自己的錢去跑，讓大家看得到過程，所以開始申請券商帳戶。我們用的是 Alpaca，它可以串 API，讓程式自動下單，而且買美股不收手續費。這對每天定期定額很有幫助，因為每一筆金額都很小，如果每次都要再付一筆手續費，就很不划算了。"
+      },
+      {
+        "type": "p",
+        "content": "沒想到光是地址認證就一直卡關，對帳單補了一次又一次。7 月開始註冊，一直到 10 月 20 日，才終於有了第一筆自動下單。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>分數停了大約 20 小時。</strong>11 月 17 日，DCA Score 突然查不出來，直到隔天才修好。這段時間剛好有三筆自動下單，也都沒有成功，我們沒有事後補單。既然分數會影響實際投入的金額，它就不能停。從那之後，每次更新前都會先檢查一遍，平常每個小時也會再檢查一次。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>做好了，最後還是拿掉。</strong>虛擬帳戶在 7 月做好，到了 12 月決定拿掉，因為已經有真錢的帳戶，就不需要它了。還有一個自動下單的工具，原型當天就做出來，當天也決定不做，因為對新手來說太複雜。有時候做出一個功能不難，難的是決定不做。"
+      },
+      {
+        "type": "p",
+        "content": "<strong>連一顆咖啡豆，都改了好多次。</strong>我們想幫網站設計一個吉祥物，有一版看起來像巧克力蛋，有一版的裂縫又太平，怎麼看都不太對。來來回回改了好多次，最後才變成首頁上那顆會揮手的咖啡豆。"
+      },
+      {
+        "type": "h2",
+        "content": "差點忘了還有定期定額這回事"
+      },
+      {
+        "type": "p",
+        "content": "網站做了一大堆功能，我們自己也真的照著這套規則在投。從 10 月 20 日開始，除了分數停擺時錯過的那三筆，每個交易日都會自動買進。每檔資產從 1 美元起，分數高的時候再多投一點。每天投入的金額和倍數，都公開在<a href=\"/zh/real-money.html\">真實資金</a>那一頁，連加密貨幣的手續費也算進去了。"
+      },
+      {
+        "type": "p",
+        "content": "這段時間下來，最明顯的改變，其實是心情。以前看到股票跌，第一個念頭就是：要不要再等等？後來看到股票跌，有時候反而會開心一下。因為只要長期看好的理由沒有變，同樣一筆錢，就能買到更多。"
+      },
+      {
+        "type": "p",
+        "content": "有時候手機突然跳出成交通知，我們才想起來：對喔，又自動買進了。差點都忘了還有定期定額這回事。"
+      },
+      {
+        "type": "image",
+        "src": "img/blog-building-dcacafe-filled.jpg",
+        "alt": "手機收到的三則成交通知"
+      },
+      {
+        "type": "pullquote",
+        "content": "最好的定期定額，<em>是你差點忘了它還在進行。</em>"
+      },
+      {
+        "type": "p",
+        "content": "這大概就是我們一開始最想要的狀態。輕鬆地定期定額，不用每天盯著市場，也不用擔心市場又怎麼了。投資變回生活裡的一件小事，那種感覺真的很舒服。"
+      },
+      {
+        "type": "p",
+        "content": "當然，每天投的金額還不大，時間也不長，賺賠的數字都還說明不了什麼。但有一件事我們很確定：不用每次下單都重新做決定，真的差很多。"
+      },
+      {
+        "type": "p",
+        "content": "也希望這個工具，能幫到更多長期定期定額的人，少一點煩惱，<a href=\"/zh/blog/invest-less-live-more.html\">把時間留給更重要的人</a>。"
+      },
+      {
+        "type": "h2",
+        "content": "為什麼不寫結尾"
+      },
+      {
+        "type": "p",
+        "content": "原本應該在這裡寫個總結。但後來想想，那兩百多件事，從做出來、做錯了、重新修改，到最後決定拿掉，照著時間排在一起，其實比我們寫一篇完整的介紹，更能說明 DCAcafé 是怎麼一步一步走過來的。"
+      },
+      {
+        "type": "p",
+        "content": "如果就停在 12 月 31 日，好像有點可惜。畢竟網站還在做，功能還在改，接下來一定還會有新的想法、新的嘗試，甚至新的錯誤。"
+      },
+      {
+        "type": "p",
+        "content": "所以我們決定，這篇文章不寫結尾。把這份紀錄留在同一個地方，每週整理一次，記下又做了什麼、改了什麼，有哪些東西最後決定不做了。"
+      },
+      {
+        "type": "p",
+        "content": "下面每一張卡片，都是一件實際發生過的事。從 Day 1 開始，越往後滑，時間越新。這不是一份完成的成果報告，是一個還在進行中的紀錄。"
+      },
+      {
+        "type": "p",
+        "content": "隨時回來，看看我們又走到哪裡了。下次更新見。"
+      }
+    ]
   }
 ]
