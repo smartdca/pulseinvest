@@ -425,6 +425,58 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
   .a2h .tip{font-size:11.5px;}
   .a2h .dots{display:none;}
 }
+/* ══════════════ Siri 查分說明區(加到主畫面說明區下方)══════════════
+   版面整套沿用 .a2h(兩屏:① 介紹 ② 五張步驟卡),這裡只補 Siri 示意畫面用到的樣式 */
+.siri .ssub{margin:8px 0 0;text-align:center;font-size:15px;line-height:1.5;color:var(--ink2);}
+.siri .cta{display:block;width:220px;margin:12px auto 0;background:var(--accent);color:#fff;border-radius:999px;padding:11px 0;
+  text-align:center;font-size:15px;font-weight:800;text-decoration:none;}
+.siri .only{margin:12px auto 0;padding:11px 0;text-align:center;font-size:14px;line-height:1.5;color:var(--ink3);}
+.siri .card{height:458px;}
+.siri .sw{height:100%;position:relative;background:linear-gradient(165deg,#2b2f3d 0%,#1a1d28 55%,#0f1117 100%);color:#fff;}
+.siri .sw.dk{background:#1c1c1e;text-align:center;padding-top:34px;}
+.siri .orb{position:absolute;left:50%;bottom:22px;width:44px;height:44px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#fff 0 6%,rgba(255,255,255,0) 34%),radial-gradient(circle at 28% 34%,#58d6c6 0,rgba(88,214,198,0) 52%),
+  radial-gradient(circle at 74% 30%,#5b8cff 0,rgba(91,140,255,0) 55%),radial-gradient(circle at 34% 76%,#e85a9a 0,rgba(232,90,154,0) 55%),#4a3f8f;
+  box-shadow:0 0 24px rgba(120,130,255,.55);}
+.siri .sbub{position:absolute;border-radius:16px;font-weight:700;line-height:1.4;background:rgba(255,255,255,.14);color:#fff;}
+.siri .sbub.me{background:var(--accent);}
+.siri .phone .sbub{left:14px;font-size:12px;padding:8px 12px;}
+.siri .phone .sbub.me{left:auto;right:14px;}
+.siri .mini .sbub{left:14px;right:14px;font-size:11px;padding:8px 4px;text-align:center;}
+.siri .hero2 h2 .nw{display:block;}
+.siri .mini .sbub.long{left:7px;right:7px;font-size:9.5px;}
+.siri .spell{letter-spacing:1.4px;white-space:nowrap;}
+.siri .who{font-size:9.5px;color:#bbb;font-weight:600;}
+.siri .big{font-size:40px;font-weight:900;line-height:1;color:#5fd08a;font-variant-numeric:tabular-nums;}
+.siri .nx{margin-top:6px;font-size:11px;}
+.siri .or{position:absolute;left:0;right:0;text-align:center;font-size:8.5px;color:#aaa;}
+.siri .tile{width:84px;height:56px;border-radius:13px;background:linear-gradient(#5bb3dc,#3f93c0);margin:12px auto 0;color:#fff;font-size:10px;
+  font-weight:800;text-align:left;padding:33px 0 0 9px;}
+.siri .abt{position:absolute;left:10px;right:6px;bottom:54px;text-align:left;font-size:7px;color:#bbb;line-height:1.7;white-space:nowrap;}
+.siri .abt b{color:#fff;font-weight:600;}
+.siri .addb{position:absolute;left:12px;right:12px;bottom:14px;background:#3f8ef7;border-radius:999px;padding:7px 0;font-size:10px;font-weight:800;}
+.siri .pv{position:absolute;left:6px;right:6px;border-radius:12px;background:linear-gradient(180deg,#2a2b2f,#3c5563);color:#fff;text-align:center;
+  padding:5px 7px 6px;font-size:8px;line-height:1.35;font-weight:700;}
+.siri .pv .r{display:flex;gap:5px;margin-top:5px;}
+.siri .pv .p{flex:1;display:block;border-radius:999px;background:rgba(255,255,255,.2);padding:3px 0;font-size:8px;white-space:nowrap;}
+.siri .pv>.p{margin-top:4px;}
+.siri .pv .y{background:#4aa8fa;}
+.siri .pv .hl{border-radius:999px;box-shadow:0 0 0 2px #ff9f0a,0 0 0 4px rgba(255,159,10,.28) !important;}
+.siri .dic{position:absolute;left:6px;right:6px;top:24px;height:104px;border-radius:16px;background:linear-gradient(180deg,#222326,#30495a);
+  padding:14px 12px 0;font-size:9px;color:#aaa;}
+.siri .rec{width:26px;height:26px;border-radius:50% !important;border:2.5px solid #777;margin:32px auto 0;display:flex;align-items:center;justify-content:center;}
+.siri .rec i{width:10px;height:10px;border-radius:2.5px;background:#ff3b30;display:block;}
+.siri .noti{position:absolute;left:6px;right:6px;top:24px;border-radius:13px !important;background:#2b2c2f;color:#fff;padding:8px 9px;text-align:left;
+  font-size:9px;line-height:1.45;font-weight:700;}
+.a2h.siri .noti.hl{position:absolute;}
+.a2h.siri .addb.hl{position:absolute;border-radius:999px;}
+.siri .noti small{display:block;font-size:7.5px;color:#bbb;font-weight:500;}
+@media(min-width:960px){
+  .siri .ssub{font-size:17px;margin-top:8px;}
+  .siri .track{margin-top:20px;}
+}
+/* 窄機(375px):英文大標的第二行放不進去,只在這裡縮一點 */
+@media(max-width:389px){ .a2h.siri[lang=en] h2{font-size:27px;} }
 </style>
 <script src="/js/score-count.js?v=102"></script>
 </head>
@@ -465,6 +517,12 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
 <section class="a2h" id="a2h" aria-labelledby="a2hTitle">
   <div class="scr"><div class="hero2" id="a2hHero"></div></div>
   <div class="scr" id="a2hSteps"></div>
+</section>
+
+<!-- ═══ Siri 查分說明區(內容由下方 script 依語言產生)═══ -->
+<section class="a2h siri" id="siri" aria-labelledby="siriTitle">
+  <div class="scr"><div class="hero2" id="siriHero"></div></div>
+  <div class="scr" id="siriSteps"></div>
 </section>
 
 <div id="siteFooter"><!-- STATIC-FOOTER --><footer class="site-footer"><div class="site-footer-inner"><div class="footer-note">The DCA Score, built from market data, helps you decide how much to put in and when. It is a tool for thinking, not a buy or sell instruction.</div><div class="footer-cols"><details class="fgroup"><summary>Get started</summary><ul class="flist"><li><a href="/dca-calculator.html" data-href="/dca-calculator.html">DCA Calculator</a></li><li><a href="/index.html" data-href="/index.html">Strategy DCA</a></li><li><a href="/trending.html" data-href="/trending.html">Trending</a></li><li><a href="/live.html" data-href="/live.html">ST. STATION <span class="f-live">LIVE</span></a></li><li><details class="fsub"><summary>Asset pages</summary><ul><li><a href="/asset/aapl.html" data-href="/asset/aapl.html">AAPL</a></li><li><a href="/asset/adbe.html" data-href="/asset/adbe.html">ADBE</a></li><li><a href="/asset/amd.html" data-href="/asset/amd.html">AMD</a></li><li><a href="/asset/be.html" data-href="/asset/be.html">BE</a></li><li><a href="/asset/btc.html" data-href="/asset/btc.html">BTC</a></li><li><a href="/asset/coin.html" data-href="/asset/coin.html">COIN</a></li><li><a href="/asset/cost.html" data-href="/asset/cost.html">COST</a></li><li><a href="/asset/crm.html" data-href="/asset/crm.html">CRM</a></li><li><a href="/asset/dis.html" data-href="/asset/dis.html">DIS</a></li><li><a href="/asset/gld.html" data-href="/asset/gld.html">GLD</a></li><li><a href="/asset/goog.html" data-href="/asset/goog.html">GOOG</a></li><li><a href="/asset/intc.html" data-href="/asset/intc.html">INTC</a></li><li><a href="/asset/intu.html" data-href="/asset/intu.html">INTU</a></li><li><a href="/asset/mcd.html" data-href="/asset/mcd.html">MCD</a></li><li><a href="/asset/meta.html" data-href="/asset/meta.html">META</a></li><li><a href="/asset/msft.html" data-href="/asset/msft.html">MSFT</a></li><li><a href="/asset/mstr.html" data-href="/asset/mstr.html">MSTR</a></li><li><a href="/asset/mu.html" data-href="/asset/mu.html">MU</a></li><li><a href="/asset/nbis.html" data-href="/asset/nbis.html">NBIS</a></li><li><a href="/asset/nflx.html" data-href="/asset/nflx.html">NFLX</a></li><li><a href="/asset/nke.html" data-href="/asset/nke.html">NKE</a></li><li><a href="/asset/nvda.html" data-href="/asset/nvda.html">NVDA</a></li><li><a href="/asset/orcl.html" data-href="/asset/orcl.html">ORCL</a></li><li><a href="/asset/sndk.html" data-href="/asset/sndk.html">SNDK</a></li><li><a href="/asset/tsla.html" data-href="/asset/tsla.html">TSLA</a></li><li><a href="/asset/uber.html" data-href="/asset/uber.html">UBER</a></li><li><a href="/asset/xle.html" data-href="/asset/xle.html">XLE</a></li></ul></details></li></ul></details><details class="fgroup"><summary>Go deeper</summary><ul class="flist"><li><a href="/backtest.html" data-href="/backtest.html">Backtest</a></li><li><a href="/learn.html" data-href="/learn.html">Learning Space</a></li><li><a href="/insights.html" data-href="/insights.html">Insights</a></li><li><a href="/real-money.html" data-href="/real-money.html">Real Money</a></li></ul></details><details class="fgroup"><summary>Mobile members</summary><ul class="flist"><li><a href="/guide.html" data-href="/guide.html#p1">Add to Home Screen</a></li><li><a href="/guide.html" data-href="/guide.html#p2">Watchlist</a></li><li><a href="/guide.html" data-href="/guide.html#p3">Strategy management</a></li></ul></details><details class="fgroup"><summary>About DCAcafé</summary><ul class="flist"><li><a href="/about.html" data-href="/about.html">About us</a></li><li><a href="/privacy.html" data-href="/privacy.html">Privacy Policy</a></li><li><a href="/brand.html" data-href="/brand.html">Brand Value</a></li><li><a href="mailto:help@dcacafe.com">Contact us</a></li></ul></details></div><div class="footer-copy">© 2026 DCAcafé. All rights reserved.</div><div class="footer-disclaimer">DCAcafé is an informational tool only and does not constitute financial or investment advice. All investment decisions are made solely at your own risk. Past performance is not indicative of future results. Market data provided by Yahoo Finance. All data provided on DCAcafé is provided for informational purposes only, and is not intended for trading or investing purposes. Figures shown across the site are calculated from different data windows and sampling methods, so the same measure may differ slightly from one page to another.</div></div></footer><!-- /STATIC-FOOTER --></div>
@@ -1345,6 +1403,101 @@ body{padding-top:var(--navh);}   /* 桌機頁首是 position:fixed,要讓出等�
       if(en[0].intersectionRatio < 0.35) helpb.classList.remove('open');
     }, { threshold:[0, 0.35, 1] }).observe(stage);
   }
+})();
+</script>
+
+<script>
+/* ══════════════ Siri 查分說明區 ══════════════
+   · 中文與英文是兩支不同的捷徑,用法也不同:中文版會打開「捷徑」App、看到紅色方塊才說;英文版全程在 Siri 裡
+   · 捷徑裝出去之後改不到。重新分享捷徑時,換掉 T.url 就好
+   · 示意畫面的分數是固定示範,不是即時分數 */
+(function(){
+  var root = document.getElementById('siri');
+  if(!root) return;
+  var zh = window.DCA_LANG === 'zh';
+  root.setAttribute('lang', zh ? 'zh' : 'en');
+
+  var T = zh ? {
+    url:'https://www.icloud.com/shortcuts/a3d73c6906984e8d893add844708081b',
+    name:'DCA 幾分',
+    ey:'搭配 Siri 更強大', h2:'<span class="nw">隨時呼叫 AI 語音助理，</span><span class="nw">輕鬆獲取 DCA Score。</span>',
+    sub:['自然對談就能探索市場資訊，', '下單前的最後確認，毫不費力。'], note:'適用 iPhone、iPad 與 Mac，畫面以 iPhone 示範',
+    ask:'嘿 Siri，DCA 幾分', reply:'只要說代號就能完成', next:'倍數 1.2，下一檔？',
+    ey2:'簡單加入捷徑', h2b:'<span class="nw">問問 Siri</span> <span class="nw">就能即時得到分數。</span>', sub2:'只須開口，即刻取用自動化服務。',
+    btn:'取得 Siri 捷徑', only:'請用 iPhone、iPad 或 Mac 打開這一頁，取得捷徑', add:'加入捷徑',
+    s:[['點按鈕，加入捷徑', ['點上面的<b>「取得 Siri 捷徑」</b>', '再點<b>「加入捷徑」</b>'], '名稱不要改，改了 Siri 會找不到。'],
+       ['叫 Siri「DCA 幾分」', ['說<b>「嘿 Siri，DCA 幾分」</b>', '會打開「捷徑」App，這是正常的'], ''],
+       ['第一次，全部按允許', ['會連續問 <b>3 到 4 次</b>，都點<b>「允許」</b>', '有<b>「永遠允許」</b>的那次，選它'], '用來聽你說代號、查分數、顯示結果。'],
+       ['紅色方塊出現，說代號', ['看到<b>紅色方塊</b>就可以說', '一個字母一個字母念，例如 <b class="nw">N-V-D-A</b>'], ''],
+       ['聽分數，接著問下一檔', ['分數會念出來，也會顯示', '直接說<b>下一個代號</b>就能繼續', '想結束就說 <b>bye</b>，或不說話'], '']]
+  } : {
+    url:'https://www.icloud.com/shortcuts/65b727fb32bc4274b1c6b3d534ea34b0',
+    name:'DCA Score',
+    ey:'Better with Siri', h2:'<span class="nw">Your voice assistant</span> <span class="nw">now knows DCA Score.</span>',
+    sub:['Ask out loud and hear the score.', 'One easy last look before you order.'], note:'For iPhone, iPad and Mac. iPhone shown.',
+    ask:'Hey Siri, run DCA Score', reply:'Which one?', next:'Multiplier 1.2.<br>Next one?',
+    ey2:'Easy to add', h2b:'<span class="nw">Just ask Siri</span> <span class="nw">for the score.</span>', sub2:'Say it, and the shortcut does the rest.',
+    btn:'Get the Siri Shortcut', only:'Open this page on an iPhone, iPad or Mac to get the shortcut', add:'Add Shortcut',
+    s:[['Add the shortcut', ['Tap <b>“Get the Siri Shortcut”</b> above', 'Then tap <b>“Add Shortcut”</b>'], 'Keep the name, or Siri won’t find it.'],
+       ['Say “run DCA Score”', ['Say <b>“Hey Siri, run DCA Score”</b>', 'No need to open any app'], ''],
+       ['First time? Tap Allow', ['You’re asked just <b>once</b>', 'Tap <b>“Allow”</b> to connect to score.dcacafe.com'], 'It’s how the shortcut looks up the score.'],
+       ['Say a ticker', ['Wait for <b>“Which one?”</b>', 'Spell it out, like <b class="nw">N-V-D-A</b>, or say the name, like <b>Nvidia</b>'], ''],
+       ['Hear it, ask the next', ['After <b>“Next one?”</b> say another ticker', 'Say <b>“No thanks”</b> to finish'], 'Waited too long? Say “run DCA Score” again.']]
+  };
+
+  var mini = function(x){ return '<div class="mini"><div class="in"><div class="island"></div>' + x + '</div></div>'; };
+  var sw = function(x){ return mini('<div class="sw">' + x + '</div>'); };
+  var bub = function(top, x, me, cls){ return '<div class="sbub' + (me ? ' me' : '') + (cls ? ' ' + cls : '') + '" style="top:' + top + 'px">' + x + '</div>'; };
+  var ORB = '<div class="orb"></div>';
+  var ask2 = '<div class="p">' + (zh ? '不允許' : 'Don’t Allow') + '</div><div class="p y hl">' + (zh ? '允許' : 'Allow') + '</div>';
+
+  var P1 = mini('<div class="sw dk"><div style="font-size:12px;font-weight:800">' + T.name + '</div><div class="tile">' + T.name + '</div>'
+    + (zh ? '<div class="abt">關於此捷徑<br><b>請說「嘿 Siri，DCA 幾分」來執行</b></div>' : '') + '<div class="addb hl">⊕ ' + T.add + '</div></div>');
+  var P2 = sw(bub(92, T.ask.replace(/([,，]) ?/, '$1<br>'), 1) + ORB);
+  var P3 = zh
+    ? sw('<div class="pv" style="top:23px">要允許「DCA 幾分」<br>取用「語音辨識」嗎？<div class="r">' + ask2 + '</div></div>'
+        + '<div class="pv" style="top:85px">要允許「DCA 幾分」將<br>1 個文字項目傳送到<br><span class="nw" style="font-size:7px">「score.dcacafe.com」嗎？</span>'
+        + '<div class="p">不允許</div><div class="p y" style="opacity:.75">允許一次</div><div class="p y hl" style="margin-top:6px">永遠允許</div></div>'
+        + '<div class="pv" style="top:200px">要允許「DCA 幾分」<br>顯示通知嗎？<div class="r">' + ask2 + '</div></div>')
+    : sw('<div class="pv" style="top:28px;padding:10px 7px">Allow “DCA Score”<br>to connect to<br>“score.dcacafe.com”?<div class="r" style="margin-top:9px">' + ask2 + '</div></div>');
+  var P4 = zh
+    ? sw('<div class="dic">正在聽取⋯<div class="rec hl"><i></i></div></div>' + bub(158, 'N-V-D-A', 1, 'spell'))
+    : sw(bub(40, 'Which one?') + bub(88, 'N-V-D-A', 1, 'spell') + ORB);
+  var P5 = zh
+    ? sw('<div class="noti hl"><small>DCA 幾分</small>NVIDIA，DCA Score 70 分，倍數 1.2。<span class="nw">下一檔？</span></div>' + bub(118, 'T-S-L-A', 1, 'spell')
+        + '<div class="or" style="top:160px">想結束</div>' + bub(180, 'bye'))
+    : sw(bub(34, 'NVIDIA. DCA Score 70, multiplier 1.2.<br>Next one?', 0, 'long') + bub(104, 'T-S-L-A', 1, 'spell') + '<div class="or" style="top:141px">or, to finish</div>' + bub(157, 'No thanks') + ORB);
+  var ILL = [P1, P2, P3, P4, P5];
+
+  document.getElementById('siriHero').innerHTML =
+    '<div class="t"><div class="ey">' + T.ey + '</div><h2 id="siriTitle">' + T.h2 + '</h2>'
+    + '<p class="sub">' + T.sub.map(function(l){ return '<span class="br">' + l + '</span>'; }).join(' ') + '</p>'
+    + '<p class="note">' + T.note + '</p></div>'
+    + '<div class="phone"><div class="in"><div class="island"></div><div class="sw">' + bub(52, T.ask, 1) + bub(98, T.reply) + bub(144, 'N-V-D-A', 1, 'spell')
+    + bub(190, 'NVIDIA<div class="who">DCA Score</div><div class="big">70</div><div class="nx">' + T.next + '</div>') + ORB + '</div></div></div>';
+
+  /* 捷徑只有 iPhone、iPad、Mac 裝得到;其他裝置改放一行說明 */
+  var apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  document.getElementById('siriSteps').innerHTML =
+    '<div class="ey">' + T.ey2 + '</div><h2>' + T.h2b + '</h2><p class="ssub">' + T.sub2 + '</p>'
+    + (apple ? '<a class="cta" id="siriGet" href="' + T.url + '" target="_blank" rel="noopener">' + T.btn + '</a>' : '<div class="only">' + T.only + '</div>')
+    + '<div class="track" id="siriTrack">' + T.s.map(function(c, i){
+        return '<div class="card"><span class="num">' + (i + 1) + '</span><h3>' + c[0] + '</h3><ol>' + c[1].map(function(l){ return '<li>' + l + '</li>'; }).join('') + '</ol>'
+          + (c[2] ? '<div class="tip">' + c[2] + '</div>' : '') + ILL[i] + '</div>';
+      }).join('') + '</div><div class="dots" id="siriDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>';
+
+  var get = document.getElementById('siriGet');
+  if(get) get.addEventListener('click', function(){
+    try { if(typeof gtag === 'function') gtag('event', 'siri_shortcut_get', { lang: zh ? 'zh' : 'en' }); } catch(e){}
+  });
+
+  /* 手機左右滑:下方圓點跟著走 */
+  var track = document.getElementById('siriTrack'), dots = document.getElementById('siriDots').children;
+  track.addEventListener('scroll', function(){
+    var w = track.children[1].offsetLeft - track.children[0].offsetLeft || 1;
+    var k = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / w)));
+    Array.prototype.forEach.call(dots, function(d, i){ d.classList.toggle('on', i === k); });
+  }, { passive:true });
 })();
 </script>
 
