@@ -1,57 +1,69 @@
 {
- "updated": "2026-12-30T02:32:22Z",
+ "updated": "2026-12-30T05:02:22Z",
  "items": {
   "INTU": {
-   "en": "According to a report, Intuit stock is on track for its worst year since 1996, while its CFO sold nearly all of his directly held shares as the company spends billions on buybacks.",
-   "zh": "根據報導，Intuit 股價可能是 1996 年以來最差的一年；同時公司持續投入數十億美元買回股票，財務長則賣出直接持股的 97%。",
-   "date": "2026-12-29",
+   "en": "A report says Intuit's sale of Mailchimp went for much less than the company originally paid, putting focus on whether the roughly US$279 share price matches the earnings the business generates.",
+   "zh": "一篇報導指出，Intuit 出售 Mailchimp 的價格遠低於當初收購時的金額，市場因此關注其約 279 美元的股價是否與公司獲利相符。",
+   "date": "2026-12-24",
    "kind": "company"
   },
+  "INDA": {
+   "en": "Reuters reported that Indian shares were seen opening higher as crude oil prices eased, and India is one of the world's largest importers of the fuel, so lower crude is watched closely by investors in the market.",
+   "zh": "路透社報導，印度股市預估開盤走高，因原油價格回落。印度是全球主要原油進口國之一，油價變化受投資人密切關注。",
+   "date": "2026-12-29",
+   "kind": "market"
+  },
   "CRM": {
-   "en": "Salesforce has completed its $3.6 billion acquisition of AI workflow firm Fin, according to a report, and is moving parts of its software pricing from per-seat licenses toward usage- and outcome-based structures.",
-   "zh": "報導指出，Salesforce 已完成以 36 億美元收購 AI 工作流程公司 Fin 的交易，並將部分軟體定價從每席授權轉向依用量與成果計費。",
+   "en": "Salesforce has completed its $3.6 billion acquisition of AI workflow firm Fin. Afterward, it is shifting parts of its software portfolio from per-seat licenses toward usage- and outcome-based pricing, using Fin's process analytics to tie charges to customer actions.",
+   "zh": "Salesforce 已完成以 36 億美元收購 AI 工作流程公司 Fin 的交易，並將部分軟體產品由按席位授權，轉向依用量與成果計價。",
    "date": "2026-12-29",
    "kind": "company"
   },
   "CDNS": {
-   "en": "Cadence Design Systems fell 13.9% to $277.71 on December 22, its worst single-day drop since December 2008, erasing roughly $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026, according to a report.",
-   "zh": "益華電腦 12 月 22 日股價下跌 13.9%，收在 277.71 美元，為 2008 年 12 月以來單日最大跌幅；國會通過出口管制法案後，市值約蒸發 120 億美元。",
+   "en": "Cadence Design Systems fell 13.9% to $277.71 on December 22, its worst one-day drop since December 2008, which a report says erased about $12 billion in market value after Congress passed the Export Controls Modernization Act of 2026.",
+   "zh": "據報導，Cadence 股價在 12 月 22 日下跌 13.9%，收在 277.71 美元，為 2008 年 12 月以來最大單日跌幅，市值約蒸發 120 億美元，起因是國會通過《2026 年出口管制現代化法》。",
    "date": "2026-12-23",
    "kind": "company"
   },
   "LTC-USD": {
-   "en": "US spot Bitcoin ETFs took in $449 million over three days, extending a Christmas recovery. CoinShares' James Butterfill said the year's withdrawals equal just 13% of the net inflows the funds drew in their first two years.",
-   "zh": "美國現貨比特幣 ETF 三日淨流入 4.49 億美元，延續聖誕節後的反彈。CoinShares 的 James Butterfill 指出，全年資金流出僅相當於現貨 ETF 前兩年淨流入的 13%。",
-   "date": "2026-12-29",
+   "en": "Bitcoin slipped below $48,500 as its Christmas rally lost momentum. The report notes Bitcoin has fallen between Christmas and New Year's Eve in seven of the past 10 years.",
+   "zh": "比特幣跌破 48,500 美元，聖誕反彈動能減弱。報導指出，過去 10 年中有 7 年，比特幣在聖誕至跨年期間下跌。",
+   "date": "2026-12-27",
    "kind": "market"
   },
   "UBER": {
-   "en": "A bellwether trial in the multidistrict litigation over passenger sexual assault claims against Uber is scheduled to begin January 11, 2027, according to the report on the case schedule. It is a test case within a large group of consolidated lawsuits.",
-   "zh": "報導指出，優步面臨的乘客性侵害合併訴訟中，一場代表性測試案件預定於 2027 年 1 月 11 日開始審理。",
+   "en": "A bellwether trial, a test case used to gauge many similar consolidated claims, is scheduled to start January 11, 2027, in the multidistrict litigation over passenger sexual assault allegations against Uber.",
+   "zh": "優步面臨乘客性侵指控的多重地區訴訟中，一場用來檢驗大量相似案件的指標性審判，定於 2027 年 1 月 11 日開始。",
    "date": "2026-12-28",
    "kind": "company"
   },
+  "HD": {
+   "en": "Home Depot's repair and maintenance sales are gaining momentum, according to an analysis, as Pro customer demand and digital sales growth offset challenges in the housing market. The report asks whether the trend can last.",
+   "zh": "根據一篇分析文章，家得寶的維修與保養銷售因專業客戶需求及數位業務成長而動能增強，抵銷了房屋市場的壓力。文章探討此趨勢能否持續。",
+   "date": "2026-12-29",
+   "kind": "company"
+  },
   "NOW": {
-   "en": "ServiceNow said EY has expanded its use of the ServiceNow AI Platform through what both firms describe as the largest-ever global deployment of EmployeeWorks, a conversational AI workflow tool for routine IT and HR tasks.",
-   "zh": "ServiceNow 表示 EY 擴大使用 ServiceNow AI 平台，雙方稱這是 EmployeeWorks 對話式 AI 工作流程工具規模最大的全球部署。",
+   "en": "ServiceNow said EY has expanded its use of the ServiceNow AI Platform through a wider global rollout of EmployeeWorks, a conversational AI workflow tool that both firms describe as the largest-ever global deployment of it.",
+   "zh": "ServiceNow 表示 EY 擴大使用 ServiceNow AI 平台，全球推展 EmployeeWorks 對話式 AI 工作流程工具，雙方形容這是該工具有史以來最大規模的全球部署。",
    "date": "2026-12-27",
    "kind": "company"
   },
   "FICO": {
-   "en": "Fair Isaac shares closed December 24 about 64% below their highest close of the past year, even though the company's free cash flow rose 40% in the year to September, according to a report.",
-   "zh": "根據一篇報導，Fair Isaac（FICO）股價 12 月 24 日收盤，較過去一年最高收盤價低約 64%，但截至 9 月的一年內，自由現金流卻成長 40%。",
+   "en": "Fair Isaac shares ended December 24 about 64% below their highest close of the past year, even though free cash flow rose 40% in the year to September, according to a report.",
+   "zh": "Fair Isaac 股價 12 月 24 日收盤，較過去一年最高收盤價低約 64%，但截至 9 月的一年內自由現金流增加 40%，據報導指出。",
    "date": "2026-12-28",
    "kind": "company"
   },
   "ADA-USD": {
-   "en": "Bitcoin held near $48,500 as US strikes on Cuba weighed on stocks, according to the report. The US dollar stayed near a 21-month high, and traders faced potential short liquidations around $49,000 amid geopolitical uncertainty.",
-   "zh": "比特幣守在 4.85 萬美元附近，報導指美國對古巴軍事打擊拖累股市。美元維持接近 21 個月高點，交易者面臨 4.9 萬美元附近的空單清算風險。",
-   "date": "2026-12-28",
+   "en": "Bitcoin slipped to about $48,500 as the post-Christmas rally lost momentum, according to the report, which noted that Bitcoin has fallen between Christmas and New Year's Eve in seven of the past ten years.",
+   "zh": "比特幣跌至約 48,500 美元，報導指出聖誕節後的反彈動能減弱；過去 10 年中有 7 年，比特幣在聖誕至跨年期間下跌。",
+   "date": "2026-12-27",
    "kind": "market"
   },
   "HBAR-USD": {
-   "en": "Bitcoin ETFs extended their Christmas rebound with $449 million in three-day inflows, according to CoinShares. Its James Butterfill said the year's withdrawals amounted to just 13% of the net inflows US spot Bitcoin ETFs drew in their first two years.",
-   "zh": "比特幣 ETF 在聖誕反彈後三日淨流入 4.49 億美元，CoinShares 的 James Butterfill 表示，2026 年的贖回金額僅占美國現貨比特幣 ETF 頭兩年淨流入的 13%。",
+   "en": "Bitcoin ETFs extended their Christmas recovery with about $449 million in inflows over three days, according to CoinShares' James Butterfill. He said the year's withdrawals equal just 13% of the net inflows US spot Bitcoin ETFs drew in their first two years.",
+   "zh": "比特幣現貨 ETF 三日淨流入約 4.49 億美元，延續聖誕後的回升。CoinShares 的 James Butterfill 表示，全年贖回金額僅相當於美國比特幣現貨 ETF 前兩年淨流入的 13%。",
    "date": "2026-12-29",
    "kind": "market"
   }
